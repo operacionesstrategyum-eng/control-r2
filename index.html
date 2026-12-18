@@ -26,7 +26,7 @@ header h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400;le
 main{flex:1;overflow-y:auto;padding:14px 14px 100px;-webkit-overflow-scrolling:touch}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430;border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px 8px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);padding:9px 1px 8px;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button span{font-size:19px}
 nav button.act{color:var(--blue2)}
 section.tab{display:none} section.tab.act{display:block}
@@ -82,6 +82,7 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 .sw input{width:44px;height:26px;accent-color:var(--blue)}
 .sched{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2);font-size:13px}
 .sched .t{flex:1}
+#pathCv{width:100%;height:320px;display:block;border-radius:12px;background:#070b18;border:1px solid var(--line);touch-action:none}
 </style>
 <script>
 window.__errs = [];
@@ -101,7 +102,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.3</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.4</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -186,6 +187,14 @@ window.addEventListener('error', function (e) {
       <div class="grid" id="emoGrid"></div>
     </div>
     <div class="card">
+      <h2>Caerse y levantarse</h2>
+      <p class="hint">R2 tiene un cortocircuito, se va hacia atrás sobre su tercera pata, se queda "desmayado" y luego se levanta solo.</p>
+      <div class="grid g2">
+        <button class="b pri" id="fall">💥 Caerse y levantarse</button>
+        <button class="b" id="fallLoop">🔁 Repetir cada tanto</button>
+      </div>
+    </div>
+    <div class="card">
       <h2>Reacciones de película</h2>
       <div class="grid" id="wwmGrid"></div>
       <button class="b" id="animStop" style="width:100%;margin-top:10px">Detener animación</button>
@@ -244,10 +253,55 @@ window.addEventListener('error', function (e) {
         <option value="sound">Sonido</option>
         <option value="lights">Luces</option>
         <option value="holo">Holoproyector</option>
+        <option value="fall">Caerse y levantarse</option>
         <option value="wait">Esperar</option>
       </select>
       <div id="stepForm" style="margin-top:8px"></div>
       <button class="b" id="stepAdd" style="width:100%;margin-top:8px">Añadir paso</button>
+    </div>
+  </section>
+
+  <!-- ===== RUTAS ===== -->
+  <section class="tab" id="t-path">
+    <div class="card">
+      <h2>Trazar ruta</h2>
+      <p class="hint">Dibuja con el dedo el camino que quieres que siga. <b>Antes de ejecutar</b>, pon a R2 mirando hacia donde está la flecha ▲ del dibujo (hacia "arriba").</p>
+      <canvas id="pathCv"></canvas>
+      <div class="grid g4" style="margin-top:8px">
+        <button class="b" data-shape="square">⬜</button>
+        <button class="b" data-shape="circle">⭕</button>
+        <button class="b" data-shape="eight">∞</button>
+        <button class="b" data-shape="star">⭐</button>
+      </div>
+      <label class="l">Tamaño del dibujo en el suelo: <b id="pathSizeV">2 m</b> de ancho</label>
+      <input type="range" id="pathSize" min="0.5" max="6" step="0.5" value="2">
+      <label class="l">Velocidad: <b id="pathSpdV">35%</b></label>
+      <input type="range" id="pathSpd" min="15" max="80" value="35">
+      <div class="grid" style="margin-top:10px">
+        <button class="b pri" id="pathRun">▶ Seguir ruta</button>
+        <button class="b danger" id="pathStop">■ Parar</button>
+        <button class="b" id="pathClear">🗑 Borrar</button>
+      </div>
+      <div class="sw"><span>Repetir la ruta sin parar</span><input type="checkbox" id="pathLoop"></div>
+      <div class="row" style="margin-top:4px">
+        <select id="pathSel"><option value="">— Rutas guardadas —</option></select>
+        <button class="b" id="pathSave" style="flex:0 0 90px">Guardar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sígueme</h2>
+      <p class="hint">R2 camina detrás de ti mientras tú caminas, en la misma dirección que tú. Usa la brújula y el sensor de pasos del teléfono.<br>
+      1) Ponte <b>delante</b> de R2, mirando hacia donde mira él, con el teléfono apuntando al frente.<br>
+      2) Pulsa <b>Calibrar</b>. 3) Pulsa <b>Empezar</b> y camina despacio sujetando el teléfono delante de ti.</p>
+      <div class="grid g2">
+        <button class="b" id="folCal">🧭 Calibrar</button>
+        <button class="b pri" id="folGo">🚶 Empezar</button>
+      </div>
+      <label class="l">Velocidad al seguirte: <b id="folSpdV">40%</b></label>
+      <input type="range" id="folSpd" min="15" max="90" value="40">
+      <label class="l">Sensibilidad para detectar que caminas: <b id="folSensV">Media</b></label>
+      <input type="range" id="folSens" min="1" max="3" value="2">
+      <p class="hint" id="folInfo" style="margin-top:10px">Brújula: — · Caminando: —</p>
     </div>
   </section>
 
@@ -298,7 +352,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Animaciones automáticas (cuando está quieto)</span><input type="checkbox" id="idleAnim"></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.3</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.4</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -314,6 +368,7 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-emo"><span>🎭</span>Emociones</button>
   <button data-tab="t-voice"><span>🎙️</span>Voz</button>
   <button data-tab="t-seq"><span>📜</span>Rutinas</button>
+  <button data-tab="t-path"><span>🗺️</span>Rutas</button>
   <button data-tab="t-modes"><span>⚙️</span>Modos</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -478,7 +533,7 @@ async function connect(showAll = false) {
 }
 function onDisconnected() {
   bt.connected = false; queue.length = 0;
-  stopPatrol(); stopMovie(); seqStopNow();
+  stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop();
   setStatus('Desconectado'); $('#btnConnect').textContent = 'Conectar';
   toast('R2-D2 se desconectó');
   log('Desconectado');
@@ -493,6 +548,12 @@ let stance = 0; // 0 desconocido, 1 tres patas, 2 dos patas
 let legBusy = false;
 const cmd = {
   wake:   () => send(DID.power, 13),
+  heading(speed, deg) {    // conducir con rumbo (usa el giroscopio del robot)
+    speed = Math.round(Math.max(0, Math.min(255, speed)));
+    deg = Math.round(((deg % 360) + 360) % 360);
+    send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
+  },
+  resetYaw: () => send(DID.drive, 6),
   sleep:  () => send(DID.power, 1),
   battery:() => send(DID.power, 16),
   motors(l, r) {           // l, r en -255..255
@@ -653,7 +714,7 @@ joy.addEventListener('pointermove', e => { if (joyActive) joyPos(e); });
 ['pointerup','pointercancel'].forEach(ev => joy.addEventListener(ev, () => { if (joyActive) { joyActive = false; endDrive(); } }));
 
 $('#spd').oninput = e => $('#spdV').textContent = e.target.value + '%';
-$('#stopAll').onclick = () => { stopPatrol(); stopMovie(); seqStopNow(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
+$('#stopAll').onclick = () => { stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
 
 /* inclinación */
 let tiltOn = false;
@@ -772,6 +833,7 @@ function stepText(s) {
     case 'holo': return `🔦 Holoproyector ${s.v}`;
     case 'logic': return `▦ Pantallas lógicas ${s.v}`;
     case 'wait': return `⏱ Esperar ${(s.ms/1000).toFixed(1)} s`;
+    case 'fall': return `💥 Caerse y levantarse`;
   }
   return JSON.stringify(s);
 }
@@ -857,6 +919,7 @@ async function runStep(s, alive) {
     case 'lights': cmd.front(...hexToRgb(s.f)); cmd.back(...hexToRgb(s.b)); await sleep(100); break;
     case 'holo': cmd.holo(s.v); await sleep(100); break;
     case 'logic': cmd.logic(s.v); await sleep(100); break;
+    case 'fall': await fallAndRise(); break;
     case 'wait': { const end = Date.now() + s.ms; while (Date.now() < end && alive()) await sleep(100); } break;
   }
 }
@@ -1001,6 +1064,234 @@ setInterval(() => {
   });
 }, 15000);
 
+/* =====================================================================
+   CAERSE Y LEVANTARSE
+   ===================================================================== */
+let fallBusy = false, fallLoopT = null;
+async function fallAndRise() {
+  if (fallBusy) return; fallBusy = true;
+  try {
+    cmd.stop();
+    if (stance !== 2) { cmd.legs(2); await sleep(1800); }      // de pie
+    // cortocircuito: luces parpadeando
+    cmd.sound(3825);
+    for (let i = 0; i < 6; i++) {
+      cmd.front(i % 2 ? 255 : 0, 0, 0); cmd.back(i % 2 ? 255 : 0, 0, 0); cmd.holo(i % 2 ? 255 : 0);
+      cmd.dome(i % 2 ? -25 : 25); await sleep(180);
+    }
+    // se cae hacia atrás
+    cmd.sound(1609); cmd.legs(1); cmd.dome(-70); await sleep(1600);
+    // desmayado
+    cmd.front(0, 0, 0); cmd.back(0, 0, 0); cmd.holo(0); cmd.logic(0);
+    await sleep(2200);
+    // vuelve en sí
+    cmd.sound(2970); cmd.logic(255);
+    for (const a of [-30, 30, 0]) { cmd.dome(a); await sleep(450); }
+    cmd.front(0, 80, 255); cmd.back(255, 0, 0);
+    // se levanta
+    cmd.legs(2); await sleep(1900);
+    cmd.sound(pick(SOUND_GROUPS.happy)); cmd.anim(19);
+    await sleep(2500);
+  } finally { fallBusy = false; }
+}
+function stopFallLoop() { if (fallLoopT) { clearTimeout(fallLoopT); fallLoopT = null; $('#fallLoop').classList.remove('on'); $('#fallLoop').textContent = '🔁 Repetir cada tanto'; } }
+$('#fall').onclick = () => { if (needConn()) return; fallAndRise(); record({ t:'fall' }); };
+$('#fallLoop').onclick = () => {
+  if (fallLoopT) return stopFallLoop();
+  if (needConn()) return;
+  $('#fallLoop').classList.add('on'); $('#fallLoop').textContent = '⏹ Dejar de caerse';
+  const tick = async () => { await fallAndRise(); if (fallLoopT) fallLoopT = setTimeout(tick, rnd(15000, 40000)); };
+  fallLoopT = setTimeout(tick, 100);
+};
+
+/* =====================================================================
+   TRAZAR RUTA
+   ===================================================================== */
+const cv = $('#pathCv'), cx = cv.getContext('2d');
+let pathPts = [], drawing = false, pathTok = 0, pathProg = -1;
+function cvSize() {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  if (!r.width) return;
+  cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); drawPath();
+}
+function drawPath(robotAt) {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cx.clearRect(0, 0, w, h);
+  cx.strokeStyle = '#18203d'; cx.lineWidth = 1;
+  for (let x = 0; x < w; x += 25) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, h); cx.stroke(); }
+  for (let y = 0; y < h; y += 25) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke(); }
+  cx.fillStyle = '#7fa0ff'; cx.font = '14px sans-serif'; cx.fillText('▲ frente de R2', 8, 18);
+  if (pathPts.length > 1) {
+    cx.strokeStyle = '#3d6cff'; cx.lineWidth = 4; cx.lineJoin = cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(pathPts[0].x, pathPts[0].y); pathPts.forEach(p => cx.lineTo(p.x, p.y)); cx.stroke();
+  }
+  if (pathPts.length) {
+    cx.fillStyle = '#35d07f'; cx.beginPath(); cx.arc(pathPts[0].x, pathPts[0].y, 8, 0, 7); cx.fill();
+    const e = pathPts[pathPts.length - 1]; cx.fillStyle = '#ff5d6c'; cx.beginPath(); cx.arc(e.x, e.y, 6, 0, 7); cx.fill();
+  }
+  if (robotAt) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(robotAt.x, robotAt.y, 10, 0, 7); cx.fill(); cx.fillStyle = '#3d6cff'; cx.beginPath(); cx.arc(robotAt.x, robotAt.y, 5, 0, 7); cx.fill(); }
+}
+function cvPt(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+cv.addEventListener('pointerdown', e => { if (pathTok) return; cv.setPointerCapture(e.pointerId); drawing = true; pathPts = [cvPt(e)]; drawPath(); });
+cv.addEventListener('pointermove', e => {
+  if (!drawing) return; const p = cvPt(e), l = pathPts[pathPts.length - 1];
+  if (Math.hypot(p.x - l.x, p.y - l.y) > 6) { pathPts.push(p); drawPath(); }
+});
+['pointerup','pointercancel'].forEach(ev => cv.addEventListener(ev, () => drawing = false));
+window.addEventListener('resize', cvSize);
+
+function shapePts(k) {
+  const w = cv.clientWidth, h = cv.clientHeight, c = { x:w / 2, y:h / 2 }, R = Math.min(w, h) * 0.38, pts = [];
+  if (k === 'square') return [[c.x - R, c.y + R], [c.x - R, c.y - R], [c.x + R, c.y - R], [c.x + R, c.y + R], [c.x - R, c.y + R]].map(([x, y]) => ({ x, y }));
+  if (k === 'circle') for (let i = 0; i <= 24; i++) { const a = Math.PI / 2 + i / 24 * 2 * Math.PI; pts.push({ x:c.x + R * Math.cos(a), y:c.y + R * Math.sin(a) }); }
+  if (k === 'eight') for (let i = 0; i <= 40; i++) { const t = i / 40 * 2 * Math.PI; pts.push({ x:c.x + R * 0.8 * Math.sin(t), y:c.y + R * Math.sin(t) * Math.cos(t) * 1.2 }); }
+  if (k === 'star') for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; pts.push({ x:c.x + R * Math.cos(a), y:c.y + R * Math.sin(a) }); }
+  return pts;
+}
+$$('[data-shape]').forEach(b => b.onclick = () => { if (pathTok) return; pathPts = shapePts(b.dataset.shape); drawPath(); });
+$('#pathClear').onclick = () => { if (pathTok) return; pathPts = []; drawPath(); };
+$('#pathSize').oninput = e => $('#pathSizeV').textContent = e.target.value + ' m';
+$('#pathSpd').oninput = e => $('#pathSpdV').textContent = e.target.value + '%';
+
+// simplificar el trazo (Douglas-Peucker) para obtener tramos rectos
+function simplify(pts, eps) {
+  if (pts.length < 3) return pts.slice();
+  const a = pts[0], b = pts[pts.length - 1]; let idx = 0, dmax = 0;
+  const L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i];
+    const d = L === 1 && a.x === b.x && a.y === b.y ? Math.hypot(p.x - a.x, p.y - a.y)
+      : Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / L;
+    if (d > dmax) { dmax = d; idx = i; }
+  }
+  if (dmax <= eps) return [a, b];
+  return simplify(pts.slice(0, idx + 1), eps).slice(0, -1).concat(simplify(pts.slice(idx), eps));
+}
+const M_PER_S_AT_FULL = 1.0;   // velocidad aproximada de R2 al 100 %
+function stopPath() {
+  if (!pathTok) return;
+  pathTok = 0; cmd.heading(0, lastHeading); $('#pathRun').disabled = false; drawPath();
+}
+let lastHeading = 0;
+async function runPath() {
+  if (needConn()) return;
+  if (pathPts.length < 2) return toast('Primero dibuja una ruta');
+  stopPatrol(); stopMovie(); seqStopNow(); stopFollow();
+  const tok = Date.now(); pathTok = tok; const alive = () => pathTok === tok;
+  $('#pathRun').disabled = true;
+  const segs = simplify(pathPts, 8);
+  const pxToM = +$('#pathSize').value / cv.clientWidth;
+  const spdPct = +$('#pathSpd').value, spd = 255 * spdPct / 100, mps = M_PER_S_AT_FULL * spdPct / 100;
+  if (stance !== 1) { cmd.legs(1); await sleep(1700); }
+  cmd.resetYaw(); lastHeading = 0; await sleep(300);
+  log('Ruta: ' + (segs.length - 1) + ' tramos');
+  do {
+    for (let i = 1; i < segs.length && alive(); i++) {
+      const a = segs[i - 1], b = segs[i];
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) * pxToM;
+      if (len < 0.03) continue;
+      const hd = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+      const turn = Math.abs(((hd - lastHeading + 540) % 360) - 180);
+      lastHeading = hd;
+      cmd.heading(0, hd); await sleep(250 + turn * 5);          // girar en el sitio
+      const ms = len / mps * 1000, t0 = Date.now();
+      while (alive() && Date.now() - t0 < ms) {
+        cmd.heading(spd, hd);
+        const f = (Date.now() - t0) / ms; drawPath({ x:a.x + dx * f, y:a.y + dy * f });
+        await sleep(150);
+      }
+    }
+    if (alive()) { cmd.heading(0, lastHeading); await sleep(400); }
+  } while (alive() && $('#pathLoop').checked);
+  if (alive()) { cmd.sound(pick(SOUND_GROUPS.happy)); toast('¡Ruta completada!'); stopPath(); }
+}
+$('#pathRun').onclick = runPath;
+$('#pathStop').onclick = () => { stopPath(); toast('Ruta detenida'); };
+let savedPaths = JSON.parse(localStorage.getItem('r2paths') || '{}');
+function renderPaths() {
+  const sel = $('#pathSel'); sel.innerHTML = '<option value="">— Rutas guardadas —</option>';
+  Object.keys(savedPaths).forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); });
+}
+$('#pathSave').onclick = () => {
+  if (pathPts.length < 2) return toast('Dibuja una ruta primero');
+  const n = prompt('Nombre de la ruta:'); if (!n) return;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  savedPaths[n] = pathPts.map(p => [p.x / w, p.y / h]); localStorage.setItem('r2paths', JSON.stringify(savedPaths)); renderPaths(); toast('Ruta guardada');
+};
+$('#pathSel').onchange = e => {
+  const p = savedPaths[e.target.value]; if (!p) return;
+  const w = cv.clientWidth, h = cv.clientHeight; pathPts = p.map(([x, y]) => ({ x:x * w, y:y * h })); drawPath();
+};
+renderPaths();
+$$('nav button').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 't-path') setTimeout(cvSize, 30); }));
+
+/* =====================================================================
+   SÍGUEME
+   ===================================================================== */
+let compass = null, compassOff = null, folTimer = null, accBuf = [], sensorsOn = false;
+function onOrient(e) {
+  if (typeof e.webkitCompassHeading === 'number') compass = e.webkitCompassHeading;
+  else if (e.absolute && e.alpha != null) compass = (360 - e.alpha) % 360;
+}
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+  accBuf.push([Date.now(), Math.hypot(a.x || 0, a.y || 0, a.z || 0)]);
+  const lim = Date.now() - 1500; while (accBuf.length && accBuf[0][0] < lim) accBuf.shift();
+}
+function walking() {
+  if (accBuf.length < 8) return false;
+  const v = accBuf.map(x => x[1]), m = v.reduce((a, b) => a + b, 0) / v.length;
+  const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length);
+  return sd > [0, 1.6, 1.0, 0.6][+$('#folSens').value];
+}
+async function enableSensors() {
+  if (sensorsOn) return true;
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission)
+      if (await DeviceOrientationEvent.requestPermission() !== 'granted') throw new Error('permiso de orientación denegado');
+    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission)
+      if (await DeviceMotionEvent.requestPermission() !== 'granted') throw new Error('permiso de movimiento denegado');
+  } catch (e) { showMsg('No se pudo usar la brújula o el sensor de movimiento: ' + e.message); return false; }
+  window.addEventListener('deviceorientation', onOrient);
+  window.addEventListener('deviceorientationabsolute', onOrient);
+  window.addEventListener('devicemotion', onMotion);
+  sensorsOn = true; await sleep(700); return true;
+}
+setInterval(() => {
+  if (!sensorsOn) return;
+  $('#folInfo').textContent = 'Brújula: ' + (compass == null ? 'sin datos' : Math.round(compass) + '°') +
+    ' · Caminando: ' + (walking() ? 'sí 🚶' : 'no') + (compassOff == null ? ' · sin calibrar' : ' · calibrado ✔');
+}, 400);
+$('#folSpd').oninput = e => $('#folSpdV').textContent = e.target.value + '%';
+$('#folSens').oninput = e => $('#folSensV').textContent = ['', 'Baja', 'Media', 'Alta'][e.target.value];
+$('#folCal').onclick = async () => {
+  if (needConn() || !await enableSensors()) return;
+  if (compass == null) return showMsg('El teléfono no da datos de brújula. Revisa en Ajustes > Privacidad > Localización > Servicios del sistema que la "Calibración de la brújula" esté activada.');
+  compassOff = compass; cmd.resetYaw(); lastHeading = 0;
+  cmd.sound(pick(SOUND_GROUPS.hey)); toast('Calibrado: R2 seguirá tu dirección');
+};
+function stopFollow() {
+  if (!folTimer) return;
+  clearInterval(folTimer); folTimer = null; cmd.heading(0, lastHeading);
+  $('#folGo').textContent = '🚶 Empezar'; $('#folGo').classList.replace('danger', 'pri');
+}
+async function startFollow() {
+  if (needConn() || !await enableSensors()) return;
+  if (compassOff == null) return showMsg('Primero pulsa "Calibrar" con el teléfono apuntando hacia donde mira R2.');
+  stopPatrol(); stopMovie(); seqStopNow(); stopPath();
+  if (stance !== 1) { cmd.legs(1); await sleep(1700); }
+  $('#folGo').textContent = '⏹ Dejar de seguirme'; $('#folGo').classList.replace('pri', 'danger');
+  let moving = false;
+  folTimer = setInterval(() => {
+    if (compass == null) return;
+    const hd = (compass - compassOff + 360) % 360;
+    if (walking()) { lastHeading = hd; cmd.heading(255 * +$('#folSpd').value / 100, hd); moving = true; }
+    else if (moving) { cmd.heading(0, lastHeading); moving = false; }
+  }, 200);
+  toast('¡Camina! R2 te seguirá');
+}
+$('#folGo').onclick = () => folTimer ? stopFollow() : startFollow();
+
 /* robot */
 $('#wake').onclick = () => { if (!needConn()) cmd.wake(); };
 $('#sleep').onclick = () => { if (!needConn()) { cmd.sleep(); toast('R2 se va a dormir 💤'); } };
@@ -1038,6 +1329,9 @@ async function voiceCommand(text) {
   if (has('izquierda')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('left', spd, 700, alive); return ok('Izquierda'); }
   if (has('derecha')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 700, alive); return ok('Derecha'); }
   if (has('da la vuelta','vuelta','gira')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 1600, alive); return ok('Dando la vuelta'); }
+  if (has('cae','caete','desmaya','tropieza')) { fallAndRise(); return ok('¡Me caigo!'); }
+  if (has('deja de seguirme','no me sigas')) { stopFollow(); return ok('Ya no te sigo'); }
+  if (has('sigueme')) { startFollow(); return ok('Siguiéndote'); }
   if (has('dos patas','2 patas','parate')) { cmd.legs(2); return ok('Dos patas'); }
   if (has('tres patas','3 patas')) { cmd.legs(1); return ok('Tres patas'); }
   if (has('camina','contonea')) { cmd.legs(3); return ok('Caminando'); }
@@ -1065,37 +1359,56 @@ async function voiceCommand(text) {
 }
 function ok(m) { toast('✔ ' + m); log('Voz: ' + m); }
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, listening = false;
+let rec = null, listening = false, contListen = false, srBroken = !SR, srStarted = false;
+const DICTATE_HINT = '<b>Cómo dar órdenes por voz:</b> toca la caja de texto de abajo y pulsa el <b>micrófono 🎙️ del teclado</b> del iPhone (abajo a la derecha). Di la orden; se ejecuta sola al terminar de hablar.';
+function useDictation(reason) {
+  srBroken = true; contListen = false; listening = false; $('#mic').classList.remove('listen');
+  $('#heard').textContent = reason || '';
+  $('#voiceHint').innerHTML = DICTATE_HINT;
+  log('Voz: usando dictado del teclado' + (reason ? ' (' + reason + ')' : ''));
+}
 try { if (SR) {
   rec = new SR(); rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = false;
+  rec.onstart = () => { srStarted = true; $('#heard').textContent = 'Escuchando…'; };
   rec.onresult = e => {
     const r = e.results[e.results.length - 1];
     $('#heard').textContent = r[0].transcript;
     if (r.isFinal) voiceCommand(r[0].transcript);
   };
-  rec.onend = () => { listening = false; $('#mic').classList.remove('listen'); if (contListen) setTimeout(startListen, 300); };
-  rec.onerror = e => { log('Voz error: ' + e.error); if (e.error === 'not-allowed') { contListen = false; toast('Permite el micrófono'); } };
-  $('#voiceHint').innerHTML = 'Toca una vez para escuchar. Mantén pulsado para <b>escucha continua</b>.';
-} } catch (e) { rec = null; log('Voz no disponible: ' + e.message); }
-if (!rec) {
-  $('#voiceHint').innerHTML = 'Este navegador no tiene reconocimiento de voz integrado. <b>Truco:</b> toca la caja de texto de abajo y pulsa el <b>micrófono del teclado</b> del iPhone para dictar; luego pulsa <b>Ir</b>.';
+  rec.onend = () => { listening = false; $('#mic').classList.remove('listen'); if (contListen && !srBroken) setTimeout(startListen, 300); };
+  rec.onerror = e => {
+    log('Voz error: ' + e.error);
+    if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error))
+      useDictation('El reconocimiento de voz de este navegador no está disponible (' + e.error + ').');
+    else $('#heard').textContent = e.error === 'no-speech' ? 'No te escuché, intenta otra vez' : 'Error: ' + e.error;
+  };
+  $('#voiceHint').innerHTML = 'Toca el micrófono para escuchar una orden. Mantén pulsado para <b>escucha continua</b>.<br>Si no funciona: ' + DICTATE_HINT;
+} } catch (e) { rec = null; srBroken = true; log('Voz no disponible: ' + e.message); }
+if (srBroken) useDictation('');
+function startListen() {
+  if (!rec || srBroken || listening) return;
+  srStarted = false;
+  try { rec.start(); listening = true; $('#mic').classList.add('listen'); }
+  catch (e) { useDictation('No se pudo iniciar el micrófono: ' + e.message); return; }
+  setTimeout(() => { if (listening && !srStarted) { try { rec.abort(); } catch (e) {} useDictation('El micrófono no respondió en este navegador.'); } }, 2500);
 }
-let contListen = false;
-function startListen() { if (!rec || listening) return; try { rec.start(); listening = true; $('#mic').classList.add('listen'); } catch (e) {} }
 let micHold;
-$('#mic').addEventListener('pointerdown', () => { micHold = setTimeout(() => { contListen = true; toast('Escucha continua activada'); startListen(); }, 700); });
+$('#mic').addEventListener('pointerdown', () => { if (!srBroken) micHold = setTimeout(() => { contListen = true; toast('Escucha continua activada'); startListen(); }, 700); });
 $('#mic').addEventListener('pointerup', () => {
   clearTimeout(micHold);
-  if (!rec) { $('#cmdText').focus(); return; }
+  if (srBroken) { $('#cmdText').focus(); toast('Pulsa el 🎙️ del teclado y habla'); return; }
   if (contListen && listening) { contListen = false; rec.stop(); toast('Escucha continua desactivada'); return; }
   if (!contListen) startListen();
 });
-$('#cmdGo').onclick = () => { const v = $('#cmdText').value.trim(); if (v) { voiceCommand(v); $('#cmdText').value = ''; } };
-$('#cmdText').addEventListener('keydown', e => { if (e.key === 'Enter') $('#cmdGo').click(); });
+$('#cmdGo').onclick = () => { clearTimeout(dictT); const v = $('#cmdText').value.trim(); if (v) { voiceCommand(v); $('#cmdText').value = ''; } };
+$('#cmdText').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#cmdGo').click(); } });
+// Dictado: ejecuta la orden sola cuando dejas de hablar (1.5 s sin cambios)
+let dictT;
+$('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = setTimeout(() => $('#cmdGo').click(), 1500); });
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.3). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.4). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
