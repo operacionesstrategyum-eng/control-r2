@@ -8,34 +8,38 @@
 <title>Control R2</title>
 <style>
 :root{
-  --bg:#0b1020; --panel:#141b33; --panel2:#1b2442; --line:#2a3560;
-  --txt:#e9edf7; --mut:#9aa5c4; --blue:#3d6cff; --blue2:#7fa0ff;
+  --bg:#05070f; --panel:#141824; --panel2:#1c2232; --line:#262d40;
+  --txt:#eef2f8; --mut:#8d96ab; --blue:#5ac8fa; --blue2:#7fd6ff;
   --ok:#35d07f; --warn:#ffb648; --bad:#ff5d6c; --r:14px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+html,body{margin:0;height:100%;color:var(--txt);
+  background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 9%,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 42% 63%,#fff5,transparent),radial-gradient(1px 1px at 88% 44%,#fff7,transparent),
+  radial-gradient(1px 1px at 25% 82%,#fff6,transparent),radial-gradient(1px 1px at 60% 33%,#fff4,transparent) var(--bg);
+  background-size:260px 260px;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px}
 body{display:flex;flex-direction:column;overscroll-behavior:none}
-header{padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:#0e1430;border-bottom:1px solid var(--line);
+header{padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;background:transparent;
   display:flex;align-items:center;gap:10px}
 header h1{font-size:17px;margin:0;letter-spacing:.5px;flex:1}
 header h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;margin-right:6px}
 .dot.on{background:var(--ok)} .dot.demo{background:var(--warn)}
 .batt{font-size:12px;color:var(--mut);min-width:44px;text-align:right}
-main{flex:1;overflow-y:auto;padding:14px 14px 100px;-webkit-overflow-scrolling:touch}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430;border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);padding:9px 1px 8px;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button span{font-size:19px}
-nav button.act{color:var(--blue2)}
+main{flex:1;overflow-y:auto;padding:6px 14px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+nav{display:flex;margin:4px 14px 8px;background:var(--panel);border-radius:12px;overflow:hidden;flex-shrink:0}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);padding:9px 0 7px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
+nav button.act{background:var(--blue);color:#06202c;font-weight:700}
+nav button.act span{filter:none;opacity:1}
 section.tab{display:none} section.tab.act{display:block}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
-.card h2{font-size:14px;margin:0 0 10px;color:var(--blue2);text-transform:uppercase;letter-spacing:1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--txt);text-transform:uppercase;letter-spacing:1px}
 .card p.hint{color:var(--mut);font-size:13px;margin:4px 0 10px;line-height:1.4}
 button.b{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600}
 button.b:active{transform:scale(.97);background:#26325c}
-button.b.pri{background:var(--blue);border-color:var(--blue)}
+button.b.pri{background:var(--blue);border-color:var(--blue);color:#06202c}
 button.b.danger{background:#5a1b25;border-color:#8a2a38}
 button.b.on{background:#1f5a3c;border-color:var(--ok)}
 button.b:disabled{opacity:.4}
@@ -51,12 +55,42 @@ input[type=text],input[type=time],input[type=number],select{width:100%;backgroun
   border-radius:10px;padding:10px;font-size:15px}
 input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:2px}
 #joyWrap{display:flex;justify-content:center;padding:6px 0}
-#joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1d2850 0%,#121a36 70%);border:2px solid var(--line);
+.stat{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px}
+.stat .k{font-size:11px;color:var(--mut);letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.stat .v{font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sig{display:flex;align-items:flex-end;gap:3px;height:22px}
+.sig i{width:5px;background:var(--line);border-radius:2px}
+.sig.on i{background:var(--blue)}
+.bbar{width:46px;height:20px;border:2px solid var(--mut);border-radius:4px;padding:2px;position:relative}
+.bbar:after{content:"";position:absolute;right:-6px;top:5px;width:3px;height:7px;background:var(--mut);border-radius:0 2px 2px 0}
+.bbar i{display:block;height:100%;width:0;background:var(--ok);border-radius:1px}
+.linkbtn{background:none;border:0;color:var(--blue);font-weight:700;font-size:12px;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0}
+.seg{display:flex;background:var(--panel2);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:9px 18px;border-radius:19px;font-size:15px;font-weight:600}
+.seg button.act{background:var(--blue);color:#06202c}
+.cardrow{display:flex;align-items:center;justify-content:space-between}
+.pad{position:relative;height:330px}
+.pad #joyWrap{position:absolute;left:70px;right:0;top:0;bottom:0;align-items:center;pointer-events:none}
+.pad #joy{pointer-events:auto}
+.vslide{position:absolute;left:4px;top:34px;width:44px;height:200px;background:var(--panel2);border-radius:22px;touch-action:none}
+.vslide i{position:absolute;left:12px;right:12px;height:3px;background:#3a4258;border-radius:2px}
+.vthumb{position:absolute;left:2px;width:40px;height:40px;border-radius:50%;background:#0d3348;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;margin-top:-20px;box-shadow:0 0 14px #5ac8fa66}
+.vlab{position:absolute;left:0;width:52px;top:244px;text-align:center;color:var(--mut);font-size:14px}
+.ibtn{position:absolute;z-index:3;width:58px;height:58px;border-radius:14px;border:2px solid #2d5a70;background:#0f2230;color:var(--blue);font-size:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+.ibtn small{font-size:8.5px;color:var(--mut);margin-top:3px}
+.ibtn.on{border-color:var(--blue);box-shadow:0 0 12px #5ac8fa55}
+.bigv{text-align:center;font-size:30px;font-weight:600;margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{aspect-ratio:1;border-radius:16px;border:2px solid var(--blue);background:#0c1a28;color:var(--txt);font-size:13px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px}
+.tile span{font-size:32px}
+.tile:active{transform:scale(.96)}
+#joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1b3446 0%,#162232 45%,#121a28 46%,#141b28 70%);border:2px solid var(--blue);box-shadow:0 0 0 1px #0000,inset 0 0 0 55px #0000;
   position:relative;touch-action:none}
-#joy:before,#joy:after{content:"";position:absolute;background:var(--line)}
+#joy:before,#joy:after{content:"";position:absolute;background:transparent}
 #joy:before{left:50%;top:10%;bottom:10%;width:1px}
 #joy:after{top:50%;left:10%;right:10%;height:1px}
-#knob{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb0ff,#3d6cff 60%,#2546b8);
+#knob{width:84px;height:84px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 24px #5ac8fa99!important;
   position:absolute;left:73px;top:73px;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:2}
 .big-stop{width:100%;padding:16px!important;font-size:17px!important;margin-top:8px}
 .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
@@ -99,10 +133,19 @@ window.addEventListener('error', function (e) {
   <div class="batt" id="batt">🔋 --</div>
   <button class="b pri" id="btnConnect">Conectar</button>
 </header>
+<nav>
+  <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
+  <button data-tab="t-fx"><span>💡</span>Luces</button>
+  <button data-tab="t-emo"><span>🎭</span>Emoción</button>
+  <button data-tab="t-voice"><span>🎙️</span>Voz</button>
+  <button data-tab="t-seq"><span>📜</span>Rutinas</button>
+  <button data-tab="t-path"><span>🗺️</span>Rutas</button>
+  <button data-tab="t-modes"><span>⚙️</span>Modos</button>
+</nav>
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.4</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.6</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -116,33 +159,59 @@ window.addEventListener('error', function (e) {
   <!-- ===== MANEJAR ===== -->
   <section class="tab act" id="t-drive">
     <div class="card">
-      <h2>Manejar</h2>
-      <div id="joyWrap"><div id="joy"><div id="knob"></div></div></div>
-      <label class="l">Velocidad máxima: <b id="spdV">50%</b></label>
-      <input type="range" id="spd" min="10" max="100" value="50">
-      <div class="sw"><span>Control por inclinación del teléfono</span><input type="checkbox" id="tilt"></div>
-      <button class="b danger big-stop" id="stopAll">■ DETENER TODO</button>
-    </div>
-    <div class="card">
-      <h2>Patas</h2>
-      <div class="grid">
-        <button class="b" data-leg="2">2 patas</button>
-        <button class="b" data-leg="1">3 patas</button>
-        <button class="b" data-leg="3">Contoneo</button>
+      <div class="stat">
+        <div><div class="k">ESTADO</div><div class="v" id="stState"><span><span class="dot" id="stDot"></span><span id="stTxt">Desconectado</span></span></div></div>
+        <div><div class="k">SEÑAL</div><div class="v"><div class="sig" id="stSig"><i style="height:7px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:22px"></i></div></div></div>
+        <div><div class="k">BATERÍA</div><div class="v"><div class="bbar"><i id="stBattFill"></i></div><span id="stBatt">--</span></div></div>
+        <div><div class="k">CALIBRAR</div><div class="v"><button class="linkbtn" id="calib"><span style="font-size:20px">🧭</span>FIJAR FRENTE</button></div></div>
       </div>
-      <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
+    </div>
+    <div class="card cardrow">
+      <h2 style="margin:0">MODO DE CONTROL</h2>
+      <div class="seg"><button class="act" id="modeJoy">Joystick</button><button id="modeTilt">Inclinación</button></div>
+      <input type="checkbox" id="tilt" style="display:none">
     </div>
     <div class="card">
-      <h2>Cúpula (cabeza)</h2>
-      <label class="l">Ángulo: <b id="domeV">0°</b></label>
-      <input type="range" id="dome" min="-160" max="180" value="0">
-      <div class="grid g4" style="margin-top:8px">
+      <div class="pad">
+        <div class="vslide" id="domeTrack"><i style="top:14px"></i><i style="top:62px"></i><i style="top:136px"></i><i style="top:184px"></i><div class="vthumb" id="domeThumb">🤖</div></div>
+        <div class="vlab" id="domeV">0°</div>
+        <input type="range" id="dome" min="-160" max="180" value="0" style="display:none">
+        <button class="ibtn" id="stanceBtn" style="left:0;bottom:0" title="Patas"><span id="stanceIco">🦿</span><small id="stanceTxt">3 PATAS</small></button>
+        <button class="ibtn" id="waddleBtn" style="right:0;top:0" title="Contoneo"><span>🚶</span><small>CAMINAR</small></button>
+        <button class="ibtn" id="headBtn" style="right:0;bottom:0" title="Modo rumbo"><span>➤</span><small>RUMBO</small></button>
+        <div id="joyWrap"><div id="joy"><div id="knob"></div></div></div>
+      </div>
+      <div class="grid g4" style="margin-top:6px">
         <button class="b" data-dome="-90">◀ 90°</button>
         <button class="b" data-dome="0">Centro</button>
         <button class="b" data-dome="90">90° ▶</button>
         <button class="b" id="domeSweep">Barrido</button>
       </div>
     </div>
+    <div class="card">
+      <h2>CONTROL DE VELOCIDAD</h2>
+      <input type="range" id="spd" min="10" max="100" value="50">
+      <div class="bigv" id="spdV">50%</div>
+    </div>
+    <div class="card">
+      <h2>VOLUMEN</h2>
+      <input type="range" id="vol2" min="0" max="100" value="80">
+      <div class="bigv" id="vol2V">80%</div>
+    </div>
+    <button class="b danger big-stop" id="stopAll" style="margin:0 0 14px">■ DETENER TODO</button>
+    <h2 style="font-size:17px;margin:6px 2px 12px">ANIMACIONES</h2>
+    <div class="tiles">
+      <button class="tile" data-sp="showtime"><span>✨</span>¡Función!</button>
+      <button class="tile" data-sp="dance"><span>🎵</span>Baile</button>
+      <button class="tile" data-sp="lights"><span>💡</span>Show de luces</button>
+      <button class="tile" data-sp="botdown"><span>🤕</span>¡Robot caído!</button>
+      <button class="tile" data-sp="panic"><span>❗</span>¡Pánico!</button>
+      <button class="tile" data-sp="confused"><span>❓</span>Confundido</button>
+      <button class="tile" data-sp="screamrun"><span>😱</span>Grito y huida</button>
+      <button class="tile" data-sp="getup"><span>⬆️</span>Levantarse</button>
+      <button class="tile" id="tileCreate"><span>➕</span>CREAR</button>
+    </div>
+    <div style="height:14px"></div>
   </section>
 
   <!-- ===== LUCES Y SONIDO ===== -->
@@ -187,12 +256,20 @@ window.addEventListener('error', function (e) {
       <div class="grid" id="emoGrid"></div>
     </div>
     <div class="card">
-      <h2>Caerse y levantarse</h2>
-      <p class="hint">R2 tiene un cortocircuito, se va hacia atrás sobre su tercera pata, se queda "desmayado" y luego se levanta solo.</p>
-      <div class="grid g2">
-        <button class="b pri" id="fall">💥 Caerse y levantarse</button>
-        <button class="b" id="fallLoop">🔁 Repetir cada tanto</button>
+      <h2>Animaciones especiales</h2>
+      <p class="hint"><b>¡Robot caído!</b> y <b>Grito y huida</b> hacen que R2 se caiga de verdad: úsalos sobre alfombra o una superficie blanda, con espacio alrededor.</p>
+      <div class="grid">
+        <button class="b pri" data-sp="botdown">🤕 ¡Robot caído!</button>
+        <button class="b pri" data-sp="screamrun">😱 Grito y huida</button>
+        <button class="b" data-sp="panic">❗ Pánico</button>
+        <button class="b" data-sp="confused">❓ Confundido</button>
+        <button class="b" data-sp="showtime">✨ ¡Función!</button>
+        <button class="b" data-sp="dance">🎵 Baile</button>
+        <button class="b" data-sp="lights">💡 Show de luces</button>
+        <button class="b" data-sp="getup">⬆️ Levantarse</button>
+        <button class="b" id="fall">💥 Desmayo suave</button>
       </div>
+      <button class="b" id="fallLoop" style="width:100%;margin-top:8px">🔁 Repetir cada tanto</button>
     </div>
     <div class="card">
       <h2>Reacciones de película</h2>
@@ -253,7 +330,8 @@ window.addEventListener('error', function (e) {
         <option value="sound">Sonido</option>
         <option value="lights">Luces</option>
         <option value="holo">Holoproyector</option>
-        <option value="fall">Caerse y levantarse</option>
+        <option value="fall">Desmayo suave</option>
+        <option value="sp">Animación especial</option>
         <option value="wait">Esperar</option>
       </select>
       <div id="stepForm" style="margin-top:8px"></div>
@@ -350,9 +428,10 @@ window.addEventListener('error', function (e) {
         <button class="b" id="battRefresh">Batería</button>
       </div>
       <div class="sw"><span>Animaciones automáticas (cuando está quieto)</span><input type="checkbox" id="idleAnim"></div>
+      <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.4</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.6</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -362,15 +441,6 @@ window.addEventListener('error', function (e) {
   </section>
 </main>
 
-<nav>
-  <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
-  <button data-tab="t-fx"><span>💡</span>Luces/Sonido</button>
-  <button data-tab="t-emo"><span>🎭</span>Emociones</button>
-  <button data-tab="t-voice"><span>🎙️</span>Voz</button>
-  <button data-tab="t-seq"><span>📜</span>Rutinas</button>
-  <button data-tab="t-path"><span>🗺️</span>Rutas</button>
-  <button data-tab="t-modes"><span>⚙️</span>Modos</button>
-</nav>
 <div class="toast" id="toast"></div>
 <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:20px">
   <div class="card" style="max-width:420px;margin:0"><div id="modalTxt" style="white-space:pre-wrap;line-height:1.45"></div>
@@ -477,7 +547,16 @@ function handlePacket(raw) {
   const err = isResp ? d[p++] : 0;
   const data = d.slice(p);
   if (err) log(`Robot respondió error ${err} (did ${did}, cid ${cid})`);
-  if (did === DID.power && cid === 16 && data.length) setBattery(data[0]);
+  if (did === DID.power && cid === 16 && data.length && !err) setBattery(data[0]);
+  if (did === DID.power && cid === 3 && data.length >= 2 && !err) {   // voltaje en centésimas de voltio
+    let v = ((data[0] << 8) | data[1]) / 100; const cell = v > 5 ? v / 2 : v;
+    const pct = Math.round(Math.max(0, Math.min(1, (cell - 3.5) / (4.1 - 3.5))) * 100);
+    log('Batería: ' + v.toFixed(2) + ' V'); setBattery(pct, v);
+  }
+  if (did === DID.power && cid === 23 && data.length && !err) {
+    battState = data[0]; log('Estado batería: ' + (['desconocido','bien','baja','crítica'][data[0]] || data[0]));
+    if (data[0] >= 2) toast('🔋 Batería ' + (data[0] === 3 ? 'CRÍTICA' : 'baja') + ': pon a cargar a R2');
+  }
   if (did === DID.anim && cid === 38) legBusy = false;
 }
 
@@ -555,7 +634,7 @@ const cmd = {
   },
   resetYaw: () => send(DID.drive, 6),
   sleep:  () => send(DID.power, 1),
-  battery:() => send(DID.power, 16),
+  battery:() => { send(DID.power, 3); send(DID.power, 23); },
   motors(l, r) {           // l, r en -255..255
     l = Math.round(Math.max(-255, Math.min(255, l)));
     r = Math.round(Math.max(-255, Math.min(255, r)));
@@ -567,12 +646,13 @@ const cmd = {
     send(DID.anim, 13, [a], 'legs');
     if (a === 1 || a === 2) stance = a;
     if (a === 3) stance = 2;
+    if (typeof stanceUI === 'function') { waddling = a === 3; stanceUI(); }
     record({ t:'legs', v:a });
   },
   dome(angle) {
     angle = Math.max(-160, Math.min(180, angle));
     send(DID.anim, 15, f32(angle), 'dome');
-    $('#dome').value = angle; $('#domeV').textContent = Math.round(angle) + '°';
+    $('#dome').value = angle; $('#domeV').textContent = Math.round(angle) + '°'; if (typeof domeThumbUI === 'function') domeThumbUI(angle);
   },
   anim(id) { send(DID.anim, 5, u16(id)); },
   animStop() { send(DID.anim, 43); },
@@ -651,8 +731,17 @@ function log(m) {
 }
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
-function setStatus(m, cls) { $('#status').textContent = m; $('#dot').className = 'dot' + (cls ? ' ' + cls : ''); }
-function setBattery(p) { $('#batt').textContent = '🔋 ' + p + '%'; }
+function setStatus(m, cls) {
+  $('#status').textContent = m; $('#dot').className = 'dot' + (cls ? ' ' + cls : '');
+  $('#stDot').className = 'dot' + (cls ? ' ' + cls : '');
+  $('#stTxt').textContent = cls === 'on' ? 'CONECTADO' : cls === 'demo' ? 'DEMO' : /Buscando|Conectando/.test(m) ? 'BUSCANDO…' : 'DESCONECTADO';
+  $('#stSig').classList.toggle('on', !!cls);
+}
+let battState = 0;
+function setBattery(p, v) {
+  $('#batt').textContent = '🔋 ' + p + '%'; $('#stBatt').textContent = p + '%' + (v ? ' · ' + v.toFixed(1) + 'V' : '');
+  const f = $('#stBattFill'); f.style.width = p + '%'; f.style.background = p < 20 ? 'var(--bad)' : p < 40 ? '#ff8a3d' : 'var(--ok)';
+}
 function needConn() { if (!bt.connected && !bt.demo) { toast('Primero conecta el robot (o usa modo demo)'); return true; } return false; }
 const hexToRgb = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
 
@@ -692,6 +781,12 @@ function joyPos(e) {
 }
 function driveFromStick() {
   const max = 255 * (+$('#spd').value / 100);
+  if (headingMode) {                       // el joystick apunta a una dirección en el suelo
+    const mag = Math.min(1, Math.hypot(jx, jy));
+    if (mag < 0.15) { cmd.heading(0, lastHeading); return; }
+    lastHeading = (Math.atan2(jx, jy) * 180 / Math.PI + 360) % 360;
+    cmd.heading(mag * max, lastHeading); return;
+  }
   const turn = jx * 0.75;
   cmd.motors((jy + turn) * max, (jy - turn) * max);
 }
@@ -714,7 +809,40 @@ joy.addEventListener('pointermove', e => { if (joyActive) joyPos(e); });
 ['pointerup','pointercancel'].forEach(ev => joy.addEventListener(ev, () => { if (joyActive) { joyActive = false; endDrive(); } }));
 
 $('#spd').oninput = e => $('#spdV').textContent = e.target.value + '%';
-$('#stopAll').onclick = () => { stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
+
+/* --- panel estilo nuevo --- */
+let headingMode = false;
+function stanceUI() { $('#stanceTxt').textContent = stance === 2 ? '2 PATAS' : '3 PATAS'; $('#waddleBtn').classList.toggle('on', waddling); }
+let waddling = false;
+$('#stanceBtn').onclick = () => { if (needConn()) return; waddling = false; cmd.legs(stance === 1 ? 2 : 1); stanceUI(); };
+$('#waddleBtn').onclick = () => { if (needConn()) return; waddling = !waddling; cmd.legs(waddling ? 3 : 0); stanceUI(); };
+$('#headBtn').onclick = () => {
+  headingMode = !headingMode; $('#headBtn').classList.toggle('on', headingMode);
+  toast(headingMode ? 'Modo rumbo: el joystick apunta a una dirección del suelo (usa "Fijar frente")' : 'Modo normal: arriba = avanzar, lados = girar');
+};
+$('#calib').onclick = () => {
+  if (needConn()) return;
+  cmd.resetYaw(); lastHeading = 0; cmd.back(0, 0, 255); setTimeout(() => cmd.back(0, 0, 0), 1500);
+  showMsg('Frente fijado ✔\n\nLa dirección hacia donde mira R2 ahora es "adelante" para el modo rumbo, las rutas y Sígueme.\n\nPara calibrar bien: pon a R2 de espaldas a ti, mirando hacia donde quieres que sea adelante, y pulsa FIJAR FRENTE.');
+};
+$('#modeJoy').onclick = () => { if ($('#tilt').checked) { $('#tilt').checked = false; $('#tilt').onchange({ target: $('#tilt') }); } segUI(); };
+$('#modeTilt').onclick = async () => { if (!$('#tilt').checked) { $('#tilt').checked = true; await $('#tilt').onchange({ target: $('#tilt') }); } segUI(); };
+function segUI() { $('#modeJoy').classList.toggle('act', !$('#tilt').checked); $('#modeTilt').classList.toggle('act', $('#tilt').checked); }
+// deslizador vertical de la cabeza (arriba = derecha, abajo = izquierda)
+const dTrack = $('#domeTrack');
+function domeThumbUI(a) { $('#domeThumb').style.top = ((180 - a) / 340 * 200) + 'px'; }
+function domeFromY(e) {
+  const r = dTrack.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+  const a = Math.round(180 - f * 340); $('#dome').value = a; $('#dome').oninput({ target: $('#dome') }); domeThumbUI(a);
+}
+let dDrag = false;
+dTrack.addEventListener('pointerdown', e => { dDrag = true; dTrack.setPointerCapture(e.pointerId); domeFromY(e); });
+dTrack.addEventListener('pointermove', e => { if (dDrag) domeFromY(e); });
+['pointerup','pointercancel'].forEach(ev => dTrack.addEventListener(ev, () => dDrag = false));
+domeThumbUI(0);
+$('#vol2').oninput = e => { $('#vol2V').textContent = e.target.value + '%'; $('#vol').value = Math.round(e.target.value * 2.55); $('#vol').oninput({ target: $('#vol') }); };
+$('#tileCreate').onclick = () => $('nav button[data-tab="t-seq"]').click();
+$('#stopAll').onclick = () => { stab(true); stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
 
 /* inclinación */
 let tiltOn = false;
@@ -833,7 +961,8 @@ function stepText(s) {
     case 'holo': return `🔦 Holoproyector ${s.v}`;
     case 'logic': return `▦ Pantallas lógicas ${s.v}`;
     case 'wait': return `⏱ Esperar ${(s.ms/1000).toFixed(1)} s`;
-    case 'fall': return `💥 Caerse y levantarse`;
+    case 'fall': return `💥 Desmayo suave`;
+    case 'sp': return `⭐ ${SP_NAMES[s.v] || s.v}`;
   }
   return JSON.stringify(s);
 }
@@ -884,6 +1013,7 @@ function stepFormHtml(t) {
     case 'sound': return `<select id="fV">${sndOpts}</select>`;
     case 'lights': return `<div class="row"><input type="color" id="fF" value="#ff0000"><input type="color" id="fB" value="#0050ff"></div><p class="hint">Frontal · trasera</p>`;
     case 'holo': return `<input type="number" id="fV" value="255" min="0" max="255"><p class="hint">Brillo 0–255</p>`;
+    case 'sp': return `<select id="fV">${Object.keys(SP_NAMES).map(k => `<option value="${k}">${SP_NAMES[k]}</option>`).join('')}</select>`;
     case 'wait': return `<input type="number" id="fMs" value="1" step="0.1" min="0.1"><p class="hint">Segundos</p>`;
   }
 }
@@ -895,6 +1025,7 @@ $('#stepAdd').onclick = () => {
   if (t === 'move') s = { t, d:$('#fD').value, s:+$('#fS').value, ms:Math.round(+$('#fMs').value * 1000) };
   else if (t === 'wait') s = { t, ms:Math.round(+$('#fMs').value * 1000) };
   else if (t === 'lights') s = { t, f:$('#fF').value, b:$('#fB').value };
+  else if (t === 'sp') s = { t, v:$('#fV').value };
   else s = { t, v:+$('#fV').value };
   seqs[curSeq].push(s); saveSeqs(); renderSteps();
 };
@@ -920,6 +1051,7 @@ async function runStep(s, alive) {
     case 'holo': cmd.holo(s.v); await sleep(100); break;
     case 'logic': cmd.logic(s.v); await sleep(100); break;
     case 'fall': await fallAndRise(); break;
+    case 'sp': if (SPECIALS[s.v]) await SPECIALS[s.v](); stab(true); break;
     case 'wait': { const end = Date.now() + s.ms; while (Date.now() < end && alive()) await sleep(100); } break;
   }
 }
@@ -1094,6 +1226,79 @@ async function fallAndRise() {
     await sleep(2500);
   } finally { fallBusy = false; }
 }
+/* --- animaciones especiales --- */
+const stab = on => send(DID.drive, 12, [on ? 1 : 0]);   // estabilización (equilibrio)
+let spBusy = false;
+async function getUp() {
+  stab(true); await sleep(300);
+  cmd.sound(2970); cmd.logic(255); cmd.front(0, 80, 255); cmd.back(255, 0, 0);
+  cmd.legs(1); await sleep(2000);          // saca la tercera pata para empujarse
+  cmd.legs(2); await sleep(2000);
+  cmd.legs(1); await sleep(1500);
+  cmd.sound(pick(SOUND_GROUPS.happy));
+}
+async function botDown() {
+  cmd.stop();
+  if (stance !== 1) { cmd.legs(1); await sleep(1800); }
+  cmd.sound(3825);
+  for (let i = 0; i < 4; i++) { cmd.front(i % 2 ? 255 : 0, 0, 0); cmd.holo(i % 2 ? 255 : 0); await sleep(150); }
+  cmd.sound(1609);
+  stab(false); await sleep(150);           // sin equilibrio…
+  cmd.legs(2);                             // …esconde la tercera pata y se cae
+  await sleep(2500);
+  cmd.front(0, 0, 0); cmd.back(0, 0, 0); cmd.logic(0); cmd.holo(0);
+  await sleep(1500); cmd.sound(pick(SOUND_GROUPS.sad));
+  await sleep(2000);
+  await getUp();
+}
+async function screamRun() {
+  cmd.stop();
+  if (stance !== 1) { cmd.legs(1); await sleep(1800); }
+  cmd.sound(3797); cmd.anim(7); await sleep(900);
+  cmd.resetYaw(); await sleep(150);
+  const flash = setInterval(() => { const on = Date.now() % 300 < 150; cmd.front(on ? 255 : 0, 0, 0); cmd.back(on ? 0 : 255, 0, 0); }, 150);
+  try {
+    let h = 180; cmd.heading(0, h); await sleep(700);
+    for (let i = 0; i < 4; i++) {                    // huye en zigzag
+      h = 180 + (i % 2 ? 35 : -35); const t0 = Date.now();
+      while (Date.now() - t0 < 600) { cmd.heading(230, h); await sleep(150); }
+    }
+    cmd.sound(3810);
+    stab(false); cmd.legs(2);                       // y tropieza
+    await sleep(2500);
+  } finally { clearInterval(flash); }
+  await sleep(1500);
+  await getUp();
+}
+async function panic() {
+  cmd.sound(1737); cmd.anim(7);
+  for (let i = 0; i < 8; i++) { cmd.dome(i % 2 ? -100 : 100); cmd.front(i % 2 ? 255 : 0, 0, 0); cmd.holo(i % 2 ? 0 : 255); await sleep(300); }
+  cmd.sound(3797); cmd.legs(3); await sleep(2500); cmd.legs(0); await sleep(800); cmd.dome(0);
+}
+async function confused() {
+  cmd.anim(36); await sleep(2500);
+  for (const a of [-60, 60, -30, 0]) { cmd.dome(a); await sleep(600); }
+  cmd.sound(pick(SOUND_GROUPS.neg)); cmd.anim(34); await sleep(2500);
+}
+async function showtime() {
+  cmd.holo(255); cmd.sound(2586); cmd.anim(12); await sleep(2500);
+  for (const c of ['#ff0000', '#ffb000', '#00ff40', '#0050ff', '#b000ff']) { cmd.front(...hexToRgb(c)); cmd.back(...hexToRgb(c)); cmd.dome(Math.round(rnd(-120, 120))); await sleep(350); }
+  cmd.dome(0); cmd.anim(33); await sleep(2500); cmd.sound(pick(SOUND_GROUPS.happy)); cmd.holo(0);
+}
+const SPECIALS = {
+  botdown: botDown, screamrun: screamRun, panic, confused, showtime, getup: getUp,
+  dance: () => runSeq(seqs['Baile'] ? 'Baile' : Object.keys(seqs)[0]),
+  lights: () => $('#lightShow').click(),
+};
+async function special(k) {
+  if (needConn()) return;
+  if (spBusy) return toast('Espera a que termine la animación');
+  spBusy = true; record({ t:'sp', v:k });
+  try { await SPECIALS[k](); } catch (e) { log('Error en animación: ' + e.message); } finally { spBusy = false; stab(true); }
+}
+$$('[data-sp]').forEach(b => b.onclick = () => special(b.dataset.sp));
+const SP_NAMES = { botdown:'¡Robot caído!', screamrun:'Grito y huida', panic:'Pánico', confused:'Confundido', showtime:'¡Función!', dance:'Baile', lights:'Show de luces', getup:'Levantarse' };
+
 function stopFallLoop() { if (fallLoopT) { clearTimeout(fallLoopT); fallLoopT = null; $('#fallLoop').classList.remove('on'); $('#fallLoop').textContent = '🔁 Repetir cada tanto'; } }
 $('#fall').onclick = () => { if (needConn()) return; fallAndRise(); record({ t:'fall' }); };
 $('#fallLoop').onclick = () => {
@@ -1329,7 +1534,13 @@ async function voiceCommand(text) {
   if (has('izquierda')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('left', spd, 700, alive); return ok('Izquierda'); }
   if (has('derecha')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 700, alive); return ok('Derecha'); }
   if (has('da la vuelta','vuelta','gira')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 1600, alive); return ok('Dando la vuelta'); }
-  if (has('cae','caete','desmaya','tropieza')) { fallAndRise(); return ok('¡Me caigo!'); }
+  if (has('levantate','arriba')) { special('getup'); return ok('Levantándome'); }
+  if (has('cae','caete','tropieza')) { special('botdown'); return ok('¡Me caigo!'); }
+  if (has('desmaya')) { fallAndRise(); return ok('Desmayo'); }
+  if (has('huye','corre','escapa')) { special('screamrun'); return ok('¡Huyendo!'); }
+  if (has('panico')) { special('panic'); return ok('¡Pánico!'); }
+  if (has('confundido','que es eso')) { special('confused'); return ok('¿Eh?'); }
+  if (has('funcion','show')) { special('showtime'); return ok('¡Función!'); }
   if (has('deja de seguirme','no me sigas')) { stopFollow(); return ok('Ya no te sigo'); }
   if (has('sigueme')) { startFollow(); return ok('Siguiéndote'); }
   if (has('dos patas','2 patas','parate')) { cmd.legs(2); return ok('Dos patas'); }
@@ -1408,7 +1619,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.4). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.6). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
