@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1020">
+<title>Control R2</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#141b33; --panel2:#1b2442; --line:#2a3560;
+  --txt:#e9edf7; --mut:#9aa5c4; --blue:#3d6cff; --blue2:#7fa0ff;
+  --ok:#35d07f; --warn:#ffb648; --bad:#ff5d6c; --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px}
+body{display:flex;flex-direction:column;overscroll-behavior:none}
+header{padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:#0e1430;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.5px;flex:1}
+header h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;margin-right:6px}
+.dot.on{background:var(--ok)} .dot.demo{background:var(--warn)}
+.batt{font-size:12px;color:var(--mut);min-width:44px;text-align:right}
+main{flex:1;overflow-y:auto;padding:14px 14px 100px;-webkit-overflow-scrolling:touch}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430;border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px 8px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button span{font-size:19px}
+nav button.act{color:var(--blue2)}
+section.tab{display:none} section.tab.act{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--blue2);text-transform:uppercase;letter-spacing:1px}
+.card p.hint{color:var(--mut);font-size:13px;margin:4px 0 10px;line-height:1.4}
+button.b{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600}
+button.b:active{transform:scale(.97);background:#26325c}
+button.b.pri{background:var(--blue);border-color:var(--blue)}
+button.b.danger{background:#5a1b25;border-color:#8a2a38}
+button.b.on{background:#1f5a3c;border-color:var(--ok)}
+button.b:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.grid button.b{padding:12px 4px;font-size:13px}
+label.l{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=text],input[type=time],input[type=number],select{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);
+  border-radius:10px;padding:10px;font-size:15px}
+input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:2px}
+#joyWrap{display:flex;justify-content:center;padding:6px 0}
+#joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1d2850 0%,#121a36 70%);border:2px solid var(--line);
+  position:relative;touch-action:none}
+#joy:before,#joy:after{content:"";position:absolute;background:var(--line)}
+#joy:before{left:50%;top:10%;bottom:10%;width:1px}
+#joy:after{top:50%;left:10%;right:10%;height:1px}
+#knob{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb0ff,#3d6cff 60%,#2546b8);
+  position:absolute;left:73px;top:73px;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:2}
+.big-stop{width:100%;padding:16px!important;font-size:17px!important;margin-top:8px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+#log{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#9fb2e6;background:#070b18;border-radius:10px;padding:8px;height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2);font-size:13px}
+.steps li .t{flex:1}
+.steps li.playing{border-color:var(--ok);background:#173a2a}
+.steps li button{background:none;border:0;color:var(--mut);font-size:16px;padding:2px 6px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:#24305c;color:#fff;padding:10px 16px;
+  border-radius:20px;font-size:14px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.banner{background:#3a2a10;border:1px solid #7a5a20;color:#ffd99a;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin-bottom:14px}
+.banner b{color:#fff}
+.mic{width:120px;height:120px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:46px;
+  background:var(--panel2);border:2px solid var(--line)}
+.mic.listen{background:#5a1b25;border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,93,108,.15)}}
+.heard{text-align:center;color:var(--mut);min-height:20px;font-size:14px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:5px 9px;border-radius:16px;color:var(--mut)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.sw input{width:44px;height:26px;accent-color:var(--blue)}
+.sched{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2);font-size:13px}
+.sched .t{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="dot" class="dot"></span>Control R2<small id="status">Desconectado</small></h1>
+  <div class="batt" id="batt">🔋 --</div>
+  <button class="b pri" id="btnConnect">Conectar</button>
+</header>
+
+<main>
+  <div class="banner" id="bleWarn" style="display:none">
+    <b>Este navegador no tiene Bluetooth.</b> En iPhone abre esta página con la app gratuita <b>Bluefy – Web BLE Browser</b> (App Store).
+    En Android o computadora usa <b>Chrome</b>. Mientras tanto puedes probar la app en <b>Modo demo</b>.
+  </div>
+
+  <!-- ===== MANEJAR ===== -->
+  <section class="tab act" id="t-drive">
+    <div class="card">
+      <h2>Manejar</h2>
+      <div id="joyWrap"><div id="joy"><div id="knob"></div></div></div>
+      <label class="l">Velocidad máxima: <b id="spdV">50%</b></label>
+      <input type="range" id="spd" min="10" max="100" value="50">
+      <div class="sw"><span>Control por inclinación del teléfono</span><input type="checkbox" id="tilt"></div>
+      <button class="b danger big-stop" id="stopAll">■ DETENER TODO</button>
+    </div>
+    <div class="card">
+      <h2>Patas</h2>
+      <div class="grid">
+        <button class="b" data-leg="2">2 patas</button>
+        <button class="b" data-leg="1">3 patas</button>
+        <button class="b" data-leg="3">Contoneo</button>
+      </div>
+      <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
+    </div>
+    <div class="card">
+      <h2>Cúpula (cabeza)</h2>
+      <label class="l">Ángulo: <b id="domeV">0°</b></label>
+      <input type="range" id="dome" min="-160" max="180" value="0">
+      <div class="grid g4" style="margin-top:8px">
+        <button class="b" data-dome="-90">◀ 90°</button>
+        <button class="b" data-dome="0">Centro</button>
+        <button class="b" data-dome="90">90° ▶</button>
+        <button class="b" id="domeSweep">Barrido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LUCES Y SONIDO ===== -->
+  <section class="tab" id="t-fx">
+    <div class="card">
+      <h2>Luces</h2>
+      <div class="row">
+        <div><label class="l">Luz frontal</label><input type="color" id="cFront" value="#ff0000"></div>
+        <div><label class="l">Luz trasera</label><input type="color" id="cBack" value="#0000ff"></div>
+      </div>
+      <label class="l">Holoproyector: <b id="holoV">0</b></label>
+      <input type="range" id="holo" min="0" max="255" value="0">
+      <label class="l">Pantallas lógicas: <b id="logicV">255</b></label>
+      <input type="range" id="logic" min="0" max="255" value="255">
+      <div class="grid g4" style="margin-top:10px">
+        <button class="b" data-color="#ff0000">🔴</button>
+        <button class="b" data-color="#0050ff">🔵</button>
+        <button class="b" data-color="#00ff40">🟢</button>
+        <button class="b" data-color="#ffffff">⚪</button>
+        <button class="b" data-color="#ffb000">🟠</button>
+        <button class="b" data-color="#b000ff">🟣</button>
+        <button class="b" id="lightsOff">Apagar</button>
+        <button class="b" id="lightShow">Show</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sonidos</h2>
+      <div class="grid" id="soundGrid"></div>
+      <label class="l">Todos los sonidos</label>
+      <div class="row"><select id="soundAll"></select><button class="b" id="soundAllPlay" style="flex:0 0 70px">▶</button></div>
+      <label class="l">Volumen: <b id="volV">80%</b></label>
+      <input type="range" id="vol" min="0" max="255" value="204">
+      <button class="b" id="soundStop" style="width:100%;margin-top:8px">Silenciar</button>
+    </div>
+  </section>
+
+  <!-- ===== EMOCIONES ===== -->
+  <section class="tab" id="t-emo">
+    <div class="card">
+      <h2>Emociones</h2>
+      <p class="hint">Animaciones completas del robot: mueve cabeza, patas, luces y hace sonidos.</p>
+      <div class="grid" id="emoGrid"></div>
+    </div>
+    <div class="card">
+      <h2>Reacciones de película</h2>
+      <div class="grid" id="wwmGrid"></div>
+      <button class="b" id="animStop" style="width:100%;margin-top:10px">Detener animación</button>
+    </div>
+  </section>
+
+  <!-- ===== VOZ ===== -->
+  <section class="tab" id="t-voice">
+    <div class="card">
+      <h2>Control por voz</h2>
+      <div class="mic" id="mic">🎙️</div>
+      <div class="heard" id="heard">Toca el micrófono y habla</div>
+      <p class="hint" id="voiceHint"></p>
+      <div class="row"><input type="text" id="cmdText" placeholder="Escribe o dicta una orden…" enterkeyhint="go"><button class="b pri" id="cmdGo" style="flex:0 0 70px">Ir</button></div>
+    </div>
+    <div class="card">
+      <h2>Órdenes que entiende</h2>
+      <div class="chips">
+        <span>adelante</span><span>atrás</span><span>izquierda</span><span>derecha</span><span>para</span>
+        <span>gira la cabeza</span><span>mira a la izquierda</span><span>mira a la derecha</span>
+        <span>saluda</span><span>ríete</span><span>baila</span><span>sí</span><span>no</span>
+        <span>estás triste</span><span>enójate</span><span>alarma</span><span>grita</span><span>escanea</span>
+        <span>luces rojas / azules / verdes…</span><span>apaga las luces</span><span>holograma</span>
+        <span>dos patas</span><span>tres patas</span><span>camina</span>
+        <span>patrulla</span><span>detén la patrulla</span><span>ejecuta [nombre de rutina]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RUTINAS ===== -->
+  <section class="tab" id="t-seq">
+    <div class="card">
+      <h2>Rutinas</h2>
+      <p class="hint">Crea coreografías de movimiento, luces y sonidos. Pulsa <b>Grabar</b> y usa la app normalmente: cada cosa que hagas se guarda como un paso.</p>
+      <div class="row">
+        <select id="seqSel"></select>
+      </div>
+      <div class="grid" style="margin-top:8px">
+        <button class="b pri" id="seqPlay">▶ Ejecutar</button>
+        <button class="b" id="seqLoop">🔁 Repetir</button>
+        <button class="b danger" id="seqStop">■ Parar</button>
+        <button class="b" id="seqRec">⏺ Grabar</button>
+        <button class="b" id="seqNew">＋ Nueva</button>
+        <button class="b" id="seqDel">🗑 Borrar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pasos <span class="pill" id="seqName"></span></h2>
+      <ul class="steps" id="steps"></ul>
+      <label class="l">Añadir paso</label>
+      <select id="stepType">
+        <option value="move">Moverse</option>
+        <option value="dome">Girar cabeza</option>
+        <option value="legs">Patas</option>
+        <option value="anim">Emoción</option>
+        <option value="sound">Sonido</option>
+        <option value="lights">Luces</option>
+        <option value="holo">Holoproyector</option>
+        <option value="wait">Esperar</option>
+      </select>
+      <div id="stepForm" style="margin-top:8px"></div>
+      <button class="b" id="stepAdd" style="width:100%;margin-top:8px">Añadir paso</button>
+    </div>
+  </section>
+
+  <!-- ===== MODOS ===== -->
+  <section class="tab" id="t-modes">
+    <div class="card">
+      <h2>Modo patrulla</h2>
+      <p class="hint">R2 se mueve solo, mira a su alrededor, hace ruidos y reacciona. Úsalo en un lugar despejado.</p>
+      <label class="l">Velocidad de patrulla: <b id="patSpdV">35%</b></label>
+      <input type="range" id="patSpd" min="15" max="70" value="35">
+      <label class="l">Actividad: <b id="patActV">Normal</b></label>
+      <input type="range" id="patAct" min="1" max="3" value="2">
+      <div class="sw"><span>Sin moverse del sitio (solo cabeza, luces y sonidos)</span><input type="checkbox" id="patStay"></div>
+      <button class="b pri" id="patrol" style="width:100%;margin-top:8px">Iniciar patrulla</button>
+    </div>
+    <div class="card">
+      <h2>Cine con R2</h2>
+      <p class="hint">Pon una película y R2 la "ve" contigo: reacciona solo cada cierto tiempo, y tú puedes pulsar la reacción de la escena.</p>
+      <div class="grid">
+        <button class="b" data-scene="happy">😄 Feliz</button>
+        <button class="b" data-scene="scary">😱 Miedo</button>
+        <button class="b" data-scene="action">💥 Acción</button>
+        <button class="b" data-scene="sad">😢 Triste</button>
+        <button class="b" data-scene="funny">😂 Gracioso</button>
+        <button class="b" data-scene="villain">😠 Villano</button>
+      </div>
+      <label class="l">Reacción automática cada: <b id="movieEveryV">60 s</b></label>
+      <input type="range" id="movieEvery" min="20" max="300" step="10" value="60">
+      <button class="b pri" id="movie" style="width:100%;margin-top:8px">Empezar película</button>
+    </div>
+    <div class="card">
+      <h2>Rutinas programadas</h2>
+      <p class="hint">R2 ejecuta una rutina a la hora que elijas. Importante: la app debe estar abierta y conectada (deja el teléfono cargando con la pantalla encendida).</p>
+      <div class="row">
+        <input type="time" id="schTime" value="08:00">
+        <select id="schSeq"></select>
+      </div>
+      <button class="b" id="schAdd" style="width:100%;margin-top:8px">＋ Programar</button>
+      <div id="schList" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Robot</h2>
+      <div class="grid">
+        <button class="b" id="wake">Despertar</button>
+        <button class="b" id="sleep">Dormir</button>
+        <button class="b" id="battRefresh">Batería</button>
+      </div>
+      <div class="sw"><span>Animaciones automáticas (cuando está quieto)</span><input type="checkbox" id="idleAnim"></div>
+      <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
+    </div>
+    <div class="card">
+      <h2>Registro técnico</h2>
+      <p class="hint">Si algo falla, haz captura de esto y compártela.</p>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
+  <button data-tab="t-fx"><span>💡</span>Luces/Sonido</button>
+  <button data-tab="t-emo"><span>🎭</span>Emociones</button>
+  <button data-tab="t-voice"><span>🎙️</span>Voz</button>
+  <button data-tab="t-seq"><span>📜</span>Rutinas</button>
+  <button data-tab="t-modes"><span>⚙️</span>Modos</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   PROTOCOLO SPHERO API v2 (R2-D2, modelo R201)
+   ===================================================================== */
+const UUID = {
+  apiService:  '00010001-574f-4f20-5370-6865726f2121',
+  apiChar:     '00010002-574f-4f20-5370-6865726f2121',
+  dfuService:  '00020001-574f-4f20-5370-6865726f2121',
+  antiDos:     '00020005-574f-4f20-5370-6865726f2121',
+};
+const DID = { power:19, drive:22, anim:23, io:26 };
+const LED = { FR:0, FG:1, FB:2, LOGIC:3, BR:4, BG:5, BB:6, HOLO:7 };
+
+let seq = 0;
+function buildPacket(did, cid, data = []) {
+  const body = [0x0A, did, cid, seq, ...data];
+  seq = (seq + 1) % 255;
+  const chk = 0xFF - (body.reduce((a, b) => a + b, 0) & 0xFF);
+  body.push(chk);
+  const out = [0x8D];
+  for (const c of body) {
+    if (c === 0xAB) out.push(0xAB, 0x23);
+    else if (c === 0x8D) out.push(0xAB, 0x05);
+    else if (c === 0xD8) out.push(0xAB, 0x50);
+    else out.push(c);
+  }
+  out.push(0xD8);
+  return new Uint8Array(out);
+}
+const f32 = v => { const b = new DataView(new ArrayBuffer(4)); b.setFloat32(0, v); return [...new Uint8Array(b.buffer)]; };
+const u16 = v => [(v >> 8) & 0xFF, v & 0xFF];
+
+/* ---------- conexión ---------- */
+const bt = { device:null, api:null, connected:false, demo:false };
+const queue = [];
+let pumping = false;
+
+function hex(a){ return [...a].map(x => x.toString(16).padStart(2,'0')).join(' '); }
+
+function send(did, cid, data = [], key = null) {
+  if (!bt.connected && !bt.demo) return false;
+  const pkt = buildPacket(did, cid, data);
+  if (key) {
+    const i = queue.findIndex(q => q.key === key);
+    if (i >= 0) { queue[i].pkt = pkt; return true; }
+  }
+  queue.push({ pkt, key });
+  pump();
+  return true;
+}
+async function pump() {
+  if (pumping) return;
+  pumping = true;
+  while (queue.length) {
+    const { pkt } = queue.shift();
+    try {
+      if (bt.demo) log('→ ' + hex(pkt));
+      else for (let i = 0; i < pkt.length; i += 20)
+        await bt.api.writeValueWithResponse(pkt.slice(i, i + 20));
+    } catch (e) { log('Error al enviar: ' + e.message); }
+    await sleep(bt.demo ? 30 : 90);
+  }
+  pumping = false;
+}
+
+let rx = [];
+function onNotify(ev) {
+  const v = new Uint8Array(ev.target.value.buffer);
+  for (const b of v) {
+    rx.push(b);
+    if (b === 0xD8) { handlePacket(rx); rx = []; }
+  }
+}
+function handlePacket(raw) {
+  if (raw[0] !== 0x8D) return;
+  const d = [];
+  for (let i = 1; i < raw.length - 1; i++) {
+    let b = raw[i];
+    if (b === 0xAB) { const n = raw[++i]; b = n === 0x23 ? 0xAB : n === 0x05 ? 0x8D : 0xD8; }
+    d.push(b);
+  }
+  d.pop(); // checksum
+  let p = 0; const flags = d[p++];
+  if (flags & 0x10) p++; if (flags & 0x20) p++;
+  const did = d[p++], cid = d[p++]; p++; // seq
+  const isResp = flags & 1;
+  const err = isResp ? d[p++] : 0;
+  const data = d.slice(p);
+  if (err) log(`Robot respondió error ${err} (did ${did}, cid ${cid})`);
+  if (did === DID.power && cid === 16 && data.length) setBattery(data[0]);
+  if (did === DID.anim && cid === 38) legBusy = false;
+}
+
+async function connect() {
+  if (!navigator.bluetooth) { toast('Este navegador no tiene Bluetooth. Usa Bluefy en iPhone.'); return; }
+  try {
+    setStatus('Buscando R2-D2…');
+    const dev = await navigator.bluetooth.requestDevice({
+      filters: [{ namePrefix: 'D2-' }],
+      optionalServices: [UUID.apiService, UUID.dfuService],
+    });
+    bt.device = dev;
+    dev.addEventListener('gattserverdisconnected', onDisconnected);
+    setStatus('Conectando a ' + dev.name + '…');
+    const server = await dev.gatt.connect();
+    log('Conectado a GATT de ' + dev.name);
+    // Desbloqueo (anti-DoS) requerido por los droides Star Wars de Sphero
+    const dfu = await server.getPrimaryService(UUID.dfuService);
+    const ad = await dfu.getCharacteristic(UUID.antiDos);
+    await ad.writeValueWithResponse(new TextEncoder().encode('usetheforce...band'));
+    log('Desbloqueo enviado');
+    const api = await server.getPrimaryService(UUID.apiService);
+    bt.api = await api.getCharacteristic(UUID.apiChar);
+    await bt.api.startNotifications();
+    bt.api.addEventListener('characteristicvaluechanged', onNotify);
+    bt.connected = true; bt.demo = false;
+    setStatus('Conectado: ' + dev.name, 'on');
+    $('#btnConnect').textContent = 'Desconectar';
+    cmd.wake();
+    await sleep(600);
+    cmd.volume(+$('#vol').value);
+    cmd.battery();
+    toast('¡R2-D2 conectado! 🤖');
+    cmd.sound(SOUNDS_FAV[0][1]);
+  } catch (e) {
+    log('Error de conexión: ' + e.message);
+    setStatus('Desconectado');
+    if (!/cancel/i.test(e.message)) toast('No se pudo conectar: ' + e.message);
+  }
+}
+function onDisconnected() {
+  bt.connected = false; queue.length = 0;
+  stopPatrol(); stopMovie(); seqStopNow();
+  setStatus('Desconectado'); $('#btnConnect').textContent = 'Conectar';
+  toast('R2-D2 se desconectó');
+  log('Desconectado');
+}
+function disconnect() {
+  if (bt.demo) { bt.demo = false; setStatus('Desconectado'); $('#btnConnect').textContent = 'Conectar'; return; }
+  if (bt.device && bt.device.gatt.connected) bt.device.gatt.disconnect();
+}
+
+/* ---------- comandos de alto nivel ---------- */
+let stance = 0; // 0 desconocido, 1 tres patas, 2 dos patas
+let legBusy = false;
+const cmd = {
+  wake:   () => send(DID.power, 13),
+  sleep:  () => send(DID.power, 1),
+  battery:() => send(DID.power, 16),
+  motors(l, r) {           // l, r en -255..255
+    l = Math.round(Math.max(-255, Math.min(255, l)));
+    r = Math.round(Math.max(-255, Math.min(255, r)));
+    const m = v => v > 0 ? 1 : v < 0 ? 2 : 0;
+    send(DID.drive, 1, [m(l), Math.abs(l), m(r), Math.abs(r)], 'drive');
+  },
+  stop() { cmd.motors(0, 0); },
+  legs(a) {                // 1=tres patas, 2=dos patas, 3=contoneo, 0=parar
+    send(DID.anim, 13, [a], 'legs');
+    if (a === 1 || a === 2) stance = a;
+    if (a === 3) stance = 2;
+    record({ t:'legs', v:a });
+  },
+  dome(angle) {
+    angle = Math.max(-160, Math.min(180, angle));
+    send(DID.anim, 15, f32(angle), 'dome');
+    $('#dome').value = angle; $('#domeV').textContent = Math.round(angle) + '°';
+  },
+  anim(id) { send(DID.anim, 5, u16(id)); },
+  animStop() { send(DID.anim, 43); },
+  idle(on) { send(DID.anim, 44, [on ? 1 : 0]); },
+  sound(id) { send(DID.io, 7, [...u16(id), 0]); },
+  soundStop() { send(DID.io, 10); },
+  volume(v) { send(DID.io, 8, [v]); },
+  leds(map) {              // {indice: valor}
+    let mask = 0; const vals = [];
+    for (let i = 0; i < 8; i++) if (i in map) { mask |= 1 << i; vals.push(map[i]); }
+    send(DID.io, 14, [...u16(mask), ...vals], 'led' + mask);
+  },
+  front(r, g, b) { cmd.leds({ [LED.FR]:r, [LED.FG]:g, [LED.FB]:b }); },
+  back(r, g, b)  { cmd.leds({ [LED.BR]:r, [LED.BG]:g, [LED.BB]:b }); },
+  holo(v)  { cmd.leds({ [LED.HOLO]:v }); },
+  logic(v) { cmd.leds({ [LED.LOGIC]:v }); },
+};
+function ensureTripod() {
+  if ($('#autoTri').checked && stance !== 1) { cmd.legs(1); return true; }
+  return false;
+}
+
+/* =====================================================================
+   DATOS: sonidos y animaciones
+   ===================================================================== */
+const ANIMS_EMO = [
+  ['Alarma',7],['Enojado',8],['Atención',9],['Frustrado',10],['A manejar',11],['Emocionado',12],
+  ['Buscar',13],['Cortocircuito',14],['Risa',15],['No',16],['Retirada',17],['Furioso',18],
+  ['Entendido',19],['Sí',21],['Escanear',22],['Sorpresa',24],['Reposo 1',25],['Reposo 2',26],['Reposo 3',27],
+];
+const ANIMS_WWM = [
+  ['Enojado',31],['Ansioso',32],['Reverencia',33],['Preocupado',34],['Curioso',35],['¿¡Qué!?',36],
+  ['Emocionado',37],['Furioso',38],['Frustrado',39],['Feliz',40],['Nervioso',41],['Carcajada',42],
+  ['Sacudida larga',43],['¡No!',44],['Siniestro',45],['Aliviado',46],['Triste',47],['Asustado',48],
+  ['Sacudida',49],['Sorprendido',50],['Burlón',51],['Susurro',52],['Gritando',53],['¡Yuju!',54],
+];
+const SOUNDS_FAV = [
+  ['Hola',2813],['Feliz',3302],['Emocionado',2600],['Risa',2919],['Triste',3484],['Enojado',1910],
+  ['Alarma',1737],['Grito',3797],['Charla',1950],['Charla 2',2061],['Hiperespacio',2586],['Cortocircuito',3825],
+  ['No',3101],['Giro cabeza',2797],['Paneles',1704],['Agotado',1915],['Golpe',1623],['Caída',1609],
+];
+const SOUND_ALL = {R2_FALL:1609,R2_HIT_1:1623,R2_HIT_2:1642,R2_HIT_3:1647,R2_HIT_4:1653,R2_HIT_5:1659,R2_ACCESS_PANELS:1704,
+R2_ALARM_1:1737,R2_ALARM_2:1809,R2_ALARM_3:1821,R2_ALARM_4:1831,R2_ALARM_5:1835,R2_ALARM_6:1843,R2_ALARM_7:1858,R2_ALARM_8:1867,R2_ALARM_9:1893,R2_ALARM_10:1747,R2_ALARM_12:1756,R2_ALARM_13:1763,R2_ALARM_14:1771,R2_ALARM_15:1784,R2_ALARM_16:1791,
+R2_ANNOYED:1910,R2_BURNOUT:1915,R2_ENGAGE_HYPER_DRIVE:2586,R2_HEAD_SPIN:2797,R2_MOTOR:2970,R2_SCREAM:3797,R2_SCREAM_2:3810,R2_SHORT_OUT:3825,
+R2_LAUGH_1:2919,R2_LAUGH_2:2935,R2_LAUGH_3:2950,R2_LAUGH_4:2955};
+[[1,1950],[2,2061],[3,2174],[4,2276],[5,2399],[6,2524],[7,2562],[8,2572],[9,2579],[10,1959],[11,1966],[12,1977],[13,1987],[14,2002],[15,2007],[16,2010],[17,2019],[18,2028],[19,2039],[20,2072],[21,2080],[22,2085],[23,2095],[24,2105],[25,2121],[26,2132],[27,2143],[28,2157],[29,2170],[30,2184],[31,2188],[32,2198],[33,2202],[34,2211],[35,2221],[36,2232],[37,2241],[38,2253],[39,2264],[40,2285],[41,2292],[42,2307],[43,2322],[44,2332],[45,2344],[46,2357],[47,2368],[48,2377],[49,2387],[50,2413],[51,2424],[52,2439],[53,2452],[54,2457],[55,2463],[56,2474],[57,2492],[58,2509],[59,2519],[60,2535],[61,2543],[62,2554]].forEach(([n,v])=>SOUND_ALL['R2_CHATTY_'+n]=v);
+[[1,2600],[2,2708],[3,2726],[4,2730],[5,2736],[6,2753],[7,2767],[8,2777],[9,2787],[10,2615],[11,2633],[12,2644],[13,2654],[14,2662],[15,2680],[16,2691]].forEach(([n,v])=>SOUND_ALL['R2_EXCITED_'+n]=v);
+[[1,2813],[2,2841],[3,2856],[4,2861],[5,2882],[6,2893],[7,2898],[8,2904],[9,2912],[10,2824],[11,2828],[12,2833]].forEach(([n,v])=>SOUND_ALL['R2_HEY_'+n]=v);
+[[1,3101],[2,3172],[3,3251],[4,3258],[5,3263],[6,3268],[7,3274],[8,3282],[9,3291],[10,3111],[11,3115],[12,3121],[13,3132],[14,3136],[15,3148],[16,3152],[17,3157],[18,3164],[19,3167],[20,3178],[21,3191],[22,3200],[23,3213],[24,3219],[25,3226],[26,3230],[27,3233],[28,3241]].forEach(([n,v])=>SOUND_ALL['R2_NEGATIVE_'+n]=v);
+[[1,3302],[2,3394],[3,3439],[4,3446],[5,3449],[6,3454],[7,3460],[8,3471],[9,3478],[10,3309],[11,3318],[12,3326],[13,3340],[14,3353],[15,3358],[16,3364],[17,3369],[18,3375],[19,3388],[20,3403],[21,3410],[22,3422],[23,3434]].forEach(([n,v])=>SOUND_ALL['R2_POSITIVE_'+n]=v);
+[[1,3484],[2,3608],[3,3686],[4,3693],[5,3703],[6,3739],[7,3755],[8,3782],[9,3790],[10,3495],[11,3518],[12,3526],[13,3536],[14,3543],[15,3553],[16,3561],[17,3570],[18,3593],[19,3600],[20,3612],[21,3619],[22,3632],[23,3639],[24,3649],[25,3661]].forEach(([n,v])=>SOUND_ALL['R2_SAD_'+n]=v);
+const SOUND_GROUPS = {
+  chatty:Object.keys(SOUND_ALL).filter(k=>k.includes('CHATTY')).map(k=>SOUND_ALL[k]),
+  happy:Object.keys(SOUND_ALL).filter(k=>/POSITIVE|EXCITED/.test(k)).map(k=>SOUND_ALL[k]),
+  sad:Object.keys(SOUND_ALL).filter(k=>k.includes('SAD')).map(k=>SOUND_ALL[k]),
+  neg:Object.keys(SOUND_ALL).filter(k=>/NEGATIVE|ANNOYED/.test(k)).map(k=>SOUND_ALL[k]),
+  hey:Object.keys(SOUND_ALL).filter(k=>k.includes('HEY')).map(k=>SOUND_ALL[k]),
+  laugh:Object.keys(SOUND_ALL).filter(k=>k.includes('LAUGH')).map(k=>SOUND_ALL[k]),
+  alarm:Object.keys(SOUND_ALL).filter(k=>/ALARM|SCREAM/.test(k)).map(k=>SOUND_ALL[k]),
+};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const animName = id => (ANIMS_EMO.concat(ANIMS_WWM).find(x => x[1] === id) || ['#' + id])[0];
+const soundName = id => (SOUNDS_FAV.find(x => x[1] === id) || [Object.keys(SOUND_ALL).find(k => SOUND_ALL[k] === id) || '#' + id])[0];
+
+/* =====================================================================
+   UTILIDADES UI
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function log(m) {
+  const el = $('#log'); const t = new Date().toLocaleTimeString();
+  el.textContent = (t + ' ' + m + '\n' + el.textContent).slice(0, 8000);
+}
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
+function setStatus(m, cls) { $('#status').textContent = m; $('#dot').className = 'dot' + (cls ? ' ' + cls : ''); }
+function setBattery(p) { $('#batt').textContent = '🔋 ' + p + '%'; }
+function needConn() { if (!bt.connected && !bt.demo) { toast('Primero conecta el robot (o usa modo demo)'); return true; } return false; }
+const hexToRgb = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
+
+/* ---------- pestañas ---------- */
+$$('nav button').forEach(b => b.onclick = () => {
+  $$('nav button').forEach(x => x.classList.toggle('act', x === b));
+  $$('section.tab').forEach(s => s.classList.toggle('act', s.id === b.dataset.tab));
+  $('main').scrollTop = 0;
+});
+
+/* ---------- conexión UI ---------- */
+$('#btnConnect').onclick = () => (bt.connected || bt.demo) ? disconnect() : connect();
+$('#demoBtn').onclick = () => {
+  if (bt.connected) return toast('Ya estás conectado al robot');
+  bt.demo = true; setStatus('Modo demo (sin robot)', 'demo'); $('#btnConnect').textContent = 'Salir demo';
+  setBattery(87); toast('Modo demo: los comandos aparecen en el registro'); log('Modo demo activado');
+};
+if (!navigator.bluetooth) $('#bleWarn').style.display = 'block';
+
+/* =====================================================================
+   MANEJAR: joystick + inclinación
+   ===================================================================== */
+const joy = $('#joy'), knob = $('#knob');
+let jx = 0, jy = 0, joyActive = false, driveTimer = null;
+function joyPos(e) {
+  const r = joy.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  let x = (t.clientX - r.left - r.width / 2) / (r.width / 2 - 42);
+  let y = (t.clientY - r.top - r.height / 2) / (r.height / 2 - 42);
+  const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+  jx = x; jy = -y;
+  knob.style.transform = `translate(${x * (r.width / 2 - 42)}px, ${y * (r.height / 2 - 42)}px)`;
+}
+function driveFromStick() {
+  const max = 255 * (+$('#spd').value / 100);
+  const turn = jx * 0.75;
+  cmd.motors((jy + turn) * max, (jy - turn) * max);
+}
+function startDrive() {
+  if (needConn()) return false;
+  if (ensureTripod()) toast('Poniendo 3 patas…');
+  clearInterval(driveTimer);
+  driveTimer = setInterval(driveFromStick, 120);
+  recDriveStart();
+  return true;
+}
+function endDrive() {
+  clearInterval(driveTimer); driveTimer = null;
+  jx = jy = 0; cmd.stop(); setTimeout(cmd.stop, 150);
+  knob.style.transform = '';
+  recDriveEnd();
+}
+joy.addEventListener('pointerdown', e => { e.preventDefault(); joy.setPointerCapture(e.pointerId); joyActive = startDrive(); if (joyActive) joyPos(e); });
+joy.addEventListener('pointermove', e => { if (joyActive) joyPos(e); });
+['pointerup','pointercancel'].forEach(ev => joy.addEventListener(ev, () => { if (joyActive) { joyActive = false; endDrive(); } }));
+
+$('#spd').oninput = e => $('#spdV').textContent = e.target.value + '%';
+$('#stopAll').onclick = () => { stopPatrol(); stopMovie(); seqStopNow(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
+
+/* inclinación */
+let tiltOn = false;
+async function tiltHandler(e) {
+  if (!tiltOn) return;
+  const fb = Math.max(-30, Math.min(30, (e.beta || 0) - 20)) / 30;   // inclinar hacia adelante
+  const lr = Math.max(-30, Math.min(30, e.gamma || 0)) / 30;
+  jy = Math.abs(fb) < .15 ? 0 : -fb; jx = Math.abs(lr) < .15 ? 0 : lr;
+}
+$('#tilt').onchange = async e => {
+  if (e.target.checked) {
+    if (needConn()) { e.target.checked = false; return; }
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
+        const r = await DeviceOrientationEvent.requestPermission();
+        if (r !== 'granted') throw new Error('permiso denegado');
+      }
+    } catch (err) { toast('Sin acceso al giroscopio: ' + err.message); e.target.checked = false; return; }
+    window.addEventListener('deviceorientation', tiltHandler);
+    tiltOn = true; startDrive(); toast('Sujeta el teléfono un poco inclinado hacia ti');
+  } else { tiltOn = false; window.removeEventListener('deviceorientation', tiltHandler); endDrive(); }
+};
+
+/* patas y cúpula */
+$$('[data-leg]').forEach(b => b.onclick = () => { if (needConn()) return; cmd.legs(+b.dataset.leg); });
+let domeT;
+$('#dome').oninput = e => {
+  $('#domeV').textContent = e.target.value + '°';
+  if (needConn()) return;
+  cmd.dome(+e.target.value);
+  clearTimeout(domeT); domeT = setTimeout(() => record({ t:'dome', v:+e.target.value }), 500);
+};
+$$('[data-dome]').forEach(b => b.onclick = () => { if (needConn()) return; cmd.dome(+b.dataset.dome); record({ t:'dome', v:+b.dataset.dome }); });
+$('#domeSweep').onclick = async () => { if (needConn()) return; for (const a of [-120, 120, -60, 60, 0]) { cmd.dome(a); await sleep(650); } };
+
+/* =====================================================================
+   LUCES / SONIDO
+   ===================================================================== */
+let lightT;
+function applyColors(rec = true) {
+  if (needConn()) return;
+  const f = hexToRgb($('#cFront').value), b = hexToRgb($('#cBack').value);
+  cmd.front(...f); cmd.back(...b);
+  if (rec) { clearTimeout(lightT); lightT = setTimeout(() => record({ t:'lights', f:$('#cFront').value, b:$('#cBack').value }), 600); }
+}
+$('#cFront').oninput = $('#cBack').oninput = () => applyColors();
+$$('[data-color]').forEach(b => b.onclick = () => { $('#cFront').value = $('#cBack').value = b.dataset.color; applyColors(); });
+$('#lightsOff').onclick = () => { $('#cFront').value = $('#cBack').value = '#000000'; applyColors(); cmd.holo(0); cmd.logic(0); };
+$('#holo').oninput = e => { $('#holoV').textContent = e.target.value; if (!needConn()) cmd.holo(+e.target.value); };
+$('#holo').onchange = e => record({ t:'holo', v:+e.target.value });
+$('#logic').oninput = e => { $('#logicV').textContent = e.target.value; if (!needConn()) cmd.logic(+e.target.value); };
+$('#lightShow').onclick = async () => {
+  if (needConn()) return;
+  const cols = ['#ff0000','#ffb000','#00ff40','#0050ff','#b000ff','#ffffff'];
+  for (let i = 0; i < 12; i++) {
+    const a = hexToRgb(cols[i % cols.length]), b = hexToRgb(cols[(i + 3) % cols.length]);
+    cmd.front(...a); cmd.back(...b); cmd.holo(i % 2 ? 255 : 0); await sleep(300);
+  }
+  applyColors(false);
+};
+
+const sg = $('#soundGrid');
+SOUNDS_FAV.forEach(([n, id]) => { const b = document.createElement('button'); b.className = 'b'; b.textContent = n; b.onclick = () => playSound(id); sg.appendChild(b); });
+const sa = $('#soundAll');
+Object.keys(SOUND_ALL).sort().forEach(k => { const o = document.createElement('option'); o.value = SOUND_ALL[k]; o.textContent = k.replace('R2_','').replace(/_/g,' ').toLowerCase(); sa.appendChild(o); });
+$('#soundAllPlay').onclick = () => playSound(+sa.value);
+function playSound(id) { if (needConn()) return; cmd.sound(id); record({ t:'sound', v:id }); }
+$('#soundStop').onclick = () => cmd.soundStop();
+$('#vol').oninput = e => { $('#volV').textContent = Math.round(e.target.value / 2.55) + '%'; if (bt.connected || bt.demo) cmd.volume(+e.target.value); };
+
+/* =====================================================================
+   EMOCIONES
+   ===================================================================== */
+function fillAnimGrid(el, list) {
+  list.forEach(([n, id]) => { const b = document.createElement('button'); b.className = 'b'; b.textContent = n; b.onclick = () => playAnim(id); el.appendChild(b); });
+}
+fillAnimGrid($('#emoGrid'), ANIMS_EMO);
+fillAnimGrid($('#wwmGrid'), ANIMS_WWM);
+function playAnim(id) { if (needConn()) return; cmd.anim(id); record({ t:'anim', v:id }); }
+$('#animStop').onclick = () => cmd.animStop();
+$('#idleAnim').onchange = e => { if (!needConn()) cmd.idle(e.target.checked); else e.target.checked = false; };
+
+/* =====================================================================
+   RUTINAS (secuencias)
+   ===================================================================== */
+const DEFAULT_SEQS = {
+  'Saludo': [
+    {t:'legs',v:2},{t:'wait',ms:1500},{t:'sound',v:2813},{t:'dome',v:-60},{t:'wait',ms:600},{t:'dome',v:60},{t:'wait',ms:600},{t:'dome',v:0},
+    {t:'lights',f:'#0050ff',b:'#ff0000'},{t:'anim',v:54},{t:'wait',ms:3000}],
+  'Baile': [
+    {t:'legs',v:1},{t:'wait',ms:1500},{t:'sound',v:2600},{t:'lights',f:'#ff0000',b:'#0050ff'},
+    {t:'move',d:'left',s:45,ms:700},{t:'dome',v:-90},{t:'move',d:'right',s:45,ms:700},{t:'dome',v:90},
+    {t:'lights',f:'#00ff40',b:'#b000ff'},{t:'move',d:'fwd',s:35,ms:500},{t:'move',d:'back',s:35,ms:500},
+    {t:'dome',v:0},{t:'holo',v:255},{t:'sound',v:2919},{t:'move',d:'left',s:60,ms:1400},{t:'holo',v:0},
+    {t:'legs',v:3},{t:'wait',ms:3000},{t:'legs',v:0},{t:'wait',ms:1200},{t:'anim',v:40},{t:'wait',ms:3000}],
+  'Alerta intruso': [
+    {t:'lights',f:'#ff0000',b:'#ff0000'},{t:'sound',v:1737},{t:'anim',v:7},{t:'wait',ms:2500},
+    {t:'dome',v:-140},{t:'wait',ms:800},{t:'dome',v:140},{t:'wait',ms:900},{t:'dome',v:0},{t:'sound',v:3797},{t:'wait',ms:1500}],
+  'Buenos días': [
+    {t:'sound',v:2970},{t:'logic',v:255},{t:'holo',v:120},{t:'wait',ms:800},{t:'lights',f:'#ffb000',b:'#ffb000'},
+    {t:'anim',v:12},{t:'wait',ms:3000},{t:'sound',v:3302},{t:'dome',v:45},{t:'wait',ms:700},{t:'dome',v:0},{t:'holo',v:0}],
+};
+let seqs = JSON.parse(localStorage.getItem('r2seqs') || 'null') || DEFAULT_SEQS;
+let curSeq = Object.keys(seqs)[0];
+const saveSeqs = () => localStorage.setItem('r2seqs', JSON.stringify(seqs));
+const DIRS = { fwd:'adelante', back:'atrás', left:'gira izq.', right:'gira der.' };
+const LEGN = { 0:'parar contoneo', 1:'3 patas', 2:'2 patas', 3:'contoneo' };
+function stepText(s) {
+  switch (s.t) {
+    case 'move': return `🛞 ${DIRS[s.d]} · ${s.s}% · ${(s.ms/1000).toFixed(1)} s`;
+    case 'dome': return `🔄 Cabeza a ${s.v}°`;
+    case 'legs': return `🦿 ${LEGN[s.v]}`;
+    case 'anim': return `🎭 ${animName(s.v)}`;
+    case 'sound': return `🔊 ${soundName(s.v)}`;
+    case 'lights': return `💡 Luces <span style="color:${s.f}">●</span> <span style="color:${s.b}">●</span>`;
+    case 'holo': return `🔦 Holoproyector ${s.v}`;
+    case 'logic': return `▦ Pantallas lógicas ${s.v}`;
+    case 'wait': return `⏱ Esperar ${(s.ms/1000).toFixed(1)} s`;
+  }
+  return JSON.stringify(s);
+}
+function renderSeqs() {
+  for (const sel of [$('#seqSel'), $('#schSeq')]) {
+    sel.innerHTML = '';
+    Object.keys(seqs).forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); });
+  }
+  if (!seqs[curSeq]) curSeq = Object.keys(seqs)[0];
+  $('#seqSel').value = curSeq || '';
+  renderSteps();
+}
+function renderSteps() {
+  const ul = $('#steps'); ul.innerHTML = '';
+  $('#seqName').textContent = curSeq || '—';
+  (seqs[curSeq] || []).forEach((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${i + 1}. ${stepText(s)}</span><button data-up="${i}">▲</button><button data-del="${i}">✕</button>`;
+    ul.appendChild(li);
+  });
+  ul.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { seqs[curSeq].splice(+b.dataset.del, 1); saveSeqs(); renderSteps(); });
+  ul.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.up; if (!i) return; const a = seqs[curSeq]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; saveSeqs(); renderSteps();
+  });
+}
+$('#seqSel').onchange = e => { curSeq = e.target.value; renderSteps(); };
+$('#seqNew').onclick = () => {
+  const n = prompt('Nombre de la nueva rutina:'); if (!n) return;
+  seqs[n] = []; curSeq = n; saveSeqs(); renderSeqs();
+};
+$('#seqDel').onclick = () => {
+  if (!curSeq || !confirm(`¿Borrar la rutina "${curSeq}"?`)) return;
+  delete seqs[curSeq]; curSeq = Object.keys(seqs)[0]; saveSeqs(); renderSeqs();
+};
+
+/* formulario de pasos */
+function stepFormHtml(t) {
+  const animOpts = ANIMS_EMO.concat(ANIMS_WWM).map(([n, id]) => `<option value="${id}">${n}</option>`).join('');
+  const sndOpts = SOUNDS_FAV.map(([n, id]) => `<option value="${id}">${n}</option>`).join('') +
+    Object.keys(SOUND_ALL).sort().map(k => `<option value="${SOUND_ALL[k]}">${k.replace('R2_','').toLowerCase()}</option>`).join('');
+  switch (t) {
+    case 'move': return `<div class="row"><select id="fD"><option value="fwd">Adelante</option><option value="back">Atrás</option><option value="left">Girar izquierda</option><option value="right">Girar derecha</option></select>
+      <input type="number" id="fS" value="40" min="10" max="100" placeholder="% vel"><input type="number" id="fMs" value="1" step="0.1" min="0.1" placeholder="seg"></div>
+      <p class="hint">Dirección · velocidad % · segundos</p>`;
+    case 'dome': return `<input type="number" id="fV" value="90" min="-160" max="180"><p class="hint">Ángulo de -160 a 180</p>`;
+    case 'legs': return `<select id="fV"><option value="1">3 patas</option><option value="2">2 patas</option><option value="3">Contoneo</option><option value="0">Parar contoneo</option></select>`;
+    case 'anim': return `<select id="fV">${animOpts}</select>`;
+    case 'sound': return `<select id="fV">${sndOpts}</select>`;
+    case 'lights': return `<div class="row"><input type="color" id="fF" value="#ff0000"><input type="color" id="fB" value="#0050ff"></div><p class="hint">Frontal · trasera</p>`;
+    case 'holo': return `<input type="number" id="fV" value="255" min="0" max="255"><p class="hint">Brillo 0–255</p>`;
+    case 'wait': return `<input type="number" id="fMs" value="1" step="0.1" min="0.1"><p class="hint">Segundos</p>`;
+  }
+}
+$('#stepType').onchange = e => $('#stepForm').innerHTML = stepFormHtml(e.target.value);
+$('#stepForm').innerHTML = stepFormHtml('move');
+$('#stepAdd').onclick = () => {
+  if (!curSeq) { toast('Primero crea una rutina'); return; }
+  const t = $('#stepType').value; let s = { t };
+  if (t === 'move') s = { t, d:$('#fD').value, s:+$('#fS').value, ms:Math.round(+$('#fMs').value * 1000) };
+  else if (t === 'wait') s = { t, ms:Math.round(+$('#fMs').value * 1000) };
+  else if (t === 'lights') s = { t, f:$('#fF').value, b:$('#fB').value };
+  else s = { t, v:+$('#fV').value };
+  seqs[curSeq].push(s); saveSeqs(); renderSteps();
+};
+
+/* ejecución */
+let seqRun = 0; // token
+function seqStopNow() { if (seqRun) { seqRun = 0; cmd.stop(); $$('#steps li').forEach(l => l.classList.remove('playing')); } }
+async function moveFor(d, s, ms, token) {
+  const v = 255 * s / 100;
+  const [l, r] = { fwd:[v, v], back:[-v, -v], left:[-v, v], right:[v, -v] }[d];
+  const end = Date.now() + ms;
+  while (Date.now() < end && token()) { cmd.motors(l, r); await sleep(150); }
+  cmd.stop();
+}
+async function runStep(s, alive) {
+  switch (s.t) {
+    case 'move': if (stance !== 1) { cmd.legs(1); await sleep(1500); } await moveFor(s.d, s.s, s.ms, alive); break;
+    case 'dome': cmd.dome(s.v); await sleep(400); break;
+    case 'legs': cmd.legs(s.v); await sleep(300); break;
+    case 'anim': cmd.anim(s.v); await sleep(200); break;
+    case 'sound': cmd.sound(s.v); await sleep(150); break;
+    case 'lights': cmd.front(...hexToRgb(s.f)); cmd.back(...hexToRgb(s.b)); await sleep(100); break;
+    case 'holo': cmd.holo(s.v); await sleep(100); break;
+    case 'logic': cmd.logic(s.v); await sleep(100); break;
+    case 'wait': { const end = Date.now() + s.ms; while (Date.now() < end && alive()) await sleep(100); } break;
+  }
+}
+async function runSeq(name, loop = false) {
+  if (needConn()) return;
+  const steps = seqs[name]; if (!steps || !steps.length) return toast('La rutina está vacía');
+  seqStopNow(); stopRec();
+  const token = Date.now(); seqRun = token; const alive = () => seqRun === token;
+  toast('▶ ' + name);
+  do {
+    for (let i = 0; i < steps.length && alive(); i++) {
+      if (name === curSeq) $$('#steps li').forEach((l, j) => l.classList.toggle('playing', j === i));
+      await runStep(steps[i], alive);
+    }
+  } while (loop && alive());
+  if (alive()) { seqRun = 0; $$('#steps li').forEach(l => l.classList.remove('playing')); }
+}
+$('#seqPlay').onclick = () => runSeq(curSeq);
+$('#seqLoop').onclick = () => runSeq(curSeq, true);
+$('#seqStop').onclick = () => { seqStopNow(); toast('Rutina detenida'); };
+
+/* grabación */
+let recording = false, recLast = 0, recDrive = null;
+function record(step) {
+  if (!recording || seqRun) return;
+  const now = Date.now();
+  if (recLast && now - recLast > 250) seqs[curSeq].push({ t:'wait', ms:Math.round((now - recLast) / 100) * 100 });
+  seqs[curSeq].push(step); recLast = now; saveSeqs(); renderSteps();
+}
+function recDriveStart() { if (recording) recDrive = { t0:Date.now(), samples:[] }; }
+setInterval(() => { if (recDrive && driveTimer) recDrive.samples.push([jx, jy]); }, 150);
+function recDriveEnd() {
+  if (!recording || !recDrive) return;
+  const sm = recDrive.samples; const ms = Date.now() - recDrive.t0; recDrive = null;
+  if (!sm.length || ms < 250) return;
+  const ax = sm.reduce((a, s) => a + s[0], 0) / sm.length, ay = sm.reduce((a, s) => a + s[1], 0) / sm.length;
+  const d = Math.abs(ay) >= Math.abs(ax) ? (ay >= 0 ? 'fwd' : 'back') : (ax > 0 ? 'right' : 'left');
+  const s = Math.round(Math.max(Math.abs(ax), Math.abs(ay)) * +$('#spd').value);
+  recLast = Date.now() - ms; record({ t:'move', d, s:Math.max(10, s), ms:Math.round(ms / 100) * 100 });
+}
+function stopRec() { recording = false; $('#seqRec').classList.remove('on'); $('#seqRec').textContent = '⏺ Grabar'; }
+$('#seqRec').onclick = () => {
+  if (recording) { stopRec(); toast('Grabación terminada'); return; }
+  if (!curSeq) { toast('Primero crea una rutina'); return; }
+  recording = true; recLast = 0; $('#seqRec').classList.add('on'); $('#seqRec').textContent = '⏹ Fin grab.';
+  toast('Grabando en "' + curSeq + '". Usa los controles.');
+};
+
+/* =====================================================================
+   MODO PATRULLA
+   ===================================================================== */
+let patrolTok = 0;
+function stopPatrol() { if (patrolTok) { patrolTok = 0; cmd.stop(); $('#patrol').textContent = 'Iniciar patrulla'; $('#patrol').classList.replace('danger', 'pri'); } }
+$('#patSpd').oninput = e => $('#patSpdV').textContent = e.target.value + '%';
+$('#patAct').oninput = e => $('#patActV').textContent = ['', 'Tranquila', 'Normal', 'Muy activa'][e.target.value];
+async function patrol() {
+  const tok = Date.now(); patrolTok = tok; const alive = () => patrolTok === tok;
+  $('#patrol').textContent = 'Detener patrulla'; $('#patrol').classList.replace('pri', 'danger');
+  if (!$('#patStay').checked) { cmd.legs(1); await sleep(1600); }
+  while (alive()) {
+    const act = +$('#patAct').value, spd = +$('#patSpd').value, stay = $('#patStay').checked;
+    const r = Math.random();
+    if (!stay && r < .35) {
+      await moveFor('fwd', spd, rnd(600, 1800), alive);
+    } else if (!stay && r < .5) {
+      await moveFor(Math.random() < .5 ? 'left' : 'right', spd, rnd(300, 900), alive);
+    } else if (r < .7) {
+      cmd.dome(Math.round(rnd(-150, 170))); if (Math.random() < .5) cmd.sound(pick(SOUND_GROUPS.chatty));
+    } else if (r < .8) {
+      cmd.anim(pick([9, 13, 22, 35, 36, 25, 26, 27]));
+      await sleep(2500);
+    } else if (r < .9) {
+      const c = pick(['#ff0000','#0050ff','#00ff40','#ffffff','#b000ff']);
+      cmd.front(...hexToRgb(c)); cmd.holo(Math.random() < .5 ? 255 : 0); cmd.sound(pick(SOUND_GROUPS.hey));
+    } else {
+      cmd.sound(pick(SOUND_GROUPS.happy.concat(SOUND_GROUPS.chatty)));
+    }
+    const pause = [0, rnd(3000, 6000), rnd(1200, 3000), rnd(300, 1200)][act];
+    const end = Date.now() + pause; while (Date.now() < end && alive()) await sleep(100);
+  }
+}
+$('#patrol').onclick = () => { if (patrolTok) return stopPatrol(); if (needConn()) return; stopMovie(); seqStopNow(); patrol(); };
+
+/* =====================================================================
+   CINE CON R2
+   ===================================================================== */
+const SCENES = {
+  happy:  { anims:[40,37,54,46], snd:'happy', color:'#00ff40' },
+  scary:  { anims:[48,32,41,45], snd:'sad', color:'#b000ff' },
+  action: { anims:[37,38,53,43], snd:'alarm', color:'#ff0000' },
+  sad:    { anims:[47,34,46], snd:'sad', color:'#0050ff' },
+  funny:  { anims:[42,15,51], snd:'laugh', color:'#ffb000' },
+  villain:{ anims:[31,45,39,44], snd:'neg', color:'#ff0000' },
+};
+function react(scene) {
+  const s = SCENES[scene]; if (!s) return;
+  cmd.anim(pick(s.anims)); cmd.front(...hexToRgb(s.color));
+  setTimeout(() => cmd.sound(pick(SOUND_GROUPS[s.snd])), 1500);
+}
+$$('[data-scene]').forEach(b => b.onclick = () => { if (needConn()) return; react(b.dataset.scene); });
+let movieTimer = null;
+$('#movieEvery').oninput = e => $('#movieEveryV').textContent = e.target.value + ' s';
+function stopMovie() { if (movieTimer) { clearTimeout(movieTimer); movieTimer = null; $('#movie').textContent = 'Empezar película'; $('#movie').classList.replace('danger', 'pri'); } }
+function movieTick() {
+  const base = +$('#movieEvery').value * 1000;
+  movieTimer = setTimeout(() => {
+    cmd.anim(pick([35, 36, 40, 42, 46, 52, 33, 34, 25, 26, 27]));
+    if (Math.random() < .4) setTimeout(() => cmd.sound(pick(SOUND_GROUPS.chatty)), 1800);
+    movieTick();
+  }, rnd(base * .6, base * 1.4));
+}
+$('#movie').onclick = () => {
+  if (movieTimer) return stopMovie();
+  if (needConn()) return;
+  stopPatrol(); cmd.legs(2); cmd.holo(0); cmd.dome(0); cmd.sound(2970);
+  $('#movie').textContent = 'Terminar película'; $('#movie').classList.replace('pri', 'danger');
+  toast('🍿 ¡A disfrutar la película!'); movieTick();
+};
+
+/* =====================================================================
+   PROGRAMADAS
+   ===================================================================== */
+let sched = JSON.parse(localStorage.getItem('r2sched') || '[]');
+const saveSched = () => localStorage.setItem('r2sched', JSON.stringify(sched));
+function renderSched() {
+  const el = $('#schList'); el.innerHTML = sched.length ? '' : '<p class="hint">No hay rutinas programadas.</p>';
+  sched.forEach((s, i) => {
+    const d = document.createElement('div'); d.className = 'sched';
+    d.innerHTML = `<span class="t">⏰ <b>${s.time}</b> → ${s.seq}</span><input type="checkbox" ${s.on ? 'checked' : ''} data-on="${i}"><button class="b" data-x="${i}" style="padding:6px 10px">✕</button>`;
+    el.appendChild(d);
+  });
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { sched.splice(+b.dataset.x, 1); saveSched(); renderSched(); });
+  el.querySelectorAll('[data-on]').forEach(b => b.onchange = () => { sched[+b.dataset.on].on = b.checked; saveSched(); });
+}
+$('#schAdd').onclick = () => { sched.push({ time:$('#schTime').value, seq:$('#schSeq').value, on:true, last:'' }); saveSched(); renderSched(); toast('Programado'); };
+setInterval(() => {
+  const n = new Date(), hm = n.toTimeString().slice(0, 5), day = n.toDateString();
+  sched.forEach(s => {
+    if (s.on && s.time === hm && s.last !== day && (bt.connected || bt.demo) && seqs[s.seq]) {
+      s.last = day; saveSched(); log('Rutina programada: ' + s.seq); runSeq(s.seq);
+    }
+  });
+}, 15000);
+
+/* robot */
+$('#wake').onclick = () => { if (!needConn()) cmd.wake(); };
+$('#sleep').onclick = () => { if (!needConn()) { cmd.sleep(); toast('R2 se va a dormir 💤'); } };
+$('#battRefresh').onclick = () => { if (!needConn()) cmd.battery(); };
+setInterval(() => { if (bt.connected) cmd.battery(); }, 30000);
+
+/* =====================================================================
+   VOZ
+   ===================================================================== */
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¡!¿?.,]/g, '').trim();
+const COLORS = { roj:'#ff0000', azul:'#0050ff', verde:'#00ff40', blanc:'#ffffff', naranj:'#ffb000', amarill:'#ffe000', morad:'#b000ff', violeta:'#b000ff', rosa:'#ff40a0' };
+async function voiceCommand(text) {
+  const t = norm(text);
+  $('#heard').textContent = '“' + text + '”';
+  if (needConn()) return;
+  const padded = ' ' + t + ' ';
+  const has = (...w) => w.some(x => padded.includes(' ' + x));        // empieza palabra
+  const word = (...w) => w.some(x => padded.includes(' ' + x + ' ')); // palabra exacta
+  const spd = +$('#spd').value;
+  const alive = () => true;
+  if (has('detén la patrulla','deten la patrulla','para la patrulla','termina la patrulla')) { stopPatrol(); return ok('Patrulla detenida'); }
+  if (has('patrulla','vigila')) { stopMovie(); patrol(); return ok('Patrullando'); }
+  if (has('ejecuta','rutina','haz la')) {
+    const name = Object.keys(seqs).find(n => t.includes(norm(n)));
+    if (name) { runSeq(name); return ok('Rutina: ' + name); }
+  }
+  if (has('baila','baile')) { runSeq(seqs['Baile'] ? 'Baile' : Object.keys(seqs)[0]); return ok('¡A bailar!'); }
+  if (word('para','alto','stop') || has('detente','quieto','detenete')) { seqStopNow(); stopPatrol(); cmd.stop(); cmd.animStop(); return ok('Detenido'); }
+  if (has('mira a la izquierda','cabeza a la izquierda')) { cmd.dome(-90); return ok('Mirando a la izquierda'); }
+  if (has('mira a la derecha','cabeza a la derecha')) { cmd.dome(90); return ok('Mirando a la derecha'); }
+  if (has('mira al frente','centro','mira adelante')) { cmd.dome(0); return ok('Mirando al frente'); }
+  if (has('cabeza','cupula')) { $('#domeSweep').click(); return ok('Girando la cabeza'); }
+  if (has('adelante','avanza') || word('ven')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('fwd', spd, 1500, alive); return ok('Adelante'); }
+  if (has('atras','retrocede')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('back', spd, 1200, alive); return ok('Atrás'); }
+  if (has('izquierda')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('left', spd, 700, alive); return ok('Izquierda'); }
+  if (has('derecha')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 700, alive); return ok('Derecha'); }
+  if (has('da la vuelta','vuelta','gira')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 1600, alive); return ok('Dando la vuelta'); }
+  if (has('dos patas','2 patas','parate')) { cmd.legs(2); return ok('Dos patas'); }
+  if (has('tres patas','3 patas')) { cmd.legs(1); return ok('Tres patas'); }
+  if (has('camina','contonea')) { cmd.legs(3); return ok('Caminando'); }
+  if (has('apaga las luces','apaga luces','apaga la luz')) { cmd.front(0,0,0); cmd.back(0,0,0); cmd.holo(0); return ok('Luces apagadas'); }
+  if (has('holograma','holoproyector','proyector')) { cmd.holo(255); cmd.anim(13); return ok('Holoproyector'); }
+  if (has('luz','luces','color')) {
+    const k = Object.keys(COLORS).find(c => t.includes(c));
+    if (k) { cmd.front(...hexToRgb(COLORS[k])); cmd.back(...hexToRgb(COLORS[k])); return ok('Luces cambiadas'); }
+  }
+  if (has('hola','saluda','buenos dias','buenas')) { cmd.anim(54); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.hey)), 1200); return ok('¡Hola!'); }
+  if (has('rie','riete','risa','chiste','jaja')) { cmd.anim(42); return ok('Jajaja'); }
+  if (has('triste','llora')) { cmd.anim(47); return ok('Triste…'); }
+  if (has('enoja','enfada','furioso','molesto')) { cmd.anim(31); return ok('¡Grrr!'); }
+  if (has('miedo','asusta')) { cmd.anim(48); return ok('¡Qué miedo!'); }
+  if (has('alarma','peligro','intruso')) { cmd.anim(7); return ok('¡Alarma!'); }
+  if (has('grita')) { cmd.sound(3797); return ok('¡Aaah!'); }
+  if (has('escanea','busca','explora')) { cmd.anim(22); return ok('Escaneando'); }
+  if (has('reverencia','inclinate')) { cmd.anim(33); return ok('Reverencia'); }
+  if (word('si') || has('correcto','afirmativo')) { cmd.anim(21); return ok('Sí'); }
+  if (word('no')) { cmd.anim(16); return ok('No'); }
+  if (has('habla','di algo','cuentame')) { cmd.sound(pick(SOUND_GROUPS.chatty)); return ok('Bip bup'); }
+  if (has('duerme','dormir','a dormir')) { cmd.sleep(); return ok('A dormir'); }
+  if (has('despierta')) { cmd.wake(); return ok('Despierto'); }
+  cmd.sound(pick(SOUND_GROUPS.neg)); toast('No entendí esa orden 🤔');
+}
+function ok(m) { toast('✔ ' + m); log('Voz: ' + m); }
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+if (SR) {
+  rec = new SR(); rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = false;
+  rec.onresult = e => {
+    const r = e.results[e.results.length - 1];
+    $('#heard').textContent = r[0].transcript;
+    if (r.isFinal) voiceCommand(r[0].transcript);
+  };
+  rec.onend = () => { listening = false; $('#mic').classList.remove('listen'); if (contListen) setTimeout(startListen, 300); };
+  rec.onerror = e => { log('Voz error: ' + e.error); if (e.error === 'not-allowed') { contListen = false; toast('Permite el micrófono'); } };
+  $('#voiceHint').innerHTML = 'Toca una vez para escuchar. Mantén pulsado para <b>escucha continua</b>.';
+} else {
+  $('#voiceHint').innerHTML = 'Este navegador no tiene reconocimiento de voz integrado. <b>Truco:</b> toca la caja de texto de abajo y pulsa el <b>micrófono del teclado</b> del iPhone para dictar; luego pulsa <b>Ir</b>.';
+}
+let contListen = false;
+function startListen() { if (!rec || listening) return; try { rec.start(); listening = true; $('#mic').classList.add('listen'); } catch (e) {} }
+let micHold;
+$('#mic').addEventListener('pointerdown', () => { micHold = setTimeout(() => { contListen = true; toast('Escucha continua activada'); startListen(); }, 700); });
+$('#mic').addEventListener('pointerup', () => {
+  clearTimeout(micHold);
+  if (!rec) { $('#cmdText').focus(); return; }
+  if (contListen && listening) { contListen = false; rec.stop(); toast('Escucha continua desactivada'); return; }
+  if (!contListen) startListen();
+});
+$('#cmdGo').onclick = () => { const v = $('#cmdText').value.trim(); if (v) { voiceCommand(v); $('#cmdText').value = ''; } };
+$('#cmdText').addEventListener('keydown', e => { if (e.key === 'Enter') $('#cmdGo').click(); });
+
+/* ---------- inicio ---------- */
+renderSeqs(); renderSched();
+log('App lista. ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+</script>
+</body>
+</html>
