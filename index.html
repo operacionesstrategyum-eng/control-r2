@@ -155,12 +155,13 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-seq"><span>📜</span>Rutinas</button>
   <button data-tab="t-path"><span>🗺️</span>Rutas</button>
   <button data-tab="t-holo"><span>🌀</span>Holo</button>
+  <button data-tab="t-xmas"><span>🎄</span>Navidad</button>
   <button data-tab="t-modes"><span>⚙️</span>Modos</button>
 </nav>
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.12</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.13</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -451,6 +452,34 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 
+  <!-- ===== NAVIDAD ===== -->
+  <section class="tab" id="t-xmas">
+    <div class="card" style="border-color:#2f6b3a;background:linear-gradient(160deg,#1a2a1e,#141824 60%,#2a1418)">
+      <h2>🎄 R2 CANTA VILLANCICOS</h2>
+      <p class="hint">El teléfono toca la melodía con voz de bips y R2 "canta": mueve la cabeza al ritmo, alterna luces rojas y verdes y celebra al final.<br><b>Sube el volumen del teléfono y quita el modo silencio</b> (el interruptor del lateral).</p>
+      <div class="tiles" id="carolGrid"></div>
+      <label class="l">Voz</label>
+      <div class="seg" style="display:inline-flex"><button class="act" id="vR2">🤖 Bips de R2</button><button id="vBell">🔔 Campanitas</button></div>
+      <label class="l">Velocidad: <b id="tempoV">100%</b></label>
+      <input type="range" id="tempo" min="60" max="150" value="100">
+      <div class="grid g2" style="margin-top:10px">
+        <button class="b danger" id="carolStop">■ Parar</button>
+        <button class="b" id="carolAll">🔁 Todos seguidos</button>
+      </div>
+      <div class="sw"><span>R2 baila mientras canta</span><input type="checkbox" id="carolDance" checked></div>
+      <p class="hint" id="carolNow" style="text-align:center;font-size:15px;color:var(--txt);min-height:20px;margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h2>✨ MÁS NAVIDAD</h2>
+      <div class="grid">
+        <button class="b" id="xLights">🎅 Luces navideñas</button>
+        <button class="b" id="xGreet">💌 Felicitación</button>
+        <button class="b" id="xSnow">❄️ Nieve</button>
+      </div>
+      <p class="hint" style="margin-top:8px"><b>Luces navideñas:</b> R2 parpadea en rojo, verde y blanco. <b>Felicitación:</b> R2 saluda, proyecta "¡Feliz Navidad!" en la pestaña Holo y canta. <b>Nieve:</b> cae nieve en la app.</p>
+    </div>
+  </section>
+
   <!-- ===== MODOS ===== -->
   <section class="tab" id="t-modes">
     <div class="card">
@@ -499,7 +528,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.12</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.13</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -916,7 +945,7 @@ dTrack.addEventListener('pointermove', e => { if (dDrag) domeFromY(e); });
 domeThumbUI(0);
 $('#vol2').oninput = e => { $('#vol2V').textContent = e.target.value + '%'; $('#vol').value = Math.round(e.target.value * 2.55); $('#vol').oninput({ target: $('#vol') }); };
 $('#tileCreate').onclick = () => $('nav button[data-tab="t-seq"]').click();
-$('#stopAll').onclick = () => { stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
+$('#stopAll').onclick = () => { stopCarol(); stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); endDrive(); cmd.animStop(); cmd.soundStop(); cmd.legs(0); toast('Todo detenido'); };
 
 /* inclinación */
 let tiltOn = false;
@@ -1890,6 +1919,121 @@ function moveHolo(e) {
 hStage.addEventListener('pointermove', e => { if (hDrag) moveHolo(e); });
 ['pointerup', 'pointercancel'].forEach(ev => hStage.addEventListener(ev, () => hDrag = null));
 
+/* =====================================================================
+   NAVIDAD: villancicos (dominio público) con voz de bips
+   ===================================================================== */
+// notas: [nombre, pulsos]; 'R' = silencio
+const CAROLS = [
+  { id:'jingle', t:'Cascabeles', e:'🔔', bpm:150, n:'E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 E4 1 D4 1 D4 1 E4 1 D4 2 G4 2 E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1 F4 1 F4 1 E4 1 E4 1 E4 .5 E4 .5 G4 1 G4 1 F4 1 D4 1 C4 4' },
+  { id:'silent', t:'Noche de paz', e:'⭐', bpm:96, n:'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1.5 G4 .5 E4 1 G4 1.5 F4 .5 D4 1 C4 6' },
+  { id:'wish', t:'Les deseamos feliz Navidad', e:'🎁', bpm:160, n:'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3' },
+  { id:'deck', t:'Adornad la casa', e:'🎄', bpm:150, n:'G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 D4 .5 E4 .5 F4 .5 D4 .5 E4 1.5 D4 .5 C4 1 B3 1 C4 2 G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 D4 .5 E4 .5 F4 .5 D4 .5 E4 1.5 D4 .5 C4 1 B3 1 C4 2 D4 1.5 E4 .5 F4 1 D4 1 E4 1.5 F4 .5 G4 1 D4 1 E4 .5 F#4 .5 G4 1 A4 .5 B4 .5 C5 1 B4 1 A4 1 G4 2 G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 A4 .5 A4 .5 A4 .5 A4 .5 G4 1.5 F4 .5 E4 1 D4 1 C4 2' },
+  { id:'joy', t:'Al mundo paz', e:'🌟', bpm:110, n:'C5 2 B4 1.5 A4 .5 G4 3 F4 1 E4 2 D4 2 C4 3 G4 1 A4 3 A4 1 B4 3 B4 1 C5 3 C5 1 C5 1 B4 1 A4 1 G4 1 G4 1.5 F4 .5 E4 1 C5 1 C5 1 B4 1 A4 1 G4 1 G4 1.5 F4 .5 E4 1 E4 1 E4 1 E4 1 E4 .5 F4 .5 G4 3 F4 .5 E4 .5 D4 1 D4 1 D4 1 D4 .5 E4 .5 F4 3 E4 .5 D4 .5 C4 1 C5 2 A4 1 G4 1.5 F4 .5 E4 1 F4 1 E4 2 D4 2 C4 4' },
+];
+const NOTE_IDX = { C:0, 'C#':1, D:2, 'D#':3, E:4, F:5, 'F#':6, G:7, 'G#':8, A:9, 'A#':10, B:11 };
+function freq(nm) { const m = nm.match(/^([A-G]#?)(\d)$/); return 440 * Math.pow(2, (NOTE_IDX[m[1]] + (+m[2] + 1) * 12 - 69) / 12); }
+function parseNotes(str) { const a = str.trim().split(/\s+/), out = []; for (let i = 0; i < a.length; i += 2) out.push([a[i], +a[i + 1]]); return out; }
+let xAudio = null, carolTok = 0, bellVoice = false;
+function xCtx() { xAudio = xAudio || new (window.AudioContext || window.webkitAudioContext)(); xAudio.resume(); return xAudio; }
+function playNote(ac, f, t, dur) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  if (bellVoice) {
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 2, t);
+    const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(f * 5.4, t);
+    const g2 = ac.createGain(); g2.gain.setValueAtTime(0.06, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(1.2, dur + .6));
+    o2.connect(g2).connect(ac.destination); o2.start(t); o2.stop(t + dur + .7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(1.5, dur + .8));
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .9); return;
+  }
+  // voz de bips: chirrido al empezar + vibrato
+  f *= 2;
+  o.type = 'square';
+  o.frequency.setValueAtTime(f * 0.75, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+  if (dur > 0.4) { o.frequency.setValueAtTime(f, t + dur * 0.7); o.frequency.exponentialRampToValueAtTime(f * 1.06, t + dur * 0.95); }
+  const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 9; lg.gain.value = f * 0.012; lfo.connect(lg).connect(o.frequency); lfo.start(t); lfo.stop(t + dur);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
+  g.gain.setValueAtTime(0.18, t + Math.max(0.02, dur * 0.85)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.98);
+  o.connect(lp).connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+async function singCarol(c) {
+  const ac = xCtx(); const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok;
+  stopPatrol(); stopMovie(); seqStopNow();
+  const notes = parseNotes(c.n), beat = 60 / (c.bpm * +$('#tempo').value / 100);
+  $('#carolNow').textContent = '🎶 ' + c.e + ' ' + c.t + ' 🎶';
+  const dance = $('#carolDance').checked && (bt.connected || bt.demo);
+  if (dance) { cmd.anim(12); await sleep(1500); if (!alive()) return; }
+  let t = ac.currentTime + 0.15; const start = t;
+  const events = [];
+  notes.forEach(([nm, b]) => { const d = b * beat; if (nm !== 'R') playNote(ac, freq(nm), t, d * 0.92); events.push([t - start, nm, b]); t += d; });
+  // coreografía sincronizada con las notas
+  let i = 0, side = 1, beatCount = 0; const t0 = performance.now();
+  while (alive() && i < events.length) {
+    const now = (performance.now() - t0) / 1000;
+    while (i < events.length && events[i][0] <= now) {
+      if (dance) {
+        const red = i % 2 === 0;
+        cmd.front(red ? 255 : 0, red ? 0 : 255, 0); cmd.back(red ? 0 : 255, red ? 255 : 0, 0);
+        if (events[i][2] >= 2) cmd.holo(255); else if (i % 3 === 0) cmd.holo(0);
+        beatCount += events[i][2];
+        if (beatCount >= 2) { beatCount = 0; side = -side; cmd.dome(side * 35); }
+      }
+      i++;
+    }
+    await sleep(30);
+  }
+  if (!alive()) return;
+  await sleep(Math.max(0, (t - ac.currentTime) * 1000));
+  if (dance && alive()) { cmd.dome(0); cmd.holo(0); cmd.anim(pick([12, 40, 37])); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.happy)), 1800); }
+  if (alive()) { $('#carolNow').textContent = '🎄 ¡Feliz Navidad! 🎄'; carolTok = 0; }
+}
+function stopCarol() { carolTok = 0; if (xAudio) { xAudio.close(); xAudio = null; } $('#carolNow').textContent = ''; }
+const cg = $('#carolGrid');
+CAROLS.forEach(c => { const b = document.createElement('button'); b.className = 'tile'; b.style.borderColor = '#3fae5a'; b.innerHTML = '<span>' + c.e + '</span>' + c.t; b.onclick = () => { stopCarol(); singCarol(c); }; cg.appendChild(b); });
+$('#carolStop').onclick = () => { stopCarol(); cmd.dome(0); cmd.holo(0); };
+$('#carolAll').onclick = async () => {
+  stopCarol(); xCtx();
+  for (const c of CAROLS) { const before = Date.now(); await singCarol(c); if (!carolTok && $('#carolNow').textContent.indexOf('Feliz') < 0) return; await sleep(2500); }
+};
+$('#tempo').oninput = e => $('#tempoV').textContent = e.target.value + '%';
+$('#vR2').onclick = () => { bellVoice = false; $('#vR2').classList.add('act'); $('#vBell').classList.remove('act'); };
+$('#vBell').onclick = () => { bellVoice = true; $('#vBell').classList.add('act'); $('#vR2').classList.remove('act'); };
+// luces navideñas
+let xLightsT = null;
+$('#xLights').onclick = () => {
+  if (xLightsT) { clearInterval(xLightsT); xLightsT = null; $('#xLights').classList.remove('on'); cmd.front(0, 0, 0); cmd.back(0, 0, 0); cmd.holo(0); return; }
+  if (needConn()) return;
+  const C = [[255, 0, 0], [0, 255, 0], [255, 255, 255], [255, 120, 0]]; let k = 0;
+  $('#xLights').classList.add('on');
+  xLightsT = setInterval(() => { cmd.front(...C[k % 4]); cmd.back(...C[(k + 1) % 4]); cmd.holo(k % 2 ? 255 : 30); k++; }, 600);
+};
+// felicitación
+$('#xGreet').onclick = async () => {
+  if (needConn()) return;
+  cmd.anim(54); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.hey)), 1200);
+  const orig = window.prompt; window.prompt = () => '¡Feliz Navidad! 🎄 Bip bup';
+  try { builtIn('msg'); } finally { window.prompt = orig; }
+  toast('Mira la pestaña Holo 🌀'); await sleep(3500); singCarol(CAROLS[0]);
+};
+// nieve
+let snowEl = null, snowRaf = 0;
+$('#xSnow').onclick = () => {
+  if (snowEl) { cancelAnimationFrame(snowRaf); snowEl.remove(); snowEl = null; $('#xSnow').classList.remove('on'); localStorage.removeItem('r2snow'); return; }
+  startSnow(); localStorage.setItem('r2snow', '1');
+};
+function startSnow() {
+  snowEl = document.createElement('canvas'); snowEl.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+  document.body.appendChild(snowEl); $('#xSnow').classList.add('on');
+  const g = snowEl.getContext('2d'); const fl = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: .0007 + Math.random() * .0015, w: Math.random() * 6 }));
+  (function f(ts) {
+    if (!snowEl) return; const W = snowEl.width = innerWidth, H = snowEl.height = innerHeight;
+    g.clearRect(0, 0, W, H); g.fillStyle = '#ffffffcc';
+    fl.forEach(p => { p.y += p.v; if (p.y > 1) { p.y = -0.02; p.x = Math.random(); } g.beginPath(); g.arc(p.x * W + Math.sin(ts / 900 + p.w) * 8, p.y * H, p.r, 0, 7); g.fill(); });
+    snowRaf = requestAnimationFrame(f);
+  })(0);
+}
+if (localStorage.getItem('r2snow')) startSnow();
+
 /* robot */
 $('#wake').onclick = () => { if (!needConn()) cmd.wake(); };
 $('#sleep').onclick = () => { if (!needConn()) { cmd.sleep(); toast('R2 se va a dormir 💤'); } };
@@ -1927,6 +2071,7 @@ async function voiceCommand(text) {
   if (has('izquierda')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('left', spd, 700, alive); return ok('Izquierda'); }
   if (has('derecha')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 700, alive); return ok('Derecha'); }
   if (has('da la vuelta','vuelta','gira')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 1600, alive); return ok('Dando la vuelta'); }
+  if (has('canta','villancico','navidad')) { const c = CAROLS.find(c => t.includes(norm(c.t))) || pick(CAROLS); stopCarol(); singCarol(c); return ok('Cantando: ' + c.t); }
   if (has('apagate','apagar robot')) { $('#pwrBtn').click(); return ok('¿Apagar?'); }
   if (has('levantate','arriba')) { special('getup'); return ok('Levantándome'); }
   if (has('cae','caete','tropieza')) { special('botdown'); return ok('¡Me caigo!'); }
@@ -2013,7 +2158,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.12). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.13). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
