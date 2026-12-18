@@ -160,7 +160,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.9</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.10</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -408,18 +408,18 @@ window.addEventListener('error', function (e) {
         <div id="holoBox"></div>
         <div id="holoEmpty">Elige una foto o un video y R2 lo "proyectará".<br><br>Arrastra el holograma con el dedo para moverlo.</div>
         <div id="holoMood" style="display:none"></div>
+        <div id="holoMsg" style="position:absolute;left:8px;right:8px;bottom:8px;font-size:12px;color:#ffd99a;text-align:center"></div>
       </div>
       <label class="l">Tamaño del holograma</label>
       <input type="range" id="holoSize" min="25" max="100" value="62">
       <div class="grid" style="margin-top:8px">
-        <button class="b pri" id="holoPick">📁 Foto / video</button>
+        <label class="b pri" id="holoPick" style="display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">📁 Foto / video<input type="file" id="holoFile" accept="image/*,video/*" style="position:absolute;inset:0;opacity:0;font-size:0;width:100%;height:100%"></label>
         <button class="b" id="holoCam">📷 Cámara</button>
         <button class="b" id="holoPlay">⏯ Pausa</button>
         <button class="b" id="holoFull">⛶ Grande</button>
         <button class="b" id="holoSound">🔊 Sonido</button>
         <button class="b danger" id="holoOff">✕ Quitar</button>
       </div>
-      <input type="file" id="holoFile" accept="image/*,video/*" style="display:none">
       <div class="sw"><span>R2 reacciona al holograma</span><input type="checkbox" id="holoReact" checked></div>
       <div class="sw"><span>Parpadeo del holoproyector de R2</span><input type="checkbox" id="holoLed" checked></div>
       <p class="hint">R2 reacciona al <b>sonido</b> del video (partes fuertes o tranquilas), a los <b>cambios de escena</b> y a los <b>colores</b> (pone sus luces del color de la imagen).</p>
@@ -474,7 +474,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.9</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.10</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -1584,27 +1584,37 @@ const hCanvas = document.createElement('canvas'); hCanvas.width = 32; hCanvas.he
 const hCtx = hCanvas.getContext('2d', { willReadFrequently: true });
 let prevFrame = null, rmsBase = 0, lastReact = 0, quietSince = Date.now(), lastColor = 0;
 
-$('#holoPick').onclick = () => $('#holoFile').click();
-$('#holoFile').onchange = e => { const f = e.target.files[0]; if (f) holoLoad(f); e.target.value = ''; };
+function hMsg(m) { $('#holoMsg').textContent = m; if (m) log('Holo: ' + m); }
+$('#holoFile').addEventListener('click', () => { hMsg('Abriendo galería…'); });
+$('#holoFile').onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) { hMsg('No se eligió ningún archivo'); return; }
+  hMsg('Cargando ' + (f.type || 'archivo') + ' (' + Math.round(f.size / 1024) + ' KB)…');
+  try { holoLoad(f); } catch (err) { hMsg('Error al cargar: ' + err.message); }
+  e.target.value = '';
+};
 $('#holoSize').oninput = e => hBox.style.width = e.target.value + '%';
 
 function holoLoad(f) {
   holoStop();
   hUrl = URL.createObjectURL(f);
-  const isVid = f.type.startsWith('video');
+  const isVid = f.type ? f.type.startsWith('video') : /\.(mov|mp4|m4v|webm)$/i.test(f.name || '');
   hMedia = document.createElement(isVid ? 'video' : 'img');
+  hMedia.onerror = () => hMsg('Este archivo no se puede mostrar en el navegador (' + (f.type || f.name) + '). Prueba con otra foto o video.');
+  if (isVid) {
+    hMedia.loop = true; hMedia.muted = true; hMedia.autoplay = true; hMedia.playsInline = true;
+    hMedia.setAttribute('playsinline', ''); hMedia.setAttribute('muted', ''); hMedia.setAttribute('webkit-playsinline', '');
+    hMedia.onloadeddata = () => hMsg('Video listo. Toca 🔊 Sonido para oírlo y que R2 reaccione al audio.');
+  } else hMedia.addEventListener('load', () => hMsg(''));
   hMedia.src = hUrl;
-  if (isVid) { hMedia.loop = true; hMedia.playsInline = true; hMedia.setAttribute('playsinline', ''); hMedia.muted = false; hMedia.play().catch(() => { hMedia.muted = true; hMedia.play(); }); }
+  if (isVid) hMedia.play().catch(err => hMsg('Toca ⏯ para reproducir (' + err.message + ')'));
   hBox.appendChild(hMedia); hBox.style.width = $('#holoSize').value + '%';
   $('#holoEmpty').style.display = 'none'; $('#holoBeam').style.display = 'block';
   $('#holoMood').style.display = 'block'; mood('Proyectando…');
-  if (isVid) setupAudio();
   holoStart(isVid);
 }
 function setupAudio() {
   try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    audioCtx.resume();
     hSrcNode = audioCtx.createMediaElementSource(hMedia);
     analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; aBuf = new Float32Array(analyser.fftSize);
     hSrcNode.connect(analyser); analyser.connect(audioCtx.destination);
@@ -1688,8 +1698,16 @@ function holoStop() {
   if (connected()) cmd.holo(0);
 }
 $('#holoOff').onclick = holoStop;
-$('#holoPlay').onclick = () => { if (hMedia && hMedia.play) { hMedia.paused ? hMedia.play() : hMedia.pause(); } };
-$('#holoSound').onclick = () => { if (hMedia && 'muted' in hMedia) { hMedia.muted = !hMedia.muted; toast(hMedia.muted ? 'Sonido del video apagado' : 'Sonido del video encendido'); } };
+$('#holoPlay').onclick = () => { if (hMedia && hMedia.play) { if (hMedia.paused) hMedia.play().then(() => hMsg('')).catch(e => hMsg('No se pudo reproducir: ' + e.message)); else hMedia.pause(); } };
+$('#holoSound').onclick = () => {
+  if (!hMedia || !('muted' in hMedia)) return toast('Primero elige un video');
+  if (hMedia.muted) {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) { audioCtx = null; }
+    hMedia.muted = false; hMedia.removeAttribute('muted'); hMedia.play().catch(() => {});
+    if (audioCtx && !hSrcNode) setupAudio();
+    hMsg(''); toast('Sonido encendido');
+  } else { hMedia.muted = true; toast('Sonido apagado'); }
+};
 $('#holoFull').onclick = () => {
   const big = hStage.style.height === '75vh'; hStage.style.height = big ? '440px' : '75vh';
   $('#holoFull').textContent = big ? '⛶ Grande' : '⛶ Normal';
@@ -1842,7 +1860,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.9). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.10). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
