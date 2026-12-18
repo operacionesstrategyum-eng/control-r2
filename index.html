@@ -281,7 +281,9 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
         <button class="b" id="battRefresh">Batería</button>
       </div>
       <div class="sw"><span>Animaciones automáticas (cuando está quieto)</span><input type="checkbox" id="idleAnim"></div>
+      <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.1</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -360,7 +362,7 @@ async function pump() {
     try {
       if (bt.demo) log('→ ' + hex(pkt));
       else for (let i = 0; i < pkt.length; i += 20)
-        await bt.api.writeValueWithResponse(pkt.slice(i, i + 20));
+        await bleWrite(bt.api, pkt.slice(i, i + 20));
     } catch (e) { log('Error al enviar: ' + e.message); }
     await sleep(bt.demo ? 30 : 90);
   }
@@ -395,14 +397,24 @@ function handlePacket(raw) {
   if (did === DID.anim && cid === 38) legBusy = false;
 }
 
-async function connect() {
-  if (!navigator.bluetooth) { toast('Este navegador no tiene Bluetooth. Usa Bluefy en iPhone.'); return; }
+// Algunos navegadores (p. ej. Bluefy antiguo) solo tienen writeValue
+function bleWrite(ch, data) {
+  return ch.writeValueWithResponse ? ch.writeValueWithResponse(data) : ch.writeValue(data);
+}
+async function connect(showAll = false) {
+  log('Botón Conectar pulsado' + (showAll ? ' (buscar todos)' : ''));
+  if (!navigator.bluetooth) {
+    alert('Este navegador no tiene Bluetooth.\n\nEn iPhone abre esta página dentro de la app "Bluefy – Web BLE Browser" (no en Safari ni Chrome).');
+    log('navigator.bluetooth no existe en este navegador');
+    return;
+  }
   try {
     setStatus('Buscando R2-D2…');
-    const dev = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: 'D2-' }],
-      optionalServices: [UUID.apiService, UUID.dfuService],
-    });
+    const opts = showAll
+      ? { acceptAllDevices: true, optionalServices: [UUID.apiService, UUID.dfuService] }
+      : { filters: [{ namePrefix: 'D2-' }, { services: [UUID.apiService] }], optionalServices: [UUID.apiService, UUID.dfuService] };
+    const dev = await navigator.bluetooth.requestDevice(opts);
+    log('Elegido: ' + (dev.name || '(sin nombre)'));
     bt.device = dev;
     dev.addEventListener('gattserverdisconnected', onDisconnected);
     setStatus('Conectando a ' + dev.name + '…');
@@ -411,7 +423,7 @@ async function connect() {
     // Desbloqueo (anti-DoS) requerido por los droides Star Wars de Sphero
     const dfu = await server.getPrimaryService(UUID.dfuService);
     const ad = await dfu.getCharacteristic(UUID.antiDos);
-    await ad.writeValueWithResponse(new TextEncoder().encode('usetheforce...band'));
+    await bleWrite(ad, new TextEncoder().encode('usetheforce...band'));
     log('Desbloqueo enviado');
     const api = await server.getPrimaryService(UUID.apiService);
     bt.api = await api.getCharacteristic(UUID.apiChar);
@@ -427,9 +439,10 @@ async function connect() {
     toast('¡R2-D2 conectado! 🤖');
     cmd.sound(SOUNDS_FAV[0][1]);
   } catch (e) {
-    log('Error de conexión: ' + e.message);
-    setStatus('Desconectado');
-    if (!/cancel/i.test(e.message)) toast('No se pudo conectar: ' + e.message);
+    log('Error de conexión: ' + e.name + ': ' + e.message);
+    setStatus('Error: ' + e.message);
+    if (!/cancel/i.test(e.message)) alert('No se pudo conectar:\n' + e.name + ': ' + e.message +
+      '\n\nPrueba: 1) que el R2-D2 esté encendido y cerca, 2) en Ajustes del iPhone > Bluefy, permite Bluetooth, 3) usa "Buscar todos los dispositivos" en la pestaña Modos.');
   }
 }
 function onDisconnected() {
@@ -559,6 +572,7 @@ $$('nav button').forEach(b => b.onclick = () => {
 
 /* ---------- conexión UI ---------- */
 $('#btnConnect').onclick = () => (bt.connected || bt.demo) ? disconnect() : connect();
+$('#connectAll').onclick = () => { if (!bt.connected) connect(true); };
 $('#demoBtn').onclick = () => {
   if (bt.connected) return toast('Ya estás conectado al robot');
   bt.demo = true; setStatus('Modo demo (sin robot)', 'demo'); $('#btnConnect').textContent = 'Salir demo';
@@ -1045,7 +1059,7 @@ $('#cmdText').addEventListener('keydown', e => { if (e.key === 'Enter') $('#cmdG
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista. ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.1). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 </script>
 </body>
 </html>
