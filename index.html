@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.14</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.15</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -528,7 +528,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.14</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.15</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -695,6 +695,7 @@ async function connect(showAll = false) {
     setStatus('Conectado: ' + dev.name, 'on'); $('#diag').style.display = 'none';
     $('#btnConnect').textContent = 'Desconectar';
     cmd.wake();
+    cmd.resetYaw();
     await sleep(600);
     cmd.volume(+$('#vol').value);
     cmd.battery();
@@ -721,6 +722,7 @@ function disconnect() {
 }
 
 /* ---------- comandos de alto nivel ---------- */
+let lastHeading = 0, lastMot = 0;
 let stance = 0; // 0 desconocido, 1 tres patas, 2 dos patas
 let legBusy = false;
 const cmd = {
@@ -730,16 +732,33 @@ const cmd = {
     deg = Math.round(((deg % 360) + 360) % 360);
     send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
   },
-  resetYaw: () => send(DID.drive, 6),
+  resetYaw: () => { send(DID.drive, 6); lastHeading = 0; },
   sleep:  () => send(DID.power, 1),
   battery:() => { send(DID.power, 3); send(DID.power, 23); },
+  // Avanzar/retroceder manteniendo el equilibrio (igual que la app oficial):
+  // negativo = marcha atrás con la bandera BACKWARD y rumbo +180.
+  roll(speed, deg) {
+    speed = Math.round(Math.max(-255, Math.min(255, speed)));
+    deg = Math.round(((deg % 360) + 360) % 360);
+    if (speed < 0) send(DID.drive, 7, [-speed, ...u16((deg + 180) % 360), 1], 'drive');
+    else send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
+  },
+  // Conducción tipo tanque (izq/der) convertida a rumbo + velocidad.
+  // IMPORTANTE: nunca usar el comando de motores directos (Drive 1): apaga el
+  // sistema de equilibrio del R2 y lo hace caer.
   motors(l, r) {           // l, r en -255..255
-    l = Math.round(Math.max(-255, Math.min(255, l)));
-    r = Math.round(Math.max(-255, Math.min(255, r)));
+    const now = Date.now();
+    const dt = now - lastMot > 400 ? 0.12 : (now - lastMot) / 1000; lastMot = now;
+    const fwd = (l + r) / 2, turn = (l - r) / 2;
+    lastHeading = (lastHeading + turn / 255 * 220 * dt + 360) % 360;
+    cmd.roll(fwd, lastHeading);
+  },
+  // Solo para las animaciones que SÍ deben tirarlo al suelo (robot caído, grito).
+  rawMotors(l, r) {
     const m = v => v > 0 ? 1 : v < 0 ? 2 : 0;
     send(DID.drive, 1, [m(l), Math.abs(l), m(r), Math.abs(r)], 'drive');
   },
-  stop() { cmd.motors(0, 0); },
+  stop() { cmd.roll(0, lastHeading); },
   legs(a) {                // 1=tres patas, 2=dos patas, 3=contoneo, 0=parar
     send(DID.anim, 13, [a], 'legs');
     if (a === 1 || a === 2) stance = a;
@@ -1356,8 +1375,8 @@ async function botDown() {
   cmd.sound(1609);
   cmd.legs(2);                             // esconde la tercera pata…
   await sleep(350);
-  cmd.motors(-255, -255); await sleep(350); // …y un tirón hacia atrás lo hace tropezar
-  cmd.motors(255, 255); await sleep(200);
+  cmd.rawMotors(-255, -255); await sleep(350); // …y un tirón hacia atrás lo hace tropezar
+  cmd.rawMotors(255, 255); await sleep(200);
   cmd.stop(); setTimeout(cmd.stop, 150);
   await sleep(2500);
   cmd.front(0, 0, 0); cmd.back(0, 0, 0); cmd.logic(0); cmd.holo(0);
@@ -1379,7 +1398,7 @@ async function screamRun() {
     }
     cmd.sound(3810);
     cmd.legs(2);                                    // y tropieza
-    await sleep(350); cmd.motors(-255, -255); await sleep(300); cmd.stop(); setTimeout(cmd.stop, 150);
+    await sleep(350); cmd.rawMotors(-255, -255); await sleep(300); cmd.stop(); setTimeout(cmd.stop, 150);
     await sleep(2500);
   } finally { clearInterval(flash); }
   await sleep(1500);
@@ -1492,7 +1511,6 @@ function stopPath() {
   if (!pathTok) return;
   pathTok = 0; cmd.heading(0, lastHeading); $('#pathRun').disabled = false; drawPath();
 }
-let lastHeading = 0;
 async function runPath() {
   if (needConn()) return;
   if (pathPts.length < 2) return toast('Primero dibuja una ruta');
@@ -2163,7 +2181,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.14). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.15). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
