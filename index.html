@@ -160,7 +160,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.11</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.12</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -429,6 +429,22 @@ window.addEventListener('error', function (e) {
         <button class="b" id="holoSound">🔊 Sonido</button>
         <button class="b danger" id="holoOff">✕ Quitar</button>
       </div>
+      <button class="b pri" id="pyrBtn" style="width:100%;margin-top:10px">🔺 Modo pirámide (holograma flotante)</button>
+      <button class="b" id="pyrHow" style="width:100%;margin-top:8px">📐 Cómo hacer la pirámide</button>
+      <div id="pyrGuide" style="display:none;margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--mut)">
+        <svg viewBox="0 0 220 120" style="width:100%;max-width:320px;display:block;margin:0 auto 8px">
+          <polygon points="20,100 200,100 140,15 80,15" fill="none" stroke="#5ac8fa" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="110" y="115" fill="#eef2f8" font-size="11" text-anchor="middle">6 cm</text>
+          <text x="110" y="10" fill="#eef2f8" font-size="11" text-anchor="middle">1 cm</text>
+          <text x="110" y="62" fill="#eef2f8" font-size="11" text-anchor="middle">3.5 cm de alto</text>
+        </svg>
+        <b style="color:var(--txt)">Materiales:</b> plástico transparente y rígido (estuche de CD, mica o acetato), tijeras o cúter, cinta transparente y una regla.<br>
+        <b style="color:var(--txt)">1.</b> Recorta <b>4 trapecios</b> iguales: base de abajo 6 cm, base de arriba 1 cm y 3.5 cm de alto (como en el dibujo).<br>
+        <b style="color:var(--txt)">2.</b> Únelos por los lados con cinta para formar una pirámide sin punta.<br>
+        <b style="color:var(--txt)">3.</b> Pulsa <b>Modo pirámide</b>, sube el brillo del teléfono al máximo y apaga las luces del cuarto.<br>
+        <b style="color:var(--txt)">4.</b> Pon la pirámide <b>boca abajo</b> (la parte pequeña de 1 cm) sobre la cruz del centro de la pantalla.<br>
+        <b style="color:var(--txt)">5.</b> Mira la pirámide de lado, a la altura de la mesa: verás el holograma flotando dentro. 🌀
+      </div>
       <div class="sw"><span>R2 reacciona al holograma</span><input type="checkbox" id="holoReact" checked></div>
       <div class="sw"><span>Parpadeo del holoproyector de R2</span><input type="checkbox" id="holoLed" checked></div>
       <p class="hint">R2 reacciona al <b>sonido</b> del video (partes fuertes o tranquilas), a los <b>cambios de escena</b> y a los <b>colores</b> (pone sus luces del color de la imagen).</p>
@@ -483,7 +499,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.11</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.12</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -1779,6 +1795,52 @@ function builtIn(kind) {
   log('Holograma incluido: ' + kind);
 }
 $$('[data-hg]').forEach(b => b.onclick = () => builtIn(b.dataset.hg));
+/* --- modo pirámide (Pepper's ghost): 4 copias con la parte de arriba hacia afuera --- */
+let pyrRaf = 0, pyrEl = null, wakeLock = null;
+$('#pyrHow').onclick = () => { const g = $('#pyrGuide'); g.style.display = g.style.display === 'none' ? 'block' : 'none'; };
+$('#pyrBtn').onclick = async () => {
+  if (!hMedia) builtIn('planet');
+  pyrEl = document.createElement('div');
+  pyrEl.style.cssText = 'position:fixed;inset:0;background:#000;z-index:200;touch-action:none';
+  const c = document.createElement('canvas'); c.style.cssText = 'width:100%;height:100%;display:block';
+  const x = document.createElement('button'); x.textContent = '✕ Salir'; x.className = 'b';
+  x.style.cssText = 'position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;opacity:.35;padding:6px 10px;font-size:12px';
+  pyrEl.appendChild(c); pyrEl.appendChild(x); document.body.appendChild(pyrEl);
+  x.onclick = closePyr;
+  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  const d = window.devicePixelRatio || 1, g = c.getContext('2d');
+  function draw() {
+    if (!pyrEl) return;
+    const w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== w * d) { c.width = w * d; c.height = h * d; }
+    g.setTransform(d, 0, 0, d, 0, 0); g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const m = hMedia;
+    if (m) {
+      const mw = m.videoWidth || m.naturalWidth || m.width || 1, mh = m.videoHeight || m.naturalHeight || m.height || 1;
+      const S = Math.min(w, h) * 0.42, gap = S * 0.1;
+      const iw = mw >= mh ? S : S * mw / mh, ih = mw >= mh ? S * mh / mw : S;
+      for (let i = 0; i < 4; i++) {
+        g.save(); g.translate(w / 2, h / 2); g.rotate(i * Math.PI / 2);
+        try { g.drawImage(m, -iw / 2, -gap - ih, iw, ih); } catch (e) {}
+        g.restore();
+      }
+      if (!(m instanceof HTMLCanvasElement)) {            // tinte azul de holograma
+        g.globalCompositeOperation = 'multiply'; g.fillStyle = '#6fd2ff'; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = 'source-over';
+      }
+    }
+    g.strokeStyle = '#333'; g.lineWidth = 1;                 // cruz para centrar la pirámide
+    g.beginPath(); g.moveTo(w / 2 - 10, h / 2); g.lineTo(w / 2 + 10, h / 2); g.moveTo(w / 2, h / 2 - 10); g.lineTo(w / 2, h / 2 + 10); g.stroke();
+    pyrRaf = requestAnimationFrame(draw);
+  }
+  draw();
+  toast('Pon la pirámide boca abajo sobre la cruz del centro');
+};
+function closePyr() {
+  cancelAnimationFrame(pyrRaf); if (pyrEl) pyrEl.remove(); pyrEl = null;
+  try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null;
+}
 $('#holoUrl').onclick = () => {
   const u = prompt('Pega el enlace de una imagen o video (que termine en .jpg, .png, .gif, .mp4…):'); if (!u) return;
   holoStop(); const isVid = /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
@@ -1951,7 +2013,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.11). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.12). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
