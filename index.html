@@ -117,6 +117,19 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 .sched{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2);font-size:13px}
 .sched .t{flex:1}
 #pathCv{width:100%;height:320px;display:block;border-radius:12px;background:#070b18;border:1px solid var(--line);touch-action:none}
+#holoStage{position:relative;height:440px;border-radius:16px;overflow:hidden;background:#02040a;border:1px solid var(--line);touch-action:none}
+#camV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#holoBeam{position:absolute;left:50%;bottom:0;width:70%;height:75%;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(to top,#5ac8fa55,transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);opacity:.55}
+#holoBox{position:absolute;left:50%;top:38%;width:62%;transform:translate(-50%,-50%);pointer-events:none}
+#holoBox img,#holoBox video{width:100%;display:block;mix-blend-mode:screen;opacity:.85;
+  filter:grayscale(1) sepia(1) hue-rotate(160deg) saturate(5) brightness(1.25) contrast(1.1);animation:flick 3s infinite}
+#holoBox:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,#0000 0 2px,#02040a88 2px 4px);animation:scan 6s linear infinite}
+@keyframes flick{0%,100%{opacity:.85}48%{opacity:.85}50%{opacity:.45;transform:translateX(2px)}52%{opacity:.8;transform:none}80%{opacity:.7}}
+@keyframes scan{to{background-position:0 40px}}
+#holoEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:30px;font-size:14px}
+#holoMood{position:absolute;left:10px;top:10px;font-size:12px;background:#000a;padding:5px 9px;border-radius:12px;color:var(--blue2)}
+.pwr{width:40px;height:40px;border-radius:50%;border:2px solid #8a2a38;background:#3a121a;color:#ff8a95;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0}
 </style>
 <script>
 window.__errs = [];
@@ -132,6 +145,7 @@ window.addEventListener('error', function (e) {
   <h1><span id="dot" class="dot"></span>Control R2<small id="status">Desconectado</small></h1>
   <div class="batt" id="batt">🔋 --</div>
   <button class="b pri" id="btnConnect">Conectar</button>
+  <button class="pwr" id="pwrBtn" title="Apagar R2">⏻</button>
 </header>
 <nav>
   <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
@@ -140,12 +154,13 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-voice"><span>🎙️</span>Voz</button>
   <button data-tab="t-seq"><span>📜</span>Rutinas</button>
   <button data-tab="t-path"><span>🗺️</span>Rutas</button>
+  <button data-tab="t-holo"><span>🌀</span>Holo</button>
   <button data-tab="t-modes"><span>⚙️</span>Modos</button>
 </nav>
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.8</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.9</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -383,6 +398,34 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 
+  <!-- ===== HOLOGRAMA ===== -->
+  <section class="tab" id="t-holo">
+    <div class="card">
+      <h2>HOLOGRAMA</h2>
+      <div id="holoStage">
+        <video id="camV" playsinline muted autoplay></video>
+        <div id="holoBeam" style="display:none"></div>
+        <div id="holoBox"></div>
+        <div id="holoEmpty">Elige una foto o un video y R2 lo "proyectará".<br><br>Arrastra el holograma con el dedo para moverlo.</div>
+        <div id="holoMood" style="display:none"></div>
+      </div>
+      <label class="l">Tamaño del holograma</label>
+      <input type="range" id="holoSize" min="25" max="100" value="62">
+      <div class="grid" style="margin-top:8px">
+        <button class="b pri" id="holoPick">📁 Foto / video</button>
+        <button class="b" id="holoCam">📷 Cámara</button>
+        <button class="b" id="holoPlay">⏯ Pausa</button>
+        <button class="b" id="holoFull">⛶ Grande</button>
+        <button class="b" id="holoSound">🔊 Sonido</button>
+        <button class="b danger" id="holoOff">✕ Quitar</button>
+      </div>
+      <input type="file" id="holoFile" accept="image/*,video/*" style="display:none">
+      <div class="sw"><span>R2 reacciona al holograma</span><input type="checkbox" id="holoReact" checked></div>
+      <div class="sw"><span>Parpadeo del holoproyector de R2</span><input type="checkbox" id="holoLed" checked></div>
+      <p class="hint">R2 reacciona al <b>sonido</b> del video (partes fuertes o tranquilas), a los <b>cambios de escena</b> y a los <b>colores</b> (pone sus luces del color de la imagen).</p>
+    </div>
+  </section>
+
   <!-- ===== MODOS ===== -->
   <section class="tab" id="t-modes">
     <div class="card">
@@ -431,7 +474,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.8</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.9</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -613,6 +656,7 @@ async function connect(showAll = false) {
 function onDisconnected() {
   bt.connected = false; queue.length = 0;
   stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop();
+  clearInterval(hLedTimer); clearInterval(hTimer);
   setStatus('Desconectado'); $('#btnConnect').textContent = 'Conectar';
   toast('R2-D2 se desconectó');
   log('Desconectado');
@@ -1509,6 +1553,172 @@ async function startFollow() {
 }
 $('#folGo').onclick = () => folTimer ? stopFollow() : startFollow();
 
+/* =====================================================================
+   APAGAR
+   ===================================================================== */
+$('#pwrBtn').onclick = () => {
+  if (!bt.connected && !bt.demo) return toast('R2 no está conectado');
+  $('#modalTxt').innerHTML = '<b>¿Apagar a R2?</b><br><br>Se apagará por completo y se desconectará. Para volver a encenderlo, ponlo en su cargador (o pulsa su botón de encendido si lo tiene).' +
+    '<button class="b danger" id="pwrYes" style="width:100%;margin-top:14px">⏻ Sí, apagar</button>';
+  $('#modal').style.display = 'flex';
+  $('#pwrYes').onclick = async () => {
+    $('#modal').style.display = 'none';
+    stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop(); holoStop();
+    cmd.stop(); cmd.sound(3929); cmd.front(0, 0, 0); cmd.back(0, 0, 0); cmd.holo(0);
+    cmd.legs(1); await sleep(2500);
+    send(DID.power, 0, [0]);                // apagado profundo
+    log('Apagado enviado'); toast('Apagando a R2… 💤');
+    await sleep(1500);
+    if (bt.demo) { disconnect(); return; }
+    if (bt.device && bt.device.gatt.connected) { send(DID.power, 1); await sleep(800); disconnect(); }
+  };
+};
+
+/* =====================================================================
+   HOLOGRAMA
+   ===================================================================== */
+const hBox = $('#holoBox'), hStage = $('#holoStage');
+let hMedia = null, hUrl = null, camStream = null, hTimer = null, hLedTimer = null;
+let audioCtx = null, analyser = null, aBuf = null, hSrcNode = null;
+const hCanvas = document.createElement('canvas'); hCanvas.width = 32; hCanvas.height = 18;
+const hCtx = hCanvas.getContext('2d', { willReadFrequently: true });
+let prevFrame = null, rmsBase = 0, lastReact = 0, quietSince = Date.now(), lastColor = 0;
+
+$('#holoPick').onclick = () => $('#holoFile').click();
+$('#holoFile').onchange = e => { const f = e.target.files[0]; if (f) holoLoad(f); e.target.value = ''; };
+$('#holoSize').oninput = e => hBox.style.width = e.target.value + '%';
+
+function holoLoad(f) {
+  holoStop();
+  hUrl = URL.createObjectURL(f);
+  const isVid = f.type.startsWith('video');
+  hMedia = document.createElement(isVid ? 'video' : 'img');
+  hMedia.src = hUrl;
+  if (isVid) { hMedia.loop = true; hMedia.playsInline = true; hMedia.setAttribute('playsinline', ''); hMedia.muted = false; hMedia.play().catch(() => { hMedia.muted = true; hMedia.play(); }); }
+  hBox.appendChild(hMedia); hBox.style.width = $('#holoSize').value + '%';
+  $('#holoEmpty').style.display = 'none'; $('#holoBeam').style.display = 'block';
+  $('#holoMood').style.display = 'block'; mood('Proyectando…');
+  if (isVid) setupAudio();
+  holoStart(isVid);
+}
+function setupAudio() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    hSrcNode = audioCtx.createMediaElementSource(hMedia);
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; aBuf = new Float32Array(analyser.fftSize);
+    hSrcNode.connect(analyser); analyser.connect(audioCtx.destination);
+  } catch (e) { analyser = null; log('Audio del holograma no disponible: ' + e.message); }
+}
+function mood(t) { $('#holoMood').textContent = '🤖 ' + t; }
+const connected = () => bt.connected || bt.demo;
+function holoReact(kind) {
+  const now = Date.now();
+  if (!$('#holoReact').checked || !connected() || now - lastReact < 5000 || spBusy) return;
+  lastReact = now;
+  const R = {
+    loud:   { a:[37, 53, 38, 12], t:'¡Emocionado!', snd:'happy' },
+    alarm:  { a:[7, 48, 41], t:'¡Alarma!', snd:'alarm' },
+    scene:  { a:[36, 50, 24], t:'¿¡Qué!?', snd:null },
+    quiet:  { a:[35, 34, 52, 25], t:'Curioso…', snd:'chatty' },
+    dark:   { a:[41, 32, 45], t:'Nervioso…', snd:'sad' },
+    image:  { a:[35, 40, 54], t:'¡Mira eso!', snd:'hey' },
+  }[kind];
+  cmd.anim(pick(R.a)); mood(R.t);
+  if (R.snd) setTimeout(() => cmd.sound(pick(SOUND_GROUPS[R.snd])), 1600);
+  log('Holograma: reacción ' + kind);
+}
+function frameStats() {
+  try {
+    hCtx.drawImage(hMedia, 0, 0, 32, 18);
+    const d = hCtx.getImageData(0, 0, 32, 18).data;
+    let r = 0, g = 0, b = 0, diff = 0; const cur = new Uint8Array(32 * 18);
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+      r += d[i]; g += d[i + 1]; b += d[i + 2];
+      cur[j] = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      if (prevFrame) diff += Math.abs(cur[j] - prevFrame[j]);
+    }
+    const n = 32 * 18; const scene = prevFrame ? diff / n : 0; prevFrame = cur;
+    return { r:r / n, g:g / n, b:b / n, luma:(r + g + b) / 3 / n, scene };
+  } catch (e) { return null; }
+}
+function colorToLeds(st) {
+  if (!connected() || Date.now() - lastColor < 1200) return;
+  lastColor = Date.now();
+  const m = Math.max(st.r, st.g, st.b, 1), k = 255 / m;
+  cmd.front(Math.round(st.r * k), Math.round(st.g * k), Math.round(st.b * k));
+}
+function holoStart(isVid) {
+  clearInterval(hTimer); clearInterval(hLedTimer);
+  hLedTimer = setInterval(() => { if (connected() && $('#holoLed').checked) cmd.holo(Math.round(rnd(60, 255))); }, 350);
+  if (!isVid) {
+    hMedia.onload = () => {
+      const st = frameStats(); if (st) colorToLeds(st);
+      if (connected()) { cmd.dome(-35); setTimeout(() => cmd.dome(35), 700); setTimeout(() => cmd.dome(0), 1400); }
+      lastReact = 0; holoReact('image');
+    };
+    return;
+  }
+  quietSince = Date.now(); rmsBase = 0; prevFrame = null;
+  hTimer = setInterval(() => {
+    if (!hMedia || hMedia.paused) return;
+    let rms = 0;
+    if (analyser) {
+      analyser.getFloatTimeDomainData(aBuf);
+      for (const v of aBuf) rms += v * v; rms = Math.sqrt(rms / aBuf.length);
+      rmsBase = rmsBase ? rmsBase * 0.97 + rms * 0.03 : rms;
+      if (rms > 0.02) quietSince = Date.now();
+    }
+    const st = frameStats();
+    if (st) colorToLeds(st);
+    if (analyser && rms > 0.25 && rms > rmsBase * 2.5) holoReact('alarm');
+    else if (analyser && rms > 0.08 && rms > rmsBase * 1.8) holoReact('loud');
+    else if (st && st.scene > 45) holoReact('scene');
+    else if (st && st.luma < 30 && Math.random() < 0.05) holoReact('dark');
+    else if (Date.now() - quietSince > 9000) { quietSince = Date.now(); holoReact('quiet'); }
+  }, 250);
+}
+function holoStop() {
+  clearInterval(hTimer); clearInterval(hLedTimer); hTimer = hLedTimer = null;
+  if (hMedia) { try { hMedia.pause && hMedia.pause(); } catch (e) {} hMedia.remove(); }
+  if (hSrcNode) { try { hSrcNode.disconnect(); } catch (e) {} hSrcNode = null; analyser = null; }
+  if (hUrl) URL.revokeObjectURL(hUrl);
+  hMedia = null; hUrl = null;
+  $('#holoEmpty').style.display = 'flex'; $('#holoBeam').style.display = 'none'; $('#holoMood').style.display = 'none';
+  if (connected()) cmd.holo(0);
+}
+$('#holoOff').onclick = holoStop;
+$('#holoPlay').onclick = () => { if (hMedia && hMedia.play) { hMedia.paused ? hMedia.play() : hMedia.pause(); } };
+$('#holoSound').onclick = () => { if (hMedia && 'muted' in hMedia) { hMedia.muted = !hMedia.muted; toast(hMedia.muted ? 'Sonido del video apagado' : 'Sonido del video encendido'); } };
+$('#holoFull').onclick = () => {
+  const big = hStage.style.height === '75vh'; hStage.style.height = big ? '440px' : '75vh';
+  $('#holoFull').textContent = big ? '⛶ Grande' : '⛶ Normal';
+};
+$('#holoCam').onclick = async () => {
+  const v = $('#camV');
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; v.style.display = 'none'; $('#holoCam').classList.remove('on'); return; }
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('este navegador no permite usar la cámara');
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    v.srcObject = camStream; v.style.display = 'block'; await v.play(); $('#holoCam').classList.add('on');
+    toast('Apunta la cámara a R2 y coloca el holograma delante de él');
+  } catch (e) { log('Cámara: ' + e.message); showMsg('No se pudo abrir la cámara: ' + e.message + '\n\nEl holograma seguirá funcionando sobre fondo oscuro.'); }
+};
+// mover el holograma con el dedo
+let hDrag = null;
+hStage.addEventListener('pointerdown', e => {
+  if (!hMedia) return; hStage.setPointerCapture(e.pointerId);
+  const r = hStage.getBoundingClientRect(); hDrag = { r };
+  moveHolo(e);
+});
+function moveHolo(e) {
+  const r = hDrag.r;
+  hBox.style.left = Math.max(5, Math.min(95, (e.clientX - r.left) / r.width * 100)) + '%';
+  hBox.style.top = Math.max(5, Math.min(95, (e.clientY - r.top) / r.height * 100)) + '%';
+}
+hStage.addEventListener('pointermove', e => { if (hDrag) moveHolo(e); });
+['pointerup', 'pointercancel'].forEach(ev => hStage.addEventListener(ev, () => hDrag = null));
+
 /* robot */
 $('#wake').onclick = () => { if (!needConn()) cmd.wake(); };
 $('#sleep').onclick = () => { if (!needConn()) { cmd.sleep(); toast('R2 se va a dormir 💤'); } };
@@ -1546,6 +1756,7 @@ async function voiceCommand(text) {
   if (has('izquierda')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('left', spd, 700, alive); return ok('Izquierda'); }
   if (has('derecha')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 700, alive); return ok('Derecha'); }
   if (has('da la vuelta','vuelta','gira')) { if (stance !== 1) { cmd.legs(1); await sleep(1500); } moveFor('right', spd, 1600, alive); return ok('Dando la vuelta'); }
+  if (has('apagate','apagar robot')) { $('#pwrBtn').click(); return ok('¿Apagar?'); }
   if (has('levantate','arriba')) { special('getup'); return ok('Levantándome'); }
   if (has('cae','caete','tropieza')) { special('botdown'); return ok('¡Me caigo!'); }
   if (has('desmaya')) { fallAndRise(); return ok('Desmayo'); }
@@ -1631,7 +1842,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.8). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.9). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
