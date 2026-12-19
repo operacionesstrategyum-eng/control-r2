@@ -265,6 +265,26 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 #holoEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:30px;font-size:14px}
 #holoMood{position:absolute;left:10px;top:10px;font-size:12px;background:#000a;padding:5px 9px;border-radius:12px;color:var(--blue2)}
 .pwr{width:40px;height:40px;border-radius:50%;border:2px solid #8a2a38;background:#3a121a;color:#ff8a95;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0}
+.aiLog{height:240px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.aiLog .msg{max-width:85%;padding:7px 10px;border-radius:14px;font-size:14px;line-height:1.3}.aiLog .r2{background:#2a1f4a;align-self:flex-start;color:#fff}.aiLog .me{background:#3b2d6b;align-self:flex-end;color:#fff}
+.aiLog .tool{align-self:flex-start;font-size:11px;color:var(--mut);padding:2px 8px;border:1px dashed var(--line);border-radius:10px;word-break:break-all}
+input[type=password]{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;box-sizing:border-box}
+.wildThink{background:var(--panel2);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
+.drv{display:flex;align-items:center;gap:6px;font-size:12.5px}.drv b{width:46%;font-weight:600;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drv .mbar{flex:1;margin:3px 0}.drv small{width:24px;text-align:right;color:var(--mut)}
+.evList{list-style:none;padding:0;margin:8px 0 0;font-size:12.5px;max-height:190px;overflow-y:auto}.evList li{padding:4px 2px;border-bottom:1px solid var(--line)}.evList small{color:var(--mut)}
+.instGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.instGrid label{display:flex;gap:6px;align-items:flex-start;background:var(--panel2);border-radius:10px;padding:8px;font-size:12.5px;line-height:1.25}.instGrid small{color:var(--mut)}
+.detMeters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;margin:8px 0}.detMeters .mbar{display:inline-block;width:calc(100% - 24px);vertical-align:middle;margin:0}
+.detRadar{width:100%;height:140px;border-radius:12px;background:#04110c}
+.gesBox{position:relative;margin:8px 0}.gesBox canvas{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
+.gesTag{position:absolute;left:8px;top:8px;background:#000a;color:#fff;border-radius:10px;padding:4px 10px;font-size:15px;font-weight:700}
+.mapCv,.pupCv{width:100%;height:300px;border-radius:12px;background:#060b14;touch-action:none;margin-bottom:8px;display:block}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:6px 0 10px}.dpad .b{padding:10px 0;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tele{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tele div{background:var(--panel2);border-radius:12px;padding:8px 4px;text-align:center}.tele small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.tele b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+.teleCv{width:100%;height:120px;border-radius:12px;background:var(--panel2);display:block;margin-bottom:8px}
+.skAsk{background:var(--panel2);border-radius:12px;padding:10px;margin-top:8px}.skAsk .row{margin-top:6px}
+label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8px 0;line-height:1.3}
+.bbList li{font-family:ui-monospace,monospace;font-size:11.5px}
+[data-ges].sel,[data-smt].sel{border-color:#ffc36b;box-shadow:0 0 0 2px #ffc36b}
 </style>
 <script>
 window.__errs = [];
@@ -292,13 +312,16 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-fun" data-sec="jugar">🌀 Modos</button>
   <button data-tab="t-art" data-sec="jugar">🎨 Artista</button>
   <button data-tab="t-lab" data-sec="jugar">🧪 Ciencia</button>
+  <button data-tab="t-xp" data-sec="jugar">🪐 Explorar</button>
   <button data-tab="t-emo" data-sec="jugar">🎭 Emociones</button>
   <button data-tab="t-xmas" data-sec="jugar">🎄 Música</button>
   <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
   <button data-tab="t-voice" data-sec="amigo">🎙️ Voz</button>
   <button data-tab="t-net" data-sec="amigo">👥 Red</button>
+  <button data-tab="t-wild" data-sec="amigo">🐾 Salvaje</button>
   <button data-tab="t-modes" data-sec="mas">🎖️ Modos</button>
   <button data-tab="t-fx" data-sec="mas">💡 Luces</button>
+  <button data-tab="t-eng" data-sec="mas">🛠️ Ingeniería</button>
 </nav>
 
 <main>
@@ -486,6 +509,22 @@ window.addEventListener('error', function (e) {
 
   <!-- ===== EMOCIONES ===== -->
   <section class="tab" id="t-mind">
+    <div class="card" style="border-color:#6b4fa3;background:linear-gradient(160deg,#1c1430,#141824 65%)">
+      <div class="ptop"><h2 style="margin:0">🧠 Habla con R2 (IA real)</h2><span class="pill" id="aiModelTag">Claude</span></div>
+      <div id="aiSetup">
+        <p class="hint">R2 usa una inteligencia artificial real (Claude) que <b>controla su cuerpo</b>: cabeza, sonidos, luces, patas y movimientos cortos y seguros. No son respuestas preprogramadas: inventa sus reacciones en el momento.</p>
+        <p class="hint">Necesitas una <b>clave de API de Claude</b> (en platform.claude.com → API Keys). Se guarda <b>solo en este teléfono</b> y solo se envía a Anthropic. Cada mensaje cuesta una pequeña fracción de dólar: pon un límite de gasto en tu cuenta.</p>
+        <input type="password" id="aiKey" placeholder="sk-ant-…" autocomplete="off">
+        <label class="l">Modelo</label>
+        <select id="aiModel"><option value="claude-opus-5-5">Claude Opus 5.5 (el más listo)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rápido)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (el más barato)</option></select>
+        <button class="b pri" id="aiSave" style="margin-top:8px;width:100%">💾 Guardar y activar</button>
+      </div>
+      <div id="aiChat" style="display:none">
+        <div class="chatLog aiLog" id="aiLog"></div>
+        <div class="row"><input type="text" id="aiIn" placeholder="Ej.: R2, ¿estás aburrido?" autocomplete="off" style="flex:3"><button class="b pri" id="aiSend">Enviar</button></div>
+        <div class="grid"><button class="b" id="aiSurprise">🎲 Sorpréndeme</button><button class="b" id="aiNew">🔄 Nueva charla</button><button class="b" id="aiKeyEdit">🔑 Clave / modelo</button></div>
+      </div>
+    </div>
     <div class="card" style="text-align:center">
       <div id="moodEmoji" style="font-size:64px;line-height:1">😊</div>
       <div id="moodName" style="font-size:22px;font-weight:700;margin-top:4px">Feliz</div>
@@ -662,6 +701,25 @@ window.addEventListener('error', function (e) {
 
   <!-- ===== RUTAS ===== -->
   <section class="tab" id="t-path">
+    <div class="card" style="border-color:#2e5c8a">
+      <div class="ptop"><h2 style="margin:0">🧭 Mapa inteligente</h2><span class="pill" id="smStat">0 m²</span></div>
+      <p class="hint">Se construye solo mientras R2 se mueve: 🟦 zonas exploradas, 💥 choques, 🧱 objetos. Toca una herramienta y luego el mapa.</p>
+      <canvas id="smCv" class="mapCv"></canvas>
+      <div class="grid" id="smTools"><button class="b" data-smt="fav">⭐<br><small>Favorito</small></button><button class="b" data-smt="zone">⛔<br><small>Zona prohibida</small></button><button class="b" data-smt="route">📍<br><small>Punto de patrulla</small></button><button class="b" data-smt="del">🗑️<br><small>Borrar</small></button><button class="b" id="smBase">🏠<br><small>Base = aquí</small></button><button class="b" id="smClear">🧹<br><small>Olvidar mapa</small></button></div>
+      <div class="grid"><button class="b pri" id="smHome">🏠 Volver a la base</button><button class="b" id="smPatrol">🔁 Patrullar ruta</button><button class="b" id="smExplore">🧭 Explorar solo</button></div>
+      <div id="smFavs" class="row" style="flex-wrap:wrap"></div>
+    </div>
+    <div class="card">
+      <h2>💪 Memoria muscular</h2>
+      <p class="hint">Graba un recorrido manejando a R2 (en 🕹️ Manejar). Cada vez que lo repite, lo perfecciona: más suave y más seguro.</p>
+      <div class="row"><button class="b pri" id="mmRec">⏺️ Grabar recorrido</button></div>
+      <div id="mmList"></div>
+    </div>
+    <div class="card">
+      <h2>🎞️ Reconstrucción de aventuras</h2>
+      <p class="hint">Las expediciones, ratos salvajes y patrullas se guardan. Vuelve a verlas en el mapa o haz que R2 las repita.</p>
+      <div id="advRecList"></div>
+    </div>
     <div class="card">
       <h2>Trazar ruta</h2>
       <p class="hint">Dibuja con el dedo el camino que quieres que siga. <b>Antes de ejecutar</b>, pon a R2 mirando hacia donde está la flecha ▲ del dibujo (hacia "arriba").</p>
@@ -998,6 +1056,111 @@ window.addEventListener('error', function (e) {
       </div>
     </div>
   </section>
+  <section class="tab" id="t-wild">
+    <div class="card" style="border-color:#7a4b1f;background:linear-gradient(160deg,#2a1a0c,#141824 65%)">
+      <div class="ptop"><h2 style="margin:0">🐾 R2 en estado salvaje</h2><span class="pill" id="wildState">Dormido</span></div>
+      <p class="hint">Tú no lo controlas. R2 tiene sus propios objetivos: descansa, explora, te llama o hace travesuras… y puede interrumpir todo si algo le da curiosidad.</p>
+      <div id="wildDrives"></div>
+      <div class="wildThink" id="wildThink">💭 …</div>
+      <div class="grid g2"><button class="b pri" id="wildGo">🐾 Soltar a R2</button><button class="b" id="wildPoke">👉 Darle una idea</button></div>
+      <ul class="evList" id="wildLog"></ul>
+    </div>
+    <div class="card">
+      <h2>🧬 Instintos robóticos</h2>
+      <p class="hint">Comportamientos automáticos, como los de un animal. Funcionan aunque no estés usando ningún modo.</p>
+      <div id="instGrid" class="instGrid"></div>
+      <p class="hint" id="instNow">Todo tranquilo.</p>
+    </div>
+    <div class="card">
+      <h2>👂 Detector de acontecimientos</h2>
+      <p class="hint">R2 reacciona solo a lo que pasa alrededor, usando sus sensores y los del teléfono (micrófono y cámara frontal). Deja el teléfono quieto cerca de R2.</p>
+      <div class="row"><button class="b pri" id="detGo">👂 Encender detector</button><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="detCam" checked> 📷 Cámara</label></div>
+      <div class="detMeters"><div>🎤 <span class="mbar"><i id="detMic"></i></span></div><div>💡 <span class="mbar"><i id="detLight"></i></span></div><div>👀 <span class="mbar"><i id="detMove"></i></span></div></div>
+      <canvas id="detRadar" class="detRadar"></canvas>
+      <p class="hint" id="detNote"></p>
+      <div id="evGrid" class="instGrid"></div>
+      <ul class="evList" id="evLog"></ul>
+    </div>
+    <div class="card">
+      <h2>✋ Control mental (gestos)</h2>
+      <p class="hint">Usa la cámara frontal: ✋ palma abierta = detenerse · ☝️ dedo arriba = girar la cabeza · ✊ puño = quedarse inmóvil · 🤙 dibuja un círculo con el dedo = dar una vuelta · 👏 aplauso = celebrar · 👍 = feliz · ✌️ = bailar.</p>
+      <div class="grid g2"><button class="b pri" data-ges="gestos">✋ Gestos</button><button class="b" data-ges="director">🎼 Director de orquesta</button></div>
+      <div class="gesBox" id="gesBox" style="display:none"><canvas id="gesCv"></canvas><div class="gesTag" id="gesTag">…</div></div>
+      <div class="row"><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="gesFlip"> ↔️ Invertir cabeza</label><button class="b danger" id="gesStop" style="display:none">⏹️ Apagar cámara</button></div>
+      <p class="hint" id="gesState">La primera vez descarga el reconocedor de manos (unos 22 MB).</p>
+    </div>
+    <div class="card">
+      <h2>🌱 Personalidad adaptativa</h2>
+      <p class="hint">R2 cambia poco a poco según cómo juegas con él.</p>
+      <div id="traitBars"></div>
+      <p class="hint" id="traitTxt"></p>
+    </div>
+    <div class="card">
+      <h2>🛡️ Modo vigilante y reflejos</h2>
+      <label class="tgl"><input type="checkbox" id="vigOn"> 👁️ <b>Modo vigilante</b>: si alguien mueve a R2 mientras descansa, ¡alarma!</label>
+      <label class="tgl"><input type="checkbox" id="reflexOn"> ⚡ <b>Reflejos automáticos</b>: pequeñas reacciones (sustos, quejas, voltear la cabeza) sin cancelar lo que está haciendo</label>
+      <p class="hint" id="vigTxt"></p>
+    </div>
+  </section>
+
+  <section class="tab" id="t-xp">
+    <div class="card" style="border-color:#2e5c8a;background:linear-gradient(160deg,#0c1a2e,#141824 65%)">
+      <div class="ptop"><h2 style="margin:0">🪐 Expedición planetaria</h2><span class="pill" id="xpState">En la base</span></div>
+      <p class="hint" id="xpInfo">Tu cuarto se convierte en un planeta desconocido. R2 debe recuperar cristales, investigar señales misteriosas y no caer en los peligros. Cada expedición es diferente.</p>
+      <canvas id="xpCv" class="mapCv"></canvas>
+      <div class="dpad" id="xpPad"><span></span><button class="b" data-pad="f">▲</button><span></span><button class="b" data-pad="l">◀</button><button class="b" data-pad="s">■</button><button class="b" data-pad="r">▶</button><span></span><button class="b" data-pad="b">▼</button><span></span></div>
+      <div class="grid"><button class="b pri" id="xpNew">🚀 Nueva expedición</button><button class="b" id="xpAuto">🤖 Que R2 explore solo</button><button class="b danger" id="xpEnd">🏁 Terminar</button></div>
+      <ul class="evList" id="xpLog"></ul>
+      <h3 class="iaH3">Bitácora de descubrimientos</h3><div id="xpBook" class="hint"></div>
+    </div>
+    <div class="card">
+      <h2>🎭 Modo marioneta</h2>
+      <p class="hint">Arrastra al R2 digital: el R2 real imita sus movimientos. El aro de afuera gira la cabeza.</p>
+      <canvas id="pupCv" class="pupCv"></canvas>
+      <div class="grid g2"><button class="b pri" id="pupGo">🎭 Empezar</button><button class="b" id="pupCenter">🎯 Centrar</button></div>
+    </div>
+  </section>
+
+  <section class="tab" id="t-eng">
+    <div class="card" style="border-color:#2f6f5a;background:linear-gradient(160deg,#0b2019,#141824 65%)">
+      <div class="ptop"><h2 style="margin:0">🛠️ Telemetría de R2</h2><span class="pill" id="teleSrc">sin datos</span></div>
+      <div class="tele" id="tele"></div>
+      <h3 class="iaH3">Acelerómetro (g) — <span id="accSrc">R2</span></h3>
+      <canvas id="teleAcc" class="teleCv"></canvas>
+      <div class="grid"><button class="b" id="teleSens">📡 Pedir sensores</button><button class="b" id="telePing">⏱️ Medir latencia</button><button class="b" id="telePhone">📱 Usar teléfono</button></div>
+      <p class="hint" id="teleNote">Los sensores de R2 (orientación, inclinación, acelerómetro, velocidad y ángulo de cabeza) se piden al conectar. Si tu R2 no los envía, la app usa estimaciones.</p>
+    </div>
+    <div class="card">
+      <h2>🏋️ Habilidades físicas</h2>
+      <p class="hint">R2 practica y perfecciona sus movimientos. Despeja ~1.5 m frente a él.</p>
+      <div class="grid" id="skGrid"></div>
+      <div id="skAsk" class="skAsk" style="display:none"></div>
+      <p class="hint" id="skNow"></p>
+      <table class="labT" id="skTable"></table>
+    </div>
+    <div class="card">
+      <h2>🎚️ Calibración</h2>
+      <p class="hint">Calibrar distancia: toca <b>Avanzar 1 s</b>, mide con una regla cuántos cm avanzó R2 y escríbelo.</p>
+      <div class="row"><button class="b" id="calRun">📏 Avanzar 1 s</button><input type="number" id="calCm" placeholder="cm" min="5" max="300" style="flex:1"><button class="b pri" id="calSave">Guardar</button></div>
+      <p class="hint" id="calInfo"></p>
+      <label class="l">Ajuste de giros: <b id="calTrimV">0°</b></label><input type="range" id="calTrim" min="-20" max="20" value="0">
+      <label class="l">Pasos de frenado progresivo: <b id="calBrakeV">3</b></label><input type="range" id="calBrake" min="1" max="8" value="3">
+      <label class="tgl"><input type="checkbox" id="calSync" checked> 🤖 La cabeza guía los giros (sincronización cabeza-cuerpo)</label>
+      <label class="tgl"><input type="checkbox" id="calReal" checked> 📡 Usar la velocidad real de los sensores para el mapa</label>
+    </div>
+    <div class="card">
+      <h2>📼 Caja negra</h2>
+      <p class="hint">Guarda las últimas acciones de R2 para descubrir qué pasó… y puede repetirlas.</p>
+      <div class="grid"><button class="b pri" data-bbplay="30">▶️ Últimos 30 s</button><button class="b" data-bbplay="120">▶️ Últimos 2 min</button><button class="b" id="bbClear">🗑️ Borrar</button></div>
+      <ul class="evList bbList" id="bbList"></ul>
+    </div>
+    <div class="card">
+      <h2>🌙 Más funciones</h2>
+      <label class="tgl"><input type="checkbox" id="lunarOn"> 🌙 <b>Gravedad lunar</b>: movimientos lentos y pausados (también al manejar)</label>
+      <p class="hint">También en otras pestañas: 🗺️ Rutas (mapa inteligente, memoria muscular, reconstrucción de aventuras), 🪐 Explorar (marioneta) y 🐾 Salvaje (radar acústico, director de orquesta, vigilante).</p>
+    </div>
+  </section>
+
   <section class="tab" id="t-modes">
     <div class="card">
       <h2>🤫 Códigos secretos</h2>
@@ -1080,10 +1243,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.47</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.48</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.47</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.48</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -1315,6 +1478,8 @@ function handlePacket(raw) {
   }
   if (did === DID.anim && cid === 38) legBusy = false;
   if (did === 24 && cid === 18 && typeof onCollision === 'function') onCollision();
+  if (did === 24 && cid === 2 && typeof sensPacket === 'function') sensPacket(data);
+  if (did === 16 && cid === 0 && typeof pingBack === 'function') pingBack();
 }
 
 function showMsg(m) { document.getElementById('modalTxt').textContent = m; document.getElementById('modal').style.display = 'flex'; diagLast(m.split('\n')[0]); }
@@ -1323,7 +1488,7 @@ function diagLast(m) { const d = document.getElementById('dLast'); if (d) d.text
 function bleWrite(ch, data) {
   return ch.writeValueWithResponse ? ch.writeValueWithResponse(data) : ch.writeValue(data);
 }
-async function connect(showAll = false) {
+async function connect(showAll = false, reuseDev = null) {
   log('Botón Conectar pulsado' + (showAll ? ' (buscar todos)' : ''));
   if (!navigator.bluetooth) {
     showMsg('Este navegador no tiene Bluetooth.\n\nEn iPhone abre esta página dentro de la app "Bluefy – Web BLE Browser" (no en Safari ni Chrome).');
@@ -1338,10 +1503,10 @@ async function connect(showAll = false) {
       ? { acceptAllDevices: true, optionalServices: allSvc }
       : MD().v1 ? { filters: [{ namePrefix: MD().prefix }, { services: [UUID1.ctrl] }], optionalServices: allSvc }
       : { filters: [{ namePrefix: MD().prefix }, { services: [UUID.apiService] }], optionalServices: allSvc };
-    const dev = await navigator.bluetooth.requestDevice(opts);
+    const dev = reuseDev || await navigator.bluetooth.requestDevice(opts);
     log('Elegido: ' + (dev.name || '(sin nombre)'));
     bt.device = dev;
-    dev.addEventListener('gattserverdisconnected', onDisconnected);
+    if (!dev._r2l) { dev._r2l = 1; dev.addEventListener('gattserverdisconnected', () => onDisconnected()); }
     setStatus('Conectando a ' + dev.name + '…');
     const server = await dev.gatt.connect();
     log('Conectado a GATT de ' + dev.name);
@@ -1387,6 +1552,7 @@ async function connect(showAll = false) {
     cmd.volume(+$('#vol').value);
     cmd.battery();
     send(24, 17, [1, 90, 130, 90, 130, 50]);          // detección de choques (acelerómetro)
+    if (!MD().map9e && typeof sensStart === 'function') setTimeout(() => { if (bt.connected) sensStart(); }, 1500);
     if (MD().map9e) { stance = 1; cmd.front(0, 120, 255); cmd.holo(255); }
     toast('¡' + MD().name + ' conectado! ' + MD().emo + (MD().map9e ? ' (sin cabeza móvil, patas ni bocina)' : ''));
     cmd.sound(SOUNDS_FAV[0][1]);
@@ -1394,7 +1560,7 @@ async function connect(showAll = false) {
   } catch (e) {
     log('Error de conexión: ' + e.name + ': ' + e.message);
     setStatus('Error: ' + e.message);
-    if (!/cancel/i.test(e.message)) showMsg('No se pudo conectar:\n' + e.name + ': ' + e.message +
+    if (!reuseDev && !/cancel/i.test(e.message)) showMsg('No se pudo conectar:\n' + e.name + ': ' + e.message +
       '\n\nPrueba: 1) que el ' + MD().name + ' esté encendido y cerca, 2) en Ajustes del iPhone > Bluefy, permite Bluetooth, 3) usa "Buscar todos los dispositivos" en la pestaña Modos.');
   }
 }
@@ -2238,7 +2404,7 @@ function simplify(pts, eps) {
   if (dmax <= eps) return [a, b];
   return simplify(pts.slice(0, idx + 1), eps).slice(0, -1).concat(simplify(pts.slice(idx), eps));
 }
-const M_PER_S_AT_FULL = 1.0;   // velocidad aproximada de R2 al 100 %
+let M_PER_S_AT_FULL = 1.0;   // velocidad aproximada de R2 al 100 %
 function stopPath() {
   if (!pathTok) return;
   pathTok = 0; cmd.heading(0, lastHeading); $('#pathRun').disabled = false; drawPath();
@@ -3043,7 +3209,7 @@ function odoStep() {
   const d = angDiff(odo.yaw, odo.tgt), turn = Math.sign(d) * Math.min(Math.abs(d), 200 * dt);
   odo.yaw = (odo.yaw + turn + 360) % 360;
   if (odo.spd > 0 && Math.abs(d) < 60) {
-    const v = M_PER_S_AT_FULL * odo.spd / 255 * dt * (odo.back ? -1 : 1), a = (odo.yaw + odo.off) * Math.PI / 180;
+    const v = odoSpeed() * dt * (odo.back ? -1 : 1), a = (odo.yaw + odo.off) * Math.PI / 180;
     const nx = odo.x + Math.sin(a) * v, ny = odo.y + Math.cos(a) * v;
     if (visWorld !== 'ship' || !shipWall(nx * ODO_SCALE, ny * ODO_SCALE)) { odo.x = nx; odo.y = ny; }
     if (bt.connected) mind.dist = (mind.dist || 0) + Math.abs(v);
@@ -3306,7 +3472,7 @@ function nearestAhead(worldDeg, maxD = 3) {       // obstáculo más cercano en 
   return best;
 }
 function antiCrash(speed, deg) {
-  if (!speed || !OBST || !OBST.length || !$('#obBrake') || !$('#obBrake').checked) return speed;
+  if (!speed || !OBST || (!OBST.length && !(typeof SMAP !== 'undefined' && (SMAP.zones.length || XP.on))) || !$('#obBrake') || !$('#obBrake').checked) return speed;
   const dir = speed < 0 ? deg + 180 : deg, n = nearestAhead(dir + odo.off, 2); if (!n) return speed;
   const stopD = 0.1, slowD = 0.1 + 0.6 * Math.abs(speed) / 255;
   if (n.clear < slowD) {
@@ -6579,6 +6745,1034 @@ $('#albumFile').onchange = e => { const f = e.target.files[0]; if (f) albumPhoto
 shopUI(); codesUI(); memUI(); memDatesCheck();
 setInterval(() => { shopUI(); }, 30000);
 
+/* =====================================================================
+   v1.48 · R2 VIVO: sensores, telemetría, eventos, instintos, salvaje,
+   mapa inteligente, habilidades, caja negra, gestos, IA real, planeta…
+   ===================================================================== */
+const tabOn = id => { const s = document.getElementById(id); return s && s.classList.contains('act'); };
+const v2bot = () => bt.connected && !MD().v1 && !MD().map9e;
+const fmtT = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+let lastCmdT = 0, lunar = false, lunarS = 0, bbSeq = 0;
+let wildTok = 0, wildInterrupt = null, skTok = 0, smTok = 0, xpAuto = 0, pupTok = 0, mmTok = 0, aiBusy = false;
+
+/* ---------- 📼 CAJA NEGRA ---------- */
+const BB = (() => { try { return JSON.parse(localStorage.getItem('r2bb') || '[]'); } catch (e) { return []; } })();
+let bbDirty = 0, bbReplaying = 0, bbLastRoll = [0, 0, 0];
+function bbLog(ico, txt, act) { BB.push([Date.now(), ico, txt, act || null]); if (BB.length > 400) BB.splice(0, BB.length - 400); bbDirty = 1; }
+function bbAct(a) { if (!bbReplaying) bbLog('', '', a); }
+setInterval(() => { if (bbDirty) { bbDirty = 0; try { localStorage.setItem('r2bb', JSON.stringify(BB)); } catch (e) {} if (tabOn('t-eng')) bbUI(); } }, 3000);
+function bbUI() {
+  const ev = BB.filter(e => e[2]).slice(-40).reverse(), mv = BB.filter(e => !e[2]).length;
+  $('#bbList').innerHTML = (ev.length ? ev.map(e => `<li><small>${fmtT(e[0])}</small> ${e[1]} ${esc(e[2])}</li>`).join('') : '<li>Todavía no hay nada grabado.</li>') + `<li><small>+ ${mv} movimientos grabados para repetir</small></li>`;
+}
+let bbTok = 0;
+async function bbPlay(sec) {
+  if (needConn()) return; if (bbTok) { bbTok = 0; return; }
+  const from = Date.now() - sec * 1000, acts = BB.filter(e => e[0] >= from && e[3]);
+  if (!acts.length) { toast('No hay movimientos en ese tiempo'); return; }
+  const tk = ++bbSeq; bbTok = tk; const alive = () => bbTok === tk; bbReplaying = 1;
+  toast('📼 Repitiendo ' + acts.length + ' acciones…'); bbLog('📼', 'Repetición de la caja negra (' + sec + ' s)');
+  let prev = acts[0][0];
+  try {
+    for (const e of acts) {
+      if (!alive()) break; await waitA(Math.min(2000, e[0] - prev), alive); prev = e[0];
+      const a = e[3];
+      if (a[0] === 'r') cmd.roll(a[1], a[2]); else if (a[0] === 'd') cmd.dome(a[1]); else if (a[0] === 's') { mindSuppress = true; cmd.sound(a[1]); mindSuppress = false; }
+      else if (a[0] === 'a') cmd.anim(a[1]); else if (a[0] === 'l') cmd.legs(a[1]);
+    }
+  } finally { bbReplaying = 0; if (bbTok === tk) bbTok = 0; cmd.stop(); }
+}
+(function hookCmd() {
+  const r0 = cmd.roll; cmd.roll = function (s, d) {
+    if (lunar && s) { const t = s * 0.45; lunarS = (Math.sign(t) !== Math.sign(lunarS)) ? Math.sign(t) * 8 : (Math.abs(t) > Math.abs(lunarS) ? lunarS + Math.sign(t) * Math.min(9, Math.abs(t - lunarS)) : t); s = Math.round(lunarS); }
+    else if (!s) lunarS = 0;
+    const now = Date.now(); if (Math.abs(s - bbLastRoll[0]) > 12 || Math.abs(angDiff(bbLastRoll[1], d)) > 8 || (!s && bbLastRoll[0]) || now - bbLastRoll[2] > 1500) { bbLastRoll = [s, d, now]; bbAct(['r', Math.round(s), Math.round(d)]); }
+    return r0.call(cmd, s, d);
+  };
+  const h0 = cmd.heading; cmd.heading = function (s, d) { if (lunar && s) s = Math.round(s * 0.45); return h0.call(cmd, s, d); };
+  const d0 = cmd.dome; let dl = 0; cmd.dome = function (a) { if (Date.now() - dl > 250) { dl = Date.now(); bbAct(['d', Math.round(a)]); } return d0.call(cmd, a); };
+  const s0 = cmd.sound; cmd.sound = function (id) { bbAct(['s', id]); return s0.call(cmd, id); };
+  const a0 = cmd.anim; cmd.anim = function (id) { bbAct(['a', id]); return a0.call(cmd, id); };
+  const l0 = cmd.legs; cmd.legs = function (v) { bbAct(['l', v]); return l0.call(cmd, v); };
+})();
+
+/* ---------- 📡 SENSORES DE R2 (streaming del firmware) ---------- */
+const SENS = { live: false, t: 0, n: 0, pitch: 0, roll: 0, yaw: 0, ax: 0, ay: 0, az: 1, lx: 0, ly: 0, vx: 0, vy: 0, spd: 0, head: null, gx: 0, gy: 0, gz: 0, hist: [], ys: 0, lat: null, pingT: 0, cmds: 0, cps: 0, pps: 0, nLast: 0, cLast: 0, hits: 0, mpsEst: 0, mpsN: 0, bp: null, br: null, corr: 0, offN: 0, phone: false };
+function sensStart() {
+  if (!v2bot()) { toast('Los sensores en vivo solo funcionan con R2-D2 / R2-Q5 conectado'); return; }
+  const b4 = v => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+  const mask = 0x70000 | 0xE000 | 0x60 | 0x18, ext = 0x4000000 | 0x3800000;
+  send(24, 0, [0, 0, 0, ...b4(mask)]); send(24, 12, b4(ext)); send(24, 0, [0, 200, 0, ...b4(mask)]);
+  log('📡 Pidiendo sensores a R2 (orientación, acelerómetro, posición, velocidad, cabeza, giroscopio)');
+  setTimeout(() => { if (!SENS.live && bt.connected) log('📡 R2 no envió datos de sensores: se usarán estimaciones'); teleNote(); }, 4000);
+}
+function sensPacket(data) {
+  const n = data.length >> 2; if (n < 10) return;
+  const dv = new DataView(new Uint8Array(data).buffer), f = []; for (let i = 0; i < n; i++) f.push(dv.getFloat32(i * 4, false));
+  if (f.slice(0, 10).some(v => !isFinite(v))) return;
+  const now = Date.now(), dt = SENS.t ? Math.min(1, (now - SENS.t) / 1000) : 0.2;
+  [SENS.pitch, SENS.roll, SENS.yaw, SENS.ax, SENS.ay, SENS.az, SENS.lx, SENS.ly, SENS.vx, SENS.vy] = f;
+  if (n >= 14) { SENS.head = f[10]; SENS.gx = f[11]; SENS.gy = f[12]; SENS.gz = f[13]; }
+  let sp = Math.hypot(SENS.vx, SENS.vy); if (sp > 4) sp /= 100; SENS.spd = sp;
+  if (!SENS.live) { SENS.live = true; log('📡 ¡Sensores de R2 en vivo!'); teleNote(); }
+  SENS.t = now; SENS.n++;
+  SENS.hist.push([SENS.ax, SENS.ay, SENS.az]); if (SENS.hist.length > 150) SENS.hist.shift();
+  sensAnalyze(dt);
+}
+function sensYaw() { return SENS.live && SENS.ys ? ((SENS.ys > 0 ? SENS.yaw : -SENS.yaw) + 360) % 360 : null; }
+function sensFresh() { return SENS.live && Date.now() - SENS.t < 800; }
+function sensV() { if (!sensFresh() || !CAL.real || SENS.mpsN < 8 || SENS.mpsEst < 0.15 || SENS.mpsEst > 3) return null; return SENS.spd; }
+function odoSpeed() { const s = sensV(); return s == null ? M_PER_S_AT_FULL * odo.spd / 255 : s; }
+let steadySince = 0, lastSpdCmd = 0, orientBad = 0;
+function sensAnalyze(dt) {
+  const now = Date.now(), still = odo.spd === 0 && now - lastCmdT > 1800;
+  // signo del yaw: se aprende comparando con el rumbo pedido
+  if (still && Math.abs(Math.sin(lastHeading * Math.PI / 180)) > 0.5 && Math.abs(SENS.ys) < 6) {
+    const e1 = Math.abs(angDiff(SENS.yaw, lastHeading)), e2 = Math.abs(angDiff(-SENS.yaw, lastHeading));
+    if (Math.abs(e1 - e2) > 30) SENS.ys += e1 < e2 ? 1 : -1;
+  }
+  const am = Math.hypot(SENS.ax, SENS.ay, SENS.az), jolt = Math.abs(am - 1);
+  if (still) {
+    if (SENS.bp == null) { SENS.bp = SENS.pitch; SENS.br = SENS.roll; }
+    const tilt = Math.max(Math.abs(angDiff(SENS.bp, SENS.pitch)), Math.abs(angDiff(SENS.br, SENS.roll)));
+    if (jolt > 0.35 || tilt > 14) { r2Event('movido', jolt > 0.35 ? 'sacudida ' + jolt.toFixed(2) + ' g' : 'inclinado ' + Math.round(tilt) + '°'); SENS.bp = SENS.pitch; SENS.br = SENS.roll; }
+    else { SENS.bp += angDiff(SENS.bp, SENS.pitch) * 0.05; SENS.br += angDiff(SENS.br, SENS.roll) * 0.05; }
+  } else SENS.bp = null;
+  if (odo.spd > 0 && jolt > 1.4) r2Event('brusco', jolt.toFixed(1) + ' g');
+  // estimar m/s reales al 100 %
+  if (odo.spd !== lastSpdCmd) { lastSpdCmd = odo.spd; steadySince = now; }
+  if (odo.spd > 50 && now - steadySince > 1000 && SENS.spd > 0.03) { const r = SENS.spd / (odo.spd / 255); SENS.mpsEst = SENS.mpsN ? SENS.mpsEst * 0.9 + r * 0.1 : r; SENS.mpsN++; }
+  // instinto de orientación
+  const sy = sensYaw();
+  if (INST.orient && sy != null && odo.spd > 40 && now - steadySince > 900) {
+    const err = angDiff(lastHeading, sy);
+    if (Math.abs(err) > 10) { if (++orientBad >= 3) { orientBad = 0; SENS.corr++; cmd.roll(odo.back ? -odo.spd : odo.spd, lastHeading); instNote('🧭 Orientación: corregí ' + Math.round(Math.abs(err)) + '° de desviación'); } } else orientBad = 0;
+  }
+}
+function pingR2() { if (!v2bot()) return; SENS.pingT = performance.now(); sendFirst(16, 0, [0x52, 0x32]); }
+function pingBack() { if (SENS.pingT) { SENS.lat = Math.round(performance.now() - SENS.pingT); SENS.pingT = 0; } }
+(function hookCore() {
+  const s0 = send; send = function (did, cid, data, key) { SENS.cmds++; if (did === DID.drive || did === DID.anim) lastCmdT = Date.now(); return s0(did, cid, data, key); };
+  const c0 = onCollision; let lastC = 0;
+  onCollision = function () { const now = Date.now(); if (now - lastC > 1300) { lastC = now; SENS.hits++; const mv = odo.spd > 0; bbLog('💥', mv ? 'Choque mientras avanzaba' : 'Golpe o toque en reposo'); r2Event(mv ? 'choque' : 'tocado'); } return c0(); };
+  const b0 = busy; busy = function () { return b0() || wildTok || skTok || smTok || xpAuto || pupTok || bbTok || mmTok || aiBusy; };
+  const sp0 = spontaneous; spontaneous = function () { if (lowBatt() && Math.random() < 0.7) return; return sp0.apply(this, arguments); };
+  const dc0 = disconnect; disconnect = function () { manualDisc = Date.now(); return dc0(); };
+  const od0 = onDisconnected; onDisconnected = function () { const was = bt.connected; od0(); SENS.live = false; if (was) { wildStop(true); bbLog('📡', 'Se perdió la conexión Bluetooth'); r2Event('bt'); if (Date.now() - manualDisc > 3000 && evOn('bt')) autoReconnect(); } };
+  if (typeof memPref === 'function') { const m0 = memPref; memPref = function (k) { traitBump({ games: ['jugueton', 1], modes: ['jugueton', 1], dance: ['jugueton', 0.5], music: ['carinoso', 0.4], talk: ['carinoso', 1], drive: ['curioso', 0.5] }[k]); return m0.apply(this, arguments); }; }
+  if (typeof codeRun === 'function') { const k0 = codeRun; codeRun = function () { traitBump(['travieso', 2]); return k0.apply(this, arguments); }; }
+})();
+let manualDisc = 0, recoTok = 0;
+async function autoReconnect() {
+  const tk = ++recoTok, dev = bt.device; if (!dev) return;
+  toast('📡 Se perdió R2… intentando reconectar');
+  for (let i = 0; i < 3 && recoTok === tk && !bt.connected; i++) {
+    await sleep(3500); if (bt.connected || recoTok !== tk) return;
+    try { await connect(false, dev); } catch (e) {}
+  }
+  if (bt.connected) { bbLog('📡', 'Reconectado'); setTimeout(() => r2Say('excited', pickArr(['¡Volví! Fue un apagón de señal 📡', '¡Ya estoy de vuelta! ¿Me extrañaste?', 'Reconexión exitosa. Nada que temer 🤖']), 46), 1500); }
+  else toast('No pude reconectar: toca Conectar');
+}
+setInterval(() => { SENS.cps = SENS.cmds - SENS.cLast; SENS.cLast = SENS.cmds; SENS.pps = SENS.n - SENS.nLast; SENS.nLast = SENS.n; }, 1000);
+
+/* ---------- 🛠️ TELEMETRÍA ---------- */
+let phoneAcc = [], phoneOn = false;
+function phoneMotion(e) { const a = e.accelerationIncludingGravity; if (!a) return; phoneAcc.push([(a.x || 0) / 9.81, (a.y || 0) / 9.81, (a.z || 0) / 9.81]); if (phoneAcc.length > 150) phoneAcc.shift(); }
+function teleNote() { const s = $('#teleSrc'); if (!s) return; s.textContent = SENS.live ? '📡 sensores de R2' : bt.connected || bt.demo ? '📐 estimación' : 'sin conexión'; }
+function teleUI() {
+  const sy = sensYaw(), live = sensFresh();
+  const spd = live ? SENS.spd * 100 : odo.spd ? M_PER_S_AT_FULL * odo.spd / 255 * 100 : 0;
+  const tilt = live ? Math.hypot(SENS.pitch, SENS.roll) : null;
+  const T = [
+    ['Orientación', (sy != null ? Math.round(sy) : Math.round(((odo.yaw) % 360 + 360) % 360)) + '°' + (sy != null ? '' : ' ≈')],
+    ['Velocidad', Math.round(spd) + ' cm/s' + (live ? '' : ' ≈')],
+    ['Inclinación', tilt != null ? tilt.toFixed(1) + '°' : '—'],
+    ['Batería', (lastBatt != null ? lastBatt : '--') + '%'],
+    ['Latencia BT', SENS.lat != null ? SENS.lat + ' ms' : '—'],
+    ['Colisiones', SENS.hits],
+    ['Cabeza', Math.round(SENS.head != null && live ? SENS.head : odo.dome || 0) + '°'],
+    ['Comandos/s', SENS.cps],
+    ['Sensores/s', SENS.pps],
+    ['Posición', odo.x.toFixed(2) + ', ' + odo.y.toFixed(2) + ' m'],
+    ['Recorrido', ((mind.dist || 0)).toFixed(1) + ' m'],
+    ['Correcciones', SENS.corr],
+  ];
+  $('#tele').innerHTML = T.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
+  const src = SENS.live ? SENS.hist : phoneAcc; $('#accSrc').textContent = SENS.live ? 'sensores de R2' : phoneOn ? 'teléfono' : 'sin datos (toca 📱 Usar teléfono)';
+  const cv = $('#teleAcc'), W = cv.width = cv.clientWidth * 2 || 600, H = cv.height = 240, g = cv.getContext('2d');
+  g.clearRect(0, 0, W, H); g.strokeStyle = 'rgba(128,128,128,.3)'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  ['#ff6b6b', '#5fe08a', '#4aa8ff'].forEach((c, k) => { g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); src.forEach((p, i) => { const x = i / 149 * W, y = H / 2 - p[k] * H / 4.4; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
+  g.fillStyle = '#9aa'; g.font = '22px sans-serif'; g.fillText('X', 8, 24); g.fillStyle = '#ff6b6b'; g.fillText('■', 26, 24); g.fillStyle = '#9aa'; g.fillText('Y', 54, 24); g.fillStyle = '#5fe08a'; g.fillText('■', 72, 24); g.fillStyle = '#9aa'; g.fillText('Z', 100, 24); g.fillStyle = '#4aa8ff'; g.fillText('■', 118, 24);
+  if (src.length) { const p = src[src.length - 1]; g.fillStyle = '#ccc'; g.textAlign = 'right'; g.fillText(`x ${p[0].toFixed(2)}  y ${p[1].toFixed(2)}  z ${p[2].toFixed(2)}`, W - 8, 24); g.textAlign = 'left'; }
+}
+let pingT2 = 0;
+setInterval(() => { if (!tabOn('t-eng')) return; teleNote(); teleUI(); if (Date.now() - pingT2 > 2500) { pingT2 = Date.now(); pingR2(); } }, 300);
+
+/* ---------- 👂 EVENTOS ---------- */
+const EVT_KINDS = { musica: ['🎵', 'Música que empieza a sonar'], oscuro: ['🌑', 'El cuarto se queda a oscuras'], persona: ['🧑', 'Alguien aparece frente a la cámara'], movido: ['🫳', 'Alguien mueve a R2'], vibracion: ['📳', 'Una vibración inesperada'], nombre: ['🗣️', 'Dicen su nombre en voz alta'], bt: ['📡', 'Se cae el Bluetooth'], ruido: ['🔊', 'Un ruido fuerte (radar acústico)'], choque: ['💥', 'Choca con algo'], tocado: ['👆', 'Lo tocan o golpean en reposo'], brusco: ['⚠️', 'Movimiento brusco'] };
+const EVT_ON = Object.assign({}, JSON.parse(localStorage.getItem('r2evt') || '{}'));
+const evOn = k => EVT_ON[k] !== false;
+const EVLOG = []; const evLast = {};
+function r2Event(k, info) {
+  const now = Date.now(); if (now - (evLast[k] || 0) < (k === 'brusco' || k === 'choque' ? 1500 : 7000)) return; evLast[k] = now;
+  EVLOG.unshift([now, k, info || '']); EVLOG.length = Math.min(EVLOG.length, 30);
+  if (k !== 'choque' && k !== 'tocado') bbLog(EVT_KINDS[k][0], EVT_KINDS[k][1] + (info ? ' · ' + info : ''));
+  traitBump(['curioso', 0.3]); evUI();
+  if (REFLEX.on && k !== 'bt') reflex(k);
+  instinctOnEvent(k, info);
+  if (VIG.on && (k === 'movido' || k === 'tocado')) { vigAlarm(k, info); return; }
+  if (!evOn(k) || k === 'bt' || k === 'choque' || k === 'brusco') return;
+  if (wildTok) { wildInterrupt = k; return; }
+  if (!busy() && !evBusy && now - lastUser > 3000) evReact(k, info);
+}
+let evBusy = false;
+async function evReact(k) {
+  if (!bt.connected && !bt.demo) return; evBusy = true; const alive = () => !busy();
+  try {
+    if (k === 'musica') { r2Say('excited', pickArr(['🎵 ¡Música! No puedo evitarlo…', '¡Esa canción me encanta! 💃', '🎶 ¡Modo fiesta activado!']), null); await playChoreo(Array.from({ length: 6 }, () => pickArr(['dl', 'dr', 'tl', 'tr', 'lt', 'sn'])), alive); }
+    else if (k === 'oscuro') { r2Say('scream', pickArr(['¿Quién apagó la luz? 😨', 'Activando linterna holográfica… 🔦', 'Está muy oscuro… ¿hay alguien?']), 48); cmd.holo(255); cmd.front(200, 200, 255); }
+    else if (k === 'persona') { r2Say('hey', pickArr(['¡Hola! Te vi 👀', '¿Quién anda ahí? 🔍', '¡Un humano! Hola, hola 👋']), 35); cmd.dome(0); }
+    else if (k === 'movido') { r2Say('annoyed', pickArr(['¡Ey! ¿A dónde me llevas? 😮', 'Bájame, bájame… 😵', 'Detecto que me movieron sin permiso 🙄']), 50); }
+    else if (k === 'vibracion') { r2Say('chatty', pickArr(['¿Sentiste eso? 📳', 'Algo vibró… ¿terremoto?', '¡Temblor detectado! 😱']), 36); }
+    else if (k === 'nombre') { r2Say('hey', pickArr(['¿Me llamaste? 🤖', '¡Aquí estoy!', '¿Sí? Te escucho 👂']), 9); cmd.dome(0); }
+    else if (k === 'ruido') { const d = Math.random() < 0.5 ? -70 : 70; cmd.dome(d); await waitA(700, alive); r2Say('chatty', pickArr(['¿Qué fue ese ruido? 🔊', 'Mi radar acústico detectó algo…', '¡Bum! ¿Todo bien por ahí?']), null); await waitA(900, alive); cmd.dome(0); }
+    else if (k === 'tocado') { r2Say('annoyed', pickArr(['¡Auch! Eso dolió 😣', '¿Me tocaste? 👆', 'Golpe detectado en mi carcasa']), null); }
+  } finally { evBusy = false; }
+}
+function evUI() {
+  if (!$('#evLog')) return;
+  $('#evLog').innerHTML = EVLOG.slice(0, 12).map(([t, k, i]) => `<li><small>${fmtT(t)}</small> ${EVT_KINDS[k][0]} ${EVT_KINDS[k][1]}${i ? ' <small>' + esc(i) + '</small>' : ''}</li>`).join('') || '<li><small>Aún no detecta nada.</small></li>';
+}
+$('#evGrid').innerHTML = Object.entries(EVT_KINDS).filter(([k]) => !['choque', 'brusco'].includes(k)).map(([k, v]) => `<label><input type="checkbox" data-ev="${k}" ${evOn(k) ? 'checked' : ''}> <span>${v[0]} ${v[1]}</span></label>`).join('');
+$('#evGrid').onchange = e => { const k = e.target.dataset.ev; if (!k) return; EVT_ON[k] = e.target.checked; localStorage.setItem('r2evt', JSON.stringify(EVT_ON)); };
+
+/* ---------- 🎤📷 DETECTOR + RADAR ACÚSTICO ---------- */
+const DET = { on: false, mic: null, ctx: null, an: null, buf: null, base: 0.01, lv: [], cam: null, vid: null, g: null, prev: null, bright: 0, wasLight: false, darkN: 0, calm: 0, diff: 0, rec: null, timer: 0, phoneJ: 0, phoneCalm: 0, blips: [], face: null, faceT: 0 };
+const detNote = m => { const n = $('#detNote'); n.textContent = (n.textContent ? n.textContent + ' · ' : '') + m; };
+function detMot(e) { const a = e.acceleration; if (!a || a.x == null) return; DET.phoneJ = Math.max(DET.phoneJ, Math.hypot(a.x, a.y, a.z)); }
+async function detStart() {
+  if (DET.on) return detStop(); DET.on = true; $('#detGo').textContent = '⏹️ Apagar detector'; $('#detNote').textContent = '';
+  try {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    DET.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    DET.ctx = new (window.AudioContext || window.webkitAudioContext)(); await DET.ctx.resume();
+    DET.an = DET.ctx.createAnalyser(); DET.an.fftSize = 1024; DET.ctx.createMediaStreamSource(DET.mic).connect(DET.an); DET.buf = new Float32Array(1024);
+  } catch (e) { detNote('🎤 sin micrófono'); }
+  if ($('#detCam').checked) try {
+    DET.cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 160, height: 120 }, audio: false });
+    DET.vid = document.createElement('video'); DET.vid.playsInline = true; DET.vid.muted = true; DET.vid.setAttribute('playsinline', ''); DET.vid.srcObject = DET.cam; await DET.vid.play();
+    const c = document.createElement('canvas'); c.width = 48; c.height = 36; DET.g = c.getContext('2d', { willReadFrequently: true });
+    if ('FaceDetector' in window) try { DET.face = new window.FaceDetector({ fastMode: true }); } catch (e) {}
+  } catch (e) { detNote('📷 sin cámara'); }
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') try { await DeviceMotionEvent.requestPermission(); } catch (e) {}
+  window.addEventListener('devicemotion', detMot);
+  detSpeech();
+  DET.timer = setInterval(detTick, 150);
+  bbLog('👂', 'Detector de acontecimientos encendido');
+}
+function detStop() {
+  DET.on = false; clearInterval(DET.timer); $('#detGo').textContent = '👂 Encender detector';
+  [DET.mic, DET.cam].forEach(s => s && s.getTracks().forEach(t => t.stop())); DET.mic = DET.cam = null; DET.vid = null; DET.g = null; DET.an = null;
+  try { DET.ctx && DET.ctx.close(); } catch (e) {} DET.ctx = null;
+  window.removeEventListener('devicemotion', detMot);
+  if (DET.rec) { const r = DET.rec; DET.rec = null; try { r.stop(); } catch (e) {} }
+}
+function detSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { detNote('🗣️ tu navegador no reconoce voz (prueba la pestaña 🎙️ Voz)'); return; }
+  try {
+    const r = new SR(); r.lang = 'es-MX'; r.continuous = true; r.interimResults = true;
+    const nm = (MD().name || 'R2').toLowerCase().replace(/[^a-z0-9]/g, '');
+    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript.toLowerCase(), c = t.replace(/[^a-z0-9ñ ]/g, ''); if (/\b(r2|r 2|erre ?dos|arturito|artu|r2d2|ar ?tu)\b/.test(c) || c.replace(/ /g, '').includes(nm)) r2Event('nombre', '"' + t.trim().slice(0, 28) + '"'); } };
+    r.onend = () => { if (DET.on && DET.rec === r) setTimeout(() => { try { r.start(); } catch (e) {} }, 300); };
+    r.onerror = () => {};
+    r.start(); DET.rec = r;
+  } catch (e) { detNote('🗣️ voz no disponible'); }
+}
+function detTick() {
+  const now = Date.now();
+  // micrófono
+  let lvl = 0;
+  if (DET.an) {
+    DET.an.getFloatTimeDomainData(DET.buf); let s = 0; for (const v of DET.buf) s += v * v; lvl = Math.sqrt(s / DET.buf.length);
+    DET.base = lvl < DET.base ? DET.base * 0.9 + lvl * 0.1 : DET.base * 0.998 + lvl * 0.002; DET.base = Math.max(0.003, DET.base);
+    DET.lv.push(lvl); if (DET.lv.length > 30) DET.lv.shift();
+    if (lvl > Math.max(0.09, DET.base * 7)) { r2Event('ruido', 'nivel ' + Math.round(lvl * 100)); DET.blips.push([now, Math.random() * Math.PI * 2, Math.min(1, lvl * 4)]); }
+    if (DET.lv.length >= 30) { const on = DET.lv.filter(v => v > Math.max(0.012, DET.base * 2.5)).length / DET.lv.length, m = DET.lv.reduce((a, b) => a + b) / 30, sd = Math.sqrt(DET.lv.reduce((a, b) => a + (b - m) ** 2, 0) / 30); if (on > 0.9 && sd / m > 0.08 && sd / m < 0.9) r2Event('musica'); }
+    $('#detMic').style.cssText = `width:${Math.min(100, lvl * 400)}%;background:var(--blue)`;
+  }
+  // cámara
+  if (DET.g && DET.vid && DET.vid.readyState >= 2) {
+    DET.g.drawImage(DET.vid, 0, 0, 48, 36); const px = DET.g.getImageData(0, 0, 48, 36).data, cur = new Uint8Array(48 * 36);
+    let b = 0, d = 0; for (let i = 0, j = 0; i < px.length; i += 4, j++) { cur[j] = (px[i] + px[i + 1] + px[i + 2]) / 3; b += cur[j]; if (DET.prev) d += Math.abs(cur[j] - DET.prev[j]); }
+    b /= cur.length; d = DET.prev ? d / cur.length : 0; DET.prev = cur; DET.bright = b; DET.diff = d;
+    if (b > 50) { DET.wasLight = true; DET.darkN = 0; } else if (b < 22 && DET.wasLight) { if (++DET.darkN > 12) { r2Event('oscuro', 'luz ' + Math.round(b)); DET.wasLight = false; } }
+    if (d < 4) DET.calm++; else { if (DET.calm > 20 && d > 16 && b > 30) r2Event('persona', 'movimiento frente a la cámara'); DET.calm = 0; }
+    if (DET.face && now - DET.faceT > 1500) { DET.faceT = now; DET.face.detect(DET.vid).then(f => { if (f.length && !DET.hadFace) r2Event('persona', 'cara detectada'); DET.hadFace = f.length > 0; }).catch(() => {}); }
+    $('#detLight').style.cssText = `width:${Math.min(100, b / 2.2)}%;background:#f5c542`; $('#detMove').style.cssText = `width:${Math.min(100, d * 4)}%;background:#5fe08a`;
+  }
+  // vibración del teléfono
+  if (DET.phoneJ < 0.4) DET.phoneCalm++; else { if (DET.phoneCalm > 13 && DET.phoneJ > 2.2) r2Event('vibracion', Math.round(DET.phoneJ * 10) / 10 + ' m/s²'); DET.phoneCalm = 0; }
+  DET.phoneJ = 0;
+  detRadar(lvl);
+}
+let radarA = 0;
+function detRadar(lvl) {
+  const cv = $('#detRadar'); if (!cv || !tabOn('t-wild')) return;
+  const W = cv.width = cv.clientWidth * 2 || 600, H = cv.height = 280, g = cv.getContext('2d'), cx = W / 2, cy = H - 10, R = H - 20;
+  g.fillStyle = '#04110c'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1d5a3a'; g.lineWidth = 2;
+  for (let r = R / 3; r <= R; r += R / 3) { g.beginPath(); g.arc(cx, cy, r, Math.PI, 0); g.stroke(); }
+  radarA = (radarA + 0.08) % Math.PI; const a = Math.PI + radarA;
+  g.strokeStyle = '#3cff8a'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.stroke();
+  const now = Date.now(); DET.blips = DET.blips.filter(b => now - b[0] < 4000);
+  for (const [t, an, s] of DET.blips) { const al = 1 - (now - t) / 4000, rr = R * (0.35 + 0.6 * s), ang = Math.PI + (an % Math.PI); g.fillStyle = `rgba(60,255,138,${al})`; g.beginPath(); g.arc(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 10, 0, 7); g.fill(); }
+  g.fillStyle = '#3cff8a'; g.font = '22px monospace'; g.fillText('RADAR ACÚSTICO · ' + Math.round(lvl * 100), 12, 28);
+}
+$('#detGo').onclick = detStart;
+
+/* ---------- ⚡ REFLEJOS ---------- */
+const REFLEX = { on: localStorage.getItem('r2reflex') !== '0' };
+let reflexT = 0;
+function reflex(k) {
+  if ((!bt.connected && !bt.demo) || Date.now() - reflexT < 1200) return; reflexT = Date.now();
+  const d = odo.dome || 0;
+  mindSuppress = true;
+  if (k === 'ruido' || k === 'vibracion') { cmd.dome(d + (Math.random() < 0.5 ? -30 : 30)); setTimeout(() => cmd.dome(d), 450); }
+  else if (k === 'choque' || k === 'tocado') { sendFirst(DID.io, 7, [...u16(pickArr([1623, 1642, 1647])), 0]); cmd.holo(255); setTimeout(() => cmd.holo(0), 300); }
+  else if (k === 'movido') sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.hey)), 0]);
+  else if (k === 'oscuro') cmd.holo(255);
+  else if (k === 'nombre' || k === 'persona') { cmd.dome(0); }
+  mindSuppress = false;
+}
+$('#reflexOn').checked = REFLEX.on; $('#reflexOn').onchange = e => { REFLEX.on = e.target.checked; localStorage.setItem('r2reflex', REFLEX.on ? '1' : '0'); };
+/* ---------- 🌱 PERSONALIDAD ADAPTATIVA ---------- */
+const PTRAITS = { jugueton: ['🎮', 'Juguetón'], curioso: ['🔍', 'Curioso'], carinoso: ['💙', 'Cariñoso'], travieso: ['😈', 'Travieso'], tranquilo: ['😌', 'Tranquilo'] };
+if (!mind.traits) mind.traits = { jugueton: 50, curioso: 50, carinoso: 50, travieso: 35, tranquilo: 50 };
+if (mind.traitsDay !== today()) { for (const k in mind.traits) mind.traits[k] += (50 - mind.traits[k]) * 0.04; mind.traitsDay = today(); saveMind(); }
+let traitSaveT = 0;
+function traitBump(p) { if (!p) return; const [k, n] = p; mind.traits[k] = Math.max(5, Math.min(100, (mind.traits[k] || 50) + n)); if (Date.now() - traitSaveT > 5000) { traitSaveT = Date.now(); saveMind(); } }
+const tw = k => (mind.traits[k] || 50) / 50;
+function traitUI() {
+  const T = mind.traits, top = Object.keys(PTRAITS).sort((a, b) => T[b] - T[a])[0];
+  $('#traitBars').innerHTML = Object.entries(PTRAITS).map(([k, [e, n]]) => `<div class="drv"><b>${e} ${n}</b><span class="mbar"><i style="width:${Math.round(T[k])}%;background:var(--blue)"></i></span><small>${Math.round(T[k])}</small></div>`).join('');
+  $('#traitTxt').textContent = 'Últimamente me estoy volviendo más ' + PTRAITS[top][1].toLowerCase() + ' ' + PTRAITS[top][0] + {
+    jugueton: ' porque jugamos mucho juntos.', curioso: ' porque pasan cosas interesantes a mi alrededor.', carinoso: ' porque platicamos seguido.', travieso: ' porque me enseñas trucos secretos.', tranquilo: ' porque me pides calma.' }[top];
+}
+
+/* ---------- 🧬 INSTINTOS ---------- */
+const INST = Object.assign({ superv: true, curio: true, prot: true, orient: true, terr: false, social: true }, JSON.parse(localStorage.getItem('r2inst') || '{}'));
+const INST_INFO = { superv: ['🔋', 'Supervivencia', 'Reduce su actividad con poca batería'], curio: ['🔍', 'Curiosidad', 'Investiga cuando detecta un cambio inesperado'], prot: ['🛡️', 'Autoprotección', 'Se detiene si detecta movimientos bruscos'], orient: ['🧭', 'Orientación', 'Corrige desviaciones de su recorrido'], terr: ['🏰', 'Territorialidad', 'Patrulla su zona conocida cuando se aburre'], social: ['💬', 'Socialización', 'Te busca para interactuar de vez en cuando'] };
+const lowBatt = () => INST.superv && lastBatt != null && lastBatt <= 25;
+let instT = { social: Date.now(), terr: Date.now(), low: 0 };
+function instNote(m) { $('#instNow').textContent = m; bbLog('🧬', m.replace(/^\S+\s/, '')); }
+function instinctOnEvent(k, info) {
+  if (INST.prot && k === 'brusco' && odo.spd > 0) { sendFirst(DID.drive, 7, [0, ...u16(lastHeading), 0]); cmd.stop(); if (wildTok) wildInterrupt = 'brusco'; instNote('🛡️ Autoprotección: me detuve por un movimiento brusco (' + info + ')'); }
+  if (INST.curio && !evOn(k) && ['ruido', 'persona', 'vibracion', 'musica', 'oscuro', 'nombre'].includes(k) && !busy() && !wildTok && (bt.connected || bt.demo)) { instNote('🔍 Curiosidad: algo cambió (' + EVT_KINDS[k][1].toLowerCase() + ')'); cmd.dome(-50); setTimeout(() => cmd.dome(50), 600); setTimeout(() => cmd.dome(0), 1200); }
+}
+async function instTick() {
+  if (!bt.connected && !bt.demo) return;
+  const now = Date.now(), idle = now - lastUser, en = energy();
+  if (lowBatt() && now - instT.low > 600000) { instT.low = now; instNote('🔋 Supervivencia: batería en ' + lastBatt + '%. Ahorro energía y me muevo menos.'); cmd.logic(40); r2Say('sad', 'Tengo poca batería… voy a moverme menos 🔋', null); }
+  if (busy() || evBusy) return;
+  const gap = { 1: 15, 2: 8, 3: 4 }[en] * 60000 / tw('carinoso');
+  if (INST.social && !lowBatt() && idle > gap && now - instT.social > gap) {
+    instT.social = now; instNote('💬 Socialización: te busqué para jugar');
+    cmd.dome(0); r2Say('hey', pickArr(['¿Jugamos algo? 🎮', 'Oye… ¿sigues ahí? 👀', 'Te extraño, humano 🥺', '¿Me das una misión? 🫡', '¡Pst! ¡Pst! Aquí abajo 👋']), pickArr([54, 9, 35]));
+  } else if (INST.terr && !lowBatt() && idle > 300000 && now - instT.terr > 600000 && (SMAP.route.length >= 2 || Object.keys(SMAP.cells).length > 6)) {
+    instT.terr = now; instNote('🏰 Territorialidad: patrullé mi zona'); smPatrol(1);
+  }
+}
+setInterval(instTick, 4000);
+function instUI() {
+  $('#instGrid').innerHTML = Object.entries(INST_INFO).map(([k, [e, n, d]]) => `<label><input type="checkbox" data-inst="${k}" ${INST[k] ? 'checked' : ''}><span>${e} <b>${n}</b><br><small>${d}</small></span></label>`).join('');
+}
+instUI();
+$('#instGrid').onchange = e => { const k = e.target.dataset.inst; if (!k) return; INST[k] = e.target.checked; localStorage.setItem('r2inst', JSON.stringify(INST)); };
+
+/* ---------- 🛡️ VIGILANTE ---------- */
+const VIG = { on: false, last: 0, n: 0 };
+async function vigAlarm(k, info) {
+  if (Date.now() - VIG.last < 8000) return; VIG.last = Date.now(); VIG.n++;
+  bbLog('🚨', 'Vigilante: ¡alguien movió a R2! ' + (info || ''));
+  toast('🚨 ¡Alguien movió a R2!'); if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 300]);
+  $('#vigTxt').textContent = '🚨 Alarma #' + VIG.n + ' a las ' + fmtT(Date.now()) + (info ? ' (' + info + ')' : '');
+  for (let i = 0; i < 3; i++) { cmd.leds({ [LED.FR]: 255, [LED.FG]: 0, [LED.FB]: 0, [LED.BR]: 255, [LED.BG]: 0, [LED.BB]: 0, [LED.LOGIC]: 255, [LED.HOLO]: 255 }); sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.alarm)), 0]); await sleep(700); cmd.leds({ [LED.FR]: 0, [LED.FB]: 0, [LED.BR]: 0, [LED.LOGIC]: 0, [LED.HOLO]: 0 }); await sleep(400); }
+  cmd.anim(7); bubble('🚨 ¡INTRUSO! ¡Alguien me movió!');
+}
+$('#vigOn').onchange = e => {
+  VIG.on = e.target.checked;
+  if (VIG.on) { if (needConn()) { e.target.checked = VIG.on = false; return; } cmd.stop(); cmd.dome(0); cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 60, [LED.LOGIC]: 40 }); r2Say('positive', 'Modo vigilante activado. Nadie me moverá 👁️', null); $('#vigTxt').textContent = SENS.live ? '👁️ Vigilando con mis sensores de movimiento.' : '👁️ Vigilando con el detector de golpes (si tu R2 envía sensores, será más sensible).'; bbLog('👁️', 'Modo vigilante activado'); }
+  else { $('#vigTxt').textContent = ''; bbLog('👁️', 'Modo vigilante apagado'); }
+};
+
+/* ---------- 🐾 R2 SALVAJE ---------- */
+const WG = { descansar: ['😴', 'Descansar'], explorar: ['🧭', 'Explorar'], atencion: ['📣', 'Llamar tu atención'], travesura: ['😈', 'Travesura'], curiosear: ['🔍', 'Curiosear'] };
+const WILD = { d: { descansar: 15, explorar: 45, atencion: 25, travesura: 20, curiosear: 5 }, goal: '', log: [], t0: 0 };
+let wildSeq = 0;
+function wildSay(t) { $('#wildThink').textContent = '💭 ' + t; }
+function wildNote(g, t) { WILD.log.unshift([Date.now(), g, t]); WILD.log.length = Math.min(WILD.log.length, 10); bbLog(WG[g][0], 'Salvaje: ' + t); wildUI(); }
+function wildUI() {
+  $('#wildDrives').innerHTML = Object.entries(WG).map(([k, [e, n]]) => `<div class="drv"><b>${e} ${n}</b><span class="mbar"><i style="width:${Math.min(100, Math.round(WILD.d[k]))}%;background:${WILD.goal === k ? '#f5a142' : 'var(--blue)'}"></i></span></div>`).join('');
+  $('#wildLog').innerHTML = WILD.log.map(([t, g, x]) => `<li><small>${fmtT(t)}</small> ${WG[g][0]} ${esc(x)}</li>`).join('');
+  $('#wildState').textContent = wildTok ? '🐾 Libre: ' + (WG[WILD.goal] ? WG[WILD.goal][1] : '…') : 'Dormido';
+  $('#wildGo').textContent = wildTok ? '⏹️ Atrapar a R2' : '🐾 Soltar a R2';
+}
+function wildPick() {
+  const lb = lowBatt(), en = energy();
+  WILD.d.explorar += 7 * tw('curioso'); WILD.d.atencion += 5 * tw('carinoso'); WILD.d.travesura += 4 * tw('travieso') * (en / 2);
+  WILD.d.descansar += (lb ? 30 : 5) * tw('tranquilo') * (en === 1 ? 1.5 : en === 3 ? 0.6 : 1); WILD.d.curiosear += 2;
+  for (const k in WILD.d) WILD.d[k] = Math.min(100, WILD.d[k]);
+  const ent = Object.entries(WILD.d), tot = ent.reduce((a, [, v]) => a + v * v, 0); let r = Math.random() * tot;
+  for (const [k, v] of ent) { r -= v * v; if (r <= 0) return k; } return 'explorar';
+}
+async function turnTo(h, alive) {
+  if (CAL.sync && !MD().map9e && !MD().v1) { const d = Math.max(-90, Math.min(90, angDiff(lastHeading, h))); cmd.dome(d); await waitA(350, alive); cmd.roll(0, h); await waitA(450, alive); cmd.dome(0); await waitA(250, alive); }
+  else { cmd.roll(0, h); await waitA(650, alive); }
+}
+function freeDir(maxD) {      // rumbo (del robot) con camino libre y zonas sin explorar
+  let best = null;
+  for (let i = 0; i < 12; i++) {
+    const h = (lastHeading + i * 30 + rnd(-10, 10) + 360) % 360, w = h + odo.off, a = w * Math.PI / 180;
+    const n = nearestAhead(w, maxD + 0.2), clear = n ? n.clear : maxD + 0.2;
+    if (clear < 0.35) continue;
+    let fresh = 0; for (let s = 0.2; s <= maxD; s += 0.2) { const x = odo.x + Math.sin(a) * s, y = odo.y + Math.cos(a) * s; if (!SMAP.cells[smKey(x, y)]) fresh++; }
+    const home = Math.hypot(odo.x + Math.sin(a) * maxD - SMAP.base.x, odo.y + Math.cos(a) * maxD - SMAP.base.y);
+    const sc = Math.min(clear, maxD) * 2 + fresh * 1.5 - Math.max(0, home - 2.5) * 3 + Math.random();
+    if (!best || sc > best.sc) best = { h, sc, d: Math.min(clear - 0.25, maxD) };
+  }
+  return best;
+}
+async function wildDo(g, alive, why) {
+  WILD.goal = g; wildUI(); const en = energy(), spd = (lowBatt() ? 45 : en === 3 ? 85 : en === 1 ? 55 : 70) * (lunar ? 1 : 1);
+  if (g === 'descansar') {
+    wildSay(pickArr(['Uf… necesito una siesta 😴', 'Recargando ánimo…', lowBatt() ? 'Mi batería está bajita, mejor descanso 🔋' : 'Un momento de paz…']));
+    wildNote(g, 'Me eché una siesta'); cmd.dome(0); cmd.logic(30); cmd.anim(pickArr([25, 26, 27]));
+    await waitA((lowBatt() ? 25000 : rnd(7000, 15000)) * (en === 1 ? 1.4 : 1), alive); cmd.logic(255);
+  } else if (g === 'explorar') {
+    const f = freeDir(rnd(0.5, 1.1));
+    if (!f) { wildSay('Todo está bloqueado por aquí… 🤔'); wildNote(g, 'No encontré camino libre'); await turnTo(lastHeading + 120, alive); }
+    else {
+      wildSay(pickArr(['¿Qué habrá por allá? 🧭', 'Hay zonas de mi mapa sin explorar…', 'Voy a investigar ese rincón 👀']));
+      wildNote(g, 'Exploré ' + Math.round(f.d * 100) + ' cm hacia ' + Math.round(f.h) + '°');
+      await turnTo(f.h, alive); await driveFor(f.h, spd, f.d / (M_PER_S_AT_FULL * spd / 255) * 1000, alive);
+      if (alive()) { cmd.dome(-60); await waitA(500, alive); cmd.dome(60); await waitA(600, alive); cmd.dome(0); mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; }
+    }
+  } else if (g === 'atencion') {
+    wildSay(pickArr(['¡Mírame! ¡Mírame! 📣', '¿Me estás viendo? Hago algo genial…', 'Necesito un poco de atención 🥺']));
+    wildNote(g, 'Te llamé'); cmd.dome(0); mindSuppress = true; cmd.sound(pickArr(R2CAT.hey)); mindSuppress = false;
+    bubble(pickArr(['¡Ey! ¡Aquí! 👋', '¿Juegas conmigo? 🎮', '¡Pi-pi! ¡Hazme caso!'])); cmd.anim(pickArr([54, 9, 37])); await waitA(2500, alive);
+  } else if (g === 'travesura') {
+    const t = pickArr(['vuelta', 'escondite', 'ignorar', 'alarma', 'zigzag', 'susurro']); traitBump(['travieso', 0.2]);
+    wildSay({ vuelta: 'Jeje, voy a girar como trompo 🌀', escondite: 'Me voy a esconder… 🤫', ignorar: 'Hoy no te hago caso 😏', alarma: 'Una bromita… 😈', zigzag: '¡Carrera loca!', susurro: 'Psst… secreto 🤫' }[t]);
+    wildNote(g, { vuelta: 'Giré como trompo', escondite: 'Me escondí con las luces apagadas', ignorar: 'Te ignoré a propósito', alarma: 'Sonó una falsa alarma', zigzag: 'Hice una carrera en zigzag', susurro: 'Susurré un secreto' }[t]);
+    const h = lastHeading;
+    if (t === 'vuelta') { for (let i = 1; i <= 4 && alive(); i++) { cmd.roll(0, h + i * 90); await waitA(450, alive); } mindSuppress = true; cmd.sound(pickArr(R2CAT.laugh)); mindSuppress = false; }
+    else if (t === 'escondite') { cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 0, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 0, [LED.LOGIC]: 0, [LED.HOLO]: 0 }); await driveFor(h, -50, 700, alive); await waitA(4000, alive); cmd.logic(255); cmd.front(0, 80, 255); mindSuppress = true; cmd.sound(pickArr(R2CAT.laugh)); mindSuppress = false; }
+    else if (t === 'ignorar') { await turnTo(h + 180, alive); mindSuppress = true; cmd.sound(pickArr(R2CAT.negative)); mindSuppress = false; await waitA(3000, alive); await turnTo(h, alive); }
+    else if (t === 'alarma') { mindSuppress = true; cmd.sound(pickArr(R2CAT.alarm)); await waitA(1800, alive); cmd.sound(pickArr(R2CAT.laugh)); mindSuppress = false; cmd.anim(42); await waitA(2000, alive); }
+    else if (t === 'zigzag') { const f = freeDir(0.8); if (f) for (let i = 0; i < 4 && alive(); i++) await driveFor(f.h + (i % 2 ? 25 : -25), spd, 450, alive); }
+    else { cmd.anim(52); await waitA(2500, alive); }
+    WILD.d.travesura = 0;
+  } else if (g === 'curiosear') {
+    const txt = { ruido: '¿Qué fue ese ruido? 🔊', persona: '¿Hay alguien ahí? 👀', movido: '¿Quién me movió? 😮', musica: '¡Música! Tengo que ver esto 🎵', oscuro: '¿Por qué está oscuro? 🌑', vibracion: '¿Sentiste eso? 📳', nombre: '¿Me llamaste? 🗣️', tocado: '¿Qué me tocó? 👆', idea: '¡Oh! Se me ocurrió algo 💡', brusco: 'Eso fue muy brusco… mejor reviso 🛡️' }[why] || '¿Qué es eso? 🔍';
+    wildSay(txt); wildNote(g, 'Interrumpí lo que hacía: ' + txt);
+    cmd.stop(); mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; cmd.anim(35);
+    for (const d of [-70, 70, 0]) { cmd.dome(d); await waitA(650, alive); }
+    if (why !== 'brusco' && why !== 'movido' && Math.random() < 0.5) { const f = freeDir(0.4); if (f) await driveFor(f.h, 50, 600, alive); }
+  }
+  WILD.d[g] = Math.max(0, WILD.d[g] * 0.15 + rnd(0, 8)); WILD.goal = '';
+}
+async function wildStart() {
+  if (wildTok) return wildStop(); if (needConn()) return;
+  if (busy()) $('#stopAll').click();
+  const tk = ++wildSeq; wildTok = tk; wildInterrupt = null; WILD.t0 = Date.now(); const on = () => wildTok === tk, alive = () => on() && !wildInterrupt;
+  bbLog('🐾', 'R2 salvaje: libre'); diary('Me dejaste libre un rato y yo decidí qué hacer 🐾');
+  r2Say('excited', pickArr(['¡Libertad! Ahora yo decido 😎', '¡Soy un droide salvaje! 🐾', 'Modo autónomo… activado 🤖']), null); wildUI();
+  await tripod(on);
+  while (on()) {
+    if (wildInterrupt) { const k = wildInterrupt; wildInterrupt = null; WILD.d.curiosear += 30; await wildDo('curiosear', () => on() && !wildInterrupt, k); continue; }
+    const g = wildPick(); await wildDo(g, alive);
+    if (on() && Math.random() < 0.08) wildInterrupt = 'idea';
+    await waitA(rnd(800, 1800) * (lowBatt() ? 2 : 1), () => on() && !wildInterrupt);
+  }
+}
+function wildStop(silent) {
+  if (!wildTok) return; wildTok = 0; wildInterrupt = null; cmd.stop(); cmd.dome(0);
+  if (Date.now() - WILD.t0 > 30000) advRecSave('🐾', 'Rato salvaje', WILD.t0);
+  bbLog('🐾', 'R2 salvaje: atrapado'); wildUI(); wildSay(silent ? 'Me dormí…' : '¡Me atrapaste! 😅');
+}
+$('#wildGo').onclick = wildStart;
+$('#wildPoke').onclick = () => { if (!wildTok) { toast('Primero suelta a R2'); return; } wildInterrupt = 'idea'; };
+setInterval(() => { if (tabOn('t-wild')) { wildUI(); traitUI(); } }, 1500);
+
+/* ---------- 🧭 MAPA INTELIGENTE ---------- */
+const CELL_M = 0.2;
+const SMAP = Object.assign({ cells: {}, fav: [], route: [], zones: [], base: { x: 0, y: 0 } }, JSON.parse(localStorage.getItem('r2smap') || '{}'));
+const smKey = (x, y) => Math.round(x / CELL_M) + ',' + Math.round(y / CELL_M);
+const saveSmap = () => { try { localStorage.setItem('r2smap', JSON.stringify(SMAP)); } catch (e) {} };
+let smDirty = 0, smTool = '', smView = null;
+const PATHREC = [];
+setInterval(() => {
+  if (!bt.connected && !bt.demo) return;
+  const k = smKey(odo.x, odo.y); if (!SMAP.cells[k]) { SMAP.cells[k] = 1; smDirty = 1; }
+  const l = PATHREC[PATHREC.length - 1]; if (!l || Math.hypot(l[1] - odo.x, l[2] - odo.y) > 0.03 || Date.now() - l[0] > 5000) { PATHREC.push([Date.now(), +odo.x.toFixed(3), +odo.y.toFixed(3)]); if (PATHREC.length > 4000) PATHREC.shift(); }
+}, 300);
+setInterval(() => { if (smDirty) { smDirty = 0; saveSmap(); } if (tabOn('t-path')) { drawSmap(); smStats(); } }, 400);
+OKINDS.prohib = ['⛔', 'Zona prohibida', 0.3, 0];
+(function hookZones() {
+  const n0 = nearestAhead;
+  nearestAhead = function (worldDeg, maxD = 3) {
+    let best = n0(worldDeg, maxD); const a = worldDeg * Math.PI / 180, fx = Math.sin(a), fy = Math.cos(a);
+    for (const z of SMAP.zones.concat(XP.on ? XP.hz : [])) {
+      const dx = z.x - odo.x, dy = z.y - odo.y, fwd = dx * fx + dy * fy, lat = Math.abs(dx * fy - dy * fx);
+      if (fwd <= -z.r || lat > z.r + 0.14) continue;
+      const clear = Math.max(0, fwd - z.r); if (clear < maxD && (!best || clear < best.clear)) best = { o: { k: 'prohib', r: z.r }, clear };
+    }
+    return best;
+  };
+})();
+function worldBox(pts, pad) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { x0: x0 - pad, x1: x1 + pad, y0: y0 - pad, y1: y1 + pad }; }
+function mapFrame(cv, pts) {
+  const W = cv.width = (cv.clientWidth || 340) * 2, H = cv.height = (cv.clientHeight || 300) * 2, b = worldBox(pts, 0.6);
+  const sc = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0), 400), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+  return { W, H, sc, tp: (x, y) => [W / 2 + (x - cx) * sc, H / 2 - (y - cy) * sc], fromPx: (px, py) => [cx + (px - W / 2) / sc, cy - (py - H / 2) / sc] };
+}
+function drawR2(g, tp, s) { const [x, y] = tp(odo.x, odo.y), a = (odo.yaw + odo.off) * Math.PI / 180; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#fff'; g.strokeStyle = '#1d6fd6'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -16 * s); g.lineTo(11 * s, 12 * s); g.lineTo(-11 * s, 12 * s); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+function emo(g, e, x, y, size) { g.fillStyle = '#fff'; g.font = size + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, x, y); g.textBaseline = 'alphabetic'; }
+function drawSmap(replay) {
+  const cv = $('#smCv'); if (!cv) return;
+  const pts = [[odo.x, odo.y], [SMAP.base.x, SMAP.base.y]];
+  for (const k in SMAP.cells) { const [i, j] = k.split(',').map(Number); pts.push([i * CELL_M, j * CELL_M]); }
+  (OBST || []).forEach(o => pts.push([o.x, o.y])); SMAP.fav.forEach(f => pts.push([f.x, f.y])); SMAP.route.forEach(p => pts.push(p)); SMAP.zones.forEach(z => pts.push([z.x, z.y]));
+  if (replay) replay.pts.forEach(p => pts.push(p));
+  const F = mapFrame(cv, pts), { W, H, sc, tp } = F, g = cv.getContext('2d'), s = W / 420; smView = F;
+  g.fillStyle = '#060b14'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(60,140,230,.28)'; const c = CELL_M * sc;
+  for (const k in SMAP.cells) { const [i, j] = k.split(',').map(Number), [x, y] = tp(i * CELL_M, j * CELL_M); g.fillRect(x - c / 2, y - c / 2, c + 0.5, c + 0.5); }
+  for (const z of SMAP.zones) { const [x, y] = tp(z.x, z.y); g.fillStyle = 'rgba(255,60,60,.25)'; g.strokeStyle = '#ff4d4d'; g.setLineDash([8, 6]); g.lineWidth = 3; g.beginPath(); g.arc(x, y, z.r * sc, 0, 7); g.fill(); g.stroke(); g.setLineDash([]); emo(g, '⛔', x, y, 22 * s); }
+  for (const o of OBST || []) { const [x, y] = tp(o.x, o.y); g.fillStyle = o.k === 'golpe' ? 'rgba(255,70,70,.35)' : 'rgba(255,190,60,.25)'; g.beginPath(); g.arc(x, y, Math.max(8 * s, o.r * sc), 0, 7); g.fill(); emo(g, (OKINDS[o.k] || ['❓'])[0], x, y, Math.max(16 * s, Math.min(34 * s, o.r * sc))); }
+  if (SMAP.route.length) { g.strokeStyle = '#f5c542'; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); SMAP.route.concat([SMAP.route[0]]).forEach(([x0, y0], i) => { const [x, y] = tp(x0, y0); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.setLineDash([]); SMAP.route.forEach(([x0, y0], i) => { const [x, y] = tp(x0, y0); g.fillStyle = '#f5c542'; g.beginPath(); g.arc(x, y, 12 * s, 0, 7); g.fill(); g.fillStyle = '#000'; g.font = `bold ${14 * s}px sans-serif`; g.textAlign = 'center'; g.fillText(i + 1, x, y + 5 * s); }); }
+  SMAP.fav.forEach(f => { const [x, y] = tp(f.x, f.y); emo(g, '⭐', x, y, 24 * s); g.fillStyle = '#ffe27a'; g.font = `${13 * s}px sans-serif`; g.fillText(f.n, x, y + 24 * s); });
+  const [bx, by] = tp(SMAP.base.x, SMAP.base.y); emo(g, '🏠', bx, by, 26 * s);
+  if (replay) { g.strokeStyle = '#ff9df5'; g.lineWidth = 4; g.beginPath(); replay.pts.slice(0, replay.i + 1).forEach(([x0, y0], i) => { const [x, y] = tp(x0, y0); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); const p = replay.pts[Math.min(replay.i, replay.pts.length - 1)]; const [x, y] = tp(p[0], p[1]); emo(g, replay.ico, x, y, 28 * s); }
+  drawR2(g, tp, s);
+  if (smTool) { g.fillStyle = '#ffc36b'; g.font = `bold ${18 * s}px sans-serif`; g.textAlign = 'center'; g.fillText({ fav: '👆 Toca dónde está el lugar favorito', zone: '👆 Toca la zona prohibida', route: '👆 Toca para agregar un punto de patrulla', del: '👆 Toca algo para borrarlo' }[smTool], W / 2, 30 * s); }
+}
+function smStats() { const n = Object.keys(SMAP.cells).length; $('#smStat').textContent = (n * CELL_M * CELL_M).toFixed(1) + ' m² explorados'; }
+function smFavUI() { $('#smFavs').innerHTML = SMAP.fav.map((f, i) => `<button class="b" data-smfav="${i}">⭐ ${esc(f.n)}</button>`).join(''); }
+$('#smTools').onclick = e => { const b = e.target.closest('[data-smt]'); if (!b) return; smTool = smTool === b.dataset.smt ? '' : b.dataset.smt; $$('#smTools [data-smt]').forEach(x => x.classList.toggle('sel', x.dataset.smt === smTool)); };
+$('#smCv').addEventListener('pointerdown', e => {
+  if (!smTool || !smView) return; const r = $('#smCv').getBoundingClientRect(), [x, y] = smView.fromPx((e.clientX - r.left) / r.width * smView.W, (e.clientY - r.top) / r.height * smView.H);
+  if (smTool === 'fav') { const n = 'Lugar ' + (SMAP.fav.length + 1); SMAP.fav.push({ x: +x.toFixed(2), y: +y.toFixed(2), n }); toast('⭐ ' + n + ' guardado'); smFavUI(); }
+  else if (smTool === 'zone') { SMAP.zones.push({ x: +x.toFixed(2), y: +y.toFixed(2), r: 0.3 }); toast('⛔ Zona prohibida: R2 frenará antes de entrar'); }
+  else if (smTool === 'route') { SMAP.route.push([+x.toFixed(2), +y.toFixed(2)]); toast('📍 Punto ' + SMAP.route.length + ' de la patrulla'); }
+  else if (smTool === 'del') {
+    const L = [...SMAP.fav.map((f, i) => ['fav', i, f.x, f.y]), ...SMAP.zones.map((z, i) => ['zones', i, z.x, z.y]), ...SMAP.route.map((p, i) => ['route', i, p[0], p[1]])];
+    let best = null; for (const q of L) { const d = Math.hypot(q[2] - x, q[3] - y); if (d < 0.35 && (!best || d < best.d)) best = { q, d }; }
+    if (best) { SMAP[best.q[0]].splice(best.q[1], 1); toast('🗑️ Borrado'); smFavUI(); } else toast('No hay nada ahí');
+  }
+  saveSmap(); drawSmap();
+});
+$('#smFavs').onclick = e => { const b = e.target.closest('[data-smfav]'); if (!b) return; const f = SMAP.fav[+b.dataset.smfav]; smGo(f.x, f.y, '⭐ Voy a ' + f.n); };
+$('#smBase').onclick = () => { SMAP.base = { x: +odo.x.toFixed(2), y: +odo.y.toFixed(2) }; saveSmap(); toast('🏠 Esta es la base de R2'); };
+$('#smClear').onclick = () => { if (!$('#smClear').dataset.c) { $('#smClear').dataset.c = 1; toast('Toca otra vez para olvidar el mapa'); setTimeout(() => delete $('#smClear').dataset.c, 3000); return; } delete $('#smClear').dataset.c; SMAP.cells = {}; SMAP.fav = []; SMAP.route = []; SMAP.zones = []; SMAP.base = { x: odo.x, y: odo.y }; saveSmap(); smFavUI(); toast('🧹 Mapa olvidado'); };
+// ruta inteligente (A*) que evita objetos y zonas prohibidas
+function planPath(tx, ty) {
+  const step = 0.15, obs = (OBST || []).map(o => [o.x, o.y, o.r + 0.17]).concat(SMAP.zones.map(z => [z.x, z.y, z.r + 0.12])).concat(XP.on ? XP.hz.map(z => [z.x, z.y, z.r + 0.12]) : []);
+  const b = worldBox([[odo.x, odo.y], [tx, ty], ...obs.map(o => [o[0], o[1]])], 0.8), nx = Math.min(70, Math.ceil((b.x1 - b.x0) / step)), ny = Math.min(70, Math.ceil((b.y1 - b.y0) / step));
+  const toC = (x, y) => [Math.max(0, Math.min(nx - 1, Math.round((x - b.x0) / step))), Math.max(0, Math.min(ny - 1, Math.round((y - b.y0) / step)))], toW = (i, j) => [b.x0 + i * step, b.y0 + j * step];
+  const blocked = (i, j) => { const [x, y] = toW(i, j); return obs.some(o => Math.hypot(o[0] - x, o[1] - y) < o[2]); };
+  const [si, sj] = toC(odo.x, odo.y), [ti, tj] = toC(tx, ty), K = (i, j) => j * nx + i;
+  const open = [[0, si, sj]], gS = new Map([[K(si, sj), 0]]), from = new Map(); let found = false, it = 0;
+  while (open.length && it++ < 6000) {
+    open.sort((p, q) => p[0] - q[0]); const [, i, j] = open.shift();
+    if (i === ti && j === tj) { found = true; break; }
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const a = i + di, c = j + dj; if (a < 0 || c < 0 || a >= nx || c >= ny) continue;
+      if (blocked(a, c) && !(a === ti && c === tj)) continue;
+      const ng = gS.get(K(i, j)) + Math.hypot(di, dj); if (ng < (gS.get(K(a, c)) ?? Infinity)) { gS.set(K(a, c), ng); from.set(K(a, c), [i, j]); open.push([ng + Math.hypot(ti - a, tj - c), a, c]); }
+    }
+  }
+  if (!found) return [[tx, ty]];
+  const path = []; let cur = [ti, tj]; while (cur && !(cur[0] === si && cur[1] === sj)) { path.unshift(toW(...cur)); cur = from.get(K(...cur)); }
+  const out = []; let last = [odo.x, odo.y];       // simplificar: quedarse con los giros
+  for (let i = 0; i < path.length; i++) { const nxt = path[i + 1]; if (!nxt) { out.push(path[i]); break; } const a1 = Math.atan2(path[i][0] - last[0], path[i][1] - last[1]), a2 = Math.atan2(nxt[0] - path[i][0], nxt[1] - path[i][1]); if (Math.abs(a1 - a2) > 0.3) { out.push(path[i]); last = path[i]; } }
+  out[out.length - 1] = [tx, ty]; return out;
+}
+let smSeq = 0;
+async function smGoPts(pts, spd, alive) { await tripod(alive); for (const [x, y] of pts) { if (!alive()) return; const w = Math.atan2(x - odo.x, y - odo.y) * 180 / Math.PI, h = ((w - odo.off) % 360 + 360) % 360; await turnTo(h, alive); await goTo(x, y, spd, alive); } }
+async function smGo(x, y, msg) {
+  if (needConn()) return; if (smTok) { smTok = 0; cmd.stop(); return; }
+  const tk = ++smSeq; smTok = tk; const alive = () => smTok === tk; toast(msg); bbLog('🧭', msg);
+  try { await smGoPts(planPath(x, y), 80, alive); } finally { if (smTok === tk) smTok = 0; cmd.stop(); }
+}
+$('#smHome').onclick = async () => { await smGo(SMAP.base.x, SMAP.base.y, '🏠 Regresando a la base…'); if (Math.hypot(odo.x - SMAP.base.x, odo.y - SMAP.base.y) < 0.3) r2Say('positive', pickArr(['¡Llegué a casa! 🏠', 'Base alcanzada. Misión cumplida.', 'Hogar, dulce hogar 🏠']), null); };
+async function smPatrol(laps) {
+  if (needConn()) return; if (smTok) { smTok = 0; cmd.stop(); return; }
+  if (SMAP.route.length < 2) { toast('Agrega al menos 2 📍 puntos de patrulla en el mapa'); return; }
+  const tk = ++smSeq; smTok = tk; const alive = () => smTok === tk, t0 = Date.now(); toast('🔁 Patrullando… (toca otra vez para parar)'); bbLog('🔁', 'Patrulla de ruta');
+  try { for (let l = 0; (laps ? l < laps : true) && alive(); l++) for (const [x, y] of SMAP.route) { if (!alive()) break; await smGoPts(planPath(x, y), 75, alive); cmd.dome(-50); await waitA(500, alive); cmd.dome(50); await waitA(500, alive); cmd.dome(0); } }
+  finally { if (smTok === tk) smTok = 0; cmd.stop(); if (Date.now() - t0 > 20000) advRecSave('🔁', 'Patrulla', t0); }
+}
+$('#smPatrol').onclick = () => smPatrol(0);
+$('#smExplore').onclick = async () => {
+  if (needConn()) return; if (smTok) { smTok = 0; cmd.stop(); return; }
+  const tk = ++smSeq, t0 = Date.now(); smTok = tk; const alive = () => smTok === tk && Date.now() - t0 < 90000; toast('🧭 Explorando solo 90 s (toca otra vez para parar)'); bbLog('🧭', 'Exploración automática');
+  try { await tripod(alive); while (alive()) { const f = freeDir(0.8); if (!f) { await turnTo(lastHeading + 150, alive); continue; } await turnTo(f.h, alive); await driveFor(f.h, 70, f.d / (M_PER_S_AT_FULL * 70 / 255) * 1000, alive); await waitA(400, alive); } }
+  finally { if (smTok === tk) smTok = 0; cmd.stop(); advRecSave('🧭', 'Exploración del cuarto', t0); toast('🧭 Exploración terminada: ' + $('#smStat').textContent); }
+};
+
+/* ---------- 🎞️ RECONSTRUCCIÓN DE AVENTURAS ---------- */
+const ADVREC = JSON.parse(localStorage.getItem('r2advrec') || '[]');
+function advRecSave(ico, name, t0, extra) {
+  const pts = PATHREC.filter(p => p[0] >= t0).map(p => [p[1], p[2]]); if (pts.length < 2) return;
+  const step = Math.max(1, Math.ceil(pts.length / 200));
+  ADVREC.unshift({ t: Date.now(), t0, ico, name, pts: pts.filter((p, i) => i % step === 0), extra: extra || '' }); ADVREC.length = Math.min(ADVREC.length, 12);
+  try { localStorage.setItem('r2advrec', JSON.stringify(ADVREC)); } catch (e) {} advRecUI();
+}
+function advRecUI() {
+  const L = $('#advRecList'); if (!L) return;
+  L.innerHTML = ADVREC.length ? ADVREC.map((a, i) => `<div class="row" style="margin:6px 0"><span style="flex:1">${a.ico} <b>${esc(a.name)}</b><br><small>${new Date(a.t).toLocaleString()} · ${a.pts.length} puntos ${esc(a.extra)}</small></span><button class="b" data-arv="${i}">👁️</button><button class="b" data-arr="${i}">🤖</button></div>`).join('') : '<p class="hint">Aún no hay aventuras guardadas.</p>';
+}
+let arTok = 0;
+$('#advRecList').onclick = async e => {
+  const v = e.target.closest('[data-arv]'), r = e.target.closest('[data-arr]');
+  if (v) { const a = ADVREC[+v.dataset.arv], tk = ++arTok; $('#smCv').scrollIntoView({ behavior: 'smooth', block: 'center' }); for (let i = 0; i < a.pts.length && arTok === tk; i += 2) { drawSmap({ pts: a.pts, i, ico: a.ico }); await sleep(40); } }
+  if (r) { const a = ADVREC[+r.dataset.arr]; const o = a.pts[0], pts = a.pts.map(p => [p[0] - o[0] + odo.x, p[1] - o[1] + odo.y]); const simp = rdp(pts, 0.12); if (needConn()) return; const tk = ++smSeq; smTok = tk; const alive = () => smTok === tk; toast('🤖 R2 repite: ' + a.name); try { await smGoPts(simp.slice(1), 70, alive); } finally { if (smTok === tk) smTok = 0; cmd.stop(); } }
+};
+function rdp(pts, eps) {
+  if (pts.length < 3) return pts.slice(); const [a, b] = [pts[0], pts[pts.length - 1]]; let dm = 0, idx = 0;
+  for (let i = 1; i < pts.length - 1; i++) { const p = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9, d = Math.abs((b[1] - a[1]) * p[0] - (b[0] - a[0]) * p[1] + b[0] * a[1] - b[1] * a[0]) / L; if (d > dm) { dm = d; idx = i; } }
+  return dm > eps ? rdp(pts.slice(0, idx + 1), eps).slice(0, -1).concat(rdp(pts.slice(idx), eps)) : [a, b];
+}
+
+/* ---------- 💪 MEMORIA MUSCULAR ---------- */
+const MM = JSON.parse(localStorage.getItem('r2muscle') || '{}'); let mmRecT = 0, mmSeq = 0;
+const saveMM = () => localStorage.setItem('r2muscle', JSON.stringify(MM));
+function mmUI() {
+  $('#mmRec').textContent = mmRecT ? '⏹️ Guardar recorrido' : '⏺️ Grabar recorrido';
+  $('#mmList').innerHTML = Object.entries(MM).map(([n, m]) => `<div class="row" style="margin:6px 0"><span style="flex:1"><b>${esc(n)}</b> <small>· ${m.reps} repeticiones</small><span class="mbar"><i style="width:${m.mastery}%;background:#5fe08a"></i></span><small>Dominio ${m.mastery}% · ${m.pts.length} puntos</small></span><button class="b pri" data-mmgo="${esc(n)}">▶️</button><button class="b" data-mmdel="${esc(n)}">🗑️</button></div>`).join('') || '<p class="hint">No hay recorridos grabados.</p>';
+}
+$('#mmRec').onclick = () => {
+  if (!mmRecT) { mmRecT = Date.now(); toast('⏺️ Grabando: ve a 🕹️ Manejar, conduce a R2 y vuelve aquí para guardar'); mmUI(); return; }
+  const pts = PATHREC.filter(p => p[0] >= mmRecT).map(p => [p[1], p[2]]); mmRecT = 0;
+  if (pts.length < 3) { toast('No se movió lo suficiente para guardar'); mmUI(); return; }
+  const o = pts[0], n = 'Recorrido ' + (Object.keys(MM).length + 1);
+  MM[n] = { pts: rdp(pts.map(p => [+(p[0] - o[0]).toFixed(3), +(p[1] - o[1]).toFixed(3)]), 0.04), reps: 0, mastery: 0 }; saveMM(); mmUI(); toast('💪 ' + n + ' guardado');
+};
+$('#mmList').onclick = async e => {
+  const d = e.target.closest('[data-mmdel]'); if (d) { delete MM[d.dataset.mmdel]; saveMM(); mmUI(); return; }
+  const b = e.target.closest('[data-mmgo]'); if (!b) return; if (mmTok) { mmTok = 0; cmd.stop(); return; } if (needConn()) return;
+  const m = MM[b.dataset.mmgo], tk = ++mmSeq; mmTok = tk; const alive = () => mmTok === tk;
+  const eps = 0.04 + Math.min(0.12, m.reps * 0.015), spd = Math.round(60 + Math.min(50, m.reps * 7)), o = [odo.x, odo.y];
+  const pts = rdp(m.pts, eps).map(p => [p[0] + o[0], p[1] + o[1]]);
+  toast(`💪 Repitiendo (${pts.length} puntos, velocidad ${Math.round(spd / 2.55)}%)`); bbLog('💪', 'Memoria muscular: ' + b.dataset.mmgo);
+  try { await smGoPts(pts.slice(1), spd, alive); if (alive()) { m.reps++; m.mastery = Math.min(100, Math.round(100 * (1 - Math.exp(-m.reps / 4)))); saveMM(); r2Say('positive', m.mastery >= 90 ? '¡Ya me lo sé de memoria! 💪' : 'Cada vez me sale mejor 💪 (dominio ' + m.mastery + '%)', null); } }
+  finally { if (mmTok === tk) mmTok = 0; cmd.stop(); mmUI(); }
+};
+/* ---------- 🪐 EXPEDICIÓN PLANETARIA ---------- */
+const BIOMES = [
+  { n: 'desértico', c: ['#3a2a12', '#7a5424'], hz: ['🌪️', 'tormenta de arena'], cr: '💎' }, { n: 'helado', c: ['#0e2233', '#3a6a8a'], hz: ['🧊', 'grieta de hielo'], cr: '💠' },
+  { n: 'volcánico', c: ['#2a0c08', '#6a1e10'], hz: ['🌋', 'lago de lava'], cr: '🔶' }, { n: 'selvático', c: ['#0c2412', '#24562a'], hz: ['🌿', 'planta carnívora'], cr: '💚' },
+  { n: 'de cristal', c: ['#1a0f2e', '#43307a'], hz: ['⚡', 'campo eléctrico'], cr: '🔮' }, { n: 'gaseoso', c: ['#2a2410', '#66591f'], hz: ['☁️', 'nube tóxica'], cr: '💛' }];
+const XP_FINDS = ['un fósil de una criatura gigante 🦴', 'restos de un droide de hace mil años 🤖', 'una cápsula con un mensaje en código binario 📜', 'huellas de algo con seis patas 🐾', 'un holocrón apagado 🔷', 'una nave estrellada hace siglos 🛸', 'un géiser de vapor azul 💨', 'una cueva con cristales que cantan 🎶', 'una baliza que repite tu nombre 📡', 'una flor que brilla en la oscuridad 🌸', 'un mapa grabado en una roca 🗺️', 'el nido de un ave metálica 🪺', 'una puerta antigua sin cerradura 🚪', 'un huevo de dragón espacial 🥚', 'un charco que refleja otro cielo 🌌'];
+const XP = { on: false, name: '', b: null, cr: [], sig: [], hz: [], rev: {}, sh: 3, t0: 0, x0: 0, y0: 0, log: [], inv: false };
+const XPBOOK = JSON.parse(localStorage.getItem('r2xpbook') || '[]');
+let xpH = 0, xpPadT = 0, xpSeq = 0;
+function xpLog(t) { XP.log.unshift(t); XP.log.length = Math.min(XP.log.length, 8); $('#xpLog').innerHTML = XP.log.map(x => `<li>${x}</li>`).join(''); }
+function xpFree(x, y, minD) { return !(OBST || []).some(o => Math.hypot(o.x - x, o.y - y) < o.r + 0.25) && !SMAP.zones.some(z => Math.hypot(z.x - x, z.y - y) < z.r + 0.2) && ![...XP.cr, ...XP.sig, ...XP.hz].some(p => Math.hypot(p.x - x, p.y - y) < minD); }
+function xpPlace(n, d0, d1, extra) { const out = []; for (let t = 0; out.length < n && t < 300; t++) { const a = Math.random() * Math.PI * 2, d = rnd(d0, d1), x = XP.x0 + Math.sin(a) * d, y = XP.y0 + Math.cos(a) * d; if (xpFree(x, y, 0.32) && !out.some(p => Math.hypot(p.x - x, p.y - y) < 0.32)) out.push(Object.assign({ x, y }, extra)); } return out; }
+function xpNew() {
+  if (XP.on && !$('#xpNew').dataset.c) { $('#xpNew').dataset.c = 1; toast('Toca otra vez para abandonar esta expedición'); setTimeout(() => delete $('#xpNew').dataset.c, 3000); return; }
+  delete $('#xpNew').dataset.c;
+  const A = ['Ka', 'Zor', 'Vel', 'Tri', 'Nu', 'Os', 'Ry', 'Xa', 'Mel', 'Dra', 'Qui', 'Bo', 'Lu', 'Fen'], B = ['ndar', 'thos', 'mira', 'vex', 'lune', 'gor', 'phis', 'tara', 'kon', 'dis'], C = ['', '', ' Prime', ' IV', ' VII', ' Beta', ' Menor'];
+  Object.assign(XP, { on: true, name: pickArr(A) + pickArr(B) + pickArr(C), b: pickArr(BIOMES), cr: [], sig: [], hz: [], rev: {}, sh: 3, t0: Date.now(), x0: odo.x, y0: odo.y, log: [], inv: false });
+  XP.cr = xpPlace(5 + Math.floor(Math.random() * 3), 0.4, 1.5, { got: false }); XP.sig = xpPlace(2, 0.6, 1.6, { done: false }); XP.hz = xpPlace(2, 0.5, 1.3, { r: 0.18 });
+  xpH = lastHeading; $('#xpLog').innerHTML = '';
+  $('#xpInfo').innerHTML = `🪐 Planeta <b>${XP.name}</b> (${XP.b.n}). Recupera <b>${XP.cr.length} cristales ${XP.b.cr}</b>, investiga <b>2 señales 📡</b> y cuidado con: ${XP.b.hz[0]} ${XP.b.hz[1]}. Escudos: 🛡️🛡️🛡️`;
+  xpLog('🚀 Aterrizaje en ' + XP.name); bbLog('🪐', 'Expedición al planeta ' + XP.name);
+  if (bt.connected || bt.demo) r2Say('excited', pickArr(['¡Aterrizamos en ' + XP.name + '! 🚀', 'Planeta ' + XP.b.n + ' a la vista. ¡A explorar!', 'Sensores listos. Buscando cristales…']), 37);
+  xpUI();
+}
+function xpUI() { $('#xpState').textContent = XP.on ? `${XP.cr.filter(c => c.got).length}/${XP.cr.length} ${XP.b.cr} · ${'🛡️'.repeat(XP.sh)}` : 'En la base'; $('#xpAuto').textContent = xpAuto ? '⏹️ Parar piloto' : '🤖 Que R2 explore solo'; xpBookUI(); }
+function xpBookUI() { $('#xpBook').innerHTML = XPBOOK.slice(0, 10).map(b => `• <b>${esc(b.p)}</b>: ${esc(b.f)}`).join('<br>') || 'Aún no hay descubrimientos.'; }
+async function xpInvestigate(s) {
+  XP.inv = true; s.done = true; const f = pickArr(XP_FINDS);
+  xpLog('📡 Investigando una señal…'); const on = () => XP.on;
+  cmd.stop(); cmd.anim(35); mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false;
+  for (const d of [-60, 60, 0]) { cmd.dome(d); await waitA(600, on); }
+  xpLog('🔭 ¡Descubrimiento! ' + f); r2Say('excited', '¡Encontré ' + f + '!', null);
+  XPBOOK.unshift({ t: Date.now(), p: XP.name, f }); XPBOOK.length = Math.min(XPBOOK.length, 40); localStorage.setItem('r2xpbook', JSON.stringify(XPBOOK));
+  XP.inv = false; xpUI();
+}
+function xpEnd(win) {
+  if (!XP.on) return; const got = XP.cr.filter(c => c.got).length, sg = XP.sig.filter(s => s.done).length; XP.on = false; xpAuto = 0;
+  if (win) { addCr(got * 4 + sg * 5 + 10, 'Expedición a ' + XP.name); r2Say('excited', '¡Expedición completada! ' + got + ' cristales 🏆', 37); diary('Exploré el planeta ' + XP.name + ' y encontré ' + got + ' cristales 🪐'); }
+  else if (got) addCr(got * 3, 'Cristales de ' + XP.name);
+  advRecSave('🪐', 'Planeta ' + XP.name, XP.t0, '· ' + got + ' cristales');
+  xpLog(win ? '🏆 ¡Expedición completada!' : '🏁 Expedición terminada'); xpUI(); cmd.stop();
+}
+setInterval(() => {
+  if (tabOn('t-xp')) { drawXp(); drawPup(); }
+  if (!XP.on) return;
+  const R = 0.45; for (let dx = -R; dx <= R; dx += 0.15) for (let dy = -R; dy <= R; dy += 0.15) if (dx * dx + dy * dy <= R * R) XP.rev[smKey(odo.x + dx, odo.y + dy)] = 1;
+  for (const c of XP.cr) if (!c.got && Math.hypot(c.x - odo.x, c.y - odo.y) < 0.25) {
+    c.got = true; const n = XP.cr.filter(q => q.got).length; xpLog(XP.b.cr + ' Cristal ' + n + '/' + XP.cr.length); toast(XP.b.cr + ' ¡Cristal recuperado! ' + n + '/' + XP.cr.length); mind.crystals = (mind.crystals || 0) + 1;
+    mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; cmd.front(...pickArr(RAINBOW)); xpUI();
+    if (n === XP.cr.length) xpEnd(true);
+  }
+  if (!XP.on) return;
+  for (const s of XP.sig) if (!s.done && !XP.inv && Math.hypot(s.x - odo.x, s.y - odo.y) < 0.3) xpInvestigate(s);
+  for (const z of XP.hz) if (Math.hypot(z.x - odo.x, z.y - odo.y) < z.r + 0.05 && Date.now() - (z.hit || 0) > 4000) {
+    z.hit = Date.now(); XP.sh--; xpLog(XP.b.hz[0] + ' ¡Caíste en ' + XP.b.hz[1] + '! Escudos: ' + XP.sh); toast(XP.b.hz[0] + ' ¡Peligro! -1 escudo'); sendFirst(DID.drive, 7, [0, ...u16(lastHeading), 0]); mindSuppress = true; cmd.sound(pickArr(R2CAT.alarm)); mindSuppress = false; xpUI();
+    if (XP.sh <= 0) { r2Say('sad', 'Mis escudos se agotaron… regreso a la nave 😢', 47); xpEnd(false); }
+  }
+}, 200);
+function drawXp() {
+  const cv = $('#xpCv'); if (!cv) return; const g = cv.getContext('2d');
+  if (!XP.on) { const W = cv.width = (cv.clientWidth || 340) * 2, H = cv.height = (cv.clientHeight || 300) * 2; g.fillStyle = '#060b14'; g.fillRect(0, 0, W, H); g.fillStyle = '#8ab'; g.font = '30px sans-serif'; g.textAlign = 'center'; g.fillText('🚀 Toca "Nueva expedición"', W / 2, H / 2); return; }
+  const pts = [[odo.x, odo.y], [XP.x0 - 1.7, XP.y0 - 1.7], [XP.x0 + 1.7, XP.y0 + 1.7]];
+  const F = mapFrame(cv, pts), { W, H, sc, tp } = F, s = W / 420, gr = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.7);
+  gr.addColorStop(0, XP.b.c[1]); gr.addColorStop(1, XP.b.c[0]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (const z of XP.hz) { const [x, y] = tp(z.x, z.y); g.fillStyle = 'rgba(255,80,40,.35)'; g.beginPath(); g.arc(x, y, z.r * sc, 0, 7); g.fill(); emo(g, XP.b.hz[0], x, y, 26 * s); }
+  for (const c of XP.cr) if (!c.got) { const [x, y] = tp(c.x, c.y); emo(g, XP.b.cr, x, y, 24 * s); }
+  const t = Date.now() / 300; for (const q of XP.sig) if (!q.done) { const [x, y] = tp(q.x, q.y); g.strokeStyle = `rgba(120,220,255,${0.5 + 0.5 * Math.sin(t)})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, (14 + 8 * Math.sin(t)) * s, 0, 7); g.stroke(); emo(g, '📡', x, y, 22 * s); }
+  // niebla
+  const st = 0.15, cs = st * sc + 1; g.fillStyle = 'rgba(5,8,14,.88)';
+  for (let x = XP.x0 - 2.6; x <= XP.x0 + 2.6; x += st) for (let y = XP.y0 - 2.6; y <= XP.y0 + 2.6; y += st) if (!XP.rev[smKey(x, y)]) { const [a, b] = tp(x, y); g.fillRect(a - cs / 2, b - cs / 2, cs, cs); }
+  for (const q of XP.sig) if (!q.done) { const [x, y] = tp(q.x, q.y); emo(g, '📡', x, y, 22 * s); }
+  const [bx, by] = tp(XP.x0, XP.y0); emo(g, '🛸', bx, by, 26 * s); drawR2(g, tp, s);
+  g.fillStyle = '#fff'; g.font = `${15 * s}px sans-serif`; g.textAlign = 'left'; g.fillText('🪐 ' + XP.name + ' · ' + Math.round(Object.keys(XP.rev).length * st * st * 10) / 10 + ' m² revelados', 12 * s, H - 14 * s);
+}
+$('#xpNew').onclick = xpNew;
+$('#xpEnd').onclick = () => xpEnd(false);
+$('#xpAuto').onclick = async () => {
+  if (xpAuto) { xpAuto = 0; cmd.stop(); xpUI(); return; } if (!XP.on) xpNew(); if (needConn()) return;
+  const tk = ++xpSeq; xpAuto = tk; const alive = () => xpAuto === tk && XP.on; xpUI();
+  try {
+    await tripod(alive);
+    while (alive()) {
+      if (XP.inv) { await waitA(500, () => xpAuto === tk); continue; }
+      const known = XP.cr.filter(c => !c.got && XP.rev[smKey(c.x, c.y)]).concat(XP.sig.filter(q => !q.done));
+      let tgt = known.sort((a, b) => Math.hypot(a.x - odo.x, a.y - odo.y) - Math.hypot(b.x - odo.x, b.y - odo.y))[0];
+      if (!tgt) { for (let i = 0; i < 40; i++) { const a = Math.random() * 7, d = rnd(0.3, 1.6), x = XP.x0 + Math.sin(a) * d, y = XP.y0 + Math.cos(a) * d; if (!XP.rev[smKey(x, y)] && xpFree(x, y, 0)) { tgt = { x, y }; break; } } }
+      if (!tgt) tgt = XP.cr.find(c => !c.got); if (!tgt) break;
+      await smGoPts(planPath(tgt.x, tgt.y), 70, alive); await waitA(300, alive);
+    }
+  } finally { if (xpAuto === tk) xpAuto = 0; cmd.stop(); xpUI(); }
+};
+$('#xpPad').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-pad]'); if (!b) return; e.preventDefault(); if (needConn()) return; const k = b.dataset.pad; clearInterval(xpPadT);
+  if (k === 's') { cmd.stop(); return; } xpH = lastHeading; lastUser = Date.now();
+  const tick = () => { if (k === 'l') xpH -= 9; if (k === 'r') xpH += 9; cmd.roll(k === 'f' ? 75 : k === 'b' ? -60 : 0, (xpH + 360) % 360); };
+  tick(); xpPadT = setInterval(tick, 150);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('#xpPad').addEventListener(ev, () => { if (xpPadT) { clearInterval(xpPadT); xpPadT = 0; cmd.stop(); } }));
+
+/* ---------- 🎭 MARIONETA ---------- */
+let pupA = null, pupP = { x: 0, y: 0 }, pupDome = 0, pupDrag = '', pupSeq = 0, pupLastDome = 999;
+function pupGeo() { const cv = $('#pupCv'), W = cv.width, H = cv.height; return { W, H, cx: W / 2, cy: H / 2, sc: Math.min(W, H) * 0.32, ring: Math.min(W, H) * 0.46 }; }
+function drawPup() {
+  const cv = $('#pupCv'); if (!cv) return; cv.width = (cv.clientWidth || 340) * 2; cv.height = (cv.clientHeight || 300) * 2;
+  const g = cv.getContext('2d'), G = pupGeo(), s = G.W / 420; g.fillStyle = '#0a1220'; g.fillRect(0, 0, G.W, G.H);
+  g.strokeStyle = 'rgba(80,140,200,.2)'; g.lineWidth = 1; for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(G.cx + k * G.sc / 2, 0); g.lineTo(G.cx + k * G.sc / 2, G.H); g.stroke(); g.beginPath(); g.moveTo(0, G.cy + k * G.sc / 2); g.lineTo(G.W, G.cy + k * G.sc / 2); g.stroke(); }
+  g.strokeStyle = '#3a5a8a'; g.lineWidth = 14 * s; g.beginPath(); g.arc(G.cx, G.cy, G.ring, 0, 7); g.stroke();
+  const da = pupDome * Math.PI / 180; g.fillStyle = '#4aa8ff'; g.beginPath(); g.arc(G.cx + Math.sin(da) * G.ring, G.cy - Math.cos(da) * G.ring, 16 * s, 0, 7); g.fill();
+  if (pupA) { const rx = G.cx + (odo.x - pupA.x) * G.sc, ry = G.cy - (odo.y - pupA.y) * G.sc; g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(rx, ry, 22 * s, 0, 7); g.fill(); }
+  const px = G.cx + pupP.x * G.sc, py = G.cy - pupP.y * G.sc;
+  g.fillStyle = '#e8eef7'; g.strokeStyle = '#1d6fd6'; g.lineWidth = 4 * s; g.beginPath(); g.arc(px, py, 30 * s, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#1d6fd6'; g.beginPath(); g.arc(px + Math.sin(da) * 16 * s, py - Math.cos(da) * 16 * s, 8 * s, 0, 7); g.fill();
+  g.fillStyle = '#9ab'; g.font = `${14 * s}px sans-serif`; g.textAlign = 'center'; g.fillText(pupTok ? '🎭 R2 imita a la marioneta (fantasma = R2 real)' : 'Toca "Empezar"', G.cx, G.H - 12 * s);
+}
+function pupPt(e) { const cv = $('#pupCv'), r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; }
+$('#pupCv').addEventListener('pointerdown', e => { const [x, y] = pupPt(e), G = pupGeo(), d = Math.hypot(x - G.cx, y - G.cy); pupDrag = d > G.ring - 40 ? 'dome' : 'body'; $('#pupCv').setPointerCapture(e.pointerId); pupMove(e); });
+$('#pupCv').addEventListener('pointermove', e => { if (pupDrag) pupMove(e); });
+['pointerup', 'pointercancel'].forEach(ev => $('#pupCv').addEventListener(ev, () => pupDrag = ''));
+function pupMove(e) {
+  const [x, y] = pupPt(e), G = pupGeo();
+  if (pupDrag === 'dome') { pupDome = Math.max(-160, Math.min(180, Math.atan2(x - G.cx, -(y - G.cy)) * 180 / Math.PI)); }
+  else { let px = (x - G.cx) / G.sc, py = -(y - G.cy) / G.sc; const d = Math.hypot(px, py), m = (G.ring - 50) / G.sc; if (d > m) { px *= m / d; py *= m / d; } pupP = { x: px, y: py }; }
+  lastUser = Date.now(); drawPup();
+}
+$('#pupCenter').onclick = () => { pupA = { x: odo.x, y: odo.y }; pupP = { x: 0, y: 0 }; pupDome = 0; drawPup(); };
+$('#pupGo').onclick = async () => {
+  if (pupTok) { pupTok = 0; cmd.stop(); $('#pupGo').textContent = '🎭 Empezar'; return; } if (needConn()) return;
+  const tk = ++pupSeq; pupTok = tk; const alive = () => pupTok === tk; $('#pupGo').textContent = '⏹️ Terminar'; pupA = { x: odo.x, y: odo.y }; pupP = { x: 0, y: 0 }; bbLog('🎭', 'Modo marioneta');
+  await tripod(alive);
+  while (alive()) {
+    const tx = pupA.x + pupP.x, ty = pupA.y + pupP.y, dx = tx - odo.x, dy = ty - odo.y, d = Math.hypot(dx, dy);
+    if (d > 0.08) { const w = Math.atan2(dx, dy) * 180 / Math.PI; cmd.roll(Math.min(110, 45 + d * 140), ((w - odo.off) % 360 + 360) % 360); } else if (odo.spd) cmd.roll(0, lastHeading);
+    if (Math.abs(pupDome - pupLastDome) > 3) { pupLastDome = pupDome; cmd.dome(pupDome); }
+    await sleep(160);
+  }
+  cmd.stop();
+};
+
+/* ---------- 🏋️ HABILIDADES FÍSICAS + 🎚️ CALIBRACIÓN ---------- */
+const CAL = Object.assign({ mps: 1.0, trim: 0, brake: 3, sync: true, real: true }, JSON.parse(localStorage.getItem('r2cal') || '{}'));
+const saveCal = () => { localStorage.setItem('r2cal', JSON.stringify(CAL)); M_PER_S_AT_FULL = CAL.mps; calUI(); };
+M_PER_S_AT_FULL = CAL.mps;
+function calUI() {
+  $('#calTrim').value = CAL.trim; $('#calTrimV').textContent = (CAL.trim > 0 ? '+' : '') + CAL.trim + '°'; $('#calBrake').value = CAL.brake; $('#calBrakeV').textContent = CAL.brake; $('#calSync').checked = CAL.sync; $('#calReal').checked = CAL.real;
+  $('#calInfo').innerHTML = `Velocidad máxima calibrada: <b>${CAL.mps.toFixed(2)} m/s</b>` + (SENS.mpsN >= 8 ? ` · 📡 según sus sensores: <b>${SENS.mpsEst.toFixed(2)} m/s</b> <button class="b" id="calUseS" style="padding:4px 8px;font-size:12px">Usar</button>` : '');
+}
+$('#calTrim').oninput = e => { CAL.trim = +e.target.value; saveCal(); };
+$('#calBrake').oninput = e => { CAL.brake = +e.target.value; saveCal(); };
+$('#calSync').onchange = e => { CAL.sync = e.target.checked; saveCal(); };
+$('#calReal').onchange = e => { CAL.real = e.target.checked; saveCal(); };
+$('#calInfo').onclick = e => { if (e.target.id === 'calUseS') { CAL.mps = Math.round(SENS.mpsEst * 100) / 100; saveCal(); toast('📡 Calibración tomada de los sensores'); } };
+$('#calRun').onclick = async () => { if (needConn()) return; const tk = ++skSeq; skTok = tk; const alive = () => skTok === tk; try { await tripod(alive); await driveFor(lastHeading, 128, 1000, alive); toast('📏 Mide cuántos cm avanzó y escríbelo'); } finally { if (skTok === tk) skTok = 0; } };
+$('#calSave').onclick = () => { const cm = +$('#calCm').value; if (!(cm >= 5 && cm <= 300)) { toast('Escribe los cm (entre 5 y 300)'); return; } CAL.mps = Math.round(Math.max(0.2, Math.min(3, cm / 100 / (128 / 255))) * 100) / 100; saveCal(); toast('✅ Calibrado: ' + CAL.mps + ' m/s al 100%'); bbLog('🎚️', 'Calibración de distancia: ' + CAL.mps + ' m/s'); };
+const SKILLS = { park: ['🅿️', 'Estacionar'], t90: ['↪️', 'Giro 90°'], t180: ['🔄', 'Giro 180°'], t360: ['🌀', 'Giro 360°'], line: ['📏', 'Línea recta'], corr: ['🧭', 'Corregir rumbo'], brake: ['🛑', 'Frenado suave'], crash: ['💥', 'Tras un choque'], sync: ['🤖', 'Cabeza + cuerpo'] };
+const SK = JSON.parse(localStorage.getItem('r2skills') || '{}'); let skSeq = 0;
+function skUI() {
+  $('#skGrid').innerHTML = Object.entries(SKILLS).map(([k, [e, n]]) => `<button class="b" data-sk="${k}">${e}<br><small>${n}</small>${SK[k] ? `<br><small>⭐ ${SK[k].best}</small>` : ''}</button>`).join('');
+  const rows = Object.entries(SK); $('#skTable').innerHTML = rows.length ? '<tr><th>Habilidad</th><th>Intentos</th><th>Mejor</th><th>Último</th><th></th></tr>' + rows.map(([k, r]) => { const h = r.hist, prev = h.slice(0, -1), avg = prev.length ? prev.reduce((a, b) => a + b) / prev.length : r.last; return `<tr><td>${SKILLS[k][0]} ${SKILLS[k][1]}</td><td>${r.n}</td><td>${r.best}</td><td>${r.last}</td><td>${r.last > avg + 2 ? '📈' : r.last < avg - 2 ? '📉' : '➖'}</td></tr>`; }).join('') : '';
+}
+function skRecord(k, score, note) {
+  score = Math.max(0, Math.min(100, Math.round(score))); const r = SK[k] || (SK[k] = { n: 0, best: 0, last: 0, hist: [] });
+  r.n++; r.best = Math.max(r.best, score); r.last = score; r.hist.push(score); if (r.hist.length > 10) r.hist.shift(); localStorage.setItem('r2skills', JSON.stringify(SK));
+  $('#skNow').textContent = `${SKILLS[k][0]} ${SKILLS[k][1]}: ${score}/100 ${note || ''}`; bbLog('🏋️', SKILLS[k][1] + ': ' + score + '/100'); skUI(); calUI();
+  if (score >= 90) r2Say('excited', pickArr(['¡Perfecto! 🏆', '¡Lo logré! Practicar sirve 💪', '¡Precisión de droide! 🎯']), null); else if (score < 50) r2Say('sad', 'Necesito practicar más… 😅', null);
+}
+function skAsk(k, q, opts) {
+  const box = $('#skAsk'); box.style.display = ''; box.innerHTML = `<b>${q}</b><div class="row">` + opts.map((o, i) => `<button class="b" data-ska="${i}">${o[0]}</button>`).join('') + '</div>';
+  box.onclick = e => { const b = e.target.closest('[data-ska]'); if (!b) return; const o = opts[+b.dataset.ska]; if (o[2]) o[2](); saveCal(); box.style.display = 'none'; skRecord(k, o[1], o[3] || ''); };
+}
+async function skRun(k) {
+  if (skTok) { skTok = 0; cmd.stop(); return; } if (needConn()) return; if (busy()) $('#stopAll').click();
+  const tk = ++skSeq; skTok = tk; const alive = () => skTok === tk; $('#skAsk').style.display = 'none';
+  const h0 = lastHeading, live = () => sensFresh() && SENS.ys, mps = s => M_PER_S_AT_FULL * s / 255;
+  $('#skNow').textContent = SKILLS[k][0] + ' Practicando: ' + SKILLS[k][1] + '…'; bbLog('🏋️', 'Practica: ' + SKILLS[k][1]);
+  let auto = null, ask = null;
+  try {
+    await tripod(alive); await waitA(300, alive);
+    if (k === 't90' || k === 't180' || k === 't360') {
+      const deg = { t90: 90, t180: 180, t360: 360 }[k], tgt = (h0 + deg) % 360;
+      if (deg === 360) { for (let i = 1; i <= 4 && alive(); i++) { cmd.roll(0, h0 + i * 90 + (i === 4 ? CAL.trim : 0)); await waitA(700, alive); } }
+      else if (CAL.sync) await turnTo(h0 + deg + CAL.trim, alive); else cmd.roll(0, h0 + deg + CAL.trim);
+      await waitA(1300, alive);
+      if (live()) { const e = angDiff(tgt, sensYaw()); CAL.trim = Math.max(-20, Math.min(20, Math.round(CAL.trim - e * 0.6))); auto = [100 - Math.abs(e) * 4, `(error ${Math.round(Math.abs(e))}° medido por sus sensores)`]; }
+      else ask = ['¿Cómo le salió el giro?', [['😕 Le faltó', 60, () => CAL.trim = Math.min(20, CAL.trim + 3), '· ajusté +3°'], ['🎯 Exacto', 100], ['😅 Se pasó', 60, () => CAL.trim = Math.max(-20, CAL.trim - 3), '· ajusté −3°']]];
+      if (deg !== 360) { await waitA(500, alive); cmd.roll(0, h0); }
+    } else if (k === 'line') {
+      const ms = 1.5 / mps(70) * 1000; let dev = 0; cmd.roll(0, h0); await waitA(500, alive);
+      const e = Date.now() + ms; while (Date.now() < e && alive()) { cmd.roll(70, h0); if (live()) dev = Math.max(dev, Math.abs(angDiff(h0, sensYaw()))); await sleep(150); } cmd.stop();
+      if (live()) auto = [100 - dev * 3, `(desvío máximo ${Math.round(dev)}°)`];
+      else ask = ['¿Fue derechito?', [['↖️ Se fue a la izquierda', 60], ['⬆️ ¡Derechito!', 100], ['↗️ Se fue a la derecha', 60]]];
+    } else if (k === 'corr') {
+      await driveFor(h0, 70, 800, alive); toast('🧭 Le doy un empujón…'); const e1 = Date.now() + 500; while (Date.now() < e1 && alive()) { cmd.roll(70, h0 + 35); await sleep(150); }
+      const e2 = Date.now() + 1300; while (Date.now() < e2 && alive()) { cmd.roll(70, h0); await sleep(150); } cmd.stop(); await waitA(500, alive);
+      if (live()) { const er = Math.abs(angDiff(h0, sensYaw())); auto = [100 - er * 4, `(quedó a ${Math.round(er)}° de su línea)`]; }
+      else ask = ['¿Volvió a su línea original?', [['😕 Siguió torcido', 40], ['🙂 Corrigió un poco', 70], ['🎯 Volvió a su línea', 100]]];
+    } else if (k === 'park') {
+      const ms = 1.0 / mps(60) * 1000; await driveFor(h0, 60, ms, alive); await waitA(400, alive); await turnTo(h0 + 180, alive); await driveFor(h0 + 180, 60, ms, alive); await waitA(400, alive); await turnTo(h0, alive);
+      ask = ['¿Qué tan cerca quedó de donde empezó?', [['🎯 Menos de 5 cm', 100], ['👍 5 a 15 cm', 80], ['😐 15 a 30 cm', 55], ['😬 Más de 30 cm', 30]]];
+    } else if (k === 'brake') {
+      let tilt = 0; await driveFor(h0, 140, 1200, alive); const n = CAL.brake;
+      for (let i = 1; i <= n && alive(); i++) { cmd.roll(Math.round(140 * (1 - i / n)), h0); const e = Date.now() + 260; while (Date.now() < e) { if (sensFresh()) tilt = Math.max(tilt, Math.abs(SENS.pitch)); await sleep(40); } }
+      cmd.stop(); await waitA(600, alive);
+      if (sensFresh() && tilt) { auto = [100 - Math.max(0, tilt - 3) * 5, `(inclinación máxima ${tilt.toFixed(1)}°, ${n} pasos)`]; if (tilt > 10) CAL.brake = Math.min(8, CAL.brake + 1); }
+      else ask = ['¿Se tambaleó al frenar?', [['😵 Mucho', 40, () => CAL.brake = Math.min(8, CAL.brake + 2), '· frenaré más suave'], ['🙂 Un poquito', 75, () => CAL.brake = Math.min(8, CAL.brake + 1)], ['🎯 Nada', 100]]];
+    } else if (k === 'crash') {
+      const hits0 = SENS.hits; cmd.roll(0, h0); await waitA(500, alive); const e = Date.now() + 4000;
+      while (Date.now() < e && alive() && SENS.hits === hits0) { cmd.roll(60, h0); await sleep(150); } cmd.stop();
+      const real = SENS.hits > hits0; if (!real) toast('No choqué con nada: simulo el choque'); await waitA(400, alive);
+      const hits1 = SENS.hits; await driveFor(h0, -60, 600, alive); await turnTo(h0 + 120, alive); await driveFor(h0 + 120, 60, 1000, alive);
+      auto = [SENS.hits > hits1 ? 50 : real ? 100 : 85, real ? '(choque real: retrocedí, giré y seguí)' : '(choque simulado)'];
+    } else if (k === 'sync') {
+      const sv = CAL.sync; CAL.sync = true; for (const d of [90, -90, 180, 0]) { if (!alive()) break; await turnTo(h0 + d, alive); await waitA(300, alive); } CAL.sync = sv;
+      ask = ['¿La cabeza guió bien cada giro?', [['🤖 Perfectamente', 100], ['😐 Un poco desfasados', 70], ['😵 Descoordinados', 40]]];
+    }
+  } finally { const ok = skTok === tk; if (ok) skTok = 0; cmd.stop(); if (ok) { saveCal(); if (auto) skRecord(k, auto[0], auto[1]); else if (ask) skAsk(k, ask[0], ask[1]); } }
+}
+$('#skGrid').onclick = e => { const b = e.target.closest('[data-sk]'); if (b) skRun(b.dataset.sk); };
+/* ---------- ✋ CONTROL MENTAL (gestos) + 🎼 DIRECTOR DE ORQUESTA ---------- */
+const GES = { mode: '', rec: null, stream: null, vid: null, raf: 0, lastT: 0, cand: '', candN: 0, act: '', actT: 0, tips: [], hands2: [], frozen: false, simple: false, prev: null, dx: 0, beatT: 0, lastY: null, dirY: 0, beats: [], domeS: 0 };
+async function gesLoad() {
+  if (GES.rec) return GES.rec;
+  $('#gesState').textContent = '⏳ Cargando el reconocedor de manos (la primera vez descarga ~22 MB)…';
+  const base = new URL('vendor/mediapipe/', location.href).href;
+  const mp = await import(base + 'vision_bundle.esm.js');
+  const fs = await mp.FilesetResolver.forVisionTasks(base.replace(/\/$/, ''));
+  GES.rec = await mp.GestureRecognizer.createFromOptions(fs, { baseOptions: { modelAssetPath: base + 'gesture_recognizer.task', delegate: 'CPU' }, runningMode: 'VIDEO', numHands: 2 });
+  return GES.rec;
+}
+async function gesStart(mode) {
+  if (GES.mode === mode) return gesStop(); if (GES.mode) gesStop();
+  GES.mode = mode; $$('[data-ges]').forEach(b => b.classList.toggle('sel', b.dataset.ges === mode));
+  $('#gesBox').style.display = ''; $('#gesStop').style.display = ''; $('#gesTag').textContent = '📷 Abriendo cámara…';
+  try {
+    GES.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false });
+    GES.vid = document.createElement('video'); GES.vid.playsInline = true; GES.vid.muted = true; GES.vid.setAttribute('playsinline', ''); GES.vid.srcObject = GES.stream; await GES.vid.play();
+  } catch (e) { $('#gesState').textContent = '📷 No se pudo abrir la cámara: ' + e.message; gesStop(); return; }
+  GES.simple = false;
+  try { await gesLoad(); $('#gesState').textContent = mode === 'director' ? '🎼 Mueve la mano: izquierda/derecha = cabeza, arriba/abajo = luces, rapidez = ritmo. ✊ = silencio.' : '✋ Listo: haz un gesto frente a la cámara.'; }
+  catch (e) { GES.simple = true; $('#gesState').textContent = '⚠️ No se pudo cargar el reconocedor de manos (' + e.message + '). Uso modo simple: R2 sigue el movimiento de tu mano con la cabeza.'; }
+  bbLog('✋', mode === 'director' ? 'Director de orquesta' : 'Control con gestos');
+  if (bt.connected || bt.demo) r2Say('chatty', mode === 'director' ? '🎼 Listo, maestro. Dirige la orquesta.' : '✋ Te leo la mente… bueno, las manos.', null);
+  gesLoop();
+}
+function gesStop() {
+  cancelAnimationFrame(GES.raf); if (GES.stream) GES.stream.getTracks().forEach(t => t.stop()); GES.stream = GES.vid = null; GES.mode = ''; GES.frozen = false;
+  $$('[data-ges]').forEach(b => b.classList.remove('sel')); $('#gesBox').style.display = 'none'; $('#gesStop').style.display = 'none';
+}
+function gesLoop() {
+  GES.raf = requestAnimationFrame(gesLoop);
+  const now = performance.now(); if (!GES.vid || GES.vid.readyState < 2 || now - GES.lastT < 80) return; GES.lastT = now;
+  const cv = $('#gesCv'), W = cv.width = 320, H = cv.height = 240, g = cv.getContext('2d'); g.drawImage(GES.vid, 0, 0, W, H);
+  if (GES.simple || !GES.rec) return gesSimple(g, W, H);
+  let res; try { res = GES.rec.recognizeForVideo(GES.vid, now); } catch (e) { return; }
+  const hands = (res.landmarks || []).map((lm, i) => ({ lm, name: res.gestures && res.gestures[i] && res.gestures[i][0] ? res.gestures[i][0].categoryName : 'None', sc: res.gestures && res.gestures[i] && res.gestures[i][0] ? res.gestures[i][0].score : 0 }));
+  g.fillStyle = '#4aa8ff'; for (const h of hands) for (const p of h.lm) { g.beginPath(); g.arc(p.x * W, p.y * H, 3, 0, 7); g.fill(); }
+  // aplauso: dos manos que se juntan rápido
+  if (hands.length === 2) { const d = Math.hypot(hands[0].lm[9].x - hands[1].lm[9].x, hands[0].lm[9].y - hands[1].lm[9].y); GES.hands2.push([now, d]); GES.hands2 = GES.hands2.filter(q => now - q[0] < 700); if (d < 0.1 && GES.hands2.some(q => q[1] > 0.28)) { GES.hands2 = []; gesDo('clap'); } }
+  const h = hands[0]; if (!h) { $('#gesTag').textContent = '🖐️ Muestra tu mano'; GES.tips = []; return; }
+  if (GES.mode === 'director') return gesDirector(h, now);
+  // círculo con el dedo
+  const tip = h.lm[8]; GES.tips.push([now, tip.x, tip.y]); GES.tips = GES.tips.filter(q => now - q[0] < 1400);
+  if (GES.tips.length > 8 && h.name !== 'Closed_Fist') {
+    const cx = GES.tips.reduce((a, q) => a + q[1], 0) / GES.tips.length, cy = GES.tips.reduce((a, q) => a + q[2], 0) / GES.tips.length;
+    let tot = 0, rad = 0; for (let i = 1; i < GES.tips.length; i++) { const a1 = Math.atan2(GES.tips[i - 1][2] - cy, GES.tips[i - 1][1] - cx), a2 = Math.atan2(GES.tips[i][2] - cy, GES.tips[i][1] - cx); let d = a2 - a1; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; tot += d; rad += Math.hypot(GES.tips[i][1] - cx, GES.tips[i][2] - cy); }
+    if (Math.abs(tot) > 5.3 && rad / GES.tips.length > 0.04) { GES.tips = []; gesDo('circle', tot > 0 ? 1 : -1); return; }
+  }
+  // gesto estable (3 cuadros)
+  if (h.name === GES.cand) GES.candN++; else { GES.cand = h.name; GES.candN = 1; }
+  const nm = { Open_Palm: '✋ Palma: alto', Pointing_Up: '☝️ Dedo: cabeza', Closed_Fist: '✊ Puño: inmóvil', Thumb_Up: '👍 ¡Bien!', Thumb_Down: '👎', Victory: '✌️ ¡A bailar!', ILoveYou: '🤟 ¡Te quiero!', None: '🖐️ …' }[h.name] || h.name;
+  $('#gesTag').textContent = nm;
+  if (h.name === 'Pointing_Up') { const x = $('#gesFlip').checked ? 1 - tip.x : tip.x, d = Math.max(-150, Math.min(150, (x - 0.5) * 340)); GES.domeS += (d - GES.domeS) * 0.4; if (Math.abs(GES.domeS - (odo.dome || 0)) > 6) cmd.dome(Math.round(GES.domeS)); GES.frozen = false; return; }
+  if (GES.candN === 3) gesDo(h.name);
+}
+async function gesDo(k, dir) {
+  const now = Date.now(); if (now - GES.actT < (k === GES.act ? 2500 : 1200)) return; GES.act = k; GES.actT = now; lastUser = now;
+  if (!bt.connected && !bt.demo) { $('#gesTag').textContent += ' (conecta a R2)'; return; }
+  const h = lastHeading; bbLog('✋', 'Gesto: ' + k);
+  if (k === 'Open_Palm') { if (wildTok) wildStop(); smTok = 0; xpAuto = 0; pupTok = 0; cmd.stop(); bubble('✋ Me detengo'); traitBump(['tranquilo', 0.5]); }
+  else if (k === 'Closed_Fist') { GES.frozen = true; if (wildTok) wildStop(); cmd.stop(); cmd.animStop(); cmd.soundStop(); cmd.leds({ [LED.LOGIC]: 0, [LED.HOLO]: 0 }); bubble('✊ Inmóvil como estatua…'); traitBump(['tranquilo', 0.5]); }
+  else if (k === 'circle') { GES.frozen = false; bubble('🤙 ¡Una vuelta!'); for (let i = 1; i <= 4; i++) { cmd.roll(0, h + dir * i * 90); await sleep(450); } }
+  else if (k === 'clap') { GES.frozen = false; bubble('👏 ¡A celebrar!'); cmd.leds({ ...rgb(...pickArr(RAINBOW)), [LED.HOLO]: 255, [LED.LOGIC]: 255 }); mindSuppress = true; cmd.sound(pickArr(R2CAT.excited)); mindSuppress = false; cmd.anim(pickArr([37, 54, 40])); }
+  else if (k === 'Thumb_Up') { mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; bubble('👍 ¡Gracias!'); }
+  else if (k === 'Thumb_Down') { mindSuppress = true; cmd.sound(pickArr(R2CAT.sad)); mindSuppress = false; cmd.anim(47); }
+  else if (k === 'Victory') { bubble('✌️ ¡A bailar!'); playChoreo(['dl', 'dr', 'tl', 'tr', 'lt', 'sn'], () => !GES.frozen && GES.mode); }
+  else if (k === 'ILoveYou') { mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; cmd.front(255, 40, 120); bubble('💙 ¡Yo también te quiero!'); }
+}
+function gesDirector(h, now) {
+  const p = h.lm[9], x = $('#gesFlip').checked ? 1 - p.x : p.x, y = p.y;
+  if (h.name === 'Closed_Fist') { $('#gesTag').textContent = '✊ Silencio…'; if (now - GES.actT > 1500) { GES.actT = now; cmd.soundStop(); cmd.leds({ [LED.LOGIC]: 0 }); } return; }
+  const d = Math.max(-150, Math.min(150, (x - 0.5) * 320)); GES.domeS += (d - GES.domeS) * 0.35; if (Math.abs(GES.domeS - (odo.dome || 0)) > 8) cmd.dome(Math.round(GES.domeS));
+  const lvl = Math.round(Math.max(0, Math.min(1, 1 - y)) * 255); if (now - GES.beatT > 250) cmd.leds({ [LED.LOGIC]: lvl, [LED.HOLO]: lvl, ...rgb(lvl, 80, 255 - lvl) });
+  if (GES.lastY != null) { const dy = y - GES.lastY, dirN = Math.sign(dy); if (Math.abs(dy) > 0.02 && dirN !== GES.dirY) { if (GES.dirY > 0 && dirN < 0) { GES.beats.push(now); GES.beats = GES.beats.filter(t => now - t < 4000); if (now - GES.beatT > 450) { GES.beatT = now; mindSuppress = true; sendFirst(DID.io, 7, [...u16(pickArr(Math.abs(dy) > 0.06 ? R2CAT.excited : R2CAT.chatty)), 0]); mindSuppress = false; } } GES.dirY = dirN; } }
+  GES.lastY = y; const bpm = GES.beats.length > 1 ? Math.round(60000 * (GES.beats.length - 1) / (GES.beats[GES.beats.length - 1] - GES.beats[0])) : 0;
+  $('#gesTag').textContent = '🎼 ' + (bpm ? bpm + ' BPM' : 'mueve la mano arriba y abajo');
+}
+function gesSimple(g, W, H) {      // sin reconocedor: seguir el movimiento con la cabeza
+  const im = g.getImageData(0, 0, W, H).data, cur = new Uint8Array((W >> 3) * (H >> 3)); let sx = 0, n = 0;
+  for (let y = 0, j = 0; y < H; y += 8) for (let x = 0; x < W; x += 8, j++) { const i = (y * W + x) * 4; cur[j] = (im[i] + im[i + 1] + im[i + 2]) / 3; if (GES.prev && Math.abs(cur[j] - GES.prev[j]) > 28) { sx += x; n++; } }
+  GES.prev = cur; if (n > 12) { const x = sx / n / W, xx = $('#gesFlip').checked ? 1 - x : x, d = Math.max(-150, Math.min(150, (xx - 0.5) * 320)); GES.domeS += (d - GES.domeS) * 0.3; if (Math.abs(GES.domeS - (odo.dome || 0)) > 8) cmd.dome(Math.round(GES.domeS)); $('#gesTag').textContent = '👀 Te sigo'; } else $('#gesTag').textContent = '🖐️ Mueve la mano';
+}
+$$('[data-ges]').forEach(b => b.onclick = () => gesStart(b.dataset.ges));
+$('#gesStop').onclick = gesStop;
+
+/* ---------- 🧠 IA REAL CON HERRAMIENTAS (Claude) ---------- */
+const AI_ANIMS = {}; ANIMS_EMO.concat(ANIMS_WWM).forEach(([n, id]) => { if (!(n in AI_ANIMS)) AI_ANIMS[n] = id; });
+const AI_TOOLS = [
+  { name: 'mover_cabeza', description: 'Gira la cúpula (cabeza) de R2. 0 = al frente, negativo = a su izquierda, positivo = a su derecha.', input_schema: { type: 'object', properties: { angulo: { type: 'integer', description: 'Grados, de -160 a 180' } }, required: ['angulo'] } },
+  { name: 'sonido', description: 'R2 emite pitidos de una emoción.', input_schema: { type: 'object', properties: { emocion: { type: 'string', enum: Object.keys(R2CAT) } }, required: ['emocion'] } },
+  { name: 'animacion', description: 'Ejecuta una animación corporal completa de R2 (dura 2-4 s).', input_schema: { type: 'object', properties: { nombre: { type: 'string', enum: Object.keys(AI_ANIMS) } }, required: ['nombre'] } },
+  { name: 'luces', description: 'Cambia el color de las luces de R2.', input_schema: { type: 'object', properties: { r: { type: 'integer', description: '0-255' }, g: { type: 'integer', description: '0-255' }, b: { type: 'integer', description: '0-255' }, parte: { type: 'string', enum: ['frente', 'atras', 'todas'] } }, required: ['r', 'g', 'b', 'parte'] } },
+  { name: 'moverse', description: 'Rueda un momento en una dirección relativa a hacia donde mira ahora. Movimiento corto y seguro (la app frena antes de obstáculos).', input_schema: { type: 'object', properties: { direccion: { type: 'integer', description: 'Grados relativos: 0 = adelante, 90 = derecha, 180 = atrás, -90 = izquierda' }, velocidad: { type: 'integer', description: 'Porcentaje 10-45' }, segundos: { type: 'number', description: '0.3 a 2.5' } }, required: ['direccion', 'velocidad', 'segundos'] } },
+  { name: 'girar', description: 'Gira el cuerpo en su lugar.', input_schema: { type: 'object', properties: { grados: { type: 'integer', description: '-360 a 360; positivo = derecha' } }, required: ['grados'] } },
+  { name: 'patas', description: 'Postura de las patas: tres (estable, necesaria para rodar), dos (de pie) o contoneo (baile).', input_schema: { type: 'object', properties: { modo: { type: 'string', enum: ['tres', 'dos', 'contoneo'] } }, required: ['modo'] } },
+  { name: 'esperar', description: 'Pausa para dar ritmo a una coreografía.', input_schema: { type: 'object', properties: { segundos: { type: 'number', description: '0.2 a 3' } }, required: ['segundos'] } },
+  { name: 'estado', description: 'Lee el estado de R2: batería, ánimo, sensores, hora, nombre de su dueño y personalidad.', input_schema: { type: 'object', properties: {} } },
+];
+let aiMsgs = [], aiSeq = 0, aiTok = 0;
+const aiModel = () => localStorage.getItem('r2aimodel') || 'claude-opus-5-5';
+function aiSystem() {
+  return `Eres R2-D2, el astromecánico de Star Wars, convertido en el robot de juguete real de ${ownerName()}. Hablas solo con pitidos; lo que escribes es la "traducción" que ve tu dueño, en español, corta (1 a 3 frases), con tu personalidad de las películas: valiente, terco, leal, travieso y un poco gruñón. Sin markdown.
+Tienes un cuerpo real y lo controlas con herramientas. En CADA respuesta usa al menos una herramienta física para expresarte (sonido, cabeza, luces, animación…), antes de escribir tu traducción. Si te piden sorprender, bailar o inventar algo, crea una coreografía NUEVA combinando varias herramientas (6 a 14 pasos con esperas), distinta de las anteriores.
+Seguridad: los movimientos con "moverse" son cortos (máx. 2.5 s, máx. 45%); nunca más de 3 desplazamientos por respuesta. Antes de rodar pon las patas en "tres". Si te dicen que estás en una mesa, en un borde o cerca de escaleras, NO uses moverse. Si te piden algo peligroso, niégate con un pitido de protesta.`;
+}
+async function aiClient() {
+  const key = localStorage.getItem('r2aikey'); if (!key) throw new Error('Falta la clave');
+  if (!aiClient.mod) aiClient.mod = (await import(new URL('vendor/anthropic-sdk.esm.js', location.href).href)).default;
+  if (!aiClient.c || aiClient.k !== key) { aiClient.c = new aiClient.mod({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 2 }); aiClient.k = key; }
+  return aiClient.c;
+}
+function aiAdd(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; $('#aiLog').appendChild(d); $('#aiLog').scrollTop = 1e6; return d; }
+const clampN = (v, a, b, d) => { v = Number(v); return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
+async function aiTool(name, inp, alive) {
+  inp = inp || {}; bbLog('🧠', 'IA usó ' + name + ' ' + JSON.stringify(inp).slice(0, 60));
+  switch (name) {
+    case 'mover_cabeza': { const a = clampN(inp.angulo, -160, 180, 0); cmd.dome(a); await waitA(400, alive); return 'Cabeza a ' + a + '°'; }
+    case 'sonido': { const c = R2CAT[inp.emocion] ? inp.emocion : 'chatty'; mindSuppress = true; cmd.sound(pickArr(R2CAT[c])); mindSuppress = false; await waitA(700, alive); return 'Sonido ' + c; }
+    case 'animacion': { const id = AI_ANIMS[inp.nombre]; if (id == null) return 'Animación desconocida'; cmd.anim(id); await waitA(2600, alive); return 'Animación ' + inp.nombre; }
+    case 'luces': { const r = clampN(inp.r, 0, 255, 0), g = clampN(inp.g, 0, 255, 0), b = clampN(inp.b, 0, 255, 0); if (inp.parte !== 'atras') cmd.front(r, g, b); if (inp.parte !== 'frente') cmd.back(r, g, b); await waitA(150, alive); return 'Luces ' + [r, g, b].join(','); }
+    case 'moverse': { const d = clampN(inp.direccion, -180, 180, 0), v = clampN(inp.velocidad, 10, 45, 25), s = clampN(inp.segundos, 0.3, 2.5, 1); await tripod(alive); const h = (lastHeading + d + 360) % 360; await driveFor(h, Math.round(v * 2.55), s * 1000, alive); return `Rodé ${s} s a ${v}% hacia ${d}°` + (nearestAhead(h + odo.off, 0.4) ? ' (había un obstáculo cerca y frené)' : ''); }
+    case 'girar': { const gr = clampN(inp.grados, -360, 360, 90), steps = Math.max(1, Math.ceil(Math.abs(gr) / 90)), h0 = lastHeading; await tripod(alive); for (let i = 1; i <= steps && alive(); i++) { cmd.roll(0, h0 + gr * i / steps); await waitA(550, alive); } return 'Giré ' + gr + '°'; }
+    case 'patas': { const m = { tres: 1, dos: 2, contoneo: 3 }[inp.modo] || 1; cmd.legs(m); await waitA(1500, alive); return 'Patas: ' + inp.modo; }
+    case 'esperar': { await waitA(clampN(inp.segundos, 0.2, 3, 0.5) * 1000, alive); return 'Esperé'; }
+    case 'estado': return JSON.stringify({ conectado: !!(bt.connected || bt.demo), bateria: lastBatt, animo: MOODS[moodKey()].t, hora: new Date().toLocaleTimeString(), dueno: ownerName(), personalidad: mind.traits, inclinacion: sensFresh() ? Math.round(Math.hypot(SENS.pitch, SENS.roll)) : null, choques_hoy: SENS.hits, energia: ['', 'tranquilo', 'normal', 'intenso'][energy()] });
+  }
+  return 'Herramienta desconocida';
+}
+async function aiSend(text) {
+  text = (text || '').trim(); if (!text || aiBusy) return; $('#aiIn').value = '';
+  aiAdd('msg me', esc(text)); mindEvent && mindEvent('chat'); traitBump(['carinoso', 0.6]);
+  if (aiMsgs.length > 40) { aiMsgs = []; aiAdd('tool', '🔄 Empecé una conversación nueva para no olvidar lo importante'); }
+  aiMsgs.push({ role: 'user', content: text });
+  const tk = ++aiSeq; aiTok = tk; aiBusy = true; const alive = () => aiTok === tk; const think = aiAdd('tool', '🤖 R2 está pensando…');
+  try {
+    const client = await aiClient(), model = aiModel();
+    for (let step = 0; step < 8 && alive(); step++) {
+      const req = { model, max_tokens: 8000, system: aiSystem(), tools: AI_TOOLS, messages: aiMsgs, output_config: { effort: 'low' } };
+      let r;
+      if (model === 'claude-haiku-5-5') r = await client.messages.create(req);
+      else r = await client.beta.messages.create({ ...req, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
+      if (r.stop_reason === 'refusal') { aiMsgs.pop(); aiAdd('msg r2', '🤐 *pitido de protesta* (R2 prefiere no hablar de eso)'); break; }
+      aiMsgs.push({ role: 'assistant', content: r.content });
+      for (const b of r.content) if (b.type === 'text' && b.text.trim()) { aiAdd('msg r2', esc(b.text.trim())); bubble(b.text.trim()); }
+      if (r.stop_reason === 'pause_turn') continue;
+      if (r.stop_reason !== 'tool_use') break;
+      const results = [];
+      for (const b of r.content) if (b.type === 'tool_use') {
+        aiAdd('tool', '🔧 ' + esc(b.name) + ' ' + esc(JSON.stringify(b.input || {})));
+        let out, err = false;
+        if (!bt.connected && !bt.demo && b.name !== 'estado') { out = 'R2 no está conectado: no pude moverme.'; err = true; }
+        else try { out = await aiTool(b.name, b.input, alive); } catch (e) { out = 'Error: ' + e.message; err = true; }
+        results.push({ type: 'tool_result', tool_use_id: b.id, content: String(out), ...(err ? { is_error: true } : {}) });
+      }
+      aiMsgs.push({ role: 'user', content: results });
+    }
+  } catch (e) {
+    const A = aiClient.mod; let m = e.message || String(e);
+    if (A && e instanceof A.AuthenticationError) m = '🔑 La clave no es válida. Revísala en "Clave / modelo".';
+    else if (A && e instanceof A.PermissionDeniedError) m = '🔒 Tu clave no tiene permiso para este modelo.';
+    else if (A && e instanceof A.RateLimitError) m = '⏳ Demasiados mensajes seguidos; espera un momento.';
+    else if (A && e instanceof A.APIConnectionError) m = '📶 Sin conexión a internet.';
+    else if (A && e instanceof A.BadRequestError && /credit|balance/i.test(m)) m = '💳 Tu cuenta no tiene saldo.';
+    aiAdd('tool', '⚠️ ' + esc(m));
+    const last = aiMsgs[aiMsgs.length - 1]; if (last && last.role === 'user' && typeof last.content === 'string') aiMsgs.pop();
+    else if (last && last.role === 'user') aiMsgs = [];       // resultados huérfanos: empezar de cero
+  } finally { think.remove(); if (aiTok === tk) { aiBusy = false; aiTok = 0; } }
+}
+function aiUIset() { const has = !!localStorage.getItem('r2aikey'); $('#aiSetup').style.display = has ? 'none' : ''; $('#aiChat').style.display = has ? '' : 'none'; $('#aiModel').value = aiModel(); $('#aiModelTag').textContent = { 'claude-opus-5-5': 'Opus 5.5', 'claude-sonnet-5-5': 'Sonnet 5.5', 'claude-haiku-5-5': 'Haiku 5.5' }[aiModel()] || 'Claude'; }
+$('#aiSave').onclick = () => { const k = $('#aiKey').value.trim(); if (k && !/^sk-ant-/.test(k)) { toast('Esa no parece una clave de Claude (empieza con sk-ant-)'); return; } if (k) localStorage.setItem('r2aikey', k); localStorage.setItem('r2aimodel', $('#aiModel').value); $('#aiKey').value = ''; if (!localStorage.getItem('r2aikey')) { toast('Escribe tu clave'); return; } aiUIset(); toast('🧠 IA real activada'); if (!$('#aiLog').children.length) aiAdd('tool', 'Escríbele a R2. Ejemplos: "R2, ¿estás aburrido?", "sorpréndeme", "baila algo triste".'); };
+$('#aiKeyEdit').onclick = () => { $('#aiSetup').style.display = ''; $('#aiChat').style.display = 'none'; $('#aiSetup').insertAdjacentHTML('beforeend', localStorage.getItem('r2aikey') && !$('#aiDel') ? '<button class="b danger" id="aiDel" style="margin-top:8px;width:100%">🗑️ Borrar mi clave de este teléfono</button>' : ''); const d = $('#aiDel'); if (d) d.onclick = () => { localStorage.removeItem('r2aikey'); aiClient.c = null; d.remove(); aiUIset(); toast('Clave borrada'); }; };
+$('#aiSend').onclick = () => aiSend($('#aiIn').value);
+$('#aiIn').onkeydown = e => { if (e.key === 'Enter') aiSend($('#aiIn').value); };
+$('#aiSurprise').onclick = () => aiSend(pickArr(['Sorpréndeme: inventa una coreografía completamente nueva y ejecútala.', '¿Estás aburrido? Haz algo para divertirte.', 'Inventa un baile que nunca hayas hecho.', 'Muéstrame cómo te sientes ahora mismo, sin palabras.']));
+$('#aiNew').onclick = () => { aiTok = 0; aiMsgs = []; $('#aiLog').innerHTML = ''; aiAdd('tool', '🔄 Nueva conversación'); };
+aiUIset();
+
+/* ---------- 🌙 GRAVEDAD LUNAR + arranque ---------- */
+$('#lunarOn').onchange = e => { lunar = e.target.checked; lunarS = 0; bbLog('🌙', lunar ? 'Gravedad lunar activada' : 'Gravedad normal'); if (lunar && (bt.connected || bt.demo)) r2Say('chatty', '🌙 Gravedad lunar: me muevo como astronauta…', null); };
+$$('[data-bbplay]').forEach(b => b.onclick = () => bbPlay(+b.dataset.bbplay));
+$('#bbClear').onclick = () => { BB.length = 0; bbDirty = 1; bbUI(); toast('📼 Caja negra borrada'); };
+$('#teleSens').onclick = sensStart;
+$('#telePing').onclick = () => { if (!v2bot()) { toast('Conecta a R2-D2 / R2-Q5 para medir la latencia'); return; } pingR2(); setTimeout(() => toast(SENS.lat != null ? '⏱️ Latencia: ' + SENS.lat + ' ms' : 'R2 no respondió el ping'), 1500); };
+$('#telePhone').onclick = async () => { if (phoneOn) { phoneOn = false; window.removeEventListener('devicemotion', phoneMotion); $('#telePhone').textContent = '📱 Usar teléfono'; return; } if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') try { await DeviceMotionEvent.requestPermission(); } catch (e) {} phoneOn = true; window.addEventListener('devicemotion', phoneMotion); $('#telePhone').textContent = '📱 Dejar de usar'; };
+skUI(); calUI(); smFavUI(); mmUI(); advRecUI(); xpUI(); evUI(); wildUI(); traitUI(); bbUI();
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -6851,7 +8045,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.47). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.48). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
