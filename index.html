@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.18</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.19</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -469,6 +469,18 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>R2 baila mientras canta</span><input type="checkbox" id="carolDance" checked></div>
       <p class="hint" id="carolNow" style="text-align:center;font-size:15px;color:var(--txt);min-height:20px;margin-top:8px"></p>
     </div>
+    <div class="card" style="border-color:#6b3a8f">
+      <h2>🎵 R2 BAILA TU MÚSICA</h2>
+      <p class="hint">Elige una canción que tengas guardada en el iPhone (app <b>Archivos</b>: mp3, m4a, wav). La app encuentra el ritmo y R2 baila al compás: cabeza, cuerpo y luces.<br>Las canciones de Apple Music o Spotify no se pueden abrir (están protegidas); tiene que ser un archivo.</p>
+      <label class="b pri" style="display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">📁 Elegir canción<input type="file" id="songFile" accept="audio/*,.mp3,.m4a,.wav,.aac" style="position:absolute;inset:0;opacity:0;font-size:0;width:100%;height:100%"></label>
+      <p class="hint" id="songMsg" style="text-align:center;margin-top:8px">Ninguna canción elegida</p>
+      <div class="grid g2">
+        <button class="b pri" id="songPlay" disabled>💃 ¡A bailar!</button>
+        <button class="b danger" id="songStop">■ Parar</button>
+      </div>
+      <label class="l">Energía del baile: <b id="songEnV">Normal</b></label>
+      <input type="range" id="songEn" min="1" max="3" value="2">
+    </div>
     <div class="card">
       <h2>✨ MÁS NAVIDAD</h2>
       <div class="grid">
@@ -528,7 +540,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.18</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.19</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2081,6 +2093,110 @@ $('#carolAll').onclick = async () => {
   stopCarol(); xCtx();
   for (const c of CAROLS) { const before = Date.now(); await singCarol(c); if (!carolTok && $('#carolNow').textContent.indexOf('Feliz') < 0) return; await sleep(2500); }
 };
+/* ---------- R2 baila tu música (archivo del usuario) ---------- */
+let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
+function decodeAudio(ac, buf) {
+  return new Promise((res, rej) => { const pr = ac.decodeAudioData(buf, res, rej); if (pr && pr.then) pr.then(res, rej); });
+}
+function findBeats(ab) {
+  const sr = ab.sampleRate, hop = 512, nF = Math.floor(ab.length / hop);
+  const ch = []; for (let c = 0; c < Math.min(2, ab.numberOfChannels); c++) ch.push(ab.getChannelData(c));
+  const env = new Float32Array(nF);
+  let lp = 0; const a = 0.06;                   // filtro paso bajo: bajo y bombo marcan el ritmo
+  for (let f = 0; f < nF; f++) {
+    let e = 0;
+    for (let i = f * hop, end = i + hop; i < end; i++) {
+      let v = 0; for (const d of ch) v += d[i]; lp += a * (v - lp); e += lp * lp;
+    }
+    env[f] = Math.sqrt(e / hop);
+  }
+  const flux = new Float32Array(nF);
+  for (let f = 1; f < nF; f++) flux[f] = Math.max(0, env[f] - env[f - 1]);
+  const fps = sr / hop;
+  // tempo por autocorrelación (70–180 pulsos por minuto), usando como mucho 90 s
+  const N = Math.min(nF, Math.floor(fps * 90)), s0 = Math.floor(Math.min(nF - N, fps * 20));
+  let best = 0, bestLag = Math.round(fps * 0.5);
+  for (let lag = Math.floor(fps * 60 / 180); lag <= Math.ceil(fps * 60 / 70); lag++) {
+    let sum = 0; for (let i = s0; i < s0 + N - lag; i++) sum += flux[i] * flux[i + lag];
+    const bpm = 60 * fps / lag, w = Math.exp(-Math.pow(Math.log2(bpm / 115), 2));  // preferir ~115
+    if (sum * w > best) { best = sum * w; bestLag = lag; }
+  }
+  // fase: el desfase que más coincide con los golpes
+  let bestOff = 0, bestS = -1;
+  for (let o = 0; o < bestLag; o++) { let sum = 0; for (let i = o; i < nF; i += bestLag) sum += flux[i]; if (sum > bestS) { bestS = sum; bestOff = o; } }
+  const beats = [], str = []; let maxE = 0.0001;
+  const win = Math.max(1, Math.round(bestLag * 0.2));
+  for (let i = bestOff; i < nF; i += bestLag) {
+    // seguir el ritmo real: ajustar cada pulso al golpe más fuerte cercano
+    let bi = i, bv = -1; for (let k = Math.max(0, i - win); k <= Math.min(nF - 1, i + win); k++) if (flux[k] > bv) { bv = flux[k]; bi = k; }
+    if (bv > 0) i = bi;
+    let e = 0; for (let k = Math.max(0, i - 4); k < Math.min(nF, i + 4); k++) e = Math.max(e, env[k]);
+    beats.push(i / fps); str.push(e); maxE = Math.max(maxE, e);
+  }
+  const sorted = str.slice().sort((x, y) => x - y), ref = sorted[Math.floor(sorted.length * 0.9)] || maxE;
+  return { beats, str: str.map(e => Math.min(1, e / ref)), bpm: Math.round(60 * fps / bestLag) };
+}
+$('#songFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  $('#songPlay').disabled = true; $('#songMsg').textContent = '⏳ Buscando el ritmo de "' + f.name + '"…';
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const ab = await decodeAudio(ac, await f.arrayBuffer());
+    const res = findBeats(ab); try { ac.close(); } catch (_) {}
+    if (song && song.url) URL.revokeObjectURL(song.url);
+    song = { url: URL.createObjectURL(f), name: f.name.replace(/\.[^.]+$/, ''), ...res };
+    $('#songMsg').textContent = '✅ ' + song.name + ' · ' + res.bpm + ' pulsos por minuto · ' + Math.floor(ab.duration / 60) + ':' + String(Math.round(ab.duration % 60)).padStart(2, '0');
+    $('#songPlay').disabled = false;
+    log('Canción: ' + song.name + ', ' + res.bpm + ' bpm, ' + res.beats.length + ' pulsos');
+  } catch (err) {
+    $('#songMsg').textContent = '❌ No pude abrir ese archivo (' + (err && err.message || err) + '). Prueba con un mp3 o m4a.';
+  }
+};
+$('#songEn').oninput = e => $('#songEnV').textContent = ['', 'Suave', 'Normal', '¡Fiesta!'][e.target.value];
+$('#songStop').onclick = () => { stopCarol(); cmd.dome(0); cmd.stop(); cmd.holo(0); };
+$('#songPlay').onclick = async () => {
+  if (!song) return;
+  stopCarol(); xCtx();
+  carolEl.pause(); carolEl.src = song.url; carolEl.currentTime = 0;
+  const playing = carolEl.play();            // dentro del toque (iPhone)
+  const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok && !carolEl.paused && !carolEl.ended;
+  stopPatrol(); stopMovie(); seqStopNow();
+  try { await playing; } catch (err) { showMsg('No se pudo reproducir: ' + err.message); return; }
+  $('#carolNow').textContent = '💃 ' + song.name;
+  const dance = $('#carolDance').checked && (bt.connected || bt.demo);
+  if (!dance) toast('Conecta a R2 para que baile 🤖');
+  const en = +$('#songEn').value, domeA = [0, 40, 65, 90][en], bodyA = [0, 12, 25, 40][en];
+  if (dance) { cmd.animStop(); cmd.idle(false); if (stance !== 1) cmd.legs(1); }
+  const baseH = lastHeading;
+  const colors = [[255,0,0],[0,255,0],[0,0,255],[255,0,255],[255,160,0],[0,255,255]];
+  let i = 0; while (i < song.beats.length && song.beats[i] < carolEl.currentTime) i++;
+  let side = 1, n = 0;
+  while (carolTok === tok && !carolEl.ended) {
+    const now = carolEl.currentTime;
+    if (i < song.beats.length && song.beats[i] <= now + 0.05) {
+      const st = song.str[i];
+      if (dance && st > 0.12) {
+        n++;
+        const c = colors[Math.floor(n / 4) % colors.length], k = st > 0.6 ? 1 : 0.35;
+        cmd.leds({ [LED.FR]:c[0] * k | 0, [LED.FG]:c[1] * k | 0, [LED.FB]:c[2] * k | 0,
+                   [LED.BR]:c[2] * k | 0, [LED.BG]:c[0] * k | 0, [LED.BB]:c[1] * k | 0,
+                   [LED.HOLO]:st > 0.75 ? 255 : 0, [LED.LOGIC]:n % 2 ? 255 : 40 });
+        if (n % 2 === 0) {                     // cada 2 pulsos: cabeza y cuerpo al otro lado
+          side = -side;
+          cmd.dome(side * domeA * (0.5 + st / 2));
+          if (st > 0.35) cmd.roll(0, baseH + side * bodyA);
+        }
+        if (en === 3 && n % 32 === 0) cmd.sound(pick(SOUND_GROUPS.happy));
+      }
+      i++;
+    }
+    await sleep(25);
+  }
+  if (carolTok === tok) {                    // terminó la canción
+    carolTok = 0; $('#carolNow').textContent = '🎉 ¡Qué bailarín!';
+    if (dance) { cmd.dome(0); cmd.roll(0, baseH); cmd.holo(0); await sleep(600); cmd.anim(pick([12, 40, 37])); }
+  }
+};
 $('#tempo').oninput = e => $('#tempoV').textContent = e.target.value + '%';
 $('#vR2').onclick = () => { bellVoice = false; $('#vR2').classList.add('act'); $('#vBell').classList.remove('act'); };
 $('#vBell').onclick = () => { bellVoice = true; $('#vBell').classList.add('act'); $('#vR2').classList.remove('act'); };
@@ -2244,7 +2360,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.18). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.19). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
