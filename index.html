@@ -255,7 +255,7 @@ window.addEventListener('error', function (e) {
 </header>
 <nav id="subnav">
   <button data-tab="t-pet" data-sec="inicio">🐾 Mascota</button>
-  <button data-tab="t-ia" data-sec="inicio">🧠 Modo IA</button>
+  <button data-tab="t-ia" data-sec="inicio">🎁 ¡Sorpresa!</button>
   <button class="act" data-tab="t-drive" data-sec="manejar">🕹️ Manejar</button>
   <button data-tab="t-path" data-sec="manejar">🗺️ Rutas</button>
   <button data-tab="t-seq" data-sec="manejar">📜 Rutinas</button>
@@ -899,10 +899,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.44</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.45</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.44</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.45</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -5449,7 +5449,7 @@ function iaSet(on) {
 function iaChat(t) {
   const has = (...w) => w.some(x => t.includes(' ' + x));
   if (has('que aprendiste', 'actualizacion', 'que hay de nuevo', 'novedad')) {
-    const last = IA.notes[0]; return ['chatty', last ? 'Mi última actualización fue ' + last[1] + ': ' + last[2] + '. ' + (IA.last === today() ? '¡Mañana habrá otra!' : '¡Hoy hay una nueva esperándote en Modo IA!') : 'Aún no me he actualizado. ¡Ve a Inicio → Modo IA!', 37];
+    const last = IA.notes[0]; return ['chatty', last ? 'Mi última actualización fue ' + last[1] + ': ' + last[2] + '. ' + (IA.last === today() ? '¡Mañana habrá otra!' : '¡Hoy hay una nueva esperándote en Modo IA!') : 'Aún no me he actualizado. ¡Ve a Inicio → ¡Sorpresa!!', 37];
   }
   if (has('modo ia', 'inteligencia')) return ['chatty', 'Mi Modo IA tiene ' + IA.skills.length + ' habilidades. ¡Cada actualización me hace más listo! 🧠', 22];
   if (IA.askQ && Date.now() - lastSpont < 120000 && t.trim().length > 1) { const q = IA.askQ; IA.askQ = null; diary('Le pregunté «' + q + '» y me respondió: ' + t.trim().slice(0, 40)); iaSave(); return ['loving', pickArr(['¡Lo guardaré en mi memoria! 💾', '¡Qué interesante! Ya lo aprendí. 🧠', '¡Bip! Ahora te conozco un poquito más. 💙']), 40]; }
@@ -5794,7 +5794,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.44). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.45). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
