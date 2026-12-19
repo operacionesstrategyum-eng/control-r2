@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.24</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.25</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -558,7 +558,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.24</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.25</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2194,9 +2194,21 @@ function detectPitch(buf, sr) {           // McLeod (NSDF): devuelve [frecuencia
 async function runTune(deep) {
   if (needConn()) return;
   let stream;
+  // iPhone: el modo "solo reproducir" que usan los villancicos bloquea el micrófono.
+  // Hay que cambiarlo a "reproducir y grabar" ANTES de pedir el micrófono.
+  stopCarol(); if (carolEl) { carolEl.pause(); carolEl.removeAttribute('src'); carolEl.load(); }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
   try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('este navegador no deja usar el micrófono');
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-  } catch (e) { showMsg('No pude usar el micrófono (' + e.message + ').\nEn Ajustes del iPhone > Bluefy, permite el Micrófono y vuelve a intentar.'); return; }
+  } catch (e) {
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }   // segundo intento, sin opciones
+    catch (e2) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (_) {}
+      showMsg('No pude usar el micrófono (' + (e2.message || e.message) + ').\n\n1) En Ajustes del iPhone > Bluefy, activa Micrófono.\n2) Cierra Bluefy del todo, ábrelo de nuevo y toca "Afinar" ANTES de tocar algún villancico.');
+      return;
+    }
+  }
   const tok = Date.now(); tuneTok = tok; const alive = () => tuneTok === tok;
   stopCarol(); stopPatrol(); stopMovie();
   const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
@@ -2240,6 +2252,7 @@ async function runTune(deep) {
     if (bt.demo && k > 12) break;
   }
   stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (_) {}
+  try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (_) {}
   if (!alive()) { $('#tuneMsg').textContent = 'Afinación cancelada.'; return; }
   tuneTok = 0; r2Lib = lib; localStorage.setItem('r2pitch', JSON.stringify(lib));
   log('Afinación: ' + lib.length + ' sonidos con nota');
@@ -2539,7 +2552,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.24). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.25). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
