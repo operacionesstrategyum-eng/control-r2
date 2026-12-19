@@ -54,6 +54,7 @@ section.tab{display:none} section.tab.act{display:block}
 .cantina{max-height:240px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:8px}.cmsg{display:flex;gap:8px;margin:6px 0;align-items:flex-start}.cmsg.me{flex-direction:row-reverse;text-align:right}.cav{font-size:24px}.cmsg div{background:var(--panel2);border-radius:12px;padding:6px 10px;font-size:14px}.cmsg.me div{background:#1d3d5c}.cmsg small{display:block;color:var(--mut);font-size:11px}
 .nphr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:150px;overflow-y:auto}.nphr .b{padding:7px 9px;font-size:12px}
 .bipin{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;width:100%;max-width:380px}
+#obKinds .b{padding:8px 2px;font-size:20px;line-height:1.15}#obKinds small{font-size:10px}#obKinds .b.sel{border-color:#ffc36b;box-shadow:0 0 0 2px #ffc36b}
 .pm{display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;color:var(--txt);font-size:16px}.pm b{display:block;font-size:19px;margin-bottom:3px}.pm small{color:var(--mut);font-size:12.5px;line-height:1.35}.pm.sel{border-color:var(--blue);box-shadow:0 0 0 3px #fff2}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;color:var(--txt);text-transform:uppercase;letter-spacing:1px}
@@ -235,11 +236,20 @@ window.addEventListener('error', function (e) {
         <canvas id="visCv" style="width:100%;display:block;border-radius:12px;background:#000"></canvas>
         <div class="grid" id="visWorlds" style="margin-top:8px;grid-template-columns:repeat(3,1fr)">
           <button class="b" data-w="desert">🏜 Desierto</button><button class="b" data-w="ship">🚀 Nave</button><button class="b" data-w="ice">❄️ Hielo</button>
-          <button class="b" data-w="forest">🌲 Bosque</button><button class="b" data-w="space">🌌 Espacio</button><button class="b" data-w="holo">🔷 Holo</button>
+          <button class="b" data-w="forest">🌲 Bosque</button><button class="b" data-w="space">🌌 Espacio</button><button class="b" data-w="holo">🔷 Holo</button><button class="b" data-w="cam" style="grid-column:span 3">📷 Cámara real del teléfono</button>
         </div>
         <div class="row" style="margin-top:8px"><button class="b pri" id="visFullBtn">⛶ Pantalla completa</button><button class="b" id="visReset">📍 Reiniciar posición</button></div>
         <p class="hint" style="margin:6px 0 0">R2 no tiene cámara: el visor <b>calcula</b> dónde está según cómo lo manejas y lo dibuja en un mundo imaginario. Gira la cabeza de R2 y la vista gira con él. Usa 🧭 Fijar frente antes de empezar.</p>
       </div>
+    </div>
+    <div class="card" style="border-color:#ff8a3a">
+      <h2>🛡️ Anti-choques</h2>
+      <div class="sw"><span>🛑 Freno automático cerca de objetos</span><input type="checkbox" id="obBrake" checked></div>
+      <div class="sw"><span>💥 Detectar choques y marcarlos en el mapa</span><input type="checkbox" id="obDetect" checked></div>
+      <p class="hint">R2 no tiene cámara ni sensores de distancia. Por eso <b>tú le enseñas tu cuarto</b>: elige un objeto y tócalo en el <b>Mapa</b> donde está (el punto verde es donde empezó R2). Cuando R2 choca con algo, lo marca solo con 💥. Luego los verás en la vista de <b>Ojos</b> con su distancia, y R2 frenará antes de chocar.</p>
+      <div class="grid g4" id="obKinds"></div>
+      <button class="b" id="obClear" style="width:100%;margin-top:8px">🧹 Borrar todos los objetos</button>
+      <p class="hint" style="margin-top:8px">💡 Para que los objetos queden en su lugar: pon a R2 siempre en el mismo punto de partida, mirando al mismo lado, y toca <b>📍 Reiniciar posición</b> antes de manejar.</p>
     </div>
     <div class="card cardrow">
       <h2 style="margin:0">MODO DE CONTROL</h2>
@@ -794,10 +804,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.41</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.42</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.41</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.42</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -994,6 +1004,7 @@ function onNotifyV1(ev) {
     const len = rx1[1] === 0xFF ? rx1[4] : ((rx1[3] << 8) | rx1[4]);
     if (rx1.length < 5 + len) return;
     const pk = rx1.slice(0, 5 + len); rx1 = rx1.slice(5 + len);
+    if (pk[1] === 0xFE && pk[2] === 0x07 && typeof onCollision === 'function') onCollision();
     if (pk[1] === 0xFF && pk[3] === battSeq1 && pk[2] === 0 && len >= 5) {     // estado de energía: ver, estado, voltaje
       const v = ((pk[7] << 8) | pk[8]) / 100, pct = Math.round(Math.max(0, Math.min(1, (v - 3.5) / (4.1 - 3.5))) * 100);
       log('Batería BB-8: ' + v.toFixed(2) + ' V'); setBattery(pct, v);
@@ -1027,6 +1038,7 @@ function handlePacket(raw) {
     if (data[0] >= 2) toast('🔋 Batería ' + (data[0] === 3 ? 'CRÍTICA' : 'baja') + ': pon a cargar a R2');
   }
   if (did === DID.anim && cid === 38) legBusy = false;
+  if (did === 24 && cid === 18 && typeof onCollision === 'function') onCollision();
 }
 
 function showMsg(m) { document.getElementById('modalTxt').textContent = m; document.getElementById('modal').style.display = 'flex'; diagLast(m.split('\n')[0]); }
@@ -1073,6 +1085,7 @@ async function connect(showAll = false) {
       await sleep(300);
       queue.push({ pkt: buildV1(0x02, 0x02, [1]).pkt }); pump();          // estabilización encendida
       cmd.resetYaw(); cmd.front(0, 120, 255); cmd.holo(255); cmd.battery();
+      queue.push({ pkt: buildV1(0x02, 0x12, [1, 90, 130, 90, 130, 50]).pkt }); pump();
       toast('¡BB-8 conectado! 🟠 (sin cabeza móvil, patas ni sonidos propios)');
       if (typeof mindOnConnect === 'function') mindOnConnect();
       return;
@@ -1097,6 +1110,7 @@ async function connect(showAll = false) {
     await sleep(600);
     cmd.volume(+$('#vol').value);
     cmd.battery();
+    send(24, 17, [1, 90, 130, 90, 130, 50]);          // detección de choques (acelerómetro)
     if (MD().map9e) { stance = 1; cmd.front(0, 120, 255); cmd.holo(255); }
     toast('¡' + MD().name + ' conectado! ' + MD().emo + (MD().map9e ? ' (sin cabeza móvil, patas ni bocina)' : ''));
     cmd.sound(SOUNDS_FAV[0][1]);
@@ -1122,6 +1136,7 @@ function disconnect() {
 }
 
 /* ---------- comandos de alto nivel ---------- */
+var OBST = null;
 let lastHeading = 0, lastMot = 0;
 let stance = 0; // 0 desconocido, 1 tres patas, 2 dos patas
 let legBusy = false;
@@ -1130,6 +1145,7 @@ const cmd = {
   heading(speed, deg) {    // conducir con rumbo (usa el giroscopio del robot)
     speed = Math.round(Math.max(0, Math.min(255, speed)));
     deg = Math.round(((deg % 360) + 360) % 360);
+    if (typeof antiCrash === 'function') speed = antiCrash(speed, deg);
     send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
     odoCmd(speed, deg, false);
   },
@@ -1141,6 +1157,7 @@ const cmd = {
   roll(speed, deg) {
     speed = Math.round(Math.max(-255, Math.min(255, speed)));
     deg = Math.round(((deg % 360) + 360) % 360);
+    if (typeof antiCrash === 'function') speed = antiCrash(speed, deg);
     odoCmd(speed, deg, speed < 0);
     if (speed < 0) send(DID.drive, 7, [-speed, ...u16((deg + 180) % 360), 1], 'drive');
     else send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
@@ -2762,6 +2779,7 @@ const WORLDS = {
   forest: { name: 'Luna boscosa', sky: ['#7fa9c9', '#cfe0d0'], ground: ['#3d5a2a', '#253a18'], tint: '#8f8', hills: '#2e4a2a' },
   ship:   { name: 'Pasillo de nave', sky: ['#1a1d24', '#2b3038'], ground: ['#2b2f36', '#14161a'], tint: '#f44' },
   space:  { name: 'Espacio', sky: ['#000', '#050510'], ground: null, tint: '#fff' },
+  cam:    { name: 'Cámara del teléfono', sky: ['#000', '#000'], ground: null, tint: '#5ff' },
 };
 let visWorld = localStorage.getItem('r2world') || 'desert', visMode = 'eyes', visOn = true;
 // pasillo de nave: '#' pared, '.' libre (celda = 4 m virtuales); R2 empieza en el centro
@@ -2958,6 +2976,7 @@ function drawMap() {
   const W = vcv.width, H = vcv.height, g = vg, col = WORLDS[visWorld].tint, s = W / 400;
   g.fillStyle = '#060b14'; g.fillRect(0, 0, W, H);
   let ext = 1; for (const [x, y] of odo.trail) ext = Math.max(ext, Math.abs(x - odo.x) + 0.5, Math.abs(y - odo.y) + 0.5);
+  for (const o of OBST || []) ext = Math.max(ext, Math.abs(o.x - odo.x) + o.r + 0.3, Math.abs(o.y - odo.y) + o.r + 0.3);
   const sc = Math.min(W, H) * 0.45 / Math.min(ext, 8), cx = W / 2, cy = H / 2;
   const tp = (x, y) => [cx + (x - odo.x) * sc, cy - (y - odo.y) * sc];
   g.strokeStyle = 'rgba(80,140,200,.18)'; g.lineWidth = 1;
@@ -2970,6 +2989,7 @@ function drawMap() {
   }
   g.strokeStyle = col; g.lineWidth = 2.5 * s; g.beginPath();
   odo.trail.forEach(([x, y], i) => { const [a, b] = tp(x, y); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.lineTo(cx, cy); g.stroke();
+  mapX = { cx, cy, sc }; drawObstMap(tp, sc);
   const [sx0, sy0] = tp(0, 0); g.fillStyle = '#3fae5a'; g.beginPath(); g.arc(sx0, sy0, 5 * s, 0, 7); g.fill();
   const a = (odo.yaw + odo.off) * Math.PI / 180; g.save(); g.translate(cx, cy); g.rotate(a);
   g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -12 * s); g.lineTo(8 * s, 9 * s); g.lineTo(-8 * s, 9 * s); g.closePath(); g.fill(); g.restore();
@@ -2981,16 +3001,124 @@ function visLoop() {
   odoStep();
   if ((visOn && $('#t-drive').classList.contains('act')) || $('#visFull').classList.contains('on')) {
     visSize();
-    if (visMode === 'map') drawMap(); else { drawEyes(); drawHUD(); }
+    if (visMode === 'map') drawMap(); else { if (visWorld === 'cam') drawCam(); else drawEyes(); drawObstEyes(); drawHUD(); drawRadar(); }
   }
   requestAnimationFrame(visLoop);
 }
-$$('#visWorlds button').forEach(b => { b.classList.toggle('act', b.dataset.w === visWorld); b.onclick = () => { visWorld = b.dataset.w; localStorage.setItem('r2world', visWorld); $$('#visWorlds button').forEach(x => x.classList.toggle('act', x === b)); if (visWorld === 'ship' && shipWall(odo.x * ODO_SCALE, odo.y * ODO_SCALE)) odoReset(); }; });
+$$('#visWorlds button').forEach(b => { b.classList.toggle('act', b.dataset.w === visWorld); b.onclick = () => { visWorld = b.dataset.w; if (visWorld === 'cam') camStart(); else camStop(); localStorage.setItem('r2world', visWorld === 'cam' ? 'desert' : visWorld); $$('#visWorlds button').forEach(x => x.classList.toggle('act', x === b)); if (visWorld === 'ship' && shipWall(odo.x * ODO_SCALE, odo.y * ODO_SCALE)) odoReset(); }; });
 $('#visEyes').onclick = () => { visMode = 'eyes'; $('#visEyes').classList.add('act'); $('#visMap').classList.remove('act'); };
 $('#visMap').onclick = () => { visMode = 'map'; $('#visMap').classList.add('act'); $('#visEyes').classList.remove('act'); };
-$('#visReset').onclick = () => { odoReset(); toast('Posición reiniciada'); };
+$('#visReset').onclick = () => { odoReset(); odoYawReset(); toast('📍 Posición reiniciada: este es el punto de partida'); };
 $('#visHide').onclick = () => { visOn = !visOn; $('#visBox').style.display = visOn ? '' : 'none'; $('#visHide').textContent = visOn ? 'Ocultar' : 'Mostrar'; };
 requestAnimationFrame(visLoop);
+/* ---------- OBJETOS DEL CUARTO + FRENO ANTI-CHOQUES + DETECCIÓN DE GOLPES ---------- */
+const OKINDS = { sofa: ['🛋️', 'Sofá', 0.45, 0.45], cama: ['🛏️', 'Cama', 0.6, 0.5], mesa: ['🪑', 'Mesa / silla', 0.3, 0.6], caja: ['📦', 'Caja / juguete', 0.15, 0.3], planta: ['🪴', 'Planta', 0.15, 0.5], pared: ['🧱', 'Pared / mueble', 0.25, 1.0], golpe: ['💥', 'Choque', 0.12, 0.3] };
+OBST = JSON.parse(localStorage.getItem('r2obst') || '[]');
+const saveObst = () => localStorage.setItem('r2obst', JSON.stringify(OBST));
+let obEdit = '', mapX = null, lastWarn = 0, lastHitT = 0, hitFlash = 0;
+function nearestAhead(worldDeg, maxD = 3) {       // obstáculo más cercano en la dirección indicada
+  let best = null; const a = worldDeg * Math.PI / 180, fx = Math.sin(a), fy = Math.cos(a);
+  for (const o of OBST) {
+    const dx = o.x - odo.x, dy = o.y - odo.y, fwd = dx * fx + dy * fy, lat = Math.abs(dx * fy - dy * fx);
+    if (fwd <= -o.r || lat > o.r + 0.14) continue;
+    const clear = Math.max(0, fwd - o.r); if (clear < maxD && (!best || clear < best.clear)) best = { o, clear };
+  }
+  return best;
+}
+function antiCrash(speed, deg) {
+  if (!speed || !OBST || !OBST.length || !$('#obBrake') || !$('#obBrake').checked) return speed;
+  const dir = speed < 0 ? deg + 180 : deg, n = nearestAhead(dir + odo.off, 2); if (!n) return speed;
+  const stopD = 0.1, slowD = 0.1 + 0.6 * Math.abs(speed) / 255;
+  if (n.clear < slowD) {
+    if (Date.now() - lastWarn > 2500) { lastWarn = Date.now(); if (navigator.vibrate) navigator.vibrate(n.clear < stopD ? [60, 40, 60] : 40); toast((n.clear < stopD ? '🛑 Freno: ' : '⚠️ Cuidado: ') + OKINDS[n.o.k][0] + ' ' + OKINDS[n.o.k][1].toLowerCase() + ' a ' + Math.round(n.clear * 100) + ' cm'); if (n.clear < stopD) sendFirst(DID.io, 7, [...u16(94), 0]); }
+    if (n.clear < stopD) return 0;
+    return Math.round(speed * Math.max(0.25, (n.clear - stopD) / (slowD - stopD)));
+  }
+  return speed;
+}
+function addObst(x, y, k, auto) {
+  if (auto) { const near = OBST.find(o => o.k === 'golpe' && Math.hypot(o.x - x, o.y - y) < 0.25); if (near) { near.n = (near.n || 1) + 1; saveObst(); return; } }
+  OBST.push({ x: +x.toFixed(3), y: +y.toFixed(3), k, r: OKINDS[k][2] }); if (OBST.length > 200) OBST.shift(); saveObst();
+}
+// cuando R2 choca (lo detecta su acelerómetro)
+function onCollision() {
+  if (Date.now() - lastHitT < 1500) return; lastHitT = Date.now(); hitFlash = Date.now();
+  const moving = odo.spd > 0, a = (odo.yaw + odo.off + (odo.back ? 180 : 0)) * Math.PI / 180;
+  log('💥 Choque detectado');
+  if (!$('#obDetect') || !$('#obDetect').checked) return;
+  if (moving) {
+    addObst(odo.x + Math.sin(a) * 0.18, odo.y + Math.cos(a) * 0.18, 'golpe', true);
+    const h = lastHeading, back = !odo.back;
+    sendFirst(DID.drive, 7, [0, ...u16(h), 0]);
+    if (!busy() || driveTimer) { setTimeout(() => cmd.roll(back ? -70 : 70, h), 150); setTimeout(() => cmd.roll(0, h), 550); }
+    if (navigator.vibrate) navigator.vibrate([90, 50, 90]);
+    toast('💥 ¡R2 chocó! Lo marqué en el mapa para no volver a chocar ahí');
+    if (!busy()) r2Say('annoyed', pickArr(['¡Auch! ¿Quién puso eso ahí? 💥', '¡Bonk! Anotado en mi mapa.', '¡Uy! Ese objeto no estaba en mis planos.']), null);
+  }
+}
+// ---- dibujar objetos en la vista de los ojos ----
+function drawObstEyes() {
+  if (!OBST.length) return;
+  const W = vcv.width, H = vcv.height, g = vg, F = W * 0.8, hor = H * 0.5, camH = 0.35;
+  const yaw = (odo.yaw + odo.off + odo.dome) * Math.PI / 180, sn = Math.sin(yaw), cs = Math.cos(yaw);
+  const L = OBST.map(o => { const dx = o.x - odo.x, dy = o.y - odo.y; return { o, z: dx * sn + dy * cs, xr: dx * cs - dy * sn }; }).filter(p => p.z > 0.08 && p.z < 6).sort((a, b) => b.z - a.z);
+  for (const { o, z, xr } of L) {
+    const K = OKINDS[o.k], sx = W / 2 + xr / z * F, w = Math.max(6, 2 * o.r / z * F), base = hor + camH / z * F, top = hor - (K[3] - camH) / z * F;
+    if (sx + w / 2 < 0 || sx - w / 2 > W) continue;
+    const near = z - o.r < 0.35, col = near ? '255,70,70' : z - o.r < 0.8 ? '255,190,60' : '90,220,255';
+    if (w > W * 0.85) {          // muy cerca: aviso en los bordes y el objeto grande al centro
+      const gr2 = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, W * 0.65); gr2.addColorStop(0, `rgba(${col},0)`); gr2.addColorStop(1, `rgba(${col},.55)`); g.fillStyle = gr2; g.fillRect(0, 0, W, H);
+      g.font = (H * 0.3) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(K[0], W / 2, H * 0.62); g.textBaseline = 'alphabetic'; continue;
+    }
+    g.fillStyle = `rgba(${col},.22)`; g.strokeStyle = `rgba(${col},.95)`; g.lineWidth = Math.max(1.5, 3 / z);
+    g.fillRect(sx - w / 2, top, w, base - top); g.strokeRect(sx - w / 2, top, w, base - top);
+    const fs = Math.min(H * 0.35, Math.max(14, 0.22 / z * F)); g.font = fs + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(K[0], sx, (top + base) / 2);
+    g.font = 'bold ' + Math.max(11, Math.min(22, fs * 0.35)) + 'px monospace'; g.fillStyle = `rgb(${col})`; g.textBaseline = 'alphabetic';
+    g.fillText(Math.max(0, Math.round((z - o.r) * 100)) + ' cm', sx, top - 6);
+  }
+}
+function drawRadar() {          // barra de distancia al frente
+  const W = vcv.width, H = vcv.height, g = vg, s = W / 400;
+  if (Date.now() - hitFlash < 600) { g.fillStyle = 'rgba(255,0,0,.35)'; g.fillRect(0, 0, W, H); }
+  const n = OBST.length ? nearestAhead(odo.yaw + odo.off + (odo.back ? 180 : 0), 3) : null;
+  const txt = n ? (n.clear < 0.15 ? '🛑 ' : n.clear < 0.5 ? '⚠️ ' : '') + OKINDS[n.o.k][0] + ' a ' + Math.round(n.clear * 100) + ' cm' : (OBST.length ? '✅ Camino libre' : '');
+  if (!txt) return;
+  const col = !n ? '#35d07f' : n.clear < 0.15 ? '#ff4d4d' : n.clear < 0.5 ? '#ffb648' : '#5ac8fa';
+  g.font = `bold ${11 * s}px sans-serif`; const tw = g.measureText(txt).width + 18 * s, y = 44 * s;
+  g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(W / 2 - tw / 2, y - 13 * s, tw, 20 * s); g.strokeStyle = col; g.lineWidth = 2 * s; g.strokeRect(W / 2 - tw / 2, y - 13 * s, tw, 20 * s);
+  g.fillStyle = col; g.textAlign = 'center'; g.fillText(txt, W / 2, y + 2 * s);
+}
+function drawObstMap(tp, sc) {
+  const g = vg, s = vcv.width / 400;
+  for (const o of OBST) { const [a, b] = tp(o.x, o.y), K = OKINDS[o.k]; g.fillStyle = o.k === 'golpe' ? 'rgba(255,70,70,.3)' : 'rgba(255,190,60,.25)'; g.strokeStyle = o.k === 'golpe' ? '#ff6b6b' : '#ffc36b'; g.lineWidth = 1.5 * s; g.beginPath(); g.arc(a, b, Math.max(6 * s, o.r * sc), 0, 7); g.fill(); g.stroke(); g.font = Math.max(12 * s, Math.min(30 * s, o.r * sc)) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(K[0], a, b); g.textBaseline = 'alphabetic'; }
+  if (obEdit) { g.fillStyle = '#ffc36b'; g.font = `bold ${10 * s}px sans-serif`; g.textAlign = 'center'; g.fillText(obEdit === 'del' ? '🗑️ Toca un objeto para borrarlo' : '👆 Toca el mapa donde está: ' + OKINDS[obEdit][0] + ' ' + OKINDS[obEdit][1], vcv.width / 2, 18 * s); }
+}
+vcv.addEventListener('pointerdown', e => {
+  if (visMode !== 'map' || !obEdit || !mapX) return;
+  const r = vcv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * vcv.width, sy = (e.clientY - r.top) / r.height * vcv.height;
+  const x = odo.x + (sx - mapX.cx) / mapX.sc, y = odo.y - (sy - mapX.cy) / mapX.sc;
+  if (obEdit === 'del') { let bi = -1, bd = 1e9; OBST.forEach((o, i) => { const d = Math.hypot(o.x - x, o.y - y) - o.r; if (d < bd) { bd = d; bi = i; } }); if (bi >= 0 && bd < 0.3) { OBST.splice(bi, 1); saveObst(); toast('🗑️ Objeto borrado'); } }
+  else { addObst(x, y, obEdit); toast(OKINDS[obEdit][0] + ' ' + OKINDS[obEdit][1] + ' agregado'); }
+});
+$('#obKinds').innerHTML = Object.entries(OKINDS).filter(([k]) => k !== 'golpe').map(([k, v]) => `<button class="b" data-ok="${k}">${v[0]}<br><small>${v[1]}</small></button>`).join('') + '<button class="b" data-ok="del">🗑️<br><small>Borrar uno</small></button>';
+$('#obKinds').onclick = e => { const b = e.target.closest('[data-ok]'); if (!b) return; obEdit = obEdit === b.dataset.ok ? '' : b.dataset.ok; $$('#obKinds .b').forEach(x => x.classList.toggle('sel', x.dataset.ok === obEdit)); if (obEdit) $('#visMap').click(); };
+$('#obClear').onclick = () => { if ($('#obClear').dataset.c) { OBST.length = 0; saveObst(); toast('Se borraron todos los objetos'); delete $('#obClear').dataset.c; $('#obClear').textContent = '🧹 Borrar todos los objetos'; } else { $('#obClear').dataset.c = 1; $('#obClear').textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { delete $('#obClear').dataset.c; $('#obClear').textContent = '🧹 Borrar todos los objetos'; }, 3000); } };
+['obBrake', 'obDetect'].forEach(id => { const v = localStorage.getItem(id); if (v !== null) $('#' + id).checked = v === '1'; $('#' + id).onchange = e => localStorage.setItem(id, e.target.checked ? '1' : '0'); });
+// ---- cámara del teléfono como visor real ----
+let camVid = null, camStr = null;
+async function camStart() {
+  try { camStr = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    camVid = document.createElement('video'); camVid.playsInline = true; camVid.muted = true; camVid.setAttribute('playsinline', ''); camVid.srcObject = camStr; await camVid.play();
+  } catch (e) { toast('No se pudo abrir la cámara: ' + e.message); camVid = null; }
+}
+function camStop() { if (camStr) camStr.getTracks().forEach(t => t.stop()); camStr = null; camVid = null; }
+function drawCam() {
+  const W = vcv.width, H = vcv.height, g = vg;
+  if (!camVid || !camVid.videoWidth) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#5ff'; g.font = '16px sans-serif'; g.textAlign = 'center'; g.fillText('Abriendo la cámara…', W / 2, H / 2); return; }
+  const k = Math.max(W / camVid.videoWidth, H / camVid.videoHeight), w = camVid.videoWidth * k, h = camVid.videoHeight * k; g.drawImage(camVid, (W - w) / 2, (H - h) / 2, w, h);
+}
+
 // ---- pantalla completa: el visor ocupa todo y el joystick queda encima ----
 const joyHome = $('#joy').parentNode, cvHome = vcv.parentNode, cvNext = vcv.nextSibling;
 function visFull(on) {
@@ -5250,7 +5378,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.41). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.42). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
