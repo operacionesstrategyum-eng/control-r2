@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.23</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.24</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -460,7 +460,7 @@ window.addEventListener('error', function (e) {
       <div class="tiles" id="carolGrid"></div>
       <label class="l">Voz</label>
       <div class="seg" style="display:inline-flex"><button class="act" id="vR2">🤖 Bips de R2</button><button id="vBell">🔔 Campanitas</button><button id="vSolo">🧪 R2 solito</button></div>
-      <p class="hint" id="soloHint" style="display:none">🧪 <b>R2 solito (experimental):</b> la canción sale del parlante de R2, sin el teléfono. R2 solo tiene unos pocos tonos de prueba en su memoria, así que la melodía se reconoce sobre todo por el ritmo.</p>
+      <p class="hint" id="soloHint" style="display:none">🧪 <b>R2 solito (experimental):</b> la canción sale del parlante de R2, sin el teléfono. Para que se parezca más a la melodía, primero usa <b>🎼 Afinar a R2</b> (más abajo).</p>
       <label class="l">🔊 Potencia del sonido: <b id="xPowV">Fuerte</b></label>
       <input type="range" id="xPow" min="1" max="3" value="2">
       <label class="l">Velocidad: <b id="tempoV">100%</b></label>
@@ -471,6 +471,21 @@ window.addEventListener('error', function (e) {
       </div>
       <div class="sw"><span>R2 baila mientras canta</span><input type="checkbox" id="carolDance" checked></div>
       <p class="hint" id="carolNow" style="text-align:center;font-size:15px;color:var(--txt);min-height:20px;margin-top:8px"></p>
+    </div>
+    <div class="card" style="border-color:#8f7a3a">
+      <h2>🎼 AFINAR A R2 (para "R2 solito")</h2>
+      <p class="hint">R2 no tiene notas musicales, pero sí cientos de sonidos propios. Aquí la app <b>escucha con el micrófono</b> cada sonido de R2, mide qué nota da y arma un "piano" con ellos. Después, en la voz <b>🧪 R2 solito</b>, cada nota del villancico se toca con el sonido de R2 que más se parezca.<br>
+      <b>Cómo:</b> conecta a R2, pon el iPhone a un palmo de su cabeza, en un lugar <b>sin ruido</b>, y toca un botón. Se guarda para la próxima vez.</p>
+      <div class="grid g2">
+        <button class="b pri" id="tuneQuick">🎼 Afinar (≈3 min)</button>
+        <button class="b" id="tuneDeep">🔬 Afinación profunda (≈12 min)</button>
+      </div>
+      <div class="grid g2" style="margin-top:8px">
+        <button class="b danger" id="tuneStop">■ Cancelar</button>
+        <button class="b" id="tuneClear">🗑 Borrar afinación</button>
+      </div>
+      <p class="hint" id="tuneMsg" style="text-align:center;margin-top:8px"></p>
+      <div id="tuneKeys" style="display:flex;gap:3px;justify-content:center;margin-top:6px"></div>
     </div>
     <div class="card" style="border-color:#6b3a8f">
       <h2>🎵 R2 BAILA TU MÚSICA</h2>
@@ -543,7 +558,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.23</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.24</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2068,10 +2083,13 @@ async function singCarol(c) {
   const distinct = [...new Set(notes.filter(([nm]) => nm !== 'R').map(([nm]) => Math.round(freq(nm))))].sort((a, b) => a - b);
   const levels = Math.min(R2_TONES.length, distinct.length), off = Math.floor((R2_TONES.length - levels) / 2);
   const toneFor = f => { const rk = distinct.indexOf(Math.round(f)); return off + Math.min(levels - 1, Math.floor(rk * levels / distinct.length)); };
+  const plan = solo ? planTuned(notes) : null;     // si R2 está afinado, usar sus sonidos reales
+  let maxLat = 0; if (plan) plan.forEach(p => { if (p) maxLat = Math.max(maxLat, p.lat); });
+  let j = 0;                                       // siguiente nota a enviar (con adelanto por latencia)
   if (solo) {
     soloPlaying = true;
     cmd.volume(255); $('#vol').value = 255; $('#volV').textContent = '100%';   // parlante de R2 al máximo
-    const t0 = performance.now() + 150; clock = () => (performance.now() - t0) / 1000;
+    const t0 = performance.now() + 150 + maxLat * 1000; clock = () => (performance.now() - t0) / 1000;
   } else try {
     const blob = await renderCarol(notes, beat);
     if (!alive()) return;
@@ -2092,8 +2110,20 @@ async function singCarol(c) {
   let i = 0, side = 1, beatCount = 0, swings = 0;
   while (alive() && i < events.length) {
     const now = clock();
+    // R2 afinado: cada sonido se envía antes según lo que tarda en sonar
+    while (plan && j < events.length && events[j][0] - (plan[j] ? plan[j].lat : 0) <= now) {
+      const p = plan[j], b = events[j][2], tk = carolTok;
+      if (!p) sendFirst(DID.io, 10);
+      else {
+        sendFirst(DID.io, 7, [...u16(p.id), 0]);
+        const nx = plan[j + 1];
+        if (!nx || nx === p || b * beat > Math.max(0.25, p.dur + 0.05))
+          setTimeout(() => { if (carolTok === tk) sendFirst(DID.io, 10); }, (p.lat + Math.min(b * beat * 0.85, p.dur + 0.15)) * 1000);
+      }
+      j++;
+    }
     while (i < events.length && events[i][0] <= now) {
-      if (solo) {
+      if (solo && !plan) {
         const [, nm, b] = events[i];
         if (nm === 'R') sendFirst(DID.io, 10);
         else {
@@ -2136,6 +2166,105 @@ $('#carolAll').onclick = async () => {
   stopCarol(); xCtx();
   for (const c of CAROLS) { const before = Date.now(); await singCarol(c); if (!carolTok && $('#carolNow').textContent.indexOf('Feliz') < 0) return; await sleep(2500); }
 };
+/* ---------- Afinar a R2: medir con el micrófono la nota de cada sonido ---------- */
+const TUNE_IDS = [1,63,125,187,1737,1747,1756,1763,1771,1784,1791,1809,1821,1831,1835,1843,1858,1867,1893,1910,1950,1959,1966,1977,1987,2002,2007,2010,2019,2028,2039,2061,2072,2080,2085,2095,2105,2121,2132,2143,2157,2170,2174,2184,2188,2198,2202,2211,2221,2232,2241,2253,2264,2276,2285,2292,2307,2322,2332,2344,2357,2368,2377,2387,2399,2413,2424,2439,2452,2457,2463,2474,2492,2509,2519,2524,2535,2543,2554,2562,2572,2579,2600,2615,2633,2644,2654,2662,2680,2691,2708,2726,2730,2736,2753,2767,2777,2787,2813,2824,2828,2833,2841,2856,2861,2882,2893,2898,2904,2912,2919,2935,2950,2955,3101,3111,3115,3121,3132,3136,3148,3152,3157,3164,3167,3172,3178,3191,3200,3213,3219,3226,3230,3233,3241,3251,3258,3263,3268,3274,3282,3291,3302,3309,3318,3326,3340,3353,3358,3364,3369,3375,3388,3394,3403,3410,3422,3434,3439,3446,3449,3454,3460,3471,3478,3484,3495,3518,3526,3536,3543,3553,3561,3570,3593,3600,3608,3612,3619,3632,3639,3649,3661,3686,3693,3703,3739,3755,3782,3790];
+let r2Lib = JSON.parse(localStorage.getItem('r2pitch') || '[]'), tuneTok = 0;
+const NOTE_NAMES = ['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+const midiOf = f => 69 + 12 * Math.log2(f / 440);
+function tuneUI() {
+  const pcs = new Set(r2Lib.map(x => ((Math.round(midiOf(x.f)) % 12) + 12) % 12));
+  $('#tuneKeys').innerHTML = NOTE_NAMES.map((n, i) => `<span style="flex:1;max-width:26px;padding:6px 0;border-radius:4px;font-size:9px;text-align:center;background:${pcs.has(i) ? '#3fae5a' : '#333'};color:#fff">${n}</span>`).join('');
+  if (!tuneTok) $('#tuneMsg').textContent = r2Lib.length ? `✅ R2 afinado: ${r2Lib.length} sonidos con nota, ${pcs.size} de 12 notas. "R2 solito" ya los usa.` : 'Todavía no está afinado: "R2 solito" usa sus 5 tonos de prueba.';
+}
+function detectPitch(buf, sr) {           // McLeod (NSDF): devuelve [frecuencia, claridad]
+  const n = buf.length, minLag = Math.floor(sr / 4200), maxLag = Math.min(n >> 1, Math.ceil(sr / 250));
+  let best = 0, bestLag = 0; const nsdf = new Float32Array(maxLag + 2);
+  for (let lag = minLag; lag <= maxLag + 1; lag++) {
+    let ac = 0, m = 0;
+    for (let i = 0; i < n - lag; i++) { ac += buf[i] * buf[i + lag]; m += buf[i] * buf[i] + buf[i + lag] * buf[i + lag]; }
+    nsdf[lag] = m ? 2 * ac / m : 0;
+  }
+  let max = 0; for (let l = minLag; l <= maxLag; l++) max = Math.max(max, nsdf[l]);
+  for (let l = minLag + 1; l <= maxLag; l++)       // primer pico alto (evita errores de octava)
+    if (nsdf[l] > nsdf[l - 1] && nsdf[l] >= nsdf[l + 1] && nsdf[l] > 0.9 * max) { bestLag = l; best = nsdf[l]; break; }
+  if (!bestLag) return [0, 0];
+  const a = nsdf[bestLag - 1], b = nsdf[bestLag], c = nsdf[bestLag + 1], sh = (a - c) / (2 * (a - 2 * b + c) || 1);
+  return [sr / (bestLag + sh), best];
+}
+async function runTune(deep) {
+  if (needConn()) return;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) { showMsg('No pude usar el micrófono (' + e.message + ').\nEn Ajustes del iPhone > Bluefy, permite el Micrófono y vuelve a intentar.'); return; }
+  const tok = Date.now(); tuneTok = tok; const alive = () => tuneTok === tok;
+  stopCarol(); stopPatrol(); stopMovie();
+  const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+  const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser(); an.fftSize = 2048; src.connect(an);
+  const buf = new Float32Array(an.fftSize), sr = ac.sampleRate;
+  const rms = () => { an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v * v; return Math.sqrt(e / buf.length); };
+  cmd.animStop(); cmd.idle(false); cmd.volume(255);
+  $('#tuneMsg').textContent = '🤫 Midiendo el ruido del cuarto…'; await sleep(1200);
+  let noise = 0; for (let k = 0; k < 15; k++) { noise = Math.max(noise, rms()); await sleep(40); }
+  const thr = Math.max(0.01, noise * 3);
+  let ids = TUNE_IDS.slice();
+  if (deep) {   // probar también puntos intermedios: algunos sonidos empiezan en otra nota
+    const extra = []; for (let id = 1737; id <= 2900; id += 2) if (!ids.includes(id)) extra.push(id);
+    ids = ids.concat(extra);
+  }
+  const lib = [];
+  for (let k = 0; k < ids.length && alive(); k++) {
+    const id = ids[k];
+    $('#tuneMsg').textContent = `🎼 Escuchando sonido ${k + 1} de ${ids.length}… (${lib.length} notas encontradas)`;
+    const t0 = performance.now(); sendFirst(DID.io, 7, [...u16(id), 0]);
+    const frames = [];
+    while (performance.now() - t0 < 750) {
+      await sleep(18);
+      const tm = (performance.now() - t0) / 1000, e = rms();
+      if (e < thr) { frames.push([tm, 0, 0]); continue; }
+      const [f, cl] = detectPitch(buf, sr); frames.push([tm, cl > 0.8 ? f : 0, cl]);
+    }
+    sendFirst(DID.io, 10); await sleep(140);
+    // primer tramo estable (misma nota ±40 cents durante ≥ 3 lecturas)
+    for (let a = 0; a < frames.length; a++) {
+      if (!frames[a][1]) continue;
+      let bI = a; const m0 = midiOf(frames[a][1]);
+      while (bI + 1 < frames.length && frames[bI + 1][1] && Math.abs(midiOf(frames[bI + 1][1]) - m0) < 0.4) bI++;
+      if (bI - a >= 2) {
+        const fs = frames.slice(a, bI + 1).map(x => x[1]).sort((x, y) => x - y);
+        lib.push({ id, f: Math.round(fs[fs.length >> 1]), lat: +frames[a][0].toFixed(3), dur: +(frames[bI][0] - frames[a][0]).toFixed(3) });
+        break;
+      }
+      a = bI;
+    }
+    if (bt.demo && k > 12) break;
+  }
+  stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (_) {}
+  if (!alive()) { $('#tuneMsg').textContent = 'Afinación cancelada.'; return; }
+  tuneTok = 0; r2Lib = lib; localStorage.setItem('r2pitch', JSON.stringify(lib));
+  log('Afinación: ' + lib.length + ' sonidos con nota');
+  tuneUI(); cmd.sound(pick(SOUND_GROUPS.happy));
+}
+$('#tuneQuick').onclick = () => runTune(false);
+$('#tuneDeep').onclick = () => runTune(true);
+$('#tuneStop').onclick = () => { tuneTok = 0; cmd.soundStop(); };
+$('#tuneClear').onclick = () => { r2Lib = []; localStorage.removeItem('r2pitch'); tuneUI(); };
+tuneUI();
+// Elegir para cada nota el sonido de R2 más parecido (probando varias transposiciones)
+function planTuned(notes) {
+  const lib = r2Lib.filter(x => x.f > 0), plan = [];
+  if (!lib.length) return null;
+  const libM = lib.map(x => midiOf(x.f));
+  const cost = (m) => { let b = 1e9, bi = 0; libM.forEach((lm, i) => { let d = Math.abs(lm - m); d = Math.min(d, Math.abs(lm - m - 12) + 1.5, Math.abs(lm - m + 12) + 1.5); if (d < b) { b = d; bi = i; } }); return [b, bi]; };
+  let bestT = 0, bestC = 1e9;
+  for (let T = -30; T <= 30; T++) {
+    let c = 0; notes.forEach(([nm]) => { if (nm !== 'R') c += cost(midiOf(freq(nm)) + T)[0]; });
+    if (c < bestC) { bestC = c; bestT = T; }
+  }
+  notes.forEach(([nm]) => plan.push(nm === 'R' ? null : lib[cost(midiOf(freq(nm)) + bestT)[1]]));
+  log('R2 afinado: transposición ' + bestT + ', error medio ' + (bestC / notes.length).toFixed(2) + ' semitonos');
+  return plan;
+}
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -2410,7 +2539,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.23). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.24). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
