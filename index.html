@@ -95,6 +95,7 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 #chatLog .r2{background:#123a52;align-self:flex-start;border-bottom-left-radius:4px}
 #chatLog .me{background:#3b2d6b;align-self:flex-end;border-bottom-right-radius:4px}
 #chatChips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#chatChips button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:6px 10px;font-size:13px}
+#missionGrid .b.on{background:#0f4a6a;border-color:var(--blue)}
 #secretGrid .b.on{background:#5a4510;border-color:#e0b030}
 #diaryList{list-style:none;padding:0;margin:0;font-size:13px}#diaryList li{padding:5px 0;border-bottom:1px solid var(--line)}#diaryList small{color:var(--mut);margin-right:6px}
 #joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1b3446 0%,#162232 45%,#121a28 46%,#141b28 70%);border:2px solid var(--blue);box-shadow:0 0 0 1px #0000,inset 0 0 0 55px #0000;
@@ -182,7 +183,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.32</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.33</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -630,6 +631,31 @@ window.addEventListener('error', function (e) {
 
   <!-- ===== MODOS ===== -->
   <section class="tab" id="t-modes">
+    <div class="card" style="border-color:#3a6b8f;background:linear-gradient(160deg,#0f2232,#141824 60%)">
+      <h2>🎖️ Misiones especiales</h2>
+      <div class="grid g4" id="missionGrid">
+        <button class="b" data-m="guard">🛡️<br><small>Guardián</small></button>
+        <button class="b" data-m="explore">🔍<br><small>Explorador</small></button>
+        <button class="b" data-m="alert">🚨<br><small>Alerta</small></button>
+        <button class="b" data-m="spy">🕵️<br><small>Espía</small></button>
+        <button class="b" data-m="rescue">🆘<br><small>Rescate</small></button>
+        <button class="b" data-m="party">🎉<br><small>Fiesta</small></button>
+        <button class="b" data-m="escape">🏃<br><small>Escape</small></button>
+        <button class="b" data-m="home">🏠<br><small>A la base</small></button>
+      </div>
+      <p class="hint" id="missionNow" style="text-align:center;color:var(--txt);min-height:18px;margin-top:8px"></p>
+      <div id="rescueBox" style="display:none">
+        <canvas id="rescueCv" style="width:100%;border-radius:12px;touch-action:none"></canvas>
+        <button class="b pri" id="rescueGo" style="width:100%;margin-top:8px" disabled>🆘 ¡Ir al rescate!</button>
+      </div>
+      <div class="grid g2" style="margin-top:8px">
+        <button class="b danger" id="missionStop">■ Cancelar misión</button>
+        <button class="b" id="missionBase">📍 Fijar base aquí</button>
+      </div>
+      <label class="l">Velocidad en misiones: <b id="mSpdV">30%</b></label>
+      <input type="range" id="mSpd" min="15" max="60" value="30">
+      <p class="hint" style="margin-top:6px"><b>🛡️ Guardián</b> usa el micrófono del iPhone para "oír" intrusos: déjalo junto a R2. <b>🏠 A la base</b> vuelve al punto donde tocaste "Fijar base" (o donde empezó). R2 <b>no ve obstáculos</b> y la posición es calculada: úsalo en un lugar despejado.</p>
+    </div>
     <div class="card">
       <h2>Modo patrulla</h2>
       <p class="hint">R2 se mueve solo, mira a su alrededor, hace ruidos y reacciona. Úsalo en un lugar despejado.</p>
@@ -676,7 +702,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.32</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.33</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2918,7 +2944,7 @@ async function mindOnConnect() {
   setTimeout(moodLights, 6000);
 }
 // --- conducta espontánea ---
-function busy() { return secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
+function busy() { return missionTok || secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
 async function spontaneous() {
   const mk = moodKey(), n = ownerName();
   const acts = {
@@ -3275,6 +3301,192 @@ function secretChat(t) {
   return false;
 }
 
+/* =====================================================================
+   MISIONES ESPECIALES
+   ===================================================================== */
+let missionTok = 0, guardStream = null, guardCtx = null, rescueTarget = null;
+const mAlive = tk => () => missionTok === tk;
+function missionStop(silent) {
+  missionTok = 0;
+  if (guardStream) { guardStream.getTracks().forEach(t => t.stop()); guardStream = null; }
+  if (guardCtx) { try { guardCtx.close(); } catch (e) {} guardCtx = null; try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} }
+  if (bt.connected || bt.demo) { cmd.stop(); setTimeout(cmd.stop, 150); cmd.dome(0); cmd.soundStop(); cmd.volume(+$('#vol').value); }
+  $$('#missionGrid button').forEach(b => b.classList.remove('on'));
+  $('#rescueBox').style.display = 'none';
+  if (!silent) $('#missionNow').textContent = '';
+}
+function missionStart(id, label) {
+  if (needConn()) return 0;
+  missionStop(true); stopSecret(); stopCarol(); stopPatrol(); stopMovie(); seqStopNow();
+  const tk = Date.now(); missionTok = tk;
+  $('#missionNow').textContent = '🎖️ Misión: ' + label;
+  const b = $(`#missionGrid [data-m="${id}"]`); if (b) b.classList.add('on');
+  diary('Misión: ' + label);
+  return tk;
+}
+const mSpd = () => 255 * +$('#mSpd').value / 100;
+async function waitA(ms, alive) { const e = Date.now() + ms; while (Date.now() < e && alive()) await sleep(80); }
+async function tripod(alive) { if (stance !== 1) { cmd.legs(1); await waitA(1600, alive); } }
+// conducir a rumbo durante un tiempo (con equilibrio)
+async function driveFor(h, spd, ms, alive) {
+  cmd.roll(0, h); await waitA(700, alive);
+  const e = Date.now() + ms; while (Date.now() < e && alive()) { cmd.roll(spd, h); await sleep(150); }
+  cmd.stop();
+}
+// ir a un punto del mapa (metros, según la posición estimada)
+async function goTo(tx, ty, spd, alive) {
+  for (let pass = 0; pass < 2 && alive(); pass++) {
+    const dx = tx - odo.x, dy = ty - odo.y, dist = Math.hypot(dx, dy);
+    if (dist < 0.12) break;
+    const world = Math.atan2(dx, dy) * 180 / Math.PI, h = ((world - odo.off) % 360 + 360) % 360;
+    const mps = M_PER_S_AT_FULL * spd / 255;
+    await driveFor(h, spd, dist / mps * 1000, alive);
+    await waitA(400, alive);
+  }
+  cmd.stop();
+}
+// 🛡️ Guardián: R2 vigila; el micrófono del iPhone detecta ruidos
+async function mGuard() {
+  const tk = missionStart('guard', 'Guardián'); if (!tk) return; const alive = mAlive(tk);
+  r2Say('positive', 'Misión Guardián aceptada. Nadie pasará. 🛡️', 19);
+  let an = null, buf = null, thr = 1;
+  try {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    guardStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    guardCtx = new (window.AudioContext || window.webkitAudioContext)(); await guardCtx.resume();
+    an = guardCtx.createAnalyser(); an.fftSize = 1024; guardCtx.createMediaStreamSource(guardStream).connect(an); buf = new Float32Array(1024);
+  } catch (e) { $('#missionNow').textContent = '🛡️ Guardián (sin micrófono: solo vigila con la cabeza)'; }
+  const rms = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
+  await waitA(2500, alive);
+  if (an) { let base = 0; for (let i = 0; i < 20; i++) { base = Math.max(base, rms()); await sleep(50); } thr = Math.max(0.03, base * 4); $('#missionNow').textContent = '🛡️ Vigilando… (haz ruido cerca del iPhone para probar)'; }
+  cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 80, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 80, [LED.LOGIC]: 60 });
+  let ang = 0, dir = 1, hits = 0, lastAlarm = 0, alarms = 0;
+  while (alive()) {
+    ang += dir * 15; if (Math.abs(ang) >= 90) dir = -dir; cmd.dome(ang);
+    for (let k = 0; k < 6 && alive(); k++) {
+      await sleep(100);
+      if (an && rms() > thr) hits++; else hits = Math.max(0, hits - 1);
+      if (hits >= 2 && Date.now() - lastAlarm > 8000) {
+        lastAlarm = Date.now(); hits = 0; alarms++;
+        r2Say('alarm', pickArr(['¡Intruso detectado! 🚨', '¡Alto ahí! ¿Quién anda ahí?', '¡Alerta! ¡Escuché algo!', '¡Identifíquese, intruso!']), 9);
+        for (let i = 0; i < 8 && alive(); i++) { cmd.leds({ [LED.FR]: i % 2 ? 255 : 0, [LED.BR]: i % 2 ? 0 : 255, [LED.FB]: 0, [LED.BB]: 0, [LED.HOLO]: i % 2 ? 255 : 0 }); await sleep(200); }
+        diary('🛡️ Detecté un ruido sospechoso a las ' + new Date().toTimeString().slice(0, 5));
+        $('#missionNow').textContent = '🛡️ Vigilando… alertas: ' + alarms;
+        cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 80, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 80 });
+      }
+    }
+  }
+}
+// 🔍 Explorador
+async function mExplore() {
+  const tk = missionStart('explore', 'Explorador'); if (!tk) return; const alive = mAlive(tk);
+  r2Say('curious', '¡A explorar territorio desconocido! 🔍', 35); await tripod(alive);
+  let h = lastHeading, found = 0;
+  while (alive()) {
+    await driveFor(h, mSpd() * 0.8, 800 + Math.random() * 1600, alive); if (!alive()) break;
+    for (const a of [-70, 70, 0]) { cmd.dome(a); await waitA(500, alive); }
+    if (Math.random() < 0.35) { found++; r2Say(pickArr(['curious', 'excited', 'chatty']), pickArr(['¡Encontré algo interesante!', 'Mmm… este lugar es nuevo.', 'Registrando zona en mi mapa…', '¡Qué rincón tan curioso!', 'Escaneando… sin peligros.']), pickArr([22, 13, 35])); await waitA(2500, alive); }
+    h = (h + (Math.random() < 0.5 ? -1 : 1) * (45 + Math.random() * 120) + 360) % 360;
+  }
+}
+// 🚨 Alerta imperial
+async function mAlert() {
+  const tk = missionStart('alert', 'Alerta imperial'); if (!tk) return; const alive = mAlive(tk);
+  r2Say('alarm', '¡ALERTA IMPERIAL! ¡Todos a sus puestos! 🚨', 7);
+  const t0 = Date.now(); let i = 0;
+  while (alive() && Date.now() - t0 < 30000) {
+    const on = i % 2 === 0;
+    cmd.leds({ [LED.FR]: on ? 255 : 0, [LED.FG]: 0, [LED.FB]: 0, [LED.BR]: on ? 0 : 255, [LED.BG]: on ? 0 : 255, [LED.BB]: on ? 0 : 255, [LED.HOLO]: on ? 255 : 0, [LED.LOGIC]: on ? 0 : 255 });
+    if (i % 4 === 0) cmd.dome(i % 8 ? 120 : -120);
+    if (i % 6 === 0) cmd.sound(pickArr(R2CAT.alarm));
+    if (i % 14 === 7) bubble(pickArr(['¡Naves enemigas detectadas!', '¡Escudos al máximo!', '¡Esto no es un simulacro!', '¡Evacúen la base!', '¡Intrusos en el sector 7!']));
+    await sleep(300); i++;
+  }
+  if (alive()) { r2Say('positive', 'Alerta terminada. La base está segura. 😮‍💨', 46); missionStop(true); $('#missionNow').textContent = '✅ Alerta terminada'; }
+}
+// 🕵️ Espía
+async function mSpy() {
+  const tk = missionStart('spy', 'Espía'); if (!tk) return; const alive = mAlive(tk);
+  bubble('Shhh… modo espía. Ni un bip. 🕵️');
+  cmd.volume(0); cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 0, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 0, [LED.HOLO]: 0, [LED.LOGIC]: 10 });
+  await tripod(alive);
+  let h = lastHeading;
+  while (alive()) {
+    await driveFor(h, 255 * 0.14, 1200 + Math.random() * 1500, alive); if (!alive()) break;
+    for (const a of [-40, 40, 0]) { cmd.dome(a); await waitA(1200, alive); }
+    if (Math.random() < 0.4) bubble(pickArr(['(susurro) Objetivo a la vista…', '(susurro) Nadie me ha visto…', '(susurro) Recopilando información secreta…', '(susurro) Soy una sombra…', '(susurro) Shhh…']));
+    if (Math.random() < 0.3) h = (h + (Math.random() < 0.5 ? -40 : 40) + 360) % 360;
+    await waitA(1500, alive);
+  }
+}
+// 🆘 Rescate: ir a un punto elegido en el mini mapa
+const rcv = $('#rescueCv'), rg = rcv.getContext('2d');
+function drawRescue() {
+  const W = rcv.width = rcv.clientWidth * 2, H = rcv.height = rcv.clientWidth * 2 * 0.8, s = W / 6;   // 3 m a cada lado
+  rg.fillStyle = '#071019'; rg.fillRect(0, 0, W, H); rg.strokeStyle = '#163048'; rg.lineWidth = 2;
+  for (let x = -3; x <= 3; x += 0.5) { rg.beginPath(); rg.moveTo(W / 2 + x * s, 0); rg.lineTo(W / 2 + x * s, H); rg.stroke(); }
+  for (let y = -3; y <= 3; y += 0.5) { rg.beginPath(); rg.moveTo(0, H * 0.7 - y * s); rg.lineTo(W, H * 0.7 - y * s); rg.stroke(); }
+  rg.fillStyle = '#fff'; rg.beginPath(); rg.moveTo(W / 2, H * 0.7 - 22); rg.lineTo(W / 2 + 15, H * 0.7 + 14); rg.lineTo(W / 2 - 15, H * 0.7 + 14); rg.fill();
+  rg.fillStyle = '#5ac8fa'; rg.font = '22px sans-serif'; rg.fillText('R2 (mira hacia arriba) · cuadro 50 cm', 12, H - 12);
+  if (rescueTarget) { const [u, v] = rescueTarget; rg.font = '44px sans-serif'; rg.textAlign = 'center'; rg.fillText('🆘', W / 2 + u * s, H * 0.7 - v * s + 15); rg.textAlign = 'left'; rg.fillStyle = '#fff'; rg.font = '24px sans-serif'; rg.fillText(Math.hypot(u, v).toFixed(1) + ' m', W / 2 + u * s + 30, H * 0.7 - v * s); }
+}
+rcv.addEventListener('pointerdown', e => {
+  const r = rcv.getBoundingClientRect(), s = r.width / 6;
+  rescueTarget = [(e.clientX - r.left - r.width / 2) / s, (r.height * 0.7 - (e.clientY - r.top)) / s];
+  drawRescue(); $('#rescueGo').disabled = false;
+});
+function mRescueSetup() { missionStop(true); $('#rescueBox').style.display = ''; drawRescue(); $('#missionNow').textContent = '🆘 Toca en el mapa el punto donde está el "rehén"'; }
+$('#rescueGo').onclick = async () => {
+  if (!rescueTarget) return;
+  const [u, v] = rescueTarget;
+  const tk = missionStart('rescue', 'Rescate'); if (!tk) return; const alive = mAlive(tk);
+  $('#rescueBox').style.display = '';
+  r2Say('alarm', '¡Misión de rescate! ¡Voy en camino! 🆘', 11); await tripod(alive);
+  const F = (lastHeading + odo.off) * Math.PI / 180;                     // hacia dónde mira R2 en el mapa
+  const tx = odo.x + v * Math.sin(F) + u * Math.cos(F), ty = odo.y + v * Math.cos(F) - u * Math.sin(F);
+  cmd.leds({ [LED.FR]: 255, [LED.FG]: 255, [LED.FB]: 255, [LED.BR]: 255, [LED.BG]: 0, [LED.BB]: 0 });
+  await goTo(tx, ty, mSpd(), alive); if (!alive()) return;
+  r2Say('excited', '¡Rescate completado! ¡Estás a salvo! 🎉', 54);
+  await rainbow(alive, 3000); if (alive()) { missionStop(true); $('#missionNow').textContent = '✅ Rescate completado'; }
+};
+// 🎉 Fiesta
+function mParty() { missionStop(true); const b = $('#missionGrid [data-m="party"]'); modeParty(); if (b) { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 30000); } }
+// 🏃 Escape
+async function mEscape() {
+  const tk = missionStart('escape', 'Escape'); if (!tk) return; const alive = mAlive(tk);
+  r2Say('alarm', '¡Nos descubrieron! ¡Hay que escapar! 🏃', 7); await tripod(alive);
+  const flash = setInterval(() => { const on = Date.now() % 400 < 200; cmd.leds({ [LED.FR]: on ? 255 : 0, [LED.BR]: on ? 0 : 255, [LED.FG]: 0, [LED.FB]: 0, [LED.BG]: 0, [LED.BB]: 0 }); }, 200);
+  try {
+    let h = lastHeading;
+    for (let i = 0; i < 6 && alive(); i++) {
+      h = (lastHeading + (i % 2 ? 35 : -35) + 360) % 360;
+      cmd.dome(180); if (i % 2 === 0) cmd.sound(pickArr(R2CAT.scream.concat(R2CAT.alarm)));
+      if (i === 2) bubble('¡Nos persiguen! ¡Más rápido!');
+      await driveFor(h, Math.min(255, mSpd() * 1.4), 700, alive);
+      cmd.dome(0);
+    }
+  } finally { clearInterval(flash); }
+  if (!alive()) return;
+  r2Say('excited', '¡Uf! ¡Escapamos! Nadie nos atrapa. 😎', 46); cmd.leds({ [LED.FR]: 0, [LED.FG]: 255, [LED.FB]: 0, [LED.BR]: 0, [LED.BG]: 255, [LED.BB]: 0 });
+  await waitA(2000, alive); if (alive()) { missionStop(true); $('#missionNow').textContent = '✅ ¡Escape exitoso!'; }
+}
+// 🏠 Regreso a la base (vuelve al punto de partida del visor)
+async function mHome() {
+  const d = Math.hypot(odo.x, odo.y);
+  if (d < 0.12) return toast('R2 ya está en la base 🏠');
+  const tk = missionStart('home', 'Regreso a la base'); if (!tk) return; const alive = mAlive(tk);
+  r2Say('positive', 'Volviendo a la base… ' + d.toFixed(1) + ' m. 🏠', 19); await tripod(alive);
+  cmd.leds({ [LED.FR]: 0, [LED.FG]: 120, [LED.FB]: 255, [LED.BR]: 0, [LED.BG]: 120, [LED.BB]: 255 });
+  await goTo(0, 0, mSpd(), alive); if (!alive()) return;
+  r2Say('excited', '¡Llegué a la base! Hogar, dulce hogar. 🏠', 40);
+  if (alive()) { missionStop(true); $('#missionNow').textContent = '✅ R2 está en la base'; }
+}
+const MISSIONS = { guard: mGuard, explore: mExplore, alert: mAlert, spy: mSpy, rescue: mRescueSetup, party: mParty, escape: mEscape, home: mHome };
+$$('#missionGrid button[data-m]').forEach(b => b.onclick = () => MISSIONS[b.dataset.m]());
+$('#missionStop').onclick = () => { missionStop(); stopSecret(); };
+$('#mSpd').oninput = e => $('#mSpdV').textContent = e.target.value + '%';
+$('#missionBase').onclick = () => { odoReset(); toast('📍 Base fijada aquí'); r2Say('positive', 'Base registrada en mis coordenadas.'); };
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -3549,7 +3761,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.32). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.33). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
