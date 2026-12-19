@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.22</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.23</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -543,7 +543,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.22</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.23</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -634,7 +634,7 @@ async function pump() {
       else for (let i = 0; i < pkt.length; i += 20)
         await bleWrite(bt.api, pkt.slice(i, i + 20));
     } catch (e) { log('Error al enviar: ' + e.message); }
-    await sleep(bt.demo ? 30 : 90);
+    await sleep(bt.demo ? 30 : soloPlaying ? 35 : 90);
   }
   pumping = false;
 }
@@ -1977,7 +1977,8 @@ function freq(nm) { const m = nm.match(/^([A-G]#?)(\d)$/); return 440 * Math.pow
 function parseNotes(str) { const a = str.trim().split(/\s+/), out = []; for (let i = 0; i < a.length; i += 2) out.push([a[i], +a[i + 1]]); return out; }
 let xAudio = null, carolTok = 0, bellVoice = false, soloVoice = false;
 // tonos de prueba que trae R2 en su memoria (id de sonido → Hz)
-const R2_TONES = [[32, 200], [125, 431], [187, 853], [1, 1497]];
+const R2_TONES = [[32, 200], [125, 431], [187, 853], [1, 1497], [63, 2517]];
+let soloPlaying = false;
 function xCtx() { unlockAudioEl(); xAudio = xAudio || new (window.AudioContext || window.webkitAudioContext)(); xAudio.resume(); return xAudio; }
 /* iPhone: el sonido de Web Audio se calla con el interruptor de silencio y a veces
    no arranca en Bluefy. Por eso la canción se genera como archivo WAV y se
@@ -2062,10 +2063,13 @@ async function singCarol(c) {
   const solo = soloVoice;
   if (solo && !(bt.connected || bt.demo)) { showMsg('Para "R2 solito" primero conecta a R2.'); carolTok = 0; $('#carolNow').textContent = ''; return; }
   // R2 solito: cada nota se convierte en uno de sus tonos según si es grave o aguda
-  const pitched = notes.filter(([nm]) => nm !== 'R').map(([nm]) => freq(nm)).sort((a, b) => a - b);
-  const med = pitched[Math.floor(pitched.length / 2)] || 440;
-  const toneFor = f => { const q = f / med; return q < 0.6 ? 0 : q < 1 ? 1 : q < 1.6 ? 2 : 3; };
+  // Cada nota distinta de la canción recibe un tono, de grave a agudo, para que
+  // se note cuándo la melodía sube o baja (R2 solo tiene 5 tonos útiles).
+  const distinct = [...new Set(notes.filter(([nm]) => nm !== 'R').map(([nm]) => Math.round(freq(nm))))].sort((a, b) => a - b);
+  const levels = Math.min(R2_TONES.length, distinct.length), off = Math.floor((R2_TONES.length - levels) / 2);
+  const toneFor = f => { const rk = distinct.indexOf(Math.round(f)); return off + Math.min(levels - 1, Math.floor(rk * levels / distinct.length)); };
   if (solo) {
+    soloPlaying = true;
     cmd.volume(255); $('#vol').value = 255; $('#volV').textContent = '100%';   // parlante de R2 al máximo
     const t0 = performance.now() + 150; clock = () => (performance.now() - t0) / 1000;
   } else try {
@@ -2118,13 +2122,13 @@ async function singCarol(c) {
     }
     await sleep(30);
   }
-  if (!alive()) { if (solo) cmd.soundStop(); return; }
+  if (!alive()) { if (solo) { cmd.soundStop(); soloPlaying = false; } return; }
   await sleep(Math.max(0, (et + 0.3 - clock()) * 1000));
-  if (solo) cmd.soundStop();
+  if (solo) { cmd.soundStop(); soloPlaying = false; }
   if (dance && alive()) { cmd.dome(0); cmd.roll(0, baseH); cmd.holo(0); await sleep(600); cmd.anim(pick([12, 40, 37])); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.happy)), 1800); }
   if (alive()) { $('#carolNow').textContent = '🎄 ¡Feliz Navidad! 🎄'; carolTok = 0; }
 }
-function stopCarol() { if (carolTok && soloVoice) cmd.soundStop(); carolTok = 0; if (carolEl) carolEl.pause(); if (xAudio) { xAudio.close(); xAudio = null; } $('#carolNow').textContent = ''; }
+function stopCarol() { soloPlaying = false; if (carolTok && soloVoice) cmd.soundStop(); carolTok = 0; if (carolEl) carolEl.pause(); if (xAudio) { xAudio.close(); xAudio = null; } $('#carolNow').textContent = ''; }
 const cg = $('#carolGrid');
 CAROLS.forEach(c => { const b = document.createElement('button'); b.className = 'tile'; b.style.borderColor = '#3fae5a'; b.innerHTML = '<span>' + c.e + '</span>' + c.t; b.onclick = () => { stopCarol(); singCarol(c); }; cg.appendChild(b); });
 $('#carolStop').onclick = () => { stopCarol(); cmd.dome(0); cmd.stop(); cmd.holo(0); };
@@ -2406,7 +2410,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.22). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.23). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
