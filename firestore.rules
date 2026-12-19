@@ -57,11 +57,6 @@ service cloud.firestore {
         && (!('seq' in d()) || (d().seq is list && d().seq.size() <= 8));
       allow read, delete: if signed() && resource.data.to == me();
     }
-    // Cantina (frases fijas)
-    match /cantina/{id} {
-      allow read: if signed();
-      allow create: if signed() && d().uid == me() && d().m is int && d().m >= 0 && d().m < 40 && str(d().name, 22);
-    }
     // Videollamadas: solo entre amigos
     match /calls/{cid} {
       allow create: if signed() && d().from == me() && isFriendOf(d().to, me()) && d().st == 'ring';

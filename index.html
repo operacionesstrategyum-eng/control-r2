@@ -367,7 +367,6 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-xmas" data-sec="jugar">🎄 Música</button>
   <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
   <button data-tab="t-voice" data-sec="amigo">🎙️ Voz</button>
-  <button data-tab="t-net" data-sec="amigo">👥 Red</button>
   <button data-tab="t-dnet" data-sec="amigo">🌐 DroidNet</button>
   <button data-tab="t-alive" data-sec="amigo">✨ R2 Alive</button>
   <button data-tab="t-wild" data-sec="amigo">🐾 Salvaje</button>
@@ -1087,41 +1086,6 @@ window.addEventListener('error', function (e) {
     <div class="card" id="jediCard"><h2>🧘 Entrenamiento Jedi</h2><p class="hint">Completa las pruebas para desbloquear nuevos comportamientos. Rango: <b id="jediRank" style="color:var(--txt)"></b></p><div id="jediList"></div></div>
     <div class="card"><h2>🏆 Logros <span id="achCount" style="float:right;color:var(--mut)"></span></h2><div class="achg" id="achList"></div></div>
   </section>
-  <section class="tab" id="t-net">
-    <div class="card" style="border-color:#7b2ff7;background:linear-gradient(160deg,#1c1336,#141824 60%)">
-      <h2>🪪 Mi tarjeta de piloto</h2>
-      <div id="pfCreate" style="display:none">
-        <div id="pfDots" class="pfdots"><i></i><i></i><i></i><i></i></div>
-        <div id="pfPreview"></div>
-        <div id="pfStep"></div>
-        <div class="row" style="margin-top:10px"><button class="b" id="pfBack" style="flex:1">◀ Atrás</button><button class="b pri" id="pfNext" style="flex:2">Siguiente ▶</button></div>
-      </div>
-      <div id="pfView" style="display:none"><div id="pfMine"></div><button class="b" id="pfEdit" style="width:100%;margin-top:8px">✏️ Editar mi tarjeta</button></div>
-    </div>
-    <div class="card"><h2>🌌 Red Galáctica</h2>
-      <div id="nSetup" style="display:none">
-        <p class="hint">La red en línea aún no está activada en esta app. El dueño de la app debe crear un proyecto gratuito de Firebase y pegar aquí su configuración (firebaseConfig).</p>
-        <textarea id="nCfg" rows="5" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }" style="width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px"></textarea>
-        <button class="b pri" id="nCfgSave" style="width:100%;margin-top:6px">Guardar configuración</button>
-      </div>
-      <div id="nAuth" style="display:none">
-        <p class="hint">Crea tu cuenta para ver otros droides conectados, hacer amigos y mandarles bips.</p>
-        <input type="email" id="nEmail" placeholder="Correo electrónico" autocomplete="email" style="margin-bottom:6px">
-        <input type="password" id="nPass" placeholder="Contraseña (mínimo 6)" autocomplete="current-password">
-        <div class="row" style="margin-top:8px"><button class="b pri" id="nLogin" style="flex:1">Entrar</button><button class="b" id="nSignup" style="flex:1">Crear cuenta</button></div>
-        <p class="hint" id="nMsg" style="min-height:16px"></p>
-        <button class="b" id="nForgot" style="width:100%;font-size:12px">Olvidé mi contraseña</button>
-      </div>
-      <div id="nLive" style="display:none">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small id="nWho" style="color:var(--mut)"></small><button class="b" id="nLogout" style="padding:6px 10px;font-size:12px">Salir</button></div>
-        <div class="nseg" id="nTabs" style="margin:10px 0"><button class="act" data-nv="online">🟢 En línea (<span id="nOnlineN">0</span>)</button><button data-nv="friends">💙 Amigos</button><button data-nv="all">🌍 Todos</button><button data-nv="rank">🏆 Ranking</button></div>
-        <div id="nList"></div>
-        <h3 style="margin:14px 0 6px">🍹 Cantina galáctica</h3>
-        <div id="nCantina" class="cantina"></div>
-        <div id="nPhrases" class="nphr"></div>
-      </div>
-    </div>
-  </section>
   <section class="tab" id="t-alive">
     <div class="card" style="border-color:#4aa8ff">
       <h2>✨ R2 Alive · Cerebro digital</h2>
@@ -1344,10 +1308,38 @@ window.addEventListener('error', function (e) {
   </section>
 
   <section class="tab" id="t-dnet">
+    <div class="card" style="border-color:#7b2ff7;background:linear-gradient(160deg,#1c1336,#141824 60%)">
+      <h2>🪪 Mi tarjeta de piloto</h2>
+      <div id="pfCreate" style="display:none">
+        <div id="pfDots" class="pfdots"><i></i><i></i><i></i><i></i></div>
+        <div id="pfPreview"></div>
+        <div id="pfStep"></div>
+        <div class="row" style="margin-top:10px"><button class="b" id="pfBack" style="flex:1">◀ Atrás</button><button class="b pri" id="pfNext" style="flex:2">Siguiente ▶</button></div>
+      </div>
+      <div id="pfView" style="display:none"><div id="pfMine"></div><button class="b" id="pfEdit" style="width:100%;margin-top:8px">✏️ Editar mi tarjeta</button></div>
+    </div>
+    <div class="card"><h2>🔑 Mi cuenta de DroidNet</h2>
+      <div id="nSetup" style="display:none">
+        <p class="hint">La red en línea aún no está activada en esta app. El dueño de la app debe crear un proyecto gratuito de Firebase y pegar aquí su configuración (firebaseConfig).</p>
+        <textarea id="nCfg" rows="5" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }" style="width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px"></textarea>
+        <button class="b pri" id="nCfgSave" style="width:100%;margin-top:6px">Guardar configuración</button>
+      </div>
+      <div id="nAuth" style="display:none">
+        <p class="hint">Crea tu cuenta (o entra) para usar DroidNet: amigos, mensajes, llamadas, competencias y clubes.</p>
+        <input type="email" id="nEmail" placeholder="Correo electrónico" autocomplete="email" style="margin-bottom:6px">
+        <input type="password" id="nPass" placeholder="Contraseña (mínimo 6)" autocomplete="current-password">
+        <div class="row" style="margin-top:8px"><button class="b pri" id="nLogin" style="flex:1">Entrar</button><button class="b" id="nSignup" style="flex:1">Crear cuenta</button></div>
+        <p class="hint" id="nMsg" style="min-height:16px"></p>
+        <button class="b" id="nForgot" style="width:100%;font-size:12px">Olvidé mi contraseña</button>
+      </div>
+      <div id="nLive" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small id="nWho" style="color:var(--mut)"></small><button class="b" id="nLogout" style="padding:6px 10px;font-size:12px">Salir</button></div>
+      </div>
+    </div>
     <div class="card dnHero">
       <h2>🌐 DroidNet <small style="float:right;color:var(--mut);text-transform:none;letter-spacing:0" id="dnState"></small></h2>
       <div id="dnMe"></div>
-      <div id="dnOff"><p class="hint">DroidNet es la red social internacional de droides: perfiles de droide, amigos, mensajes que se vuelven acciones, videollamadas, competencias, clubes y eventos mundiales. Funciona con la <b>Red Galáctica</b>: entra con tu cuenta en 👥 Red y vuelve aquí.</p><button class="b pri" id="dnGoNet" style="width:100%">Ir a 👥 Red</button></div>
+      <div id="dnOff"><p class="hint">DroidNet es la red social internacional de droides: perfiles de droide, amigos, mensajes que se vuelven acciones, videollamadas, competencias, clubes y eventos mundiales. Para usarla, crea tu tarjeta de piloto y entra con tu cuenta aquí arriba.</p></div>
       <details id="dnSetupD"><summary class="b" style="list-style:none;text-align:center">⚙️ Perfil del droide y privacidad</summary>
         <div style="margin-top:10px">
           <label class="hint">Nombre de usuario del droide (sin espacios)</label>
@@ -1606,10 +1598,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.54</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.55</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.54</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.55</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -1628,7 +1620,7 @@ window.addEventListener('error', function (e) {
   <button data-grp="amigo"><i>💬</i><span>Amigo</span></button>
   <button data-grp="mas"><i>⚙️</i><span>Más</span></button>
 </div>
-<div id="bipBox" style="display:none;position:fixed;inset:0;z-index:250;background:#000a;align-items:center;justify-content:center;padding:20px"></div>
+
 <div id="pickModel" style="display:none;position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 20%,#132036,#05070f 70%);padding:30px 20px;overflow:auto">
   <h2 style="text-align:center;margin:10px 0 4px;font-size:22px">¿Con qué droide vas a jugar?</h2>
   <p style="text-align:center;color:var(--mut);margin:0 0 18px;font-size:14px">Elige tu droide Sphero. Puedes cambiarlo después tocando el título.</p>
@@ -5874,11 +5866,7 @@ function netStart() {
   unsub.push(db.collection('profiles').orderBy('lastSeen', 'desc').limit(40).onSnapshot(s => { netList = s.docs.map(d => Object.assign({ id: d.id }, d.data())); drawNet(); }, e => log('Red: ' + e.message)));
   unsub.push(db.collection('profiles').doc(me).collection('friends').onSnapshot(s => { friends = {}; s.docs.forEach(d => friends[d.id] = d.data()); drawNet(); }));
   unsub.push(db.collection('bips').where('to', '==', me).onSnapshot(s => { s.docChanges().forEach(ch => { if (ch.type === 'added') { gotBip(ch.doc.data()); ch.doc.ref.delete().catch(() => {}); } }); }, e => log('Red bips: ' + e.message)));
-  unsub.push(db.collection('cantina').orderBy('ts', 'desc').limit(30).onSnapshot(s => {
-    const msgs = s.docs.map(d => d.data()).reverse(); drawCantina(msgs);
-    s.docChanges().forEach(ch => { const m = ch.doc.data(); if (ch.type === 'added' && m.uid !== me && m.ts && m.ts.toMillis() > loginAt && (bt.connected || bt.demo) && !busy()) { mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; } });
-  }));
-  if (bt.connected || bt.demo) setTimeout(() => r2Say('excited', '¡Conectados a la Red Galáctica! Veamos quién anda por ahí. 📡', 37), 800);
+  if (bt.connected || bt.demo) setTimeout(() => r2Say('excited', '¡Conectados a DroidNet! Veamos quién anda por ahí. 📡', 37), 800);
 }
 function netStop() { unsub.forEach(u => { try { u(); } catch (e) {} }); unsub = []; clearInterval(presTimer); presTimer = null; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) netPushProfile(); });
@@ -5902,42 +5890,8 @@ async function gotBip(b) {
   else if (k === 'amor') { cmd.leds({ ...rgb(255, 40, 140) }); r2Say('loving', b.fromName + ' nos manda un abrazo de droide. 💙', 40); }
   else if (k === 'reto') r2Say('excited', '¡' + b.fromName + ' te reta a jugar Simón dice! ¿Aceptas? ⚔️', 37);
 }
-// ---------- cantina: chat con frases de droide (seguro, sin texto libre) ----------
-const CANTINA = ['¡Hola a todos! 👋', '¿Quién quiere jugar?', '¡Mi droide está bailando! 💃', 'Mi droide se cayó otra vez 😅', '¡Que la Fuerza los acompañe! ✨', '¡Bip bup! 🤖', '¡Acabo de completar una misión! 🎖️', '¡Desbloqueé un logro! 🏆', 'Mi droide está dormido 💤', '¡Buenas noches, pilotos! 🌙', '¡Buenos días, galaxia! ☀️', '¿Alguien tiene un BB-8?', '¿Alguien tiene un R2-Q5?', '¡Jajaja! 😂', '¡Qué genial! 🤩', '¡Gracias! 💙', '¡Me voy de aventura! 🚀', '¡Vuelvo pronto! 👋', '¡Mi droide canta villancicos! 🎄', '¡Llegué al nivel siguiente! ⭐', '¡Estoy en el planeta helado! ❄️', '¡Feliz Navidad! 🎅', '¿Cómo están sus droides?', '¡Mi droide está celoso! 😒', '¡Bip bip, amigos! 💫', '¡Modo hiperespacio activado! 🌌'];
-let lastCantina = 0;
-function drawCantina(msgs) {
-  const el = $('#nCantina'); if (!el) return; const me = fbUser && fbUser.uid;
-  el.innerHTML = msgs.map(m => `<div class="cmsg ${m.uid === me ? 'me' : ''}"><span class="cav">${m.av || '🤖'}</span><div><small>${esc(m.name)} · ${esc(m.droidName || '')}</small>${esc(CANTINA[m.m] || '¡Bip!')}</div></div>`).join('') || '<p class="hint">Todavía no hay mensajes. ¡Saluda primero!</p>';
-  el.scrollTop = el.scrollHeight;
-}
-async function sayCantina(i) {
-  if (!fbUser || !prof) return; if (Date.now() - lastCantina < 5000) return toast('Espera un poquito antes de mandar otro mensaje');
-  lastCantina = Date.now();
-  try { await fbx.db.collection('cantina').add({ uid: fbUser.uid, name: prof.pilot, av: prof.av, droidName: prof.droidName, m: i, ts: fbx.FV.serverTimestamp() }); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); }
-  catch (e) { toast('No se pudo enviar: ' + e.message); }
-}
-$('#nPhrases').innerHTML = CANTINA.map((c, i) => `<button class="b" data-c="${i}">${c}</button>`).join('');
-$('#nPhrases').onclick = e => { const b = e.target.closest('[data-c]'); if (b) sayCantina(+b.dataset.c); };
-// ---------- listas ----------
-let netView = 'online';
-function drawNet() {
-  const el = $('#nList'); if (!el || !fbUser) return; const me = fbUser.uid;
-  let L = netList.filter(p => p.id !== me);
-  if (netView === 'online') L = L.filter(isOnline);
-  if (netView === 'friends') L = L.filter(p => friends[p.id]);
-  if (netView === 'rank') L = netList.slice().sort((a, b) => (b.adv || 0) - (a.adv || 0)).slice(0, 15);
-  el.innerHTML = L.map((p, i) => cardHTML(p, `<div class="pact">${isOnline(p) ? '<i class="on"></i>' : ''}${netView === 'rank' ? '<b class="prank">#' + (i + 1) + '</b>' : ''}${p.id === me ? '<small>Tú</small>' : (friends[p.id] ? '<button class="b" data-bipto="' + p.id + '">📡 Bip</button>' : '<button class="b" data-add="' + p.id + '">➕ Amigo</button>')}</div>`)).join('') ||
-    `<p class="hint" style="text-align:center">${netView === 'online' ? 'No hay otros pilotos conectados ahora mismo. ¡Invita a tus amigos a crear su tarjeta!' : netView === 'friends' ? 'Aún no tienes amigos. Agrégalos desde "En línea" o "Todos".' : 'Nadie por aquí todavía.'}</p>`;
-  $('#nOnlineN').textContent = netList.filter(p => p.id !== me && isOnline(p)).length;
-}
-$$('#nTabs [data-nv]').forEach(b => b.onclick = () => { netView = b.dataset.nv; $$('#nTabs [data-nv]').forEach(x => x.classList.toggle('act', x === b)); drawNet(); });
-$('#nList').addEventListener('click', async e => {
-  const a = e.target.closest('[data-add]'), t = e.target.closest('[data-bipto]');
-  if (a) { try { await fbx.db.collection('profiles').doc(fbUser.uid).collection('friends').doc(a.dataset.add).set({ since: fbx.FV.serverTimestamp() }); toast('💙 ¡Nuevo amigo droide!'); sendBip(a.dataset.add, 'hola'); if (bt.connected || bt.demo) r2Say('excited', '¡Un nuevo amigo en la galaxia! 🤝', 40); } catch (er) { toast(er.message); } }
-  if (t) { const id = t.dataset.bipto; $('#bipTo').textContent = (netList.find(p => p.id === id) || {}).pilot || ''; $('#bipBox').dataset.to = id; $('#bipBox').style.display = 'flex'; }
-});
-$('#bipBox').innerHTML = '<div class="bipin"><b>📡 Mandar un bip a <span id="bipTo"></span></b><p class="hint">Su droide hará la reacción en su casa.</p><div class="grid">' + Object.entries(BIPS).map(([k, [e, t]]) => `<button class="b" data-bip="${k}"><span style="font-size:26px">${e}</span><br><small>${t}</small></button>`).join('') + '</div><button class="b" id="bipClose" style="width:100%;margin-top:8px">Cancelar</button></div>';
-$('#bipBox').onclick = e => { const b = e.target.closest('[data-bip]'); if (b) { sendBip($('#bipBox').dataset.to, b.dataset.bip); $('#bipBox').style.display = 'none'; } else if (e.target.id === 'bipClose' || e.target.id === 'bipBox') $('#bipBox').style.display = 'none'; };
+// (v1.55: la pestaña 👥 Red se eliminó; todo lo social vive en DroidNet)
+function drawNet() {}
 // ---------- configuración de la red ----------
 $('#nCfgSave').onclick = () => {
   const raw = $('#nCfg').value.trim();
@@ -9475,7 +9429,7 @@ $$('nav button[data-tab="t-studio"]').forEach(b => b.addEventListener('click', (
 stUI();
 
 /* =====================================================================
-   DROIDNET: red social internacional de droides (sobre la Red Galáctica)
+   DROIDNET: red social internacional de droides (cuenta en Firebase)
    perfiles de droide, solicitudes, bloqueo, reportes, mensajes que se
    vuelven acciones (con permiso del dueño), videollamadas, competencias,
    biblioteca de creadores, clubes, eventos sincronizados y pasaporte
@@ -9527,7 +9481,7 @@ function dnCard(p, extra = '', opts = {}) {
 }
 function dnMeUI() {
   const on = dnOn(); $('#dnOff').style.display = on ? 'none' : ''; $('#dnState').textContent = on ? '🟢 en línea' : (fbCfg() ? '⚪ sin sesión' : '⚪ red sin activar');
-  $('#dnMe').innerHTML = prof ? dnCard(Object.assign({ id: dnMe() }, myCardData(), dnStats(), { handle: DN.handle, cc: DN.cc, motto: DN.motto, priv: DN.priv }), DN.priv ? '<small class="dnBadge">🔒</small>' : '') : '<p class="hint">Primero crea tu tarjeta de piloto en 👥 Red.</p>';
+  $('#dnMe').innerHTML = prof ? dnCard(Object.assign({ id: dnMe() }, myCardData(), dnStats(), { handle: DN.handle, cc: DN.cc, motto: DN.motto, priv: DN.priv }), DN.priv ? '<small class="dnBadge">🔒</small>' : '') : '<p class="hint">Primero crea tu tarjeta de piloto aquí arriba 👆</p>';
   $('#dnInN').textContent = DN.inbox.length ? '(' + DN.inbox.length + ')' : '';
   if (!DN.handle && prof && !$('#dnSetupD').open) $('#dnSetupD').open = true;
 }
@@ -9549,7 +9503,6 @@ $('#dnSave').onclick = async () => {
   Object.assign(DN, { born: ($('#dnBorn').value || '').slice(5), handle: h, cc, motto: +$('#dnMotto').value, priv: $('#dnPriv').checked, ask: $('#dnAsk').checked, notif: $('#dnNotif').checked }); dnSave();
   stampCC(cc); netPushProfile(); dnMeUI(); $('#dnSetupD').open = false; toast('💾 Perfil del droide guardado');
 };
-$('#dnGoNet').onclick = () => $('nav button[data-tab="t-net"]').click();
 // ---------- arranque y escuchas ----------
 const dnW = { cards: {}, unsub: {}, online: {}, reqIn: [], reqOut: [], blocks: {}, coop: [], calls: null, loaded: {} };
 { const ns0 = netStart; netStart = function () { ns0(); dnStart(); }; const nx0 = netStop; netStop = function () { nx0(); dnStopW(); dnMeUI(); }; }
@@ -9590,7 +9543,7 @@ async function dnFriendOnline(id, c) {
 // ---------- mensajes que se vuelven acciones ----------
 sendBip = function (to, kind) { return dnSend(to, kind); };
 async function dnSend(to, kind, extra = {}) {
-  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); if (!DN.handle) { dnGo('friends'); $('#dnSetupD').open = true; return toast('Primero elige tu @usuario de droide'); }
+  if (!dnOn()) return toast('Entra con tu cuenta de DroidNet primero'); if (!DN.handle) { dnGo('friends'); $('#dnSetupD').open = true; return toast('Primero elige tu @usuario de droide'); }
   const k = 'dnm_' + to, last = +(sessionStorage.getItem(k) || 0); if (Date.now() - last < 6000) return toast('Espera un momento antes de mandar otro mensaje');
   sessionStorage.setItem(k, Date.now());
   try {
@@ -9685,7 +9638,7 @@ function dnRender(now) {
   const v = dnView; try { ({ inbox: inboxUI, friends: friendsUI, call: callListUI, comp: compUI, lib: libUI, clubs: clubsUI, events: dnEvUI, pass: passUI, safe: safeUI })[v](); } catch (e) { log('DroidNet UI: ' + e.message); }
 }
 $$('nav button[data-tab="t-dnet"]').forEach(b => b.addEventListener('click', () => setTimeout(() => dnRender(true), 30)));
-const needNet = el => { if (dnOn()) return false; $(el).innerHTML = '<p class="hint" style="text-align:center">🔌 Entra a la Red Galáctica (👥 Red) para usar esta sección.</p>'; return true; };
+const needNet = el => { if (dnOn()) return false; $(el).innerHTML = '<p class="hint" style="text-align:center">🔌 Entra con tu cuenta de DroidNet (arriba) para usar esta sección.</p>'; return true; };
 function inboxUI() {
   $('#dnInbox').innerHTML = DN.inbox.map(it => `<div class="dnMsg"><div style="font-size:28px">${DNK[it.kind][0]}</div><div style="flex:1"><b>@${esc(it.h)}</b> · ${DNK[it.kind][1]}${it.gift ? ' ' + GIFTS[it.gift][0] : ''}<br><small class="hint">R2 ${DNK[it.kind][2]} · ${new Date(it.t).toLocaleString()}</small><div class="row" style="margin-top:6px"><button class="b pri" data-ia="${it.id}">✅ Aceptar</button><button class="b" data-ix="${it.id}">🗑️</button><button class="b" data-ib="${it.id}">🚫</button><button class="b" data-ir="${it.id}">⚠️</button></div></div></div>`).join('') || '<p class="hint" style="text-align:center">📭 No tienes mensajes pendientes.</p>';
   $('#dnGifts').innerHTML = DN.gifts.map(g => `<span title="De @${esc(g.h)}">${(GIFTS[g.g] || GIFTS.estrella)[0]}<small>@${esc(g.h)}</small></span>`).join('') || '<p class="hint">Aún no te han regalado nada.</p>';
@@ -9708,7 +9661,7 @@ function friendsUI() {
     const c = dnW.cards[id] || { handle: friends[id].h, droidName: friends[id].n, av: friends[id].av, droid: friends[id].droid }, m = DN.mem[id] || {};
     return dnCard(Object.assign({ id }, c), `<div class="pact"><button class="b" data-fm="${id}">📡</button><button class="b" data-fc="${id}">📞</button><button class="b" data-fx="${id}">⋯</button></div>`, { friend: true, on: dnW.online[id] }) +
       `<div class="dnMem" id="dnMem-${id}" style="display:none"><small>🧠 Recuerdos: amigos desde ${m.first || '—'} · 📤 ${m.s || 0} enviados · 📥 ${m.r || 0} recibidos · 🎁 ${m.g || 0} regalos · 📞 ${m.c || 0} llamadas · 🤝 ${m.co || 0} misiones${m.last ? ' · último: ' + m.last : ''}</small><div class="row" style="margin-top:6px"><button class="b" data-fg="${id}">⭐ Saludo especial${DN.greet[id] ? ' ✔' : ''}</button><button class="b" data-fco="${id}">🤝 Misión</button></div><div class="row" style="margin-top:6px"><button class="b" data-fu="${id}">💔 Quitar</button><button class="b" data-fb="${id}">🚫 Bloquear</button><button class="b" data-fr="${id}">⚠️ Reportar</button></div></div>`;
-  }).join('') || '<p class="hint" style="text-align:center">Aún no tienes amigos robots. Búscalos por @usuario o desde 👥 Red.</p>';
+  }).join('') || '<p class="hint" style="text-align:center">Aún no tienes amigos robots. Búscalos por @usuario.</p>';
   coopUI();
 }
 $('#dnV-friends').addEventListener('click', async e => {
@@ -9726,14 +9679,12 @@ $('#dnV-friends').addEventListener('click', async e => {
   if (d.addf) dnRequest(d.addf, { handle: d.h });
 });
 $('#dnFindB').onclick = async () => {
-  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); const h = $('#dnFind').value.trim().replace(/^@/, '').toLowerCase(); if (!/^[a-z0-9_]{3,15}$/.test(h)) return toast('Escribe un @usuario válido');
+  if (!dnOn()) return toast('Entra con tu cuenta de DroidNet primero'); const h = $('#dnFind').value.trim().replace(/^@/, '').toLowerCase(); if (!/^[a-z0-9_]{3,15}$/.test(h)) return toast('Escribe un @usuario válido');
   try { const s = await fbx.db.collection('handles').doc(h).get(); if (!s.exists) { $('#dnFound').innerHTML = '<p class="hint">No encontré a @' + esc(h) + '.</p>'; return; }
     const uid = s.data().uid, p = await fbx.db.collection('profiles').doc(uid).get(), d = Object.assign({ id: uid, handle: s.data().h }, p.data() || {});
     $('#dnFound').innerHTML = dnCard(d, uid === dnMe() ? '<small>Tú</small>' : friends[uid] ? '<small>💙 Amigo</small>' : `<div class="pact"><button class="b pri" data-addf="${uid}" data-h="${esc(d.handle)}">➕ Solicitar</button></div>`);
   } catch (e) { toast('No se pudo buscar'); }
 };
-// la lista de 👥 Red ahora manda solicitudes de amistad (no agrega directo) y abre el nuevo compositor
-$('#nList').addEventListener('click', e => { const a = e.target.closest('[data-add]'), t = e.target.closest('[data-bipto]'); if (a) { e.stopImmediatePropagation(); dnRequest(a.dataset.add, netList.find(p => p.id === a.dataset.add)); } if (t) { e.stopImmediatePropagation(); dnCompose(t.dataset.bipto); } }, true);
 function safeUI() {
   const b = Object.entries(dnW.blocks); $('#dnBlocks').innerHTML = !dnOn() ? '<p class="hint">Entra a la red para ver tus bloqueados.</p>' : b.map(([id, x]) => `<div class="row"><span style="flex:3">🚫 @${esc(x.h || id.slice(0, 6))}</span><button class="b" data-ub="${id}">Desbloquear</button></div>`).join('') || '<p class="hint">No has bloqueado a nadie.</p>';
 }
@@ -9905,7 +9856,7 @@ function compUI() {
 $('#dnChList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; dnCh = b.dataset.ch; compUI(); chOpen(dnCh); };
 $$('#dnRkF [data-rf]').forEach(b => b.onclick = () => { dnRf = b.dataset.rf; $$('#dnRkF [data-rf]').forEach(x => x.classList.toggle('act', x === b)); rankDraw(); });
 async function rankLoad(force) {
-  if (!dnOn()) { $('#dnRank').innerHTML = '<p class="hint">🔌 Entra a la Red Galáctica para ver el ranking mundial. Puedes practicar sin conexión.</p>'; return; }
+  if (!dnOn()) { $('#dnRank').innerHTML = '<p class="hint">🔌 Entra con tu cuenta de DroidNet para ver el ranking mundial. Puedes practicar sin conexión.</p>'; return; }
   if (dnCh === 'coreo' || dnCh === 'pers') { await libLoad(); return rankDraw(); }
   if (force || Date.now() - dnScoresAt > 8000) { try { const s = await fbx.db.collection('scores').where('wk', '==', wkKey()).limit(500).get(); dnScores = s.docs.map(d => d.data()); dnScoresAt = Date.now(); } catch (e) { log('scores: ' + e.message); } }
   rankDraw();
@@ -10019,7 +9970,7 @@ function libImport(it) {
   return false;
 }
 $('#dnPubGo').onclick = async () => {
-  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); if (!DN.handle) { $('#dnSetupD').open = true; return toast('Primero elige tu @usuario'); }
+  if (!dnOn()) return toast('Entra con tu cuenta de DroidNet primero'); if (!DN.handle) { $('#dnSetupD').open = true; return toast('Primero elige tu @usuario'); }
   const [src, i, type] = $('#dnPubSrc').value.split(':'), name = $('#dnPubName').value.trim().replace(/[<>]/g, '').slice(0, 30);
   if (name.length < 3) return toast('Ponle un nombre (mínimo 3 letras)'); if (!clean(name)) return toast('Ese nombre no está permitido');
   const last = +(localStorage.getItem('r2pubLast') || 0); if (Date.now() - last < 60000) return toast('Espera un minuto antes de publicar otra creación');
@@ -10172,7 +10123,7 @@ $('#osErrClr').onclick = () => { OS.err = []; osSaveErr(); osErrUI(); };
 function osPkUI() { const el = $('#osPk'); if (!el || !el.offsetParent) return; el.innerHTML = '<div><small>Paquetes por dispositivo: ' + Object.entries(OS.pkN).map(([d, n]) => 'DID ' + d + '=' + n).join(' · ') + '</small></div>' + OS.pk.slice(-25).reverse().map(([t, d, c, h]) => `<div><small>${new Date(t).toLocaleTimeString()}</small> <b>${d}:${c}</b> ${h}</div>`).join(''); }
 function osDevUI() { $('#osDev').style.display = OS.dev ? '' : 'none'; $('#osPrompt').textContent = OS.dev ? 'root@astromech:~#' : 'r2@astromech:~$'; $('#osScreen').classList.toggle('dev', OS.dev); $('#osScreen').classList.toggle('sec', OS.secret); }
 // ---------- perfiles de configuración ----------
-const cfgEls = () => $$('section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net) input[type=checkbox][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net) input[type=range][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net):not(#t-tools) select[id]').filter(e => !['dmzReal', 'trVid'].includes(e.id));
+const cfgEls = () => $$('section.tab:not(#t-os):not(#t-dnet):not(#t-studio) input[type=checkbox][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio) input[type=range][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-tools) select[id]').filter(e => !['dmzReal', 'trVid'].includes(e.id));
 function cfgSnap() { const o = {}; cfgEls().forEach(e => { o[e.id] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
 function cfgApply(o) { let n = 0; Object.entries(o || {}).forEach(([id, v]) => { const e = document.getElementById(id); if (!e || !cfgEls().includes(e)) return; if (e.type === 'checkbox') { if (e.checked === !!v) return; e.checked = !!v; } else { if (e.value === String(v)) return; e.value = String(v); } e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); n++; }); return n; }
 const cfgSave = () => localStorage.setItem('r2oscfg', JSON.stringify(OS.cfgs));
@@ -10725,7 +10676,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.54). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.55). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
