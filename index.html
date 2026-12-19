@@ -67,6 +67,35 @@ body.lt #chatLog .me{background:#1d5fd6;color:#fff}
 .iaCol{display:block;width:26px;height:20px;border-radius:6px;margin:0 auto;box-shadow:inset 0 0 0 1px #0003}
 .iaList{list-style:none;padding:0;margin:0;font-size:13px}.iaList li{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.35}.iaList small{color:var(--mut);margin-right:6px}.iaList i{display:block;font-style:normal;color:var(--mut);font-size:11.5px}
 .dotnew{position:relative}.dotnew:after{content:'';position:absolute;top:4px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px var(--panel)}
+body.th-holo{--bg:#01121a;--panel:#062430;--panel2:#0a3241;--line:#11505f;--txt:#e6fdff;--mut:#86c7d1;--blue:#3ff0ff;--blue2:#9ff8ff;--onblue:#002a30;--bar:rgba(4,32,42,.86)}
+body.th-oro{--bg:#0f0b03;--panel:#1d1708;--panel2:#2a210c;--line:#4a3a14;--txt:#fff8e6;--mut:#c9b383;--blue:#f5c542;--blue2:#ffe08a;--onblue:#2a1e00;--bar:rgba(34,26,8,.88)}
+body.th-navidad{--bg:#06150b;--panel:#0d2416;--panel2:#13321f;--line:#21502f;--txt:#f2fff5;--mut:#9cc7a6;--blue:#e8313f;--blue2:#ff7a84;--onblue:#fff;--bar:rgba(13,36,22,.88)}
+#themeGrid button.lock{opacity:.6}
+#funGrid .b{font-size:24px;padding:8px 2px;line-height:1.1}#funGrid small{display:block;font-size:10.5px;margin-top:2px}#funGrid .b.on{background:color-mix(in srgb,var(--blue) 30%,var(--panel2));border-color:var(--blue)}
+.bossO{background:var(--panel2);border-radius:14px;padding:12px;text-align:center}.bossO div{font-size:18px;font-weight:700;margin:6px 0}
+.glitch{text-align:center;font-weight:800;font-size:18px;padding:18px;border-radius:14px;background:#200;color:#ff5d6c;animation:glit .25s steps(2) infinite}@keyframes glit{50%{transform:translate(2px,-1px);filter:hue-rotate(90deg)}}
+.mirDot{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--blue);box-shadow:0 0 16px var(--blue);opacity:.2;transition:left .15s,top .15s}
+.advCh{margin-top:10px;padding:12px;border-radius:14px;background:var(--panel2)}.advCh small{color:var(--mut);font-size:11px}.advCh p{line-height:1.45;margin:6px 0}.advQ{display:block;margin:8px 0}
+#paintCv{width:100%;height:300px;border-radius:14px;display:block;background:#fbfaf6;touch-action:none}
+.artL{display:flex;flex-direction:column;gap:6px;margin-top:8px}.artL .b{text-align:left;font-size:13px}
+.artOut{margin-top:8px}.artOut p{line-height:1.5;background:var(--panel2);padding:10px;border-radius:12px;margin:6px 0}
+.labClock{font:800 34px ui-monospace,Menlo,monospace;text-align:center;margin:8px 0}
+.labT{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}.labT td,.labT th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}.labT th{color:var(--mut);font-weight:600}
+.lbar{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}.lbar div{height:10px;background:var(--panel2);border-radius:5px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--blue);border-radius:5px}.lbar b{text-align:right}
+.blkPal .b{font-size:20px;padding:6px 2px;line-height:1.1}.blkPal small{display:block;font-size:10px}
+.progL{list-style:none;padding:0;margin:10px 0;counter-reset:b}.progL li{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:6px 10px;margin:4px 0;font-size:13px}
+.progL li.blk-rep,.progL li.blk-end{border-left-color:#f5c542}.progL li.run{background:color-mix(in srgb,var(--blue) 30%,var(--panel2))}.progL li button{background:none;border:0;color:var(--mut);font-size:14px}
+.memBox{font-size:14px;line-height:1.6}
+.star{background:none;border:0;font-size:16px;padding:0 6px 0 0;color:var(--mut)}
+.albGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.alb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px;color:var(--txt);display:flex;flex-direction:column;align-items:center;overflow:hidden}.alb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.alb span{font-size:46px;aspect-ratio:1;display:flex;align-items:center}.alb small{font-size:10px;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxOv{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.fxOv.albOv{pointer-events:auto;background:#000c;padding:20px}.albBig{background:var(--panel);border-radius:18px;padding:14px;max-width:420px;width:100%;text-align:center}.albBig img{width:100%;border-radius:12px}.albBig b{display:block;margin:8px 0 2px}.albBig small{color:var(--mut);display:block;margin-bottom:10px}
+.fxOv.hearts{font-size:54px;animation:fxUp 3.5s ease-out forwards}@keyframes fxUp{from{transform:translateY(40vh);opacity:1}to{transform:translateY(-40vh);opacity:0}}
+.fxOv.warp{background:radial-gradient(circle,#fff 0,#9df 8%,#036 40%,#000 75%);animation:warp 3.2s ease-in forwards}@keyframes warp{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(3)}}
+.fxOv.rebel{font:900 30px sans-serif;color:#fff;text-shadow:0 0 12px #f50;background:#a20c;animation:fxFade 3.5s forwards}@keyframes fxFade{0%,80%{opacity:1}100%{opacity:0}}
+.fxOv.e404{background:#000;color:#ff3b3b;font:700 22px ui-monospace,Menlo,monospace;text-align:center;animation:glit .2s steps(2) infinite}.fxOv.e404 b{font-size:48px}
+body.ghost main,body.ghost #gbar{animation:ghost 1.6s ease-in-out infinite;filter:grayscale(1)}@keyframes ghost{50%{opacity:.35}}
 #themeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #themeGrid button{border:2px solid var(--line);border-radius:14px;padding:8px 4px 7px;background:var(--panel2);color:var(--txt);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px}
 #themeGrid button i{display:block;width:100%;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1px #0002}
@@ -260,6 +289,9 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-path" data-sec="manejar">🗺️ Rutas</button>
   <button data-tab="t-seq" data-sec="manejar">📜 Rutinas</button>
   <button data-tab="t-games" data-sec="jugar">🎮 Juegos</button>
+  <button data-tab="t-fun" data-sec="jugar">🌀 Modos</button>
+  <button data-tab="t-art" data-sec="jugar">🎨 Artista</button>
+  <button data-tab="t-lab" data-sec="jugar">🧪 Ciencia</button>
   <button data-tab="t-emo" data-sec="jugar">🎭 Emociones</button>
   <button data-tab="t-xmas" data-sec="jugar">🎄 Música</button>
   <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
@@ -402,6 +434,12 @@ window.addEventListener('error', function (e) {
       <div id="iaSkills" class="iaSkills"></div>
     </div>
     <div class="card">
+      <div class="ptop"><h2 style="margin:0">💎 Tienda galáctica</h2><span class="pcr" id="shopCr">⚡ 0</span></div>
+      <p class="hint">Sin dinero real: usa los créditos que ganas cuidando a tu droide, en misiones y retos.</p>
+      <div class="nseg" id="shopCats"></div>
+      <div id="shop2" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
       <h2>🎓 Lo que he aprendido</h2>
       <div id="iaLearned" class="grid"></div>
     </div>
@@ -513,7 +551,24 @@ window.addEventListener('error', function (e) {
       <ul id="diaryList"></ul>
       <button class="b danger" id="mindReset" style="width:100%;margin-top:10px">🗑 Borrar memoria de R2</button>
     </div>
-  </section>
+  <div class="card">
+      <h2>📔 Memoria de R2</h2>
+      <h3 class="iaH3">🎮 Tus juegos favoritos</h3><div id="memGames" class="memBox"></div>
+      <h3 class="iaH3">👋 Tu saludo preferido</h3><div id="memGreet" class="memBox"></div>
+      <h3 class="iaH3">🧬 Cómo me adapto a ti</h3><div id="memPrefs"></div>
+      <button class="b" id="memRoutine" style="width:100%;margin-top:8px">✨ Crear una rutina con lo que más uso</button>
+      <h3 class="iaH3">⭐ Recuerdos contigo</h3><ul id="memFav" class="iaList"></ul>
+      <h3 class="iaH3">📅 Fechas especiales</h3>
+      <div class="row"><input type="date" id="memDateD"><input type="text" id="memDateN" placeholder="Ej: Cumple de mamá" style="flex:2"></div>
+      <div class="row" style="margin-top:6px"><select id="memDateE"><option>🎂</option><option>🎉</option><option>💙</option><option>🎄</option><option>⭐</option><option>🏆</option></select><button class="b pri" id="memDateAdd" style="flex:2">➕ Agregar fecha</button></div>
+      <ul id="memDates" class="iaList"></ul>
+    </div>
+    <div class="card">
+      <h2>📸 Álbum de aventuras</h2>
+      <div class="row"><input type="text" id="albumCap" placeholder="Título de la foto (opcional)" style="flex:2"><label class="b pri" style="text-align:center">📷 Foto<input type="file" id="albumFile" accept="image/*" style="display:none"></label></div>
+      <div class="albGrid" id="albumGrid"></div>
+    </div>
+    </section>
 
   <section class="tab" id="t-emo">
     <div class="card">
@@ -616,6 +671,10 @@ window.addEventListener('error', function (e) {
         <button class="b" data-shape="circle">⭕</button>
         <button class="b" data-shape="eight">∞</button>
         <button class="b" data-shape="star">⭐</button>
+        <button class="b" data-shape="spiral">🌀</button>
+        <button class="b" data-shape="heart">❤️</button>
+        <button class="b" data-shape="zigzag">⚡</button>
+        <button class="b" data-shape="maze">🧩</button>
       </div>
       <label class="l">Tamaño del dibujo en el suelo: <b id="pathSizeV">2 m</b> de ancho</label>
       <input type="range" id="pathSize" min="0.5" max="6" step="0.5" value="2">
@@ -775,6 +834,123 @@ window.addEventListener('error', function (e) {
   </section>
 
   <!-- ===== MODOS ===== -->
+  <section class="tab" id="t-fun">
+    <div class="card">
+      <h2>🌀 Modos de R2</h2>
+      <div class="grid g4" id="funGrid"></div>
+      <p class="hint" id="funNow" style="text-align:center;color:var(--txt);min-height:18px;margin-top:8px"></p>
+      <div id="funPanel"></div>
+    </div>
+    <div class="card iaHero" id="advCard">
+      <div class="ptop"><h2 style="margin:0">🗺️ Misión del día</h2><span class="pill" id="advState"></span></div>
+      <p class="hint" style="margin-top:8px"><b id="advTitle"></b><br>Cada día una historia nueva, con acertijos y premio. ¡R2 la actúa con luces y sonidos!</p>
+      <button class="b pri" id="advGo" style="width:100%">🚀 Empezar la misión</button>
+      <div id="advBox"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="t-art">
+    <div class="card">
+      <h2>🖌️ Pintura digital</h2>
+      <p class="hint">Cuando R2 se mueve, va pintando aquí su recorrido. Maneja con estos botones (o desde Manejar) y mira tu obra.</p>
+      <canvas id="paintCv"></canvas>
+      <div class="row" style="margin-top:8px">
+        <select id="paintStyle"><option value="trazo">✏️ Trazos</option><option value="burbujas">🫧 Burbujas</option><option value="formas">🔷 Formas (arte generativo)</option></select>
+        <input type="color" id="paintColor" value="#1d5fd6" style="max-width:60px">
+        <label class="pill" style="flex:0 0 auto"><input type="checkbox" id="paintRainbow" checked> 🌈</label>
+      </div>
+      <label class="l">Grosor</label><input type="range" id="paintSize" min="2" max="14" value="6">
+      <label class="l">Tamaño del lienzo en el piso (metros)</label><input type="range" id="paintArea" min="1" max="6" step="0.5" value="3">
+      <div class="grid" id="paintPad" style="max-width:240px;margin:10px auto">
+        <span></span><button class="b" data-pd="f">⬆️</button><span></span>
+        <button class="b" data-pd="l">↩️</button><button class="b" data-pd="b">⬇️</button><button class="b" data-pd="r">↪️</button>
+      </div>
+      <div class="grid g2">
+        <button class="b pri" id="paintGo">🖌️ Empezar a pintar</button><button class="b" id="paintGen">✨ Arte generativo</button>
+        <button class="b" id="paintSave">🖼️ Guardar en álbum</button><button class="b" id="paintClear">🧽 Limpiar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🎼 Compositor</h2>
+      <p class="hint">R2 inventa melodías originales de pitidos. Suenan en el teléfono y R2 las acompaña con sus bips.</p>
+      <div class="row"><button class="b pri" id="songNew">🎵 Inventar melodía</button><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="songR2" checked> 🤖 R2 acompaña</label></div>
+      <div class="artL" id="songList"></div>
+    </div>
+    <div class="card">
+      <h2>💃 Coreógrafo</h2>
+      <p class="hint">R2 crea sus propios bailes aleatorios y les pone nombre.</p>
+      <button class="b pri" id="danceNew" style="width:100%">💃 Inventar baile</button>
+      <div class="artL" id="danceList"></div>
+    </div>
+    <div class="card">
+      <h2>📖 Escritor</h2>
+      <p class="hint">R2 inventa cuentos donde él es el protagonista… ¡y tú también sales!</p>
+      <button class="b pri" id="storyNew" style="width:100%">📖 Escribir un cuento</button>
+      <div class="artOut" id="storyOut"></div>
+      <div class="artL" id="storyList"></div>
+    </div>
+    <div class="card">
+      <h2>✒️ Poeta</h2>
+      <p class="hint">R2 te dedica un poema según cómo se siente hoy.</p>
+      <button class="b pri" id="poemNew" style="width:100%">✒️ Escribir un poema</button>
+      <div class="artOut" id="poemOut"></div>
+      <div class="artL" id="poemList"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="t-lab">
+    <div class="card">
+      <h2>⏱️ Velocidad: tiempo y distancia</h2>
+      <p class="hint">Marca una distancia en el piso (por ejemplo 1 metro con cinta). Toca <b>Arrancar</b> y cuando R2 cruce la meta toca <b>¡Llegó!</b>. Velocidad = distancia ÷ tiempo.</p>
+      <div class="row"><div><label class="l">Distancia (m)</label><input type="number" id="labDist" value="1" min="0.2" max="5" step="0.1"></div>
+        <div><label class="l">Superficie</label><select id="labSurf"><option value="piso">🟫 Piso liso</option><option value="madera">🪵 Madera</option><option value="alfombra">🧶 Alfombra</option><option value="azulejo">⬜ Azulejo</option><option value="exterior">🌳 Exterior</option></select></div></div>
+      <label class="l">Potencia: <b id="labSpdV">40%</b></label><input type="range" id="labSpd" min="15" max="80" value="40">
+      <div class="labClock" id="labClock">0.00 s</div>
+      <div class="grid g2"><button class="b pri" id="labGo">▶️ Arrancar</button><button class="b danger" id="labStop" disabled>🏁 ¡Llegó!</button></div>
+      <table class="labT" id="labRuns"></table>
+      <h3 class="iaH3">Comparación de superficies (m/s)</h3><div id="labBars"></div>
+    </div>
+    <div class="card">
+      <h2>🚀 Aceleración y frenado</h2>
+      <div class="grid"><button class="b" data-acc="suave">🐢 Arranque suave</button><button class="b" data-acc="brusco">🚀 Arranque brusco</button><button class="b" data-acc="freno">🛑 Frenado fuerte</button></div>
+      <canvas id="accCv" style="width:100%;height:120px;margin-top:8px;border-radius:12px;background:var(--panel2)"></canvas>
+      <p class="hint" id="accTxt">Elige un experimento y observa cómo se inclina R2. La gráfica muestra la velocidad.</p>
+      <div id="accAsk" style="display:none" class="row"><span>¿Se tambaleó?</span><button class="b" data-wob="1">Sí 😮</button><button class="b" data-wob="0">No 🙂</button></div>
+    </div>
+    <div class="card">
+      <h2>📐 Figuras y patrones matemáticos</h2>
+      <label class="l">Número: <b id="labNV">5</b></label><input type="range" id="labN" min="3" max="12" value="5">
+      <div class="grid"><button class="b" data-lshape="poly">🔺 Polígono</button><button class="b" data-lshape="star">⭐ Estrella</button><button class="b" data-lshape="spiral">🌀 Espiral</button>
+        <button class="b" data-lshape="wave">〰️ Onda</button><button class="b" data-lshape="fib">🐚 Fibonacci</button></div>
+      <p class="hint" id="labShapeInfo">La figura se dibuja en 🗺️ Rutas para que R2 la recorra en el piso.</p>
+    </div>
+    <div class="card">
+      <h2>📈 Sismógrafo</h2>
+      <p class="hint">Pon el teléfono sobre la mesa. Su acelerómetro detecta las vibraciones (golpecitos, pasos… ¡o un droide bailando!).</p>
+      <canvas id="seisCv" style="width:100%;height:120px;border-radius:12px"></canvas>
+      <p class="hint" id="seisTxt"></p>
+      <div class="grid g2"><button class="b pri" id="seisGo">▶️ Iniciar sismógrafo</button><button class="b" id="seisR2">🌋 Que R2 haga un sismo</button></div>
+    </div>
+    <div class="card">
+      <h2>🎯 Precisión de giros</h2>
+      <p class="hint">Pon una marca frente a R2. Va a girar y regresar: ¿quedó mirando exactamente igual? Usa su giroscopio para orientarse.</p>
+      <div class="row"><select id="labTurns"><option value="1">1 vuelta</option><option value="2">2 vueltas</option><option value="3">3 vueltas</option></select><select id="labDir"><option value="1">↻ Derecha</option><option value="-1">↺ Izquierda</option></select><button class="b pri" id="turnGo">▶️ Girar</button></div>
+      <div id="turnAsk" style="display:none;margin-top:8px"><p class="hint">¿Cuánto se desvió?</p><div class="grid"><button class="b" data-err="0">🎯 Nada</button><button class="b" data-err="10">↗️ Poquito</button><button class="b" data-err="30">↪️ Mucho</button></div></div>
+      <p class="hint" id="labTurnRes"></p>
+    </div>
+    <div class="card">
+      <h2>🧩 Programa con bloques</h2>
+      <p class="hint">Aprende programación: arma instrucciones y R2 las ejecuta en orden. Usa 🔁 Repetir para hacer figuras (por ejemplo: repetir 4 × avanzar + girar = un cuadrado).</p>
+      <div class="grid g4 blkPal">
+        <button class="b" data-blk="f">⬆️<small>Avanzar</small></button><button class="b" data-blk="b">⬇️<small>Atrás</small></button><button class="b" data-blk="r">↪️<small>Derecha</small></button><button class="b" data-blk="l">↩️<small>Izquierda</small></button>
+        <button class="b" data-blk="s">🔊<small>Sonido</small></button><button class="b" data-blk="c">🌈<small>Color</small></button><button class="b" data-blk="d">👀<small>Cabeza</small></button><button class="b" data-blk="w">⏱️<small>Esperar</small></button>
+        <button class="b" data-blk="rep">🔁<small>Repetir 4</small></button><button class="b" data-blk="end">🔚<small>Fin repetir</small></button>
+      </div>
+      <ol id="progList" class="progL"></ol>
+      <div class="grid"><button class="b pri" id="progRun">▶️ Ejecutar</button><button class="b danger" id="progStop">■ Parar</button><button class="b" id="progClear">🧽 Borrar</button></div>
+    </div>
+  </section>
+
   <section class="tab" id="t-games">
     <div class="card" id="gCard" style="display:none;border-color:#f5c542">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="gTitle" style="margin:0"></h2><button class="b danger" id="gStop">■ Salir</button></div>
@@ -823,6 +999,11 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
   <section class="tab" id="t-modes">
+    <div class="card">
+      <h2>🤫 Códigos secretos</h2>
+      <div class="row"><input type="text" id="codeIn" placeholder="Escribe un código…" autocomplete="off" autocapitalize="characters" style="flex:3"><button class="b pri" id="codeGo">Enviar</button></div>
+      <p class="hint" id="codesFound"></p>
+    </div>
     <div class="card">
       <h2>🎨 Colores de la app</h2>
       <div id="themeGrid"></div>
@@ -899,10 +1080,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.45</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.46</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.45</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.46</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -1455,7 +1636,7 @@ function driveFromStick() {
 let lastDriveEvt = 0;
 function startDrive() {
   if (needConn()) return false;
-  if (Date.now() - lastDriveEvt > 120000) { lastDriveEvt = Date.now(); mindEvent('drive'); }
+  if (Date.now() - lastDriveEvt > 120000) { lastDriveEvt = Date.now(); mindEvent('drive'); if (typeof memPref === 'function') memPref('drive'); }
   if (ensureTripod()) toast('Poniendo 3 patas…');
   clearInterval(driveTimer);
   driveTimer = setInterval(driveFromStick, 120);
@@ -1588,7 +1769,7 @@ SOUNDS_FAV.forEach(([n, id]) => { const b = document.createElement('button'); b.
 const sa = $('#soundAll');
 Object.keys(SOUND_ALL).sort().forEach(k => { const o = document.createElement('option'); o.value = SOUND_ALL[k]; o.textContent = k.replace('R2_','').replace(/_/g,' ').toLowerCase(); sa.appendChild(o); });
 $('#soundAllPlay').onclick = () => playSound(+sa.value);
-function playSound(id) { if (needConn()) return; cmd.sound(id); record({ t:'sound', v:id }); }
+function playSound(id) { if (needConn()) return; if (typeof memUse === 'function') memUse('s:' + id); cmd.sound(id); record({ t:'sound', v:id }); }
 $('#soundStop').onclick = () => cmd.soundStop();
 $('#vol').oninput = e => { $('#volV').textContent = Math.round(e.target.value / 2.55) + '%'; if (bt.connected || bt.demo) cmd.volume(+e.target.value); };
 
@@ -1600,7 +1781,7 @@ function fillAnimGrid(el, list) {
 }
 fillAnimGrid($('#emoGrid'), ANIMS_EMO);
 fillAnimGrid($('#wwmGrid'), ANIMS_WWM);
-function playAnim(id) { if (needConn()) return; cmd.anim(id); record({ t:'anim', v:id }); }
+function playAnim(id) { if (needConn()) return; if (typeof memUse === 'function') memUse('a:' + id); cmd.anim(id); record({ t:'anim', v:id }); }
 $('#animStop').onclick = () => cmd.animStop();
 $('#idleAnim').onchange = e => { if (!needConn()) cmd.idle(e.target.checked); else e.target.checked = false; };
 
@@ -2032,6 +2213,10 @@ function shapePts(k) {
   if (k === 'circle') for (let i = 0; i <= 24; i++) { const a = Math.PI / 2 + i / 24 * 2 * Math.PI; pts.push({ x:c.x + R * Math.cos(a), y:c.y + R * Math.sin(a) }); }
   if (k === 'eight') for (let i = 0; i <= 40; i++) { const t = i / 40 * 2 * Math.PI; pts.push({ x:c.x + R * 0.8 * Math.sin(t), y:c.y + R * Math.sin(t) * Math.cos(t) * 1.2 }); }
   if (k === 'star') for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; pts.push({ x:c.x + R * Math.cos(a), y:c.y + R * Math.sin(a) }); }
+  if (k === 'spiral') for (let i = 0; i <= 60; i++) { const t = Math.PI / 2 + i / 60 * 6 * Math.PI, r = R * (1 - i / 66); pts.push({ x:c.x + r * Math.cos(t), y:c.y + r * Math.sin(t) }); }
+  if (k === 'heart') for (let i = 0; i <= 40; i++) { const t = i / 40 * 2 * Math.PI; pts.push({ x:c.x + R * 0.06 * 16 * Math.pow(Math.sin(t), 3), y:c.y - R * 0.06 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) }); }
+  if (k === 'zigzag') for (let i = 0; i <= 6; i++) pts.push({ x:c.x + (i % 2 ? R * 0.6 : -R * 0.6), y:c.y + R - i * R / 3 });
+  if (k === 'maze') [[-1, 1], [-1, 0.2], [-0.3, 0.2], [-0.3, 0.8], [0.4, 0.8], [0.4, -0.2], [-1, -0.2], [-1, -1], [1, -1], [1, 0.4]].forEach(([x, y]) => pts.push({ x:c.x + x * R, y:c.y - y * R }));
   return pts;
 }
 $$('[data-shape]').forEach(b => b.onclick = () => { if (pathTok) return; pathPts = shapePts(b.dataset.shape); drawPath(); });
@@ -2574,7 +2759,7 @@ function playNote(ac, f, t, dur) {
   g.gain.setValueAtTime(0.18, t + Math.max(0.02, dur * 0.85)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.98);
   o.connect(lp).connect(g).connect(ac._out || ac.destination); o.start(t); o.stop(t + dur);
 }
-async function singCarol(c) {
+async function singCarol(c) { if (typeof memPref === 'function') memPref('music');
   mindEvent('carol', c.t);
   const ac = xCtx(); const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok;
   stopPatrol(); stopMovie(); seqStopNow();
@@ -3474,7 +3659,7 @@ function r2Say(cat, text, anim) {
   const ids = R2CAT[sCat] || R2CAT.chatty;
   if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(ids)); mindSuppress = false; if (anim) cmd.anim(anim); }
   lastSpeak = Date.now();
-  if ($('#trOn').checked || text) bubble(text || phrase(cat));
+  if ($('#trOn').checked || text) bubble(text || (typeof personaLine === 'function' && personaLine()) || phrase(cat));
 }
 // traducir cualquier sonido que R2 haga desde otras partes de la app
 function translateSound(id) {
@@ -3500,12 +3685,14 @@ async function mindOnConnect() {
   const hr = new Date().getHours(), when = hr < 5 ? 'greet_night' : hr < 12 ? 'greet_morning' : hr < 19 ? 'greet_afternoon' : 'greet_night';
   if (gap > 20 * 3600000 && mind.prevSeen !== now) r2Say('excited', phrase('missed'), 37);
   else r2Say('hey', phrase(when), pickArr([40, 21, 33]));
+  if (typeof memGreet === 'function') setTimeout(() => { if (!busy()) memGreet(); }, 2500);
+  if (typeof memDatesCheck === 'function') memDatesCheck();
   mind.lastGreet = now; saveMind();
   if (new Date(mind.prevSeen).toDateString() !== new Date().toDateString()) setTimeout(() => r2Say('chatty', dayTrait().say), 4500);
   setTimeout(moodLights, 6000);
 }
 // --- conducta espontánea ---
-function busy() { return (typeof gTok !== 'undefined' && gTok) || missionTok || secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
+function busy() { return (typeof funTok !== 'undefined' && funTok) || (typeof runT0 !== 'undefined' && runT0) || missionTok || secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
 async function spontaneous() {
   const mk = moodKey(), n = ownerName();
   const acts = {
@@ -3518,6 +3705,7 @@ async function spontaneous() {
     curious: [() => { r2Say('curious', null, 22); }, () => { r2Say('curious'); domeLook(); }],
     happy:   [() => r2Say('chatty'), () => r2Say('hey', '¡Hola ' + n + '! 👋', 21), () => { r2Say('positive'); domeLook(); }],
   };
+  if (typeof secretBehav === 'function' && Math.random() < 0.15 && secretBehav()) return;
   if (movieOn() && mk !== 'sleepy' && mk !== 'sad' && Math.random() < 0.55) pickArr(MOVIE_SPONT)(); else pickArr(acts[mk])();
   setTimeout(moodLights, 4000);
 }
@@ -3640,7 +3828,7 @@ function chatReply(raw) {
 }
 function chatSend(text) {
   text = (text || '').trim(); if (!text) return;
-  chatAdd('me', text); mindEvent('chat');
+  chatAdd('me', text); mindEvent('chat'); if (typeof memPref === 'function') memPref('talk');
   const [cat, reply, anim] = chatReply(text);
   if (reply == null) return;
   setTimeout(() => r2Say(cat, reply, (bt.connected || bt.demo) ? anim : null), 500);
@@ -4233,7 +4421,7 @@ async function doMove(m, alive, baseH) {
   }
   await waitA(b, alive);
 }
-async function playChoreo(list, alive) { const baseH = lastHeading; await tripod(alive); for (const m of list) { if (!alive()) return; await doMove(m, alive, baseH); } cmd.dome(0); cmd.roll(0, baseH); }
+async function playChoreo(list, alive) { if (typeof memPref === 'function') memPref('dance'); const baseH = lastHeading; await tripod(alive); for (const m of list) { if (!alive()) return; await doMove(m, alive, baseH); } cmd.dome(0); cmd.roll(0, baseH); }
 async function gDance() {
   const tk = gStart('💃 Batalla de baile'); if (!tk) return; const alive = gAlive(tk);
   let cur = [];
@@ -5176,7 +5364,7 @@ $('#petCv').addEventListener('pointerdown', e => { e.preventDefault(); petPointe
 $('#petCv').addEventListener('pointermove', e => petPointer(e, false));
 // contar juegos para las misiones diarias y subir diversión
 const STAR = ['hyper', 'villain', 'repair', 'message', 'broken', 'pilot', 'force', 'destruct', 'rebel'];
-Object.keys(GAMES).forEach(k => { const f = GAMES[k]; GAMES[k] = (...a) => { dayInc('g_' + k); if (STAR.includes(k)) dayInc('g_star'); P.fun = pclamp(P.fun + 12); P.bat = pclamp(P.bat - 3); saveMind(); setTimeout(questCheck, 500); return f(...a); }; });
+Object.keys(GAMES).forEach(k => { const f = GAMES[k]; GAMES[k] = (...a) => { dayInc('g_' + k); if (typeof memPref === 'function') memPref('games'); if (STAR.includes(k)) dayInc('g_star'); P.fun = pclamp(P.fun + 12); P.bat = pclamp(P.bat - 3); saveMind(); setTimeout(questCheck, 500); return f(...a); }; });
 $$('[data-g]').forEach(b => b.onclick = () => GAMES[b.dataset.g]());
 function petOnEvent(k) {
   if (k === 'drive' || k === 'patrol' || k === 'path' || k === 'follow') { P.fun = pclamp(P.fun + 6); P.bat = pclamp(P.bat - 2); }
@@ -5212,16 +5400,21 @@ const THEMES=[
   ['sith','🔴 Sith','linear-gradient(135deg,#1d0c0e 50%,#ff4b4b 50%)','#0d0405'],
   ['yoda','🟢 Yoda','linear-gradient(135deg,#0d1f15 50%,#7be36b 50%)','#040d08'],
   ['bb8','🟠 BB-8','linear-gradient(135deg,#20170c 50%,#ff9a2e 50%)','#0f0a04'],
+  ['holo','💠 Holograma','linear-gradient(135deg,#021a24 50%,#3ff0ff 50%)','#021a24',0,'st_holo'],
+  ['oro','🏆 Oro galáctico','linear-gradient(135deg,#1a1405 50%,#f5c542 50%)','#1a1405',0,'st_oro'],
+  ['navidad','🎄 Navideño','linear-gradient(135deg,#0c2414 50%,#e8313f 50%)','#0c2414',0,'st_navidad'],
 ];
+const themeLocked = t => t[5] && !(mind.shop2 || {})[t[5]];
 function setTheme(k){
-  const t=THEMES.find(x=>x[0]===k)||THEMES[0];
+  let t=THEMES.find(x=>x[0]===k)||THEMES[0];
+  if(themeLocked(t)){ if(typeof toast==='function' && document.getElementById('themeGrid') && document.getElementById('themeGrid').children.length) toast('🔒 Desbloquéalo en ¡Sorpresa! → Tienda galáctica'); if(document.getElementById('themeGrid') && document.getElementById('themeGrid').children.length) return; t=THEMES[0]; }
   document.body.className=document.body.className.replace(/\b(th-\S+|lt)\b/g,'').trim();
   if(t[0]!=='espacio') document.body.classList.add('th-'+t[0]);
   if(t[4]) document.body.classList.add('lt');
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t[3];
   try{localStorage.setItem('r2theme',t[0]);}catch(e){}
   const g=document.getElementById('themeGrid');
-  if(g){ if(!g.children.length){ g.innerHTML=THEMES.map(x=>`<button data-th="${x[0]}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('');
+  if(g){ if(!g.children.length){ g.innerHTML=THEMES.map(x=>`<button data-th="${x[0]}"${themeLocked(x)?' class="lock"':''}><i style="background:${x[2]}"></i>${themeLocked(x)?'🔒 ':''}${x[1]}</button>`).join('');
       g.querySelectorAll('button').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th); if(typeof toast==='function') toast('🎨 '+b.textContent.trim());}); }
     g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.th===t[0])); }
 }
@@ -5425,7 +5618,7 @@ function iaOptions(c) {
 async function iaThink() {
   if (!iaOn || iaThinking || !iaConn() || busy()) return;
   iaThinking = true; const tk = ++iaTok;
-  const c = iaContext(), opts = iaOptions(c);
+  const c = iaContext(), opts = iaOptions(c); if (typeof memWeight === 'function') opts.forEach(o => o[0] *= memWeight(o[1]));
   $('#iaNow').innerHTML = '<span class="iaDots">🧠 Pensando</span>'; iaPulse = 1;
   await sleep(1600); if (tk !== iaTok || !iaOn) { iaThinking = false; return; }
   let tot = opts.reduce((s, x) => s + x[0], 0), r = Math.random() * tot, ch = opts[0];
@@ -5521,6 +5714,742 @@ $('#iaOn').addEventListener('change', e => { iaSet(e.target.checked); r2Say(e.ta
 $('#iaInstall').onclick = iaInstall;
 if (localStorage.getItem('r2iaOn') === '1') iaSet(true); else iaSet(false);
 iaUI(); setInterval(iaUI, 60000);
+
+/* =====================================================================
+   🌀 MODOS DIVERTIDOS
+   ===================================================================== */
+var funTok = 0;
+let funId = null;
+const FUN = {
+  espejo:   ['🪞', 'Espejo', 'Imita tus movimientos con la cámara del teléfono'],
+  sigilo:   ['🤐', 'Sigiloso', 'Se mueve lento, sin sonidos ni luces'],
+  zombi:    ['🧟', 'Zombi', 'Avanza entrecortado y hace sonidos raros'],
+  hipnosis: ['🌀', 'Hipnosis', 'Movimientos y luces repetitivos'],
+  cachorro: ['🐶', 'Cachorro', 'Se porta como una mascota pequeña'],
+  jefe:     ['👑', 'Jefe', 'R2 te da órdenes y retos'],
+  aventura: ['🤠', 'Aventurero', 'Una aventura distinta cada día'],
+  cambia:   ['🎭', 'Cambiaformas', 'Cambia de personalidad al azar'],
+  ninja:    ['🥷', 'Ninja', 'Lento… ¡y giros repentinos!'],
+  tortuga:  ['🐢', 'Tortuga', 'Todo en cámara lenta'],
+  corto:    ['⚡', 'Cortocircuito', 'Simula una falla y se reinicia'],
+  contra:   ['🔄', 'Contrario', 'Hace lo contrario de lo que le pides'],
+};
+const funSay = (cat, t, a) => r2Say(cat, t, a);
+const snd = id => { mindSuppress = true; cmd.sound(id); mindSuppress = false; };
+const rgbOff = () => cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0, [LED.HOLO]: 0 });
+async function hop(h, spd, ms, alive) { await driveFor(h, spd, ms, alive); cmd.roll(0, h); }
+
+function funStop(silent) {
+  funTok = 0; const id = funId; funId = null;
+  if (typeof mirrorStop === 'function') mirrorStop();
+  $$('#funGrid .b').forEach(b => b.classList.remove('on')); $('#funPanel').innerHTML = ''; $('#funNow').textContent = '';
+  if (bt.connected || bt.demo) { cmd.stop(); cmd.dome(0); setTimeout(moodLights, 400); }
+  if (id && !silent) toast('■ Modo ' + FUN[id][1] + ' detenido');
+}
+function funStart(id) {
+  if (id === 'aventura') { $('#advCard').scrollIntoView({ behavior: 'smooth' }); advStart(advToday()); return; }
+  if (needConn()) return;
+  if (funId === id) return funStop();
+  funStop(true); missionStop && missionStop(true);
+  const tk = Date.now(); funTok = tk; funId = id; const alive = () => funTok === tk;
+  $$('#funGrid .b').forEach(b => b.classList.toggle('on', b.dataset.f === id));
+  $('#funNow').textContent = FUN[id][0] + ' Modo ' + FUN[id][1] + ' activo · ' + FUN[id][2];
+  mindEvent('special');
+  if (typeof memPref === 'function') memPref('modes');
+  (async () => { try { await FUN_FN[id](alive); } catch (e) { log('Modo: ' + e.message); } if (alive()) funStop(true); })();
+}
+
+/* ---- cada modo ---- */
+async function fSigilo(alive) {
+  rgbOff(); funSay('chatty', '🤫 Shhh… modo sigiloso.'); await tripod(alive);
+  let h = lastHeading;
+  while (alive()) {
+    rgbOff(); cmd.dome(rnd(-60, 60)); await waitA(1800, alive);
+    h = (h + rnd(-35, 35) + 360) % 360; await hop(h, 32, 1100, alive); await waitA(2200, alive);
+  }
+}
+async function fZombi(alive) {
+  funSay('negative', 'Uuuuh… cerebrooos… digo, ¡tornillooos! 🧟'); await tripod(alive);
+  cmd.leds({ ...rgb(40, 255, 40), [LED.LOGIC]: 80 }); let h = lastHeading;
+  while (alive()) {
+    for (let i = 0; i < 3 && alive(); i++) { await hop((h + rnd(-15, 15) + 360) % 360, 70, 260, alive); await waitA(rnd(300, 800), alive); cmd.dome(rnd(-40, 40)); }
+    snd(pickArr(R2CAT.sad || [3484])); if (Math.random() < 0.4) cmd.anim(pickArr([34, 41, 47])); await waitA(2000, alive);
+    if (Math.random() < 0.3) h = (h + 180) % 360;
+  }
+}
+async function fHipnosis(alive) {
+  funSay('chatty', 'Mira mis luces… tienes sueño… mucho sueño… 🌀');
+  $('#funPanel').innerHTML = '<canvas id="hypCv" style="width:100%;height:220px;border-radius:16px;display:block"></canvas>';
+  const cv = $('#hypCv'), g = cv.getContext('2d'); let t0 = performance.now();
+  const draw = now => { if (!alive() || !document.body.contains(cv)) return; const W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2, t = (now - t0) / 1000;
+    for (let r = Math.hypot(W, H) / 2; r > 0; r -= 18) { g.fillStyle = (Math.floor(r / 18 + t * 4) % 2) ? '#111' : `hsl(${(t * 60 + r) % 360},90%,60%)`; g.beginPath(); g.arc(W / 2, H / 2, r, 0, 7); g.fill(); }
+    requestAnimationFrame(draw); };
+  requestAnimationFrame(draw);
+  let i = 0;
+  while (alive()) {
+    const c = RAINBOW[i++ % RAINBOW.length]; cmd.leds({ ...rgb(...c), [LED.HOLO]: i % 2 ? 255 : 0, [LED.LOGIC]: i % 2 ? 0 : 255 });
+    cmd.dome(i % 2 ? 90 : -90); if (i % 4 === 0) snd(pickArr([1950, 1959, 1966])); await waitA(900, alive);
+  }
+}
+async function fCachorro(alive) {
+  funSay('excited', '¡Guau-bip! 🐶 ¡Soy tu cachorro!', 54);
+  $('#funPanel').innerHTML = '<div class="row"><button class="b" id="pupPet">🤚 Acariciar</button><button class="b" id="pupBall">🎾 Lanzar pelota</button><button class="b" id="pupTreat">🦴 Premio</button></div>';
+  let mood = 0;
+  $('#pupPet').onclick = () => { mood = 2; funSay('loving', pickArr(['¡Mmm, qué rico! 💙', '¡Más caricias, más!', '*mueve la cabeza feliz*']), 40); };
+  $('#pupBall').onclick = async () => { funSay('excited', '¡La pelota! ¡La pelota! 🎾'); await tripod(alive); await hop(lastHeading, 90, 700, alive); cmd.roll(0, (lastHeading + 180) % 360); await waitA(900, alive); await hop((lastHeading) % 360, 90, 700, alive); funSay('positive', '¡Te la traje! 🎾', 37); };
+  $('#pupTreat').onclick = () => { mood = 3; funSay('excited', '¡Ñam ñam! 🦴', 54); if (P) { P.fun = pclamp(P.fun + 5); } };
+  while (alive()) {
+    for (let k = 0; k < 6 && alive(); k++) { cmd.dome(k % 2 ? 25 : -25); await waitA(180, alive); }   // mover la colita
+    cmd.dome(0); snd(pickArr(R2CAT.hey || [2813]));
+    const r = Math.random();
+    if (r < 0.25) { funSay('curious', '*olfatea olfatea* 👃'); for (const a of [-50, 40, -20]) { cmd.dome(a); await waitA(600, alive); } }
+    else if (r < 0.45) { funSay('hey', pickArr(['¿Jugamos? 🎾', '¡Acaríciame! 🤚', '¿Me das un premio? 🦴'])); }
+    else if (r < 0.6) { await tripod(alive); cmd.roll(0, (lastHeading + 120) % 360); await waitA(700, alive); cmd.roll(0, (lastHeading + 240) % 360); await waitA(700, alive); }
+    else if (r < 0.7 && mood <= 0) { funSay('sleepy', '*bosteza y se echa una siesta* 😴'); cmd.leds(rgb(0, 0, 40)); await waitA(5000, alive); }
+    mood--; await waitA(rnd(4000, 8000), alive);
+  }
+}
+const ORDERS = ['Haz 10 saltos 🦘', 'Trae algo de color azul 🔵', 'Dime 3 animales que vuelan 🐦', 'Baila 15 segundos 💃', 'Toca tu nariz con el dedo 👃', 'Busca algo redondo ⚪',
+  'Haz tu mejor imitación de Chewbacca 🐻', 'Cuenta hasta 20 en voz alta 🔢', 'Dibuja a R2 en una hoja ✏️', 'Haz 5 sentadillas 🏋️', 'Ordena un juguete 🧸', 'Di "Que la Fuerza te acompañe" con voz de Yoda 🟢',
+  'Párate en un pie 10 segundos 🦩', 'Dale un abrazo a alguien de tu casa 🤗', 'Encuentra algo que empiece con R 🔤', 'Toma agua 💧', 'Camina como robot por la sala 🤖', 'Aplaude 10 veces 👏'];
+async function fJefe(alive) {
+  funSay('annoyed', '👑 ¡Ahora yo soy el jefe! Atento a mis órdenes.', 9);
+  const day = today(); mind.bossCr = mind.bossCr && mind.bossCr.d === day ? mind.bossCr : { d: day, n: 0 };
+  while (alive()) {
+    const o = pickArr(ORDERS); let done = false, left = 30;
+    $('#funPanel').innerHTML = `<div class="bossO">👑 <b>Orden del jefe:</b><div>${o}</div><div class="mbar" style="height:8px"><i id="bossT" style="width:100%;background:var(--blue)"></i></div><button class="b pri" id="bossOk" style="width:100%">✅ ¡Hecho, jefe!</button></div>`;
+    $('#bossOk').onclick = () => { done = true; };
+    snd(pickArr([1910, 2813, 2824])); bubble('👑 ' + o);
+    while (alive() && !done && left > 0) { await waitA(1000, alive); left--; const t = $('#bossT'); if (t) t.style.width = (left / 30 * 100) + '%'; }
+    if (!alive()) return;
+    if (done) { funSay('positive', pickArr(['¡Bien hecho, soldado! 🫡', '¡Excelente! Eres mi mejor recluta.', '¡Bip! Orden cumplida.']), 19); if (mind.bossCr.n < 10) { mind.bossCr.n++; addCr(3, 'Orden cumplida'); } }
+    else funSay('negative', pickArr(['¡Muy lento! Hmpf.', '¡Se acabó el tiempo! La próxima vez más rápido.']), 16);
+    await waitA(3500, alive);
+  }
+}
+async function fNinja(alive) {
+  funSay('chatty', '🥷 Modo ninja… silencioso y veloz.'); await tripod(alive); let h = lastHeading;
+  while (alive()) {
+    cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 30 }); await hop(h, 28, 1400, alive); await waitA(rnd(800, 2000), alive);
+    h = (h + pickArr([90, -90, 180, 135, -135]) + 360) % 360; cmd.roll(0, h); cmd.dome(pickArr([-120, 120])); cmd.leds(rgb(255, 255, 255)); snd(pickArr([2797, 2586, 1623]));
+    await waitA(350, alive); cmd.leds(rgb(0, 0, 0)); cmd.dome(0); if (Math.random() < 0.3) bubble(pickArr(['¡Hiyaa! 🥷', '¡Shhh-zas!', '*desaparece entre las sombras*'])); await waitA(rnd(1500, 3000), alive);
+  }
+}
+async function fTortuga(alive) {
+  funSay('sleepy', 'Mooodo… toortuuuga… 🐢'); await tripod(alive); let a = -80, d = 1, b = 0, bd = 1, h = lastHeading;
+  while (alive()) {
+    for (let i = 0; i < 20 && alive(); i++) { a += d * 8; if (Math.abs(a) >= 80) d = -d; cmd.dome(a); b += bd * 12; if (b >= 240 || b <= 0) bd = -bd; cmd.leds(rgb(0, b / 2, b)); await waitA(350, alive); }
+    if (Math.random() < 0.5) { h = (h + rnd(-30, 30) + 360) % 360; await hop(h, 22, 2500, alive); }
+    if (Math.random() < 0.4) snd(1915);
+  }
+}
+async function fCorto(alive) {
+  $('#funPanel').innerHTML = '<div class="glitch" id="glitchBox">⚠️ ERROR DEL SISTEMA ⚠️<br><small>Reiniciando circuitos…</small></div>';
+  funSay('alarm', '¡Bzzzt! ¡Algo anda mal en mis circuitos! ⚡'); snd(3825); cmd.anim(14);
+  for (let i = 0; i < 14 && alive(); i++) { cmd.leds({ ...rgb(Math.random() * 255, Math.random() * 255, Math.random() * 255), [LED.LOGIC]: Math.random() < 0.5 ? 255 : 0, [LED.HOLO]: Math.random() < 0.5 ? 255 : 0 }); cmd.dome(rnd(-50, 50)); await waitA(160, alive); }
+  rgbOff(); cmd.dome(0); bubble('… … …'); await waitA(2500, alive);
+  const gb = $('#glitchBox'); if (gb) gb.innerHTML = '🔄 Reiniciando R2-OS…';
+  for (let i = 1; i <= 3 && alive(); i++) { cmd.logic(255); snd(1704 + 0); await waitA(500, alive); cmd.logic(0); await waitA(300, alive); }
+  cmd.leds({ ...rgb(0, 120, 255), [LED.LOGIC]: 255 }); snd(2813); if (gb) gb.innerHTML = '✅ Sistema reiniciado'; funSay('positive', '¡Uf! Sistema reiniciado. Ya estoy bien. ✅', 46); await waitA(3000, alive);
+}
+async function fContra(alive) {
+  funSay('chatty', '🔄 Hoy haré exactamente… ¡lo contrario! Dame órdenes.', 51);
+  $('#funPanel').innerHTML = `<p class="hint" style="text-align:center">Toca una orden… R2 hará lo contrario 😜</p><div class="grid">
+    <button class="b" data-co="f">⬆️ Adelante</button><button class="b" data-co="b">⬇️ Atrás</button><button class="b" data-co="l">⬅️ Izquierda</button>
+    <button class="b" data-co="r">➡️ Derecha</button><button class="b" data-co="ml">👀 Mira izq.</button><button class="b" data-co="on">💡 Prende luces</button>
+    <button class="b" data-co="snd">🔊 Haz ruido</button><button class="b" data-co="quiet">🤫 Silencio</button><button class="b" data-co="happy">😊 Ponte feliz</button></div>`;
+  await tripod(alive); const h0 = lastHeading;
+  $$('#funPanel [data-co]').forEach(b => b.onclick = async () => {
+    if (!alive()) return; const k = b.dataset.co;
+    if (k === 'f') { bubble('¿Adelante? ¡Mejor atrás! 😜'); await driveFor(h0, -70, 700, alive); cmd.roll(0, h0); }
+    if (k === 'b') { bubble('¿Atrás? ¡Pues adelante! 😜'); await driveFor(h0, 70, 700, alive); cmd.roll(0, h0); }
+    if (k === 'l') { bubble('¿Izquierda? ¡Derecha! ➡️'); cmd.roll(0, (lastHeading + 60) % 360); }
+    if (k === 'r') { bubble('¿Derecha? ¡Izquierda! ⬅️'); cmd.roll(0, (lastHeading + 300) % 360); }
+    if (k === 'ml') { bubble('Miro a la derecha 👉'); cmd.dome(90); setTimeout(() => cmd.dome(0), 1500); }
+    if (k === 'on') { bubble('¿Luces? ¡Apagadas! 🌑'); rgbOff(); }
+    if (k === 'snd') { bubble('… … … (silencio total) 🤐'); }
+    if (k === 'quiet') { snd(pickArr(R2CAT.excited || [2600])); bubble('¡BIP BIP BUUUP! 📢'); }
+    if (k === 'happy') { cmd.anim(pickArr([8, 39, 47])); bubble('Hmpf. 😒'); }
+    if (Math.random() < 0.3) setTimeout(() => snd(2919), 900);
+  });
+  while (alive()) await waitA(1000, alive);
+}
+/* espejo: detecta movimiento con la cámara frontal (o inclinación del teléfono si no hay cámara) */
+let mirStr = null, mirOri = null;
+function mirrorStop() { if (mirStr) mirStr.getTracks().forEach(t => t.stop()); mirStr = null; if (mirOri) window.removeEventListener('deviceorientation', mirOri); mirOri = null; }
+async function fEspejo(alive) {
+  $('#funPanel').innerHTML = '<div style="position:relative"><video id="mirVid" playsinline muted autoplay style="width:100%;border-radius:16px;transform:scaleX(-1);background:#000;max-height:240px;object-fit:cover"></video><div id="mirDot" class="mirDot"></div></div><p class="hint" id="mirTxt">Muévete frente a la cámara: R2 gira la cabeza hacia donde te mueves. Levanta los brazos para que se emocione.</p>';
+  try { mirStr = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false }); }
+  catch (e) { mirStr = null; }
+  if (!mirStr) {
+    $('#funPanel').innerHTML = '<p class="hint">No pude abrir la cámara 📷. Plan B: <b>inclina el teléfono</b> a la izquierda o derecha y R2 te imitará con la cabeza.</p>';
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function' && typeof askMotionPermission === 'function') try { askMotionPermission(); } catch (e) {}
+    let last = 0; mirOri = e => { if (Date.now() - last < 150 || e.gamma == null) return; last = Date.now(); cmd.dome(Math.max(-120, Math.min(120, -e.gamma * 2))); };
+    window.addEventListener('deviceorientation', mirOri);
+    funSay('chatty', 'Inclina el teléfono y te imito 🪞'); while (alive()) await waitA(500, alive); return;
+  }
+  const v = $('#mirVid'); v.srcObject = mirStr; await v.play().catch(() => {});
+  funSay('chatty', '🪞 ¡Te estoy viendo! Muévete y te imito.');
+  const W = 32, H = 24, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  let prev = null, dome = 0, lastExc = 0;
+  while (alive()) {
+    await waitA(140, alive); if (!v.videoWidth) continue;
+    g.drawImage(v, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data;
+    if (prev) {
+      let sx = 0, sy = 0, n = 0;
+      for (let i = 0; i < W * H; i++) { const k = i * 4, df = Math.abs(d[k] - prev[k]) + Math.abs(d[k + 1] - prev[k + 1]) + Math.abs(d[k + 2] - prev[k + 2]); if (df > 70) { sx += i % W; sy += (i / W) | 0; n++; } }
+      if (n > 12) {
+        const cx = sx / n / W, cy = sy / n / H, target = (cx - 0.5) * 2 * 130;   // el video está espejado: movimiento a tu derecha = cabeza a su izquierda vista por ti
+        dome += (target - dome) * 0.5; cmd.dome(Math.round(dome));
+        const dot = $('#mirDot'); if (dot) { dot.style.left = ((1 - cx) * 100) + '%'; dot.style.top = (cy * 100) + '%'; dot.style.opacity = 1; }
+        if (cy < 0.3 && n > 90 && Date.now() - lastExc > 5000) { lastExc = Date.now(); cmd.anim(pickArr([37, 54])); bubble('¡Yuju! 🙌'); }
+      } else { const dot = $('#mirDot'); if (dot) dot.style.opacity = 0.2; }
+    }
+    prev = d;
+  }
+  mirrorStop();
+}
+async function fCambia(alive) {
+  const pool = ['cachorro', 'zombi', 'ninja', 'tortuga', 'sigilo', 'hipnosis'];
+  while (alive()) {
+    const k = pickArr(pool), end = Date.now() + 25000; $('#funNow').textContent = '🎭 Cambiaformas → ahora soy: ' + FUN[k][0] + ' ' + FUN[k][1];
+    $('#funPanel').innerHTML = ''; funSay('excited', '🎭 ¡Cambio de personalidad! Ahora soy… ' + FUN[k][1].toLowerCase() + ' ' + FUN[k][0]);
+    await waitA(1500, alive); await FUN_FN[k](() => alive() && Date.now() < end); cmd.stop(); cmd.dome(0);
+  }
+}
+const FUN_FN = { espejo: fEspejo, sigilo: fSigilo, zombi: fZombi, hipnosis: fHipnosis, cachorro: fCachorro, jefe: fJefe, cambia: fCambia, ninja: fNinja, tortuga: fTortuga, corto: fCorto, contra: fContra };
+
+/* =====================================================================
+   🗺️ MISIÓN / AVENTURA DEL DÍA (historia + acertijos + premio)
+   ===================================================================== */
+const ADV_PLANETS = [['Tatooine', '🏜️'], ['Hoth', '❄️'], ['Endor', '🌲'], ['Dagobah', '🌫️'], ['Naboo', '🏞️'], ['Kamino', '🌊'], ['Bespin', '☁️'], ['Jakku', '🏚️']];
+const ADV_GOALS = ['rescatar a un droide perdido', 'recuperar un cristal kyber', 'entregar un mensaje secreto de la princesa', 'encontrar un mapa antiguo', 'reparar el escudo de la base rebelde', 'liberar a unos ewoks atrapados'];
+const ADV_VILLAINS = ['un grupo de stormtroopers', 'un cazarrecompensas', 'un droide sonda imperial', 'un jawa travieso', 'un rancor hambriento', 'un caminante AT-AT'];
+const RIDDLES = [
+  ['Tengo agujas y no sé coser, tengo números y no sé leer. ¿Qué soy?', ['Un reloj', 'Un cactus', 'Un libro']],
+  ['Blanco por dentro, verde por fuera. Si quieres que te lo diga, espera.', ['La pera', 'El limón', 'La sandía']],
+  ['¿Qué planeta de Star Wars tiene dos soles?', ['Tatooine', 'Hoth', 'Endor']],
+  ['Si R2 tiene 3 patas y C-3PO tiene 2, ¿cuántas patas tienen juntos?', ['5', '4', '6']],
+  ['Vuela sin alas, llora sin ojos. ¿Qué es?', ['La nube', 'El pájaro', 'El avión']],
+  ['¿De qué color es el sable de luz de Yoda?', ['Verde', 'Rojo', 'Azul']],
+  ['Sigue la secuencia: 2, 4, 6, 8, …', ['10', '9', '12']],
+  ['Cuanto más le quitas, más grande es. ¿Qué es?', ['Un hoyo', 'Una pizza', 'Un globo']],
+  ['¿Quién es el mejor amigo de R2-D2?', ['C-3PO', 'Darth Vader', 'Jabba']],
+  ['Tengo dientes y no muerdo, peino sin tener manos. ¿Qué soy?', ['El peine', 'El tenedor', 'El cepillo']],
+  ['Una nave recorre 3 pársecs cada hora. ¿Cuántos recorre en 2 horas?', ['6', '5', '9']],
+  ['¿Qué droide es naranja y redondo?', ['BB-8', 'R2-D2', 'C-3PO']],
+  ['Oro parece, plata no es. ¿Qué es?', ['El plátano', 'La moneda', 'El sol']],
+  ['¿Cuántas patas tiene una araña?', ['8', '6', '10']],
+  ['Cuanto más seca, más mojada está. ¿Qué es?', ['La toalla', 'La arena', 'El sol']],
+  ['Si tienes 10 tornillos y R2 se come 3, ¿cuántos te quedan?', ['7', '6', '13']],
+  ['¿Qué sale de noche sin que nadie lo llame?', ['Las estrellas', 'El gato', 'El tren']],
+  ['Sigue la secuencia: 1, 3, 5, 7, …', ['9', '8', '11']],
+];
+function seedRand(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function advToday() {
+  const R = seedRand('adv' + today()), pk = a => a[Math.floor(R() * a.length)];
+  const [pl, pe] = pk(ADV_PLANETS), goal = pk(ADV_GOALS), vil = pk(ADV_VILLAINS);
+  const qs = RIDDLES.map((r, i) => [R(), i]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
+  return { id: 'day', title: pe + ' Aventura en ' + pl, reward: 30, chapters: [
+    { t: `Hoy R2 recibió una señal misteriosa desde ${pl} ${pe}. ¡Su misión: ${goal}! Sube a la nave y prepárate para despegar.`, a: 'launch' },
+    { t: `Al llegar, ${vil} bloquea el camino. Para pasar sin que nos vean, R2 necesita resolver este acertijo:`, q: qs[0], a: 'alert' },
+    { t: `¡Lo logramos! R2 encontró una puerta secreta con un panel de código. Para abrirla hay que responder:`, q: qs[1], a: 'scan' },
+    { t: `Dentro está lo que buscábamos, pero la nave necesita la contraseña final para despegar:`, q: qs[2], a: 'think' },
+    { t: `¡Misión cumplida! R2 y tú lograron ${goal} en ${pl}. ¡La galaxia está orgullosa de ustedes! 🏅`, a: 'win' } ] };
+}
+const ADV_LEGEND = {
+  estrella: { id: 'estrella', title: '⭐ Leyenda: La Estrella de la Muerte', reward: 60, chapters: [
+    { t: 'La Alianza Rebelde descubrió una estación espacial gigante. Solo un droide valiente puede guiar el ataque: ¡tú y R2!', a: 'launch' },
+    { t: 'Para despegar del hangar debes calibrar los motores:', q: 6, a: 'scan' },
+    { t: 'Cazas TIE nos persiguen. R2 necesita la ruta de escape:', q: 10, a: 'alert' },
+    { t: 'Estamos frente al puerto de escape térmico. Último cálculo:', q: 3, a: 'think' },
+    { t: '¡BOOM! 💥 ¡La Estrella de la Muerte fue destruida! Recibes la medalla de héroe rebelde. 🏅', a: 'win' } ] },
+  hoth: { id: 'hoth', title: '❄️ Leyenda: Rescate en Hoth', reward: 60, chapters: [
+    { t: 'Una tormenta de nieve atrapó a un explorador rebelde en Hoth. R2 activa sus sensores térmicos…', a: 'scan' },
+    { t: 'Un wampa ronda la cueva. Para distraerlo, resuelve:', q: 14, a: 'alert' },
+    { t: 'Los caminantes AT-AT se acercan. R2 debe abrir la puerta del hangar:', q: 17, a: 'think' },
+    { t: '¡Rescate exitoso! El explorador está a salvo gracias a ustedes. 🫡', a: 'win' } ] },
+  templo: { id: 'templo', title: '🏛️ Leyenda: El templo Jedi perdido', reward: 60, chapters: [
+    { t: 'Un mapa antiguo señala un templo Jedi escondido en la selva. R2 lo descifra paso a paso…', a: 'scan' },
+    { t: 'La primera puerta tiene un acertijo grabado:', q: 0, a: 'think' },
+    { t: 'La segunda puerta brilla con luz verde:', q: 5, a: 'alert' },
+    { t: 'En el centro del templo, un holocrón pide una última respuesta:', q: 13, a: 'think' },
+    { t: '¡Encontraron el holocrón Jedi! Su sabiduría ahora vive en la memoria de R2. ✨', a: 'win' } ] },
+  thx: { id: 'thx', title: '🔐 Misión secreta THX-1138', reward: 40, chapters: [
+    { t: 'Código 1138 aceptado… R2 descubrió un archivo secreto escondido en sus circuitos. ¡Shhh! 🤫', a: 'scan' },
+    { t: 'Para desencriptarlo necesita tu ayuda:', q: 15, a: 'think' },
+    { t: 'Segunda capa de seguridad:', q: 11, a: 'alert' },
+    { t: 'El archivo dice: «El mejor equipo de la galaxia es R2 y ' + '{n}». ¡Misión secreta completada! 🕵️', a: 'win' } ] },
+};
+let advTok = 0;
+async function advAct(a) {
+  if (!(bt.connected || bt.demo)) return;
+  if (a === 'launch') { cmd.leds({ ...rgb(255, 255, 255), [LED.HOLO]: 255 }); snd(2586); }
+  if (a === 'alert') { cmd.leds(rgb(255, 0, 0)); cmd.anim(9); }
+  if (a === 'scan') { cmd.anim(22); }
+  if (a === 'think') { cmd.dome(30); snd(1959); setTimeout(() => cmd.dome(0), 1200); }
+  if (a === 'win') { cmd.anim(54); cmd.leds({ ...rgb(0, 255, 80), [LED.LOGIC]: 255 }); snd(2600); }
+}
+function advStart(story) {
+  const tk = ++advTok, box = $('#advBox'); let ch = 0;
+  const shuffled = q => { const r = RIDDLES[q], R = seedRand(today() + q), o = r[1].map((x, i) => [R(), x, i === 0]).sort((a, b) => a[0] - b[0]); return o; };
+  const show = () => {
+    if (tk !== advTok) return;
+    const c = story.chapters[ch], txt = fillPh(c.t); advAct(c.a); bubble(txt.slice(0, 120));
+    let h = `<div class="advCh"><small>${story.title} · Capítulo ${ch + 1}/${story.chapters.length}</small><p>${txt}</p>`;
+    if (c.q != null) { h += `<b class="advQ">🧩 ${RIDDLES[c.q][0]}</b><div class="grid g3">` + shuffled(c.q).map(o => `<button class="b" data-ok="${o[2] ? 1 : 0}">${o[1]}</button>`).join('') + '</div>'; }
+    else if (ch < story.chapters.length - 1) h += '<button class="b pri" id="advNext" style="width:100%">Continuar ▶️</button>';
+    h += '</div>'; box.innerHTML = h;
+    const nx = $('#advNext'); if (nx) nx.onclick = () => { ch++; show(); };
+    $$('#advBox [data-ok]').forEach(b => b.onclick = () => {
+      if (b.dataset.ok === '1') { b.classList.add('on'); snd(pickArr(R2CAT.positive || [3302])); bubble('¡Correcto! ✅'); setTimeout(() => { ch++; show(); }, 1100); }
+      else { b.classList.add('danger'); b.disabled = true; snd(pickArr(R2CAT.sad || [3484])); bubble('¡Ups! Esa no es. Intenta otra vez 🤔'); }
+    });
+    if (ch === story.chapters.length - 1) {
+      const key = 'adv_' + story.id, first = story.id === 'day' ? mind.advDay !== today() : !(mind.advDone || {})[story.id];
+      if (first) { if (story.id === 'day') mind.advDay = today(); else { mind.advDone = mind.advDone || {}; mind.advDone[story.id] = today(); } addCr(story.reward, 'Aventura completada'); dayInc('adventure'); saveMind();
+        diary('Completamos la aventura: ' + story.title); if (typeof albumAdd === 'function') albumAdd({ k: 'stk', e: story.title.split(' ')[0], t: story.title, d: Date.now() }); }
+      box.insertAdjacentHTML('beforeend', `<p class="hint" style="text-align:center">${first ? '🏅 ¡Ganaste ⚡ ' + story.reward + ' créditos y una estampa para tu álbum!' : 'Ya ganaste el premio de esta aventura. ' + (story.id === 'day' ? '¡Mañana hay otra!' : '')}</p>`);
+      advUI();
+    }
+  };
+  show(); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function advUI() {
+  const s = advToday(), done = mind.advDay === today();
+  $('#advTitle').textContent = s.title; $('#advState').textContent = done ? '✅ Completada hoy · mañana hay otra' : '🎁 Premio: ⚡ ' + s.reward + ' créditos';
+}
+$('#funGrid').innerHTML = Object.entries(FUN).map(([k, v]) => `<button class="b" data-f="${k}">${v[0]}<small>${v[1]}</small></button>`).join('') + '<button class="b danger" id="funStopB">■<small>Parar</small></button>';
+$$('#funGrid [data-f]').forEach(b => b.onclick = () => funStart(b.dataset.f));
+$('#funStopB').onclick = () => funStop();
+$('#advGo').onclick = () => advStart(advToday());
+advUI();
+
+/* =====================================================================
+   🧪 LABORATORIO CIENTÍFICO
+   ===================================================================== */
+const LAB = JSON.parse(localStorage.getItem('r2lab') || '{"runs":[],"turns":[],"acc":[]}');
+const labSave = () => localStorage.setItem('r2lab', JSON.stringify(LAB));
+let labTok = 0;
+const SURF = { piso: '🟫 Piso liso', madera: '🪵 Madera', alfombra: '🧶 Alfombra', azulejo: '⬜ Azulejo', exterior: '🌳 Exterior' };
+
+/* --- 1. velocidad: tiempo para recorrer una distancia --- */
+let runT0 = 0, runTimer = null;
+async function labRunStart() {
+  if (needConn() || runT0) return;
+  const tk = ++labTok, alive = () => labTok === tk, spd = +$('#labSpd').value, h = lastHeading;
+  await tripod(alive); if (!alive()) return;
+  $('#labGo').disabled = true; $('#labStop').disabled = false;
+  runT0 = performance.now(); cmd.roll(255 * spd / 100, h);
+  runTimer = setInterval(() => { const t = (performance.now() - runT0) / 1000; $('#labClock').textContent = t.toFixed(2) + ' s'; if (t > 15) labRunStop(true); else cmd.roll(255 * spd / 100, h); }, 100);
+}
+function labRunStop(timeout) {
+  if (!runT0) return; clearInterval(runTimer); cmd.stop(); labTok++;
+  const t = (performance.now() - runT0) / 1000; runT0 = 0; $('#labGo').disabled = false; $('#labStop').disabled = true;
+  if (timeout) { toast('⏱️ Se detuvo a los 15 s por seguridad'); return; }
+  const d = +$('#labDist').value, s = $('#labSurf').value, v = d / t;
+  LAB.runs.unshift({ d, t: +t.toFixed(2), v: +v.toFixed(3), s, p: +$('#labSpd').value, at: Date.now() }); LAB.runs.length = Math.min(LAB.runs.length, 30); labSave();
+  $('#labClock').textContent = t.toFixed(2) + ' s'; bubble('¡Llegué! ' + d + ' m en ' + t.toFixed(2) + ' s = ' + v.toFixed(2) + ' m/s 🏁'); labUI();
+}
+function labUI() {
+  $('#labRuns').innerHTML = LAB.runs.length ? '<tr><th>Superficie</th><th>Dist.</th><th>Tiempo</th><th>Velocidad</th></tr>' + LAB.runs.slice(0, 8).map(r => `<tr><td>${SURF[r.s] || r.s}</td><td>${r.d} m</td><td>${r.t} s</td><td><b>${r.v} m/s</b><small> · ${r.p}%</small></td></tr>`).join('') : '<tr><td class="hint">Aún no hay mediciones.</td></tr>';
+  const by = {}; LAB.runs.forEach(r => { (by[r.s] = by[r.s] || []).push(r.v); });
+  const avg = Object.entries(by).map(([s, a]) => [s, a.reduce((x, y) => x + y, 0) / a.length]); const mx = Math.max(0.01, ...avg.map(x => x[1]));
+  $('#labBars').innerHTML = avg.length ? avg.sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div class="lbar"><span>${SURF[s]}</span><div><i style="width:${v / mx * 100}%"></i></div><b>${v.toFixed(2)}</b></div>`).join('') + `<p class="hint">${avg.length > 1 ? 'La superficie más rápida es ' + SURF[avg[0][0]] + '. En las superficies con más <b>fricción</b> (como la alfombra) R2 va más lento.' : 'Mide en otra superficie para comparar.'}</p>` : '';
+  const tr = LAB.turns; if (tr.length) { const ok = tr.filter(x => x === 0).length; $('#labTurnRes').innerHTML = `Pruebas: <b>${tr.length}</b> · exactas: <b>${Math.round(ok / tr.length * 100)}%</b> · error promedio: <b>${(tr.reduce((a, b) => a + b, 0) / tr.length).toFixed(0)}°</b>`; }
+}
+/* --- 2. aceleración y frenado --- */
+const ACC = {
+  suave:  ['🐢 Arranque suave', [[0, 0], [2, 60], [3, 60], [4.5, 0]], 'Acelera poco a poco: la fuerza es pequeña y R2 se mantiene estable.'],
+  brusco: ['🚀 Arranque brusco', [[0, 0], [0.05, 60], [1.2, 60], [1.25, 0]], 'Cambia la velocidad de golpe: por la <b>inercia</b>, su cuerpo quiere quedarse quieto y se inclina hacia atrás.'],
+  freno:  ['🛑 Frenado de emergencia', [[0, 0], [1.5, 70], [2.2, 70], [2.25, 0]], 'Al frenar de golpe, la inercia empuja su cabeza hacia adelante: ¡como cuando frena un autobús!'],
+};
+async function labAcc(k) {
+  if (needConn()) return; const tk = ++labTok, alive = () => labTok === tk, prof = ACC[k][1], end = prof[prof.length - 1][0], h = lastHeading;
+  await tripod(alive); const cv = $('#accCv'), g = cv.getContext('2d'), W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2;
+  const col = getComputedStyle(document.body).getPropertyValue('--blue').trim();
+  const sp = t => { for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) { const [t0, v0] = prof[i - 1], [t1, v1] = prof[i]; return v0 + (v1 - v0) * (t - t0) / Math.max(0.001, t1 - t0); } return 0; };
+  g.clearRect(0, 0, W, H); g.strokeStyle = '#8888'; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
+  g.fillStyle = '#888'; g.font = '22px sans-serif'; g.fillText('velocidad', 10, 26); g.fillText('tiempo →', W - 110, H - 10);
+  const t0 = performance.now(); let px = 0, py = H;
+  $('#accTxt').innerHTML = ACC[k][2];
+  while (alive()) {
+    const t = (performance.now() - t0) / 1000; if (t > end + 0.3) break; const v = sp(t);
+    cmd.roll(255 * v / 100, h); const x = t / (end + 0.3) * W, y = H - v / 100 * (H - 20) - 4;
+    g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); px = x; py = y;
+    await sleep(60);
+  }
+  cmd.stop(); $('#accAsk').style.display = '';
+  $('#accAsk').dataset.k = k;
+}
+/* --- 3. figuras y patrones (se mandan a Rutas) --- */
+function labShape(k) {
+  $('nav button[data-tab="t-path"]').click(); setTimeout(() => labShape2(k), 80);
+}
+function labShape2(k) {
+  const n = +$('#labN').value, w = cv.clientWidth, h = cv.clientHeight, c = { x: w / 2, y: h / 2 }, R = Math.min(w, h) * 0.38, pts = [];
+  let info = '';
+  if (k === 'poly') { for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / n; pts.push({ x: c.x + R * Math.cos(a), y: c.y + R * Math.sin(a) }); } info = `Polígono de ${n} lados: en cada esquina R2 gira ${(360 / n).toFixed(0)}° (360° ÷ ${n}). Los ángulos interiores suman ${(n - 2) * 180}°.`; }
+  if (k === 'star') { const kk = n % 2 ? 2 : (n > 6 ? 3 : 2), m = n < 5 ? 5 : n; for (let i = 0; i <= m; i++) { const a = -Math.PI / 2 + i * kk * 2 * Math.PI / m; pts.push({ x: c.x + R * Math.cos(a), y: c.y + R * Math.sin(a) }); } info = `Estrella {${m}/${kk}}: une cada punto con el que está ${kk} lugares más adelante.`; }
+  if (k === 'spiral') { for (let i = 0; i <= 60; i++) { const t = i / 60 * n * Math.PI, r = R * i / 60; pts.push({ x: c.x + r * Math.cos(t), y: c.y + r * Math.sin(t) }); } info = 'Espiral de Arquímedes: el radio crece igual en cada vuelta (r = a·θ).'; }
+  if (k === 'wave') { for (let i = 0; i <= 50; i++) { const x = c.x - R + 2 * R * i / 50; pts.push({ x, y: c.y + R * 0.5 * Math.sin(i / 50 * n * Math.PI) }); } info = `Onda seno con ${n / 2} ciclos: y = sen(x). ¡Así se ven el sonido y la luz!`; }
+  if (k === 'fib') { const b = Math.log(1.618034) / (Math.PI / 2), th = Math.PI * 2 * Math.max(2, n / 2), a = R / Math.exp(b * th); for (let q = 0; q <= 90; q++) { const t = q / 90 * th, r = a * Math.exp(b * t); pts.push({ x: c.x + r * Math.cos(t), y: c.y + r * Math.sin(t) }); } info = 'Espiral de Fibonacci (áurea): 1, 1, 2, 3, 5, 8, 13… cada número es la suma de los dos anteriores. ¡Aparece en caracoles y girasoles!'; }
+  pathPts = pts; $('#labShapeInfo').innerHTML = info; drawPath(); toast('📐 ' + info.slice(0, 90)); bubble(info);
+}
+/* --- 4. sismógrafo (acelerómetro del teléfono) --- */
+let seisOn = false, seisData = [], seisMax = 0, seisH = null;
+function seisStart() {
+  if (seisOn) return seisStop();
+  const go = () => { seisOn = true; seisData = []; seisMax = 0; $('#seisGo').textContent = '■ Detener'; seisH = e => { const a = e.acceleration && e.acceleration.x != null ? e.acceleration : e.accelerationIncludingGravity; if (!a) return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0) - (e.acceleration && e.acceleration.x != null ? 0 : 9.81); seisData.push(Math.abs(m)); if (seisData.length > 300) seisData.shift(); seisMax = Math.max(seisMax, Math.abs(m)); }; window.addEventListener('devicemotion', seisH); requestAnimationFrame(seisDraw); };
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') DeviceMotionEvent.requestPermission().then(r => r === 'granted' ? go() : toast('Necesito permiso de movimiento')).catch(() => toast('No pude usar el acelerómetro'));
+  else go();
+}
+function seisStop() { seisOn = false; if (seisH) window.removeEventListener('devicemotion', seisH); $('#seisGo').textContent = '▶️ Iniciar sismógrafo'; }
+function seisDraw() {
+  if (!seisOn) return; requestAnimationFrame(seisDraw);
+  const cv2 = $('#seisCv'), g = cv2.getContext('2d'), W = cv2.width = cv2.clientWidth * 2, H = cv2.height = cv2.clientHeight * 2;
+  g.fillStyle = '#fffdf6'; g.fillRect(0, 0, W, H); g.strokeStyle = '#e6d9b8'; for (let y = 0; y < H; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = '#c0182b'; g.lineWidth = 3; g.beginPath();
+  seisData.forEach((v, i) => { const x = i / 300 * W, y = H / 2 + (i % 2 ? 1 : -1) * Math.min(H / 2 - 4, v * 25); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const lvl = seisMax < 0.3 ? 'Calma total 😴' : seisMax < 1.5 ? 'Temblorcito 🌱' : seisMax < 4 ? 'Sismo moderado 🌋' : '¡Terremoto galáctico! 💥';
+  $('#seisTxt').textContent = 'Máximo: ' + seisMax.toFixed(2) + ' m/s² · ' + lvl;
+}
+async function seisR2() { if (needConn()) return; if (!seisOn) seisStart(); bubble('¡Voy a hacer temblar la mesa! 🌋'); cmd.anim(43); }
+/* --- 5. precisión de giros --- */
+async function labTurn() {
+  if (needConn()) return; const tk = ++labTok, alive = () => labTok === tk, n = +$('#labTurns').value, dir = +$('#labDir').value;
+  await tripod(alive); const h0 = lastHeading; bubble('Voy a girar ' + n + ' vuelta' + (n > 1 ? 's' : '') + '. ¡Fíjate si quedo mirando igual que al principio! 🎯');
+  await waitA(1200, alive);
+  for (let i = 1; i <= n * 4 && alive(); i++) { cmd.roll(0, (h0 + dir * 90 * i + 3600) % 360); await waitA(650, alive); }
+  cmd.roll(0, h0); $('#turnAsk').style.display = '';
+}
+/* --- 6. programación por bloques --- */
+const BLK = { f: ['⬆️', 'Avanzar 1 s'], b: ['⬇️', 'Retroceder 1 s'], r: ['↪️', 'Girar 90° der.'], l: ['↩️', 'Girar 90° izq.'], s: ['🔊', 'Sonido'], c: ['🌈', 'Cambiar color'], d: ['👀', 'Mover cabeza'], w: ['⏱️', 'Esperar 1 s'], rep: ['🔁', 'Repetir 4 veces:'], end: ['🔚', 'Fin repetir'] };
+let prog = JSON.parse(localStorage.getItem('r2prog') || '["rep","f","r","end"]');
+function progUI() {
+  localStorage.setItem('r2prog', JSON.stringify(prog)); let ind = 0;
+  $('#progList').innerHTML = prog.length ? prog.map((k, i) => { if (k === 'end') ind = Math.max(0, ind - 1); const h = `<li style="margin-left:${ind * 18}px" class="blk blk-${k}">${BLK[k][0]} ${BLK[k][1]}<button data-del="${i}">✕</button></li>`; if (k === 'rep') ind++; return h; }).join('') : '<li class="hint">Toca los bloques de arriba para armar tu programa.</li>';
+  $$('#progList [data-del]').forEach(b => b.onclick = () => { prog.splice(+b.dataset.del, 1); progUI(); });
+}
+async function progRun() {
+  if (needConn()) return; const tk = ++labTok, alive = () => labTok === tk; await tripod(alive); let h = lastHeading, ci = 0;
+  const lis = $$('#progList li');
+  async function exec(from, to) {
+    for (let i = from; i < to && alive(); i++) {
+      const k = prog[i]; lis.forEach(l => l.classList.remove('run')); if (lis[i]) lis[i].classList.add('run');
+      if (k === 'rep') { let depth = 1, j = i + 1; for (; j < prog.length; j++) { if (prog[j] === 'rep') depth++; if (prog[j] === 'end' && !--depth) break; } for (let r = 0; r < 4 && alive(); r++) await exec(i + 1, j); i = j; continue; }
+      if (k === 'f' || k === 'b') { await driveFor(h, k === 'f' ? 90 : -90, 1000, alive); cmd.roll(0, h); await waitA(300, alive); }
+      if (k === 'r' || k === 'l') { h = (h + (k === 'r' ? 90 : -90) + 360) % 360; cmd.roll(0, h); await waitA(800, alive); }
+      if (k === 's') { snd(pickArr(R2CAT.chatty || [1950])); await waitA(800, alive); }
+      if (k === 'c') { cmd.leds(rgb(...RAINBOW[ci++ % RAINBOW.length])); await waitA(400, alive); }
+      if (k === 'd') { cmd.dome(-60); await waitA(500, alive); cmd.dome(60); await waitA(500, alive); cmd.dome(0); await waitA(300, alive); }
+      if (k === 'w') await waitA(1000, alive);
+    }
+  }
+  await exec(0, prog.length); lis.forEach(l => l.classList.remove('run')); if (alive()) bubble('Programa terminado ✅ ¡Eres programador!');
+}
+
+/* =====================================================================
+   🎨 R2 ARTISTA
+   ===================================================================== */
+const ART = mind.art = Object.assign({ songs: [], dances: [], stories: [], poems: [] }, mind.art || {});
+let paintOn = false, paintTimer = null, paintLast = null, paintN = 0;
+function paintCv() { return $('#paintCv'); }
+function paintClear(keepOdo) { const c = paintCv(), g = c.getContext('2d'); c.width = Math.max(10, c.clientWidth * 2); c.height = Math.max(10, c.clientHeight * 2); g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, c.width, c.height); paintLast = null; paintN = 0; if (!keepOdo) odoReset(); }
+function paintToggle() {
+  paintOn = !paintOn; $('#paintGo').textContent = paintOn ? '⏸️ Pausar pintura' : '🖌️ Empezar a pintar'; $('#paintGo').classList.toggle('on', paintOn);
+  clearInterval(paintTimer); if (!paintOn) return;
+  if (!paintN || paintCv().width < 20) paintClear();
+  paintTimer = setInterval(() => {
+    const c = paintCv(); if (!c) return; const g = c.getContext('2d'), W = c.width, H = c.height, sc = Math.min(W, H) / +$('#paintArea').value;
+    const x = W / 2 + odo.x * sc, y = H / 2 - odo.y * sc, style = $('#paintStyle').value, sp = odo.spd || 0, hue = (odo.yaw + paintN * 2) % 360;
+    const col = $('#paintRainbow').checked ? `hsl(${hue},85%,55%)` : $('#paintColor').value;
+    if (paintLast && (Math.abs(x - paintLast[0]) > 0.5 || Math.abs(y - paintLast[1]) > 0.5)) {
+      paintN++;
+      if (style === 'trazo') { g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = +$('#paintSize').value * 2; g.beginPath(); g.moveTo(paintLast[0], paintLast[1]); g.lineTo(x, y); g.stroke(); }
+      else if (style === 'burbujas') { g.fillStyle = col.replace('hsl', 'hsla').replace(')', ',0.45)').replace(/^#(..)(..)(..)$/, (m, r, gg, b) => `rgba(${parseInt(r, 16)},${parseInt(gg, 16)},${parseInt(b, 16)},0.45)`); g.beginPath(); g.arc(x, y, 6 + sp / 255 * 40 + Math.random() * 10, 0, 7); g.fill(); }
+      else { g.save(); g.translate(x, y); g.rotate(odo.yaw * Math.PI / 180); g.strokeStyle = col; g.lineWidth = 3; const s = 10 + sp / 255 * 50, sides = 3 + paintN % 4; g.beginPath(); for (let i = 0; i <= sides; i++) { const a = i / sides * Math.PI * 2; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * s, Math.sin(a) * s); } g.stroke(); g.restore(); }
+    }
+    paintLast = [x, y];
+  }, 90);
+}
+function genArt() {   // obra abstracta a partir del recorrido guardado
+  const c = paintCv(), g = c.getContext('2d'); c.width = c.clientWidth * 2; c.height = c.clientHeight * 2; const W = c.width, H = c.height;
+  const R = seedRand(String(Date.now())), tr = odo.trail.length > 3 ? odo.trail : Array.from({ length: 40 }, (_, i) => [Math.sin(i * 0.7) * i * 0.03, Math.cos(i * 0.5) * i * 0.03]);
+  const bg = `hsl(${R() * 360},40%,${R() < 0.5 ? 12 : 94}%)`; g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  let mx = 0.3; tr.forEach(([x, y]) => mx = Math.max(mx, Math.abs(x), Math.abs(y))); const sc = Math.min(W, H) * 0.42 / mx, base = R() * 360;
+  tr.forEach(([x, y], i) => { const px = W / 2 + x * sc, py = H / 2 - y * sc; g.globalAlpha = 0.25 + R() * 0.5; g.fillStyle = `hsl(${(base + i * 7) % 360},80%,60%)`;
+    const k = i % 3; g.beginPath(); if (k === 0) g.arc(px, py, 8 + R() * 60, 0, 7); else if (k === 1) g.rect(px - 20 * R(), py - 20 * R(), 10 + R() * 70, 10 + R() * 70); else { g.moveTo(px, py - 40 * R()); g.lineTo(px + 40 * R(), py + 30 * R()); g.lineTo(px - 40 * R(), py + 30 * R()); } g.fill(); });
+  g.globalAlpha = 1; g.strokeStyle = '#fff8'; g.lineWidth = 3; g.beginPath(); tr.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](W / 2 + x * sc, H / 2 - y * sc)); g.stroke();
+  paintN = 1; bubble(pickArr(['Mi obra se llama «Recuerdos del hiperespacio» 🎨', 'La titulé «Bip abstracto n.º ' + (1 + (R() * 99 | 0)) + '» 🖼️', 'Esto es lo que siento cuando ruedo por la casa 🎨']));
+}
+function artSave(title) { const c = paintCv(); if (!paintN) return toast('Primero pinta algo 🎨'); const t = document.createElement('canvas'), w = 360; t.width = w; t.height = Math.round(c.height / c.width * w); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  albumAdd({ k: 'img', src: t.toDataURL('image/jpeg', 0.7), t: title || 'Obra de arte de R2 🎨', d: Date.now() }); toast('🖼️ Guardada en el álbum (Amigo → Memoria)'); }
+/* compositor */
+const SCALE = [['C5', 523], ['D5', 587], ['E5', 659], ['G5', 784], ['A5', 880], ['C6', 1047], ['D6', 1175], ['E6', 1319]];
+function composeNew() {
+  const R = Math.random, notes = [], len = 8 + (R() * 5 | 0); let i = R() * 5 | 0;
+  for (let k = 0; k < len; k++) { i = Math.max(0, Math.min(SCALE.length - 1, i + [-2, -1, -1, 0, 1, 1, 2][R() * 7 | 0])); notes.push([i, pickArr([0.15, 0.25, 0.25, 0.5])]); }
+  const names = ['Sinfonía de Endor', 'Balada del droide', 'Bip-hop galáctico', 'Nocturno de Tatooine', 'Marcha del tornillo', 'Vals del hiperespacio', 'Canción de cuna binaria'];
+  const song = { n: pickArr(names) + ' n.º ' + (ART.songs.length + 1), notes }; ART.songs.unshift(song); ART.songs.length = Math.min(ART.songs.length, 12); saveMind(); artUI(); playSong(song);
+}
+async function playSong(s) {
+  bubble('🎼 Te presento: «' + s.n + '»'); const r2 = (bt.connected || bt.demo) && $('#songR2').checked; let t = 0;
+  for (const [i, d] of s.notes) { beep(SCALE[i][1], d * 0.9); if (r2 && t % 2 === 0) { const L = R2CAT.chatty || [1950]; snd(L[(i * 7) % L.length]); } t++; await sleep(d * 1000 + 60); }
+}
+/* coreógrafo */
+function choreoNew() {
+  const L = ['dl', 'dr', 'tl', 'tr', 'lt', 'sn', 'an', 'ps'], steps = Array.from({ length: 8 + (Math.random() * 5 | 0) }, () => pickArr(L));
+  const names = ['El robot giratorio', 'La danza del astromecánico', 'Twist de Tatooine', 'El paso del wookiee', 'Bip-bop salvaje', 'La cumbia del droide'];
+  const d = { n: pickArr(names), steps }; ART.dances.unshift(d); ART.dances.length = Math.min(ART.dances.length, 12); saveMind(); artUI(); choreoPlay(d);
+}
+function choreoPlay(d) { if (needConn()) return; const tk = ++labTok; bubble('💃 Coreografía: «' + d.n + '»'); playChoreo(d.steps, () => labTok === tk); }
+/* escritor */
+const ST = {
+  inicio: ['Había una vez, en una galaxia muy lejana, un pequeño droide llamado R2.', 'Una noche estrellada, R2 despertó con una idea brillante.', 'En el planeta {p}, R2 vivía tranquilo con su mejor amigo, {n}.'],
+  problema: ['Un día, {v} robó {o}.', 'De pronto, la nave se quedó sin energía cerca de {p}.', 'Una tormenta de arena escondió {o} bajo las dunas.'],
+  accion: ['R2 encendió sus luces, giró su cabeza y dijo: «¡Bip-bup! ¡Vamos, {n}!».', 'Con su brazo secreto, R2 abrió una puerta que nadie había visto.', 'R2 usó su proyector para mostrar un mapa con la salida.'],
+  giro: ['Pero {v} era más astuto de lo que pensaban…', 'Justo entonces apareció un ewok que quería ayudar.', 'Lo que nadie sabía es que R2 tenía un cohete escondido.'],
+  final: ['Al final, recuperaron {o} y celebraron con una fiesta de luces. 🎉', 'Todos aprendieron que la amistad es la mejor herramienta. 💙', 'Y desde ese día, {n} y R2 fueron los héroes de {p}. ⭐'],
+};
+const ST_V = ['un jawa travieso', 'un cazarrecompensas', 'un droide sonda', 'Jabba el Hutt'], ST_O = ['el cristal kyber', 'el mapa secreto', 'la última galleta espacial', 'el sable de luz de Luke'];
+function storyNew() {
+  const p = pickArr(ADV_PLANETS)[0], v = pickArr(ST_V), o = pickArr(ST_O), f = s => fillPh(s.replace(/\{p\}/g, p).replace(/\{v\}/g, v).replace(/\{o\}/g, o));
+  const txt = ['inicio', 'problema', 'accion', 'giro', 'final'].map(k => f(pickArr(ST[k])));
+  const s = { n: pickArr(['R2 y ', 'La gran aventura de R2 en ', 'El misterio de ']) + (Math.random() < 0.5 ? p : o), txt }; ART.stories.unshift(s); ART.stories.length = Math.min(ART.stories.length, 10); saveMind(); artUI(); storyTell(s);
+}
+async function storyTell(s) { $('#storyOut').innerHTML = '<b>📖 ' + s.n + '</b><p>' + s.txt.join(' ') + '</p>'; for (const l of s.txt) { bubble(l); if (bt.connected || bt.demo) snd(pickArr(R2CAT.chatty || [1950])); await sleep(4300); } }
+/* poeta */
+function poemNew() {
+  const n = cap(ownerName()), mk = moodKey();
+  const A = [['Mis luces brillan por ti,', 'desde el día en que te vi.'], ['Soy pequeño y de metal,', 'pero mi cariño es total.'], ['Entre estrellas y planetas,', 'tú eres mi mejor cometa.'], ['Giro mi cabeza al cielo,', 'tu amistad es mi consuelo.'], ['Bip, bup, bip, te digo así:', 'la galaxia es mejor contigo aquí.'], ['Mis circuitos hacen tic-tac,', 'cuando juegas, ¡qué gran impact!']];
+  const B = [['Aunque mi idioma es solo pitar,', `${n}, te quiero de verdad.`], ['Si un día me quedo sin pila,', 'tu sonrisa me recarga en fila.'], ['Que la Fuerza te acompañe siempre,', 'y que R2 esté presente.'], ['No necesito aceite ni tuerca,', 'si mi amigo está cerca.']];
+  const a = pickArr(A), b = pickArr(B), title = { happy: 'Oda feliz', sad: 'Poema para un día gris', loving: 'Poema de amor droide', excited: '¡Poema emocionado!', bored: 'Poema para no aburrirse', grumpy: 'Poema gruñón (pero tierno)' }[mk] || 'Poema de R2';
+  const p = { n: title + ' para ' + n, l: [...a, ...b] }; ART.poems.unshift(p); ART.poems.length = Math.min(ART.poems.length, 10); saveMind(); artUI();
+  $('#poemOut').innerHTML = '<b>✒️ ' + p.n + '</b><p>' + p.l.join('<br>') + '</p>'; bubble(p.l.join(' ')); if (bt.connected || bt.demo) cmd.anim(40);
+}
+function artUI() {
+  const li = (arr, f, lbl) => arr.length ? arr.map((x, i) => `<button class="b" data-${lbl}="${i}">${f(x)}</button>`).join('') : '';
+  $('#songList').innerHTML = li(ART.songs, s => '🎵 ' + s.n, 'song'); $('#danceList').innerHTML = li(ART.dances, d => '💃 ' + d.n, 'dn');
+  $('#storyList').innerHTML = li(ART.stories, s => '📖 ' + s.n, 'st'); $('#poemList').innerHTML = li(ART.poems, p => '✒️ ' + p.n, 'pm');
+  $$('[data-song]').forEach(b => b.onclick = () => playSong(ART.songs[+b.dataset.song])); $$('[data-dn]').forEach(b => b.onclick = () => choreoPlay(ART.dances[+b.dataset.dn]));
+  $$('[data-st]').forEach(b => b.onclick = () => storyTell(ART.stories[+b.dataset.st])); $$('[data-pm]').forEach(b => b.onclick = () => { const p = ART.poems[+b.dataset.pm]; $('#poemOut').innerHTML = '<b>✒️ ' + p.n + '</b><p>' + p.l.join('<br>') + '</p>'; bubble(p.l.join(' ')); });
+}
+/* mini control para pintar sin salir de la pestaña */
+function holdPad(root) {
+  let iv = null; const stop = () => { clearInterval(iv); iv = null; if (bt.connected || bt.demo) cmd.stop(); };
+  root.querySelectorAll('[data-pd]').forEach(b => {
+    b.addEventListener('pointerdown', async e => { e.preventDefault(); if (needConn()) return; if (stance !== 1) { cmd.legs(1); await sleep(1500); } const k = b.dataset.pd; clearInterval(iv);
+      const tick = () => { if (k === 'f') cmd.roll(110, lastHeading); else if (k === 'b') cmd.roll(-90, lastHeading); else { lastHeading = (lastHeading + (k === 'r' ? 12 : -12) + 360) % 360; cmd.roll(k === 'r' || k === 'l' ? 60 : 0, lastHeading); } };
+      tick(); iv = setInterval(tick, 120); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+  });
+}
+
+/* ---------- enlazar la interfaz ---------- */
+$('#labGo').onclick = labRunStart; $('#labStop').onclick = () => labRunStop(false);
+$('#labSpd').oninput = e => $('#labSpdV').textContent = e.target.value + '%';
+$$('[data-acc]').forEach(b => b.onclick = () => labAcc(b.dataset.acc));
+$$('#accAsk [data-wob]').forEach(b => b.onclick = () => { LAB.acc.push([$('#accAsk').dataset.k, +b.dataset.wob]); labSave(); $('#accAsk').style.display = 'none'; bubble(+b.dataset.wob ? '¡Exacto! Eso es la inercia en acción 🔬' : 'Interesante… prueba el arranque brusco y compara 🔬'); });
+$$('[data-lshape]').forEach(b => b.onclick = () => labShape(b.dataset.lshape));
+$('#labN').oninput = e => $('#labNV').textContent = e.target.value;
+$('#seisGo').onclick = seisStart; $('#seisR2').onclick = seisR2;
+$('#turnGo').onclick = labTurn;
+$$('#turnAsk [data-err]').forEach(b => b.onclick = () => { LAB.turns.push(+b.dataset.err); labSave(); $('#turnAsk').style.display = 'none'; labUI(); });
+$$('[data-blk]').forEach(b => b.onclick = () => { if (prog.length >= 30) return toast('Máximo 30 bloques'); prog.push(b.dataset.blk); progUI(); });
+$('#progRun').onclick = progRun; $('#progStop').onclick = () => { labTok++; if (bt.connected || bt.demo) cmd.stop(); }; $('#progClear').onclick = () => { prog = []; progUI(); };
+$('#paintGo').onclick = paintToggle; $('#paintClear').onclick = () => paintClear(); $('#paintGen').onclick = genArt; $('#paintSave').onclick = () => artSave();
+$('#songNew').onclick = composeNew; $('#danceNew').onclick = choreoNew; $('#storyNew').onclick = storyNew; $('#poemNew').onclick = poemNew;
+holdPad($('#paintPad'));
+
+labUI(); progUI(); artUI();
+
+/* =====================================================================
+   💎 TIENDA GALÁCTICA (créditos de la mascota, sin dinero real)
+   ===================================================================== */
+mind.shop2 = mind.shop2 || {};
+const owns = id => !!mind.shop2[id];
+const SHOP2_CATS = [['saludo', '👋 Saludos'], ['baile', '💃 Bailes'], ['perso', '🎭 Personalidades'], ['sonido', '🔊 Sonidos'], ['tema', '🎨 Temas'], ['leyenda', '🏛️ Misiones'], ['fiesta', '🎉 Festivos'], ['secreto', '🤫 Secretos']];
+const SHOP2 = {
+  sg_jedi:    ['saludo', '🧘', 'Saludo Jedi', 40, [['d', -30], ['a', 33], ['w', 1500], ['h', 255], ['s', 3302], ['w', 1200], ['h', 0], ['d', 0]]],
+  sg_real:    ['saludo', '👑', 'Saludo real', 40, [['l', [255, 190, 0]], ['a', 33], ['w', 1600], ['s', 2813], ['d', 60], ['w', 500], ['d', -60], ['w', 500], ['d', 0]]],
+  sg_cantina: ['saludo', '🎷', 'Saludo de la cantina', 50, [['s', 1950], ['d', -40], ['w', 350], ['d', 40], ['w', 350], ['s', 2061], ['d', -40], ['w', 350], ['d', 40], ['w', 350], ['a', 40], ['d', 0]]],
+  sd_robot:   ['baile', '🤖', 'Baile "El robot"', 60, ['dl', 'ps', 'dr', 'ps', 'tl', 'tr', 'tl', 'tr', 'an', 'lt', 'dl', 'dr']],
+  sd_disco:   ['baile', '🪩', 'Disco galáctico', 70, ['lt', 'dl', 'lt', 'dr', 'sn', 'lt', 'tl', 'lt', 'tr', 'an', 'lt', 'sn', 'lt']],
+  sd_lunar:   ['baile', '🌙', 'Paso lunar', 80, ['ps', 'dl', 'ps', 'tl', 'ps', 'dr', 'ps', 'tr', 'ps', 'an', 'sn', 'lt']],
+  sp_pirata:  ['perso', '🏴‍☠️', 'Personalidad pirata', 80, ['¡Arrr! ¡Bip-bup, marinero!', '¡Al abordaje!', 'Busco un tesoro de tornillos dorados. ¡Arrr!', '¡Izad las velas… digo, las luces!', 'Este droide no le teme a ningún mar galáctico.']],
+  sp_detect:  ['perso', '🕵️', 'Personalidad detective', 80, ['Mmm… aquí hay un misterio. 🔍', 'Elemental, mi querido humano.', 'Mis sensores detectan… ¡una pista!', 'El culpable siempre deja huellas… o tornillos.', 'Caso resuelto. ¡Bip!']],
+  sp_abuelo:  ['perso', '👴', 'Droide abuelito', 80, ['En mis tiempos, los droides rodábamos en la arena… ¡sin rueditas!', 'Ay, mis tornillos ya no son lo que eran.', 'Te voy a contar una historia de la Antigua República…', '¿Ya comiste? Estás muy flaquito.', 'Bip… bip… me quedé dormido otra vez.']],
+  ss_alarma:  ['sonido', '🚨', 'Alarma imperial', 50, [[1737, 250], [1809, 250], [1737, 250], [1821, 250], [1831, 500]]],
+  ss_canto:   ['sonido', '🎶', 'Canto de R2', 50, [[3302, 450], [3394, 450], [3439, 450], [2600, 600]]],
+  ss_risa:    ['sonido', '😈', 'Risa malvada', 50, [[2919, 600], [2935, 600], [2950, 600], [2955, 600]]],
+  st_holo:    ['tema', '💠', 'Tema Holograma', 100, 'holo'],
+  st_oro:     ['tema', '🏆', 'Tema Oro galáctico', 120, 'oro'],
+  st_navidad: ['tema', '🎄', 'Tema Navideño', 80, 'navidad'],
+  sm_estrella:['leyenda', '⭐', 'La Estrella de la Muerte', 100, 'estrella'],
+  sm_hoth:    ['leyenda', '❄️', 'Rescate en Hoth', 100, 'hoth'],
+  sm_templo:  ['leyenda', '🏛️', 'El templo Jedi perdido', 100, 'templo'],
+  sf_hallo:   ['fiesta', '🎃', 'Modo Halloween', 60, 'hallo'],
+  sf_anio:    ['fiesta', '🎆', 'Modo Año nuevo', 60, 'anio'],
+  sf_amor:    ['fiesta', '💘', 'Modo San Valentín', 60, 'amor'],
+  sc_hipo:    ['secreto', '🫢', 'Le da hipo', 40, 'hipo'],
+  sc_estornudo:['secreto', '🤧', 'Estornuda', 40, 'estornudo'],
+  sc_ronca:   ['secreto', '😴', 'Ronca al dormir', 40, 'ronca'],
+};
+let shopCat = 'saludo';
+const PERSONA_TEMP = { love: ['Te quiero mucho, {n} 💙', '¡Eres mi humano favorito!', 'Mis circuitos hacen corazoncitos por ti 💕', '¿Te he dicho que eres genial?', '*se acerca para un abrazo*'] };
+function personaLine() {
+  const p = mind.persona; if (!p) return null;
+  if (p === 'love' && mind.personaUntil && Date.now() > mind.personaUntil) { mind.persona = mind.prevPersona || null; saveMind(); return null; }
+  const L = PERSONA_TEMP[p] || (SHOP2[p] && SHOP2[p][4]); return L && Math.random() < 0.4 ? fillPh(pickArr(L)) : null;
+}
+async function festive(k, alive = () => true) {
+  if (needConn()) return;
+  const S = { hallo: [[255, 90, 0], [120, 0, 200]], anio: [[255, 215, 0], [255, 255, 255], [0, 120, 255]], amor: [[255, 30, 90], [255, 120, 180]] }[k];
+  bubble({ hallo: '🎃 ¡Dulce o truco! Bip-buuu 👻', anio: '🎆 ¡Feliz año nuevo! 3… 2… 1… ¡BIP!', amor: '💘 ¡Feliz día del amor y la amistad!' }[k]);
+  for (let i = 0; i < 16 && alive(); i++) { cmd.leds({ ...rgb(...S[i % S.length]), [LED.HOLO]: i % 2 ? 255 : 0 }); cmd.dome(i % 2 ? 50 : -50);
+    if (i % 4 === 0) snd(k === 'hallo' ? pickArr([3797, 1915, 3484]) : pickArr(R2CAT.excited || [2600])); await sleep(450); }
+  cmd.dome(0); cmd.anim(k === 'hallo' ? 45 : 54);
+}
+async function secretBehavRun(k) {
+  if (!(bt.connected || bt.demo)) return;
+  if (k === 'hipo') { bubble('¡Hic! 🫢'); for (let i = 0; i < 4; i++) { cmd.dome(i % 2 ? 15 : -10); snd(1623); await sleep(900); } cmd.dome(0); bubble('Ya se me quitó el hipo. ¡Bip!'); }
+  if (k === 'estornudo') { bubble('Aaa… aaa… 😮'); cmd.dome(-30); await sleep(1200); snd(3825); cmd.dome(30); cmd.leds(rgb(255, 255, 255)); bubble('¡ACHÚÚÚ! 🤧'); await sleep(800); cmd.dome(0); setTimeout(moodLights, 1500); }
+  if (k === 'ronca') { bubble('Zzz… zzz… 😴'); cmd.leds(rgb(0, 0, 40)); for (let i = 0; i < 3; i++) { snd(1915); cmd.dome(-15); await sleep(1500); cmd.dome(0); await sleep(1200); } }
+}
+function secretBehav() {   // usado por la conducta espontánea
+  const mine = Object.keys(SHOP2).filter(id => SHOP2[id][0] === 'secreto' && owns(id)); if (!mine.length) return false;
+  const k = SHOP2[pickArr(mine)][4]; if (k === 'ronca' && moodKey() !== 'sleepy') return false; secretBehavRun(k); return true;
+}
+function shopUse(id) {
+  const it = SHOP2[id], [cat, , name, , v] = it;
+  if (cat === 'saludo') { if (needConn()) return; bubble(it[1] + ' ' + name); iaRunTrick(v); }
+  if (cat === 'baile') { if (needConn()) return; const tk = ++labTok; bubble('💃 ' + name); playChoreo(v, () => labTok === tk); }
+  if (cat === 'perso') { mind.persona = mind.persona === id ? null : id; saveMind(); toast(mind.persona ? '🎭 Personalidad activa: ' + name : '🎭 Personalidad normal'); if (mind.persona) r2Say('excited', fillPh(pickArr(v))); }
+  if (cat === 'sonido') { if (needConn()) return; (async () => { for (const [s, ms] of v) { snd(s); await sleep(ms); } })(); bubble('🔊 ' + name); }
+  if (cat === 'tema') { setTheme(v); }
+  if (cat === 'leyenda') { $('nav button[data-tab="t-fun"]').click(); setTimeout(() => advStart(ADV_LEGEND[v]), 200); }
+  if (cat === 'fiesta') festive(v);
+  if (cat === 'secreto') secretBehavRun(v);
+  shopUI();
+}
+function shopBuy(id) {
+  const it = SHOP2[id]; if (owns(id)) return shopUse(id);
+  if ((P.cr || 0) < it[3]) return toast('⚡ Te faltan ' + (it[3] - (P.cr || 0)) + ' créditos. ¡Juega y cuida a tu droide para ganar más!');
+  addCr(-it[3]); mind.shop2[id] = Date.now(); saveMind(); toast('💎 ¡Desbloqueaste ' + it[2] + '!'); r2Say('excited', '¡Gracias! ¡' + it[2] + ' desbloqueado! ' + it[1], 54);
+  if (it[0] === 'tema') { const g = $('#themeGrid'); if (g) g.innerHTML = ''; setTheme(it[4]); }
+  if (it[0] === 'saludo' && !mind.greetSel) mind.greetSel = id;
+  saveMind(); shopUI();
+}
+function shopUI() {
+  if (!$('#shop2')) return;
+  $('#shopCr').textContent = '⚡ ' + (P.cr || 0);
+  $('#shopCats').innerHTML = SHOP2_CATS.map(([k, n]) => `<button data-sc="${k}" class="${k === shopCat ? 'act' : ''}">${n}</button>`).join('');
+  $$('#shopCats [data-sc]').forEach(b => b.onclick = () => { shopCat = b.dataset.sc; shopUI(); });
+  $('#shop2').innerHTML = Object.entries(SHOP2).filter(([, it]) => it[0] === shopCat).map(([id, it]) => {
+    const own = owns(id), active = (it[0] === 'perso' && mind.persona === id) || (it[0] === 'saludo' && mind.greetSel === id);
+    const extra = it[0] === 'saludo' && own ? `<button class="b" data-gsel="${id}">${mind.greetSel === id ? '⭐ Al conectar' : '☆ Al conectar'}</button>` : '';
+    return `<div class="shi${active ? ' eq' : ''}"><span style="font-size:26px">${it[1]}</span><div><b>${it[2]}</b><small>${own ? (active ? '✅ Activo' : 'Desbloqueado') : '⚡ ' + it[3] + ' créditos'}</small></div>${extra}<button class="b${own ? '' : ' pri'}" data-buy="${id}">${own ? (it[0] === 'perso' ? (active ? 'Quitar' : 'Activar') : '▶️ Usar') : 'Comprar'}</button></div>`;
+  }).join('');
+  $$('#shop2 [data-buy]').forEach(b => b.onclick = () => shopBuy(b.dataset.buy));
+  $$('#shop2 [data-gsel]').forEach(b => b.onclick = () => { mind.greetSel = mind.greetSel === b.dataset.gsel ? null : b.dataset.gsel; saveMind(); shopUI(); });
+}
+function shopGreet() { if (mind.greetSel && owns(mind.greetSel)) { bubble(SHOP2[mind.greetSel][1] + ' ' + SHOP2[mind.greetSel][2]); iaRunTrick(SHOP2[mind.greetSel][4]); return true; } return false; }
+
+/* =====================================================================
+   🤫 CÓDIGOS SECRETOS
+   ===================================================================== */
+const CODES = { '1138': '🔐 Misión secreta', '1977': '🌌 Saludo galáctico', 'R2LOVE': '💙 Personalidad cariñosa', 'GHOST': '👻 Modo fantasma', 'HYPER': '🚀 Coreografía hiperespacial', 'REBEL': '✊ Celebración rebelde', '404': '⚠️ Falla del sistema' };
+function overlay(html, cls, ms) { const o = document.createElement('div'); o.className = 'fxOv ' + cls; o.innerHTML = html; document.body.appendChild(o); setTimeout(() => o.remove(), ms); return o; }
+async function codeRun(raw) {
+  const c = raw.trim().toUpperCase().replace(/\s+/g, ''); if (!c) return;
+  if (!CODES[c]) { toast('❌ Código desconocido… sigue intentando 🤔'); if (bt.connected || bt.demo) snd(3101); return; }
+  mind.codes = mind.codes || {}; const first = !mind.codes[c]; mind.codes[c] = Date.now(); saveMind(); codesUI();
+  if (first) { addCr(10, 'Código secreto descubierto'); diary('Descubrí el código secreto ' + c); }
+  toast('🤫 ' + CODES[c]); const conn = bt.connected || bt.demo;
+  if (c === '1138') { $('nav button[data-tab="t-fun"]').click(); setTimeout(() => advStart(ADV_LEGEND.thx), 250); }
+  if (c === '1977') { bubble('🌌 ¡Saludos galácticos desde 1977, el año en que comenzó la aventura! ✨'); if (conn) { cmd.leds({ ...rgb(255, 255, 255), [LED.HOLO]: 255, [LED.LOGIC]: 255 }); snd(2813); cmd.anim(33); setTimeout(() => { snd(3302); cmd.anim(54); }, 2500); } }
+  if (c === 'R2LOVE') { if (mind.persona !== 'love') mind.prevPersona = mind.persona; mind.persona = 'love'; mind.personaUntil = Date.now() + 30 * 60000; mind.mood.love = clamp(mind.mood.love + 10); saveMind(); overlay('💙💕💙💕💙', 'hearts', 3500); r2Say('loving', 'Activando modo cariñoso por 30 minutos… ¡te quiero mucho, ' + ownerName() + '! 💙', 40); if (conn) cmd.leds(rgb(255, 60, 150)); }
+  if (c === 'GHOST') { document.body.classList.add('ghost'); setTimeout(() => document.body.classList.remove('ghost'), 20000); bubble('👻 Buuuuu… soy el fantasma de un droide…');
+    if (conn) { rgbOff(); for (let i = 0; i < 10; i++) { cmd.holo(Math.random() < 0.5 ? 255 : 0); cmd.dome(rnd(-90, 90)); if (i % 3 === 0) snd(pickArr([3484, 1915, 3608])); await sleep(700); } cmd.holo(0); cmd.dome(0); setTimeout(moodLights, 15000); } }
+  if (c === 'HYPER') { overlay('', 'warp', 3200); bubble('🚀 ¡Saltando al hiperespacio!'); if (conn) { snd(2586); cmd.leds(rgb(255, 255, 255)); const tk = ++labTok; await sleep(1200); await playChoreo(['lt', 'dl', 'dr', 'lt', 'tl', 'tr', 'an', 'lt', 'dl', 'dr', 'sn', 'lt'], () => labTok === tk); } }
+  if (c === 'REBEL') { overlay('✊ ¡POR LA REBELIÓN! ✊', 'rebel', 3500); bubble('✊ ¡Viva la Alianza Rebelde! ¡Bip-bip-hurra!'); if (conn) { for (let i = 0; i < 10; i++) { cmd.leds(rgb(...(i % 2 ? [255, 90, 0] : [255, 0, 0]))); cmd.dome(i % 2 ? 70 : -70); if (i % 3 === 0) snd(pickArr(R2CAT.excited || [2600])); await sleep(420); } cmd.dome(0); cmd.anim(54); } }
+  if (c === '404') { overlay('<div><b>ERROR 404</b><br>R2-D2 no encontrado<br><small>Sistema dañado… reiniciando…</small></div>', 'e404', 4200); if (conn) { snd(3825); cmd.anim(14); for (let i = 0; i < 8; i++) { cmd.leds({ ...rgb(Math.random() * 255, 0, 0), [LED.LOGIC]: i % 2 ? 255 : 0 }); await sleep(250); } rgbOff(); }
+    await sleep(4300); r2Say('chatty', '¡Era broma! 😜 Sigo aquí, todo funciona perfecto.', 51); if (conn) setTimeout(moodLights, 800); }
+}
+function codesUI() { const f = Object.keys(mind.codes || {}); $('#codesFound').innerHTML = `Descubiertos: <b>${f.length}/${Object.keys(CODES).length}</b> ` + f.map(c => `<span class="pill">${c}</span>`).join(' ') + (f.length < 7 ? '<br><small>Pista: busca números y palabras famosas de Star Wars… y también errores de internet 😉</small>' : ' 🏆 ¡Los encontraste todos!'); }
+
+/* =====================================================================
+   📔 MEMORIA Y APRENDIZAJE
+   ===================================================================== */
+const MEM = mind.mem = Object.assign({ greet: {}, use: {}, fav: [], dates: [], prefs: {} }, mind.mem || {});
+const memSave = () => { mind.mem = MEM; saveMind(); };
+function memPref(k) { MEM.prefs[k] = (MEM.prefs[k] || 0) + 1; if (Math.random() < 0.3) memSave(); }
+function memUse(k) { MEM.use[k] = (MEM.use[k] || 0) + 1; if (Math.random() < 0.3) memSave(); }
+const PREF_N = { games: '🎮 Juegos', talk: '💬 Platicar', dance: '💃 Bailar', music: '🎵 Música', modes: '🌀 Modos locos', drive: '🕹️ Manejar' };
+function memWeight(skill) { const tot = Object.values(MEM.prefs).reduce((a, b) => a + b, 0) || 1, m = { aburrido: 'games', chiste: 'talk', pregunta: 'talk', baile: 'dance', practica: 'modes', recuerdo: 'talk' }[skill]; return m ? 1 + 2 * (MEM.prefs[m] || 0) / tot : 1; }
+const GREETS = { wave: ['👋', 'Saludo con la cabeza'], dance: ['💃', 'Bailecito'], lights: ['🌈', 'Luces de colores'], beep: ['🎵', 'Canción de bips'] };
+async function memGreet() {
+  if (shopGreet()) return;
+  const keys = Object.keys(GREETS), w = keys.map(k => 1 + (MEM.greet[k] || 0) * 2), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, g = keys[0];
+  for (let i = 0; i < keys.length; i++) { r -= w[i]; if (r <= 0) { g = keys[i]; break; } }
+  const t0 = Date.now();
+  if (g === 'wave') { for (const a of [-50, 50, -50, 0]) { cmd.dome(a); await sleep(350); } }
+  if (g === 'dance') { const tk = ++labTok; await playChoreo(['dl', 'dr', 'an'], () => labTok === tk); }
+  if (g === 'lights') { for (const c of RAINBOW) { cmd.leds(rgb(...c)); await sleep(250); } }
+  if (g === 'beep') { for (const s of [2813, 2824, 2828]) { snd(s); await sleep(500); } }
+  setTimeout(() => { if (lastUser > t0) { MEM.greet[g] = (MEM.greet[g] || 0) + 1; memSave(); memUI(); } }, 25000);
+}
+function memRoutine() {
+  const top = (pre, n) => Object.entries(MEM.use).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => +k.slice(2));
+  const an = top('a:', 3), sn = top('s:', 3); if (an.length + sn.length < 2) return toast('Usa más animaciones y sonidos (en 🎭 Emociones) para que R2 aprenda tus favoritos');
+  const steps = [{ t: 'legs', v: 1 }, { t: 'wait', ms: 1200 }];
+  for (let i = 0; i < Math.max(an.length, sn.length); i++) { if (sn[i]) steps.push({ t: 'sound', v: sn[i] }); steps.push({ t: 'dome', v: i % 2 ? 60 : -60 }, { t: 'wait', ms: 700 }); if (an[i]) steps.push({ t: 'anim', v: an[i] }, { t: 'wait', ms: 2500 }); }
+  steps.push({ t: 'dome', v: 0 }); const name = '✨ Mis favoritos'; seqs[name] = steps; saveSeqs(); if (typeof renderSeqs === 'function') renderSeqs();
+  r2Say('excited', '¡Creé una rutina con lo que más te gusta! Está en Manejar → Rutinas: «' + name + '» ✨', 37);
+}
+function memDatesCheck() {
+  const md = today().slice(5), hit = MEM.dates.filter(d => d.d.slice(5) === md); if (!hit.length || MEM.celebrated === today()) return;
+  MEM.celebrated = today(); memSave(); const d = hit[0];
+  setTimeout(() => { toast('📅 ¡Hoy es ' + d.e + ' ' + d.n + '!'); r2Say('excited', '¡Hoy es un día especial: ' + d.e + ' ' + d.n + '! ¡Felicidades! 🎉', 54); if (bt.connected || bt.demo) festive('anio'); }, 5000);
+}
+function daysUntil(dstr) { const now = new Date(); now.setHours(0, 0, 0, 0); const [, m, dd] = dstr.split('-').map(Number); let t = new Date(now.getFullYear(), m - 1, dd); if (t < now) t = new Date(now.getFullYear() + 1, m - 1, dd); return Math.round((t - now) / 86400000); }
+/* álbum */
+let ALBUM = JSON.parse(localStorage.getItem('r2album') || '[]');
+function albumSave() { for (let k = 0; k < 30; k++) { try { localStorage.setItem('r2album', JSON.stringify(ALBUM)); return; } catch (e) { let i = -1; for (let q = ALBUM.length - 1; q >= 0; q--) if (ALBUM[q].k === 'img') { i = q; break; } if (i < 0) return; ALBUM.splice(i, 1); toast('Álbum lleno: borré la foto más vieja'); } } }
+function albumAdd(x) { ALBUM.unshift(x); const imgs = ALBUM.filter(a => a.k === 'img'); if (imgs.length > 20) ALBUM.splice(ALBUM.lastIndexOf(imgs[imgs.length - 1]), 1); ALBUM.length = Math.min(ALBUM.length, 60); albumSave(); memUI(); }
+function albumPhoto(file) {
+  const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), w = 360, h = Math.round(im.height / im.width * w); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+    const t = ($('#albumCap').value || '').trim().slice(0, 40) || 'Aventura con R2'; albumAdd({ k: 'img', src: c.toDataURL('image/jpeg', 0.7), t, d: Date.now() }); $('#albumCap').value = ''; r2Say('excited', '¡Qué buena foto! La guardé en mi álbum 📸', 37); }; im.src = fr.result; }; fr.readAsDataURL(file);
+}
+function albumView(i) {
+  const a = ALBUM[i]; const o = overlay(`<div class="albBig">${a.k === 'img' ? `<img src="${a.src}">` : `<div style="font-size:90px">${a.e}</div>`}<b>${a.t}</b><small>${new Date(a.d).toLocaleDateString()}</small><div class="row"><button class="b danger" id="albDel">🗑️ Borrar</button><button class="b pri" id="albClose">Cerrar</button></div></div>`, 'albOv', 600000);
+  o.querySelector('#albClose').onclick = () => o.remove(); o.querySelector('#albDel').onclick = () => { ALBUM.splice(i, 1); albumSave(); o.remove(); memUI(); };
+}
+function memUI() {
+  if (!$('#memGames')) return;
+  const g = {}; Object.values(mind.days || {}).forEach(d => Object.entries(d).forEach(([k, v]) => { if (k.startsWith('g_') && k !== 'g_star') g[k.slice(2)] = (g[k.slice(2)] || 0) + v; }));
+  const gl = Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 3), gname = k => { const b = document.querySelector(`[data-g="${k}"]`); return b ? b.textContent.trim() : k; };
+  $('#memGames').innerHTML = gl.length ? gl.map(([k, v], i) => `${['🥇', '🥈', '🥉'][i]} ${gname(k)} <small>(${v} veces)</small>`).join('<br>') : '<small>Todavía no sé cuál te gusta más. ¡Juguemos!</small>';
+  const gr = Object.entries(MEM.greet).sort((a, b) => b[1] - a[1])[0];
+  $('#memGreet').innerHTML = gr ? GREETS[gr[0]][0] + ' ' + GREETS[gr[0]][1] + ' <small>(lo uso más seguido al conectar)</small>' : '<small>Lo estoy aprendiendo: cuando te saludo y me respondes, lo anoto.</small>';
+  const tot = Object.values(MEM.prefs).reduce((a, b) => a + b, 0);
+  $('#memPrefs').innerHTML = tot ? Object.entries(MEM.prefs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<div class="lbar"><span>${PREF_N[k] || k}</span><div><i style="width:${v / tot * 100}%"></i></div><b>${Math.round(v / tot * 100)}%</b></div>`).join('') + '<p class="hint">Mi Modo IA propone más de lo que más te gusta.</p>' : '<small>Juega, platica y baila conmigo y me iré adaptando a ti.</small>';
+  const fav = (mind.diary || []).filter(d => MEM.fav.includes(d[0])), rest = (mind.diary || []).filter(d => !MEM.fav.includes(d[0])).slice(0, 6);
+  $('#memFav').innerHTML = fav.concat(rest).map(d => `<li><button class="star${MEM.fav.includes(d[0]) ? ' on' : ''}" data-fav="${d[0]}">${MEM.fav.includes(d[0]) ? '⭐' : '☆'}</button><small>${new Date(d[0]).toLocaleDateString()}</small> ${String(d[1]).replace(/</g, '&lt;')}</li>`).join('') || '<li class="hint">Aún no hay recuerdos.</li>';
+  $$('#memFav [data-fav]').forEach(b => b.onclick = () => { const t = +b.dataset.fav, i = MEM.fav.indexOf(t); if (i >= 0) MEM.fav.splice(i, 1); else { MEM.fav.push(t); bubble('¡Ese también es uno de mis recuerdos favoritos! ⭐'); } memSave(); memUI(); });
+  $('#memDates').innerHTML = MEM.dates.length ? MEM.dates.map((d, i) => ({ d, i, n: daysUntil(d.d) })).sort((a, b) => a.n - b.n).map(({ d, i, n }) => `<li>${d.e} <b>${d.n.replace(/</g, '&lt;')}</b> <small>${d.d.slice(8)}/${d.d.slice(5, 7)} · ${n === 0 ? '¡HOY! 🎉' : 'faltan ' + n + ' días'}</small><button class="star" data-dd="${i}">✕</button></li>`).join('') : '<li class="hint">Agrega cumpleaños y días especiales: R2 te los recordará.</li>';
+  $$('#memDates [data-dd]').forEach(b => b.onclick = () => { MEM.dates.splice(+b.dataset.dd, 1); memSave(); memUI(); });
+  $('#albumGrid').innerHTML = ALBUM.length ? ALBUM.map((a, i) => `<button class="alb" data-alb="${i}">${a.k === 'img' ? `<img src="${a.src}" alt="">` : `<span>${a.e}</span>`}<small>${a.t.replace(/</g, '&lt;')}</small></button>`).join('') : '<p class="hint" style="grid-column:1/-1">Aquí aparecerán fotos, obras de arte y estampas de aventuras.</p>';
+  $$('#albumGrid [data-alb]').forEach(b => b.onclick = () => albumView(+b.dataset.alb));
+}
+$('#codeGo').onclick = () => { codeRun($('#codeIn').value); $('#codeIn').value = ''; };
+$('#codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#codeGo').click(); });
+$('#memRoutine').onclick = memRoutine;
+$('#memDateAdd').onclick = () => { const d = $('#memDateD').value, n = $('#memDateN').value.trim().slice(0, 30); if (!d || !n) return toast('Pon la fecha y el nombre'); MEM.dates.push({ d, n, e: $('#memDateE').value }); memSave(); $('#memDateN').value = ''; memUI(); r2Say('positive', '¡Anotado! No olvidaré ' + n + ' 📅'); };
+$('#albumFile').onchange = e => { const f = e.target.files[0]; if (f) albumPhoto(f); e.target.value = ''; };
+shopUI(); codesUI(); memUI(); memDatesCheck();
+setInterval(() => { shopUI(); }, 30000);
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
@@ -5794,7 +6723,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.45). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.46). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
