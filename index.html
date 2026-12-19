@@ -27,12 +27,16 @@ header h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400;le
 .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;margin-right:6px}
 .dot.on{background:var(--ok)} .dot.demo{background:var(--warn)}
 .batt{font-size:12px;color:var(--mut);min-width:44px;text-align:right}
-main{flex:1;overflow-y:auto;padding:6px 14px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-nav{display:flex;margin:4px 14px 8px;background:var(--panel);border-radius:12px;overflow-x:auto;overflow-y:hidden;flex-shrink:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}
-nav button{flex:1 0 auto;min-width:46px;background:none;border:0;color:var(--mut);padding:9px 0 7px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
-nav button.act{background:var(--blue);color:#06202c;font-weight:700}
-nav button.act span{filter:none;opacity:1}
+main{flex:1;overflow-y:auto;padding:6px 14px calc(96px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+nav{display:flex;gap:6px;margin:2px 14px 8px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;display:none}
+nav button.vis{display:block}nav button.act{background:var(--blue);border-color:var(--blue);color:#06202c;box-shadow:0 2px 12px #0006}
+nav.one{display:none}
+#gbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:120;display:flex;background:rgba(20,24,36,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffff14;border-radius:24px;padding:6px;box-shadow:0 10px 30px #0008}
+#gbar button{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border-radius:18px;font-size:10.5px;font-weight:600;transition:background .2s,color .2s}
+#gbar button i{font-style:normal;font-size:22px;filter:grayscale(1) brightness(1.5);opacity:.7;transition:transform .25s}
+#gbar button.act{background:#ffffff14;color:var(--blue)}#gbar button.act i{filter:none;opacity:1;transform:translateY(-2px) scale(1.12)}
+section.tab.act{animation:tabIn .28s ease}@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 section.tab{display:none} section.tab.act{display:block}
 .ptop{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.pcr{background:#2b2510;border:1px solid #f5c542;color:#f5c542;border-radius:20px;padding:4px 10px;font-weight:800;white-space:nowrap}
 .pacts .b{padding:8px 4px;font-size:20px;line-height:1.1}.pacts .b small{font-size:11px}.pbar{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;font-size:12px}.pbar .mbar{margin:3px 0}
@@ -189,30 +193,23 @@ window.addEventListener('error', function (e) {
   <button class="b pri" id="btnConnect">Conectar</button>
   <button class="pwr" id="pwrBtn" title="Apagar R2">⏻</button>
 </header>
-<nav>
-  <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
-  <button data-tab="t-pet"><span>🐾</span>Mascota</button>
-  <button data-tab="t-fx"><span>💡</span>Luces</button>
-  <button data-tab="t-emo"><span>🎭</span>Emoción</button>
-  <button data-tab="t-mind"><span>🤖</span>Amigo</button>
-  <button data-tab="t-voice"><span>🎙️</span>Voz</button>
-  <button data-tab="t-seq"><span>📜</span>Rutinas</button>
-  <button data-tab="t-path"><span>🗺️</span>Rutas</button>
-  <button data-tab="t-holo"><span>🌀</span>Holo</button>
-  <button data-tab="t-xmas"><span>🎄</span>Navidad</button>
-  <button data-tab="t-games"><span>🎮</span>Juegos</button>
-  <button data-tab="t-net"><span>👥</span>Red</button>
-  <button data-tab="t-modes"><span>⚙️</span>Modos</button>
+<nav id="subnav">
+  <button data-tab="t-pet" data-sec="inicio">🐾 Mascota</button>
+  <button class="act" data-tab="t-drive" data-sec="manejar">🕹️ Manejar</button>
+  <button data-tab="t-path" data-sec="manejar">🗺️ Rutas</button>
+  <button data-tab="t-seq" data-sec="manejar">📜 Rutinas</button>
+  <button data-tab="t-games" data-sec="jugar">🎮 Juegos</button>
+  <button data-tab="t-emo" data-sec="jugar">🎭 Emociones</button>
+  <button data-tab="t-xmas" data-sec="jugar">🎄 Música</button>
+  <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
+  <button data-tab="t-voice" data-sec="amigo">🎙️ Voz</button>
+  <button data-tab="t-net" data-sec="amigo">👥 Red</button>
+  <button data-tab="t-modes" data-sec="mas">🎖️ Modos</button>
+  <button data-tab="t-fx" data-sec="mas">💡 Luces</button>
 </nav>
 
 <main>
-  <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.40</b><br>
-    Bluetooth en este navegador: <b id="dBle">…</b><br>
-    Navegador: <span id="dUa">…</span><br>
-    Último evento: <b id="dLast">ninguno</b>
-    <div id="diagErr" style="display:none;color:var(--bad);margin-top:6px"></div>
-  </div>
+  <div id="diagErr" class="banner" style="display:none;color:var(--bad)"></div>
   <div class="banner" id="bleWarn" style="display:none">
     <b>Este navegador no tiene Bluetooth.</b> En iPhone abre esta página con la app gratuita <b>Bluefy – Web BLE Browser</b> (App Store).
     En Android o computadora usa <b>Chrome</b>. Mientras tanto puedes probar la app en <b>Modo demo</b>.
@@ -553,7 +550,7 @@ window.addEventListener('error', function (e) {
   </section>
 
   <!-- ===== HOLOGRAMA ===== -->
-  <section class="tab" id="t-holo">
+  <section class="tab" id="t-holo" style="display:none!important" aria-hidden="true">
     <div class="card">
       <h2>HOLOGRAMA</h2>
       <div id="holoStage">
@@ -797,7 +794,13 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.40</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.41</p>
+    </div>
+    <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.41</b><br>
+      Bluetooth en este navegador: <b id="dBle">…</b><br>
+      Navegador: <span id="dUa">…</span><br>
+      Último evento: <b id="dLast">ninguno</b>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -806,12 +809,19 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 </main>
+<div id="gbar">
+  <button data-grp="inicio"><i>🐾</i><span>Inicio</span></button>
+  <button data-grp="manejar"><i>🕹️</i><span>Manejar</span></button>
+  <button data-grp="jugar"><i>🎮</i><span>Jugar</span></button>
+  <button data-grp="amigo"><i>💬</i><span>Amigo</span></button>
+  <button data-grp="mas"><i>⚙️</i><span>Más</span></button>
+</div>
 <div id="bipBox" style="display:none;position:fixed;inset:0;z-index:250;background:#000a;align-items:center;justify-content:center;padding:20px"></div>
 <div id="pickModel" style="display:none;position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 20%,#132036,#05070f 70%);padding:30px 20px;overflow:auto">
   <h2 style="text-align:center;margin:10px 0 4px;font-size:22px">¿Con qué droide vas a jugar?</h2>
   <p style="text-align:center;color:var(--mut);margin:0 0 18px;font-size:14px">Elige tu droide Sphero. Puedes cambiarlo después tocando el título.</p>
   <div style="display:grid;gap:14px;max-width:420px;margin:0 auto">
-    <button class="pm" data-model="r2d2"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#e9eef5"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#c9d3df"/><circle cx="30" cy="16" r="4" fill="#1d6fd6"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#1d6fd6"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#1d6fd6"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#c9d3df"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#c9d3df"/></svg><div><b>R2-D2</b><small>Astromecánico azul y blanco · cabeza que gira, 3 patas, sonidos y hologramas</small></div></button>
+    <button class="pm" data-model="r2d2"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#e9eef5"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#c9d3df"/><circle cx="30" cy="16" r="4" fill="#1d6fd6"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#1d6fd6"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#1d6fd6"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#c9d3df"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#c9d3df"/></svg><div><b>R2-D2</b><small>Astromecánico azul y blanco · cabeza que gira, 3 patas, sonidos y luces</small></div></button>
     <button class="pm" data-model="q5"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#1b1d22"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#2a2c33"/><circle cx="30" cy="16" r="4" fill="#e04040"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#e0b341"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#e0b341"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#2a2c33"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#2a2c33"/></svg><div><b>R2-Q5</b><small>Astromecánico imperial negro y dorado · mismas funciones que R2-D2</small></div></button>
     <button class="pm" data-model="bb9e"><svg viewBox="0 0 60 70" width="64"><circle cx="30" cy="46" r="22" fill="#24272d"/><circle cx="30" cy="46" r="11" fill="none" stroke="#a9b8c9" stroke-width="5"/><circle cx="30" cy="46" r="4" fill="#e04040"/><path d="M14 25 L18 15 H42 L46 25 Z" fill="#2c3038"/><rect x="14" y="23" width="32" height="3" fill="#a9b8c9"/><circle cx="30" cy="19" r="3" fill="#e04040"/></svg><div><b>BB-9E</b><small>Droide esférico de la Primera Orden · manejar, luces, rutas, rutinas y juegos de movimiento (no tiene cabeza que gire, patas ni bocina)</small></div></button>
     <button class="pm" data-model="bb8"><svg viewBox="0 0 60 70" width="64"><circle cx="30" cy="46" r="22" fill="#f1f1ee"/><circle cx="30" cy="46" r="11" fill="none" stroke="#ff8a2a" stroke-width="5"/><path d="M15 24a15 12 0 0 1 30 0z" fill="#f1f1ee"/><rect x="15" y="22" width="30" height="3" fill="#ff8a2a"/><circle cx="33" cy="16" r="3.5" fill="#222"/></svg><div><b>BB-8</b><small>Droide esférico · manejar, luces, rutas, rutinas y juegos de movimiento (no tiene cabeza que gire, patas ni sonidos propios)</small></div></button>
@@ -1058,7 +1068,7 @@ async function connect(showAll = false) {
       bt.api = await ctrl.getCharacteristic(UUID1.cmd);
       try { const rc = await ctrl.getCharacteristic(UUID1.resp); await rc.startNotifications(); rc.addEventListener('characteristicvaluechanged', onNotifyV1); } catch (e) { log('Sin respuestas BB-8: ' + e.message); }
       bt.connected = true; bt.demo = false; stance = 1;
-      setStatus('Conectado: ' + dev.name, 'on'); $('#diag').style.display = 'none';
+      setStatus('Conectado: ' + dev.name, 'on'); 
       $('#btnConnect').textContent = 'Desconectar';
       await sleep(300);
       queue.push({ pkt: buildV1(0x02, 0x02, [1]).pkt }); pump();          // estabilización encendida
@@ -1080,7 +1090,7 @@ async function connect(showAll = false) {
     await bt.api.startNotifications();
     bt.api.addEventListener('characteristicvaluechanged', onNotify);
     bt.connected = true; bt.demo = false;
-    setStatus('Conectado: ' + dev.name, 'on'); $('#diag').style.display = 'none';
+    setStatus('Conectado: ' + dev.name, 'on'); 
     $('#btnConnect').textContent = 'Desconectar';
     cmd.wake();
     cmd.resetYaw();
@@ -1272,11 +1282,24 @@ if (model) setModel(model); else setTimeout(pickModel, 50);
 const hexToRgb = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
 
 /* ---------- pestañas ---------- */
+const lastSub = JSON.parse(localStorage.getItem('r2sub') || '{}');
+function showGroup(g) {
+  const bs = $$('nav button').filter(x => x.dataset.sec === g);
+  $$('nav button').forEach(x => x.classList.toggle('vis', x.dataset.sec === g));
+  $('nav').classList.toggle('one', bs.length < 2);
+  $$('#gbar button').forEach(x => x.classList.toggle('act', x.dataset.grp === g));
+}
 $$('nav button').forEach(b => b.onclick = () => {
   $$('nav button').forEach(x => x.classList.toggle('act', x === b));
   $$('section.tab').forEach(s => s.classList.toggle('act', s.id === b.dataset.tab));
+  showGroup(b.dataset.sec); lastSub[b.dataset.sec] = b.dataset.tab; localStorage.setItem('r2sub', JSON.stringify(lastSub));
   $('main').scrollTop = 0;
 });
+$$('#gbar button').forEach(b => b.onclick = () => {
+  const g = b.dataset.grp, t = lastSub[g], btn = (t && $(`nav button[data-tab="${t}"]`)) || $$('nav button').find(x => x.dataset.sec === g);
+  btn.click();
+});
+setTimeout(() => $('#gbar [data-grp="inicio"]').click(), 0);
 
 /* ---------- conexión UI ---------- */
 $('#btnConnect').onclick = () => (bt.connected || bt.demo) ? disconnect() : connect();
@@ -3478,7 +3501,7 @@ $('#bdBlow').onclick = async () => {
   if (alive()) { cmd.anim(54); r2Say('loving', '¡Feliz cumpleaños! Te quiero mucho. 💙'); mindEvent('praise'); }
   await sleep(3000); if (secretTok === tk) stopSecret();
 };
-function holoText(t) { const orig = window.prompt; window.prompt = () => t; try { builtIn('msg'); } catch (e) {} finally { window.prompt = orig; } }
+function holoText(t) { bubble(t); if (bt.connected || bt.demo) { cmd.holo(255); setTimeout(() => cmd.holo(0), 4000); } return; const orig = window.prompt; window.prompt = () => t; try { builtIn('msg'); } catch (e) {} finally { window.prompt = orig; } }
 // ---------- 🎄 Navidad ----------
 async function modeXmas() {
   const tk = secretStart('xmas', 'Modo Navidad'); if (!tk) return;
@@ -4734,7 +4757,7 @@ const QUESTS = [
   ['p_feed', 1, '🛢️ Dale de comer a tu droide'], ['p_clean', 1, '🧽 Púlelo hasta que brille'], ['p_charge', 1, '🔋 Carga su batería'], ['p_love', 3, '🤗 Dale 3 mimos'], ['p_play', 2, '🎾 Juega a la pelota 2 veces'],
   ['chat', 3, '💬 Conversa 3 veces en el chat'], ['drive', 1, '🕹️ Llévalo a pasear (manejar)'], ['carol', 1, '🎄 Canten un villancico'], ['mission', 1, '🎖️ Haz una misión especial'], ['g_simon', 1, '🧠 Juega Simón dice'],
   ['g_emo', 1, '🎭 Juega Adivina la emoción'], ['g_ppt', 1, '✊ Juega Piedra, papel o tijera'], ['g_maze', 1, '🌀 Juega al Laberinto'], ['g_code', 1, '🔐 Juega Código secreto'], ['g_star', 1, '🌌 Activa un modo galáctico'],
-  ['g_tickle', 1, '🫨 Hazle cosquillas'], ['holo', 1, '🌀 Proyecta un holograma'], ['joke', 1, '😂 Pídele un chiste'], ['praise', 1, '💙 Dile algo bonito en el chat'], ['special', 1, '🤸 Haz una animación especial'],
+  ['g_tickle', 1, '🫨 Hazle cosquillas'], ['p_love', 5, '💙 Dale 5 mimos'], ['joke', 1, '😂 Pídele un chiste'], ['praise', 1, '💙 Dile algo bonito en el chat'], ['special', 1, '🤸 Haz una animación especial'],
   ['g_truth', 1, '🎯 Juega Verdad o reto'], ['g_detective', 1, '🕵️ Resuelve un caso de Detective'], ['g_freeze', 1, '🧊 Juega Congelados'], ['g_dance', 1, '💃 Haz una Batalla de baile'], ['g_force', 1, '✨ Usa el detector de la Fuerza'],
   ['p_sleep', 1, '💤 Déjalo dormir una siesta'], ['g_hide', 1, '🙈 Juega al Escondite'], ['bipOut', 1, '📡 Manda un bip a un amigo'], ['g_song', 1, '🎵 Crea o adivina una canción'], ['g_light', 1, '🚦 Juega al Semáforo'],
 ];
@@ -5082,9 +5105,7 @@ $('#xLights').onclick = () => {
 $('#xGreet').onclick = async () => {
   if (needConn()) return;
   cmd.anim(54); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.hey)), 1200);
-  const orig = window.prompt; window.prompt = () => '¡Feliz Navidad! 🎄 Bip bup';
-  try { builtIn('msg'); } finally { window.prompt = orig; }
-  toast('Mira la pestaña Holo 🌀'); await sleep(3500); singCarol(CAROLS[0]);
+  bubble('🎄 ¡Feliz Navidad! Bip bup 🎅'); cmd.holo(255); await sleep(3500); cmd.holo(0); singCarol(CAROLS[0]);
 };
 // nieve
 let snowEl = null, snowRaf = 0;
@@ -5229,7 +5250,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.40). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.41). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
