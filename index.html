@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.16</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.17</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -528,7 +528,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.16</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.17</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2018,7 +2018,13 @@ async function singCarol(c) {
   const notes = parseNotes(c.n), beat = 60 / (c.bpm * +$('#tempo').value / 100);
   $('#carolNow').textContent = '🎶 ' + c.e + ' ' + c.t + ' 🎶';
   const dance = $('#carolDance').checked && (bt.connected || bt.demo);
-  if (dance) { cmd.anim(12); await sleep(1500); if (!alive()) return; }
+  if ($('#carolDance').checked && !dance) toast('Conecta a R2 para que baile 🤖');
+  let baseH = lastHeading;
+  if (dance) {                       // se pone en 3 patas (estable) para bailar
+    cmd.animStop(); cmd.idle(false);
+    if (stance !== 1) { cmd.legs(1); await sleep(1600); if (!alive()) return; }
+    baseH = lastHeading; cmd.dome(0);
+  }
   const events = []; let et = 0.1;
   notes.forEach(([nm, b]) => { events.push([et, nm, b]); et += b * beat; });
   // 1) intentar con archivo WAV + <audio> (suena aunque el iPhone esté en silencio)
@@ -2040,16 +2046,22 @@ async function singCarol(c) {
     setTimeout(() => { if (alive() && ac.state !== 'running') showMsg('No se oye: revisa que el iPhone no esté en silencio (interruptor lateral) y sube el volumen.'); }, 800);
   }
   // coreografía sincronizada con las notas
-  let i = 0, side = 1, beatCount = 0;
+  let i = 0, side = 1, beatCount = 0, swings = 0;
   while (alive() && i < events.length) {
     const now = clock();
     while (i < events.length && events[i][0] <= now) {
       if (dance) {
-        const red = i % 2 === 0;
-        cmd.front(red ? 255 : 0, red ? 0 : 255, 0); cmd.back(red ? 0 : 255, red ? 255 : 0, 0);
-        if (events[i][2] >= 2) cmd.holo(255); else if (i % 3 === 0) cmd.holo(0);
+        const red = i % 2 === 0;           // luces rojo/verde en un solo paquete
+        cmd.leds({ [LED.FR]:red ? 255 : 0, [LED.FG]:red ? 0 : 255, [LED.FB]:0,
+                   [LED.BR]:red ? 0 : 255, [LED.BG]:red ? 255 : 0, [LED.BB]:0,
+                   [LED.HOLO]:events[i][2] >= 1.5 ? 255 : 0, [LED.LOGIC]:red ? 255 : 80 });
         beatCount += events[i][2];
-        if (beatCount >= 2) { beatCount = 0; side = -side; cmd.dome(side * 35); }
+        if (beatCount >= 2) {              // cada 2 tiempos: cabeza y cuerpo al otro lado
+          beatCount = 0; side = -side; swings++;
+          cmd.dome(side * 70);
+          cmd.roll(0, baseH + side * 25);  // gira en su sitio (sin perder equilibrio)
+          if (swings % 8 === 0) cmd.sound(pick(SOUND_GROUPS.happy));
+        }
       }
       i++;
     }
@@ -2057,13 +2069,13 @@ async function singCarol(c) {
   }
   if (!alive()) return;
   await sleep(Math.max(0, (et + 0.3 - clock()) * 1000));
-  if (dance && alive()) { cmd.dome(0); cmd.holo(0); cmd.anim(pick([12, 40, 37])); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.happy)), 1800); }
+  if (dance && alive()) { cmd.dome(0); cmd.roll(0, baseH); cmd.holo(0); await sleep(600); cmd.anim(pick([12, 40, 37])); setTimeout(() => cmd.sound(pick(SOUND_GROUPS.happy)), 1800); }
   if (alive()) { $('#carolNow').textContent = '🎄 ¡Feliz Navidad! 🎄'; carolTok = 0; }
 }
 function stopCarol() { carolTok = 0; if (carolEl) carolEl.pause(); if (xAudio) { xAudio.close(); xAudio = null; } $('#carolNow').textContent = ''; }
 const cg = $('#carolGrid');
 CAROLS.forEach(c => { const b = document.createElement('button'); b.className = 'tile'; b.style.borderColor = '#3fae5a'; b.innerHTML = '<span>' + c.e + '</span>' + c.t; b.onclick = () => { stopCarol(); singCarol(c); }; cg.appendChild(b); });
-$('#carolStop').onclick = () => { stopCarol(); cmd.dome(0); cmd.holo(0); };
+$('#carolStop').onclick = () => { stopCarol(); cmd.dome(0); cmd.stop(); cmd.holo(0); };
 $('#carolAll').onclick = async () => {
   stopCarol(); xCtx();
   for (const c of CAROLS) { const before = Date.now(); await singCarol(c); if (!carolTok && $('#carolNow').textContent.indexOf('Feliz') < 0) return; await sleep(2500); }
@@ -2231,7 +2243,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.16). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.17). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
