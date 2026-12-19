@@ -34,6 +34,13 @@ nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
 nav button.act{background:var(--blue);color:#06202c;font-weight:700}
 nav button.act span{filter:none;opacity:1}
 section.tab{display:none} section.tab.act{display:block}
+.ptop{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.pcr{background:#2b2510;border:1px solid #f5c542;color:#f5c542;border-radius:20px;padding:4px 10px;font-weight:800;white-space:nowrap}
+.pacts .b{padding:8px 4px;font-size:20px;line-height:1.1}.pacts .b small{font-size:11px}.pbar{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;font-size:12px}.pbar .mbar{margin:3px 0}
+.snackbox{flex-wrap:wrap;gap:6px;margin-top:8px}.snackbox .b{flex:1 0 45%;font-size:13px}
+.pday{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.pday span{color:var(--mut)}.pstreak{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.pstreak div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-align:center;padding:5px 0;font-size:12px;font-weight:700}.pstreak small{display:block;font-size:9px;color:var(--mut);font-weight:400}.pstreak .got{background:#1f5a3c;border-color:#35d07f}.pstreak .now{border-color:#f5c542;box-shadow:0 0 0 2px #f5c54255}
+.pq{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.pq b{color:#f5c542;white-space:nowrap}.pq.done span{color:var(--mut);text-decoration:line-through}
+.shi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.shi div{flex:1}.shi b{display:block;font-size:14px}.shi small{color:var(--mut);font-size:12px}.shi .b{padding:7px 10px;font-size:12px}.shi.eq b{color:var(--blue)}
+.pav{position:relative}.pacc{position:absolute;top:-10px;right:-6px;font-size:26px}
 .pcard{position:relative;display:flex;gap:12px;align-items:center;border-radius:18px;padding:14px;margin:8px 0;color:#fff;box-shadow:0 6px 18px #0006;overflow:hidden}.pcard:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,#fff3,transparent 45%);pointer-events:none}
 .pav{font-size:46px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#0003;border-radius:50%;flex-shrink:0}.pinfo{flex:1;min-width:0}.pinfo>b{display:block;font-size:18px;margin-bottom:2px}.pinfo span{display:block;font-size:12px;opacity:.92;line-height:1.45}.pcode{position:absolute;top:8px;right:12px;font-size:10px;font-family:monospace;opacity:.75;letter-spacing:1px}
 .pact{display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:1}.pact .b{padding:6px 9px;font-size:12px;background:#0004;color:#fff;border-color:#fff4}.pact i.on{width:10px;height:10px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}.prank{font-size:18px}
@@ -184,6 +191,7 @@ window.addEventListener('error', function (e) {
 </header>
 <nav>
   <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
+  <button data-tab="t-pet"><span>🐾</span>Mascota</button>
   <button data-tab="t-fx"><span>💡</span>Luces</button>
   <button data-tab="t-emo"><span>🎭</span>Emoción</button>
   <button data-tab="t-mind"><span>🤖</span>Amigo</button>
@@ -199,7 +207,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.39</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.40</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -285,6 +293,29 @@ window.addEventListener('error', function (e) {
   </section>
 
   <!-- ===== LUCES Y SONIDO ===== -->
+  <section class="tab" id="t-pet">
+    <div class="card" id="petWelcome" style="display:none;border-color:#f5c542;background:linear-gradient(160deg,#2b2510,#141824 70%);font-size:14px;line-height:1.5"></div>
+    <div class="card" style="padding:12px">
+      <div id="petTop" class="ptop"></div>
+      <div class="mbar" style="height:6px;margin:6px 0 8px"><i id="petXp" style="background:#f5c542"></i></div>
+      <canvas id="petCv" style="width:100%;border-radius:16px;touch-action:none;display:block"></canvas>
+      <p id="petState" style="text-align:center;margin:8px 0 2px;font-weight:700"></p>
+      <p id="petHint" class="hint" style="text-align:center;min-height:16px;margin:0 0 6px"></p>
+      <div class="grid g4 pacts">
+        <button class="b" id="pFeed">🛢️<br><small>Comer</small></button><button class="b" id="pCharge">🔋<br><small>Cargar</small></button>
+        <button class="b" id="pClean">🧽<br><small>Pulir</small></button><button class="b" id="pPlay">🎾<br><small>Pelota</small></button>
+        <button class="b" id="pLove">🤗<br><small>Mimar</small></button><button class="b" id="pSleep">💤<br><small>Dormir</small></button>
+        <button class="b" id="pGames">🎮<br><small>Juegos</small></button><button class="b danger" id="pRepair" style="display:none">🔧<br><small>Reparar</small></button>
+      </div>
+      <div id="snackBox" class="snackbox" style="display:none"></div>
+      <div id="petBars" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><h2>📅 Hoy</h2><div id="petDay"></div></div>
+    <div class="card"><h2>🛍️ Tienda galáctica</h2>
+      <div class="nseg" id="shopTabs" style="margin-bottom:8px"><button class="act" data-st="snacks">🍧 Golosinas</button><button data-st="accs">🎩 Accesorios</button><button data-st="bgs">🏞️ Escenarios</button><button data-st="frames">🖼️ Extras</button></div>
+      <div id="shopList"></div>
+    </div>
+  </section>
   <section class="tab" id="t-fx">
     <div class="card">
       <h2>Luces</h2>
@@ -766,7 +797,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.39</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.40</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2987,7 +3018,7 @@ function pickArr(a) {
   rec.push(i); while (rec.length > keep) rec.shift(); pickRecent.set(key, rec);
   return a[i];
 }
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 let mind = JSON.parse(localStorage.getItem('r2mind') || 'null') || {
   owner: '', met: Date.now(), lastSeen: 0, lastGreet: 0, days: {}, counts: {}, songs: {},
@@ -3057,6 +3088,7 @@ function mindEvent(k, extra) {
   const e = EVT[k]; if (!e) return;
   const d = today(); mind.days[d] = mind.days[d] || {}; mind.days[d][k] = (mind.days[d][k] || 0) + 1;
   mind.counts[k] = (mind.counts[k] || 0) + 1;
+  if (typeof petOnEvent === 'function') setTimeout(() => petOnEvent(k), 0);
   if (k === 'carol' && extra) mind.songs[extra] = (mind.songs[extra] || 0) + 1;
   const m = mind.mood; m.happy = clamp(m.happy + e.h); m.bored = clamp(m.bored + e.b); m.love = clamp(m.love + (e.l || 0) * 0.6); if (e.e) m.energy = clamp(m.energy + e.e);
   // no llenar el diario con lo mismo seguido
@@ -3653,7 +3685,7 @@ function missionStart(id, label) {
   $('#missionNow').textContent = '🎖️ Misión: ' + label;
   const b = $(`#missionGrid [data-m="${id}"]`); if (b) b.classList.add('on');
   diary('Misión: ' + label);
-  mind.counts.mission = (mind.counts.mission || 0) + 1; mind.games = mind.games || {};
+  mind.counts.mission = (mind.counts.mission || 0) + 1; if (typeof dayInc === 'function') dayInc('mission'); mind.games = mind.games || {};
   if (id === 'guard') { const h = new Date().getHours(); if (h >= 21 || h < 6) mind.games.nightGuard = 1; }
   saveMind(); if (typeof checkAch === 'function') setTimeout(checkAch, 500);
   return tk;
@@ -4476,15 +4508,16 @@ const rankOf = l => RANKS[Math.min(l, RANKS.length - 1)];
 function cardHTML(p, extra = '') {
   const c = PCOLORS[p.col || 0], sd = SIDES.find(x => x[0] === p.side) || SIDES[2], pl = PLANETS.find(x => x[0] === p.planet) || PLANETS[0];
   const lv = p.lv || levelOf(p.adv), md = MODELS[p.droid] || MODELS.r2d2;
-  return `<div class="pcard" style="background:linear-gradient(150deg,${c[0]},${c[1]} 120%)">
-    <div class="pav">${p.av || '🧑‍🚀'}</div>
+  const fr = p.frame === 'f_oro' ? 'border:3px solid #f3d27a;' : p.frame === 'f_arcoiris' ? 'border:3px solid transparent;background-clip:padding-box;outline:3px solid #ff6bd6;outline-offset:-3px;box-shadow:0 0 0 3px #5ac8fa,0 0 18px #ff6bd6;' : '';
+  return `<div class="pcard" style="${fr}background:linear-gradient(150deg,${c[0]},${c[1]} 120%)">
+    <div class="pav">${p.av || '🧑‍🚀'}${p.acc ? '<small class="pacc">' + p.acc + '</small>' : ''}</div>
     <div class="pinfo"><b>${esc(p.pilot || 'Piloto sin nombre')}</b>
       <span>${md.emo} Piloto de <b>${esc(p.droidName || md.name)}</b> · ${md.name}</span>
       <span>${sd[1]} ${sd[2]} · ${pl[1]} ${pl[2]}</span>
-      <span>⭐ Nivel ${lv} · ${rankOf(lv)} · 🏆 ${p.ach || 0}/8</span></div>
+      <span>⭐ Nivel ${lv} · ${rankOf(lv)} · 🏆 ${p.ach || 0}/8${p.plv ? ' · 🐾 Mascota nv. ' + p.plv : ''}</span></div>
     <div class="pcode">${esc(p.code || '')}</div>${extra}</div>`;
 }
-function myCardData() { return Object.assign({}, prof, { adv: advCount(), ach: achCount(), lv: levelOf(advCount()) }); }
+function myCardData() { const pt = mind.pet || {}; return Object.assign({}, prof, { adv: advCount(), ach: achCount(), lv: levelOf(advCount()), plv: pt.xp != null ? 1 + Math.floor(Math.sqrt(pt.xp / 25)) : 0, acc: pt.acc && typeof ACCS !== 'undefined' && ACCS[pt.acc] ? ACCS[pt.acc][0] : '' }); }
 // ---------- creador de perfil ----------
 let draft = null, pfStepN = 0;
 function newCode() { const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789'; return L[Math.random() * 24 | 0] + N[Math.random() * 8 | 0] + '-' + L[Math.random() * 24 | 0] + N[Math.random() * 8 | 0] + L[Math.random() * 24 | 0]; }
@@ -4553,7 +4586,7 @@ async function netAuth(create) {
 $('#nLogin').onclick = () => netAuth(false); $('#nSignup').onclick = () => netAuth(true);
 $('#nLogout').onclick = () => fbx && fbx.auth.signOut();
 $('#nForgot').onclick = async () => { const em = $('#nEmail').value.trim(); if (!em) return toast('Escribe tu correo primero'); try { await (await fbInit()).auth.sendPasswordResetEmail(em); toast('📧 Te enviamos un correo para cambiar la contraseña'); } catch (e) { $('#nMsg').textContent = '❌ ' + (AUTH_ERR[e.code] || e.message); } };
-function pubProfile() { const d = myCardData(); return { pilot: d.pilot, av: d.av, col: d.col, droid: d.droid, droidName: d.droidName, side: d.side, planet: d.planet, code: d.code, adv: d.adv, ach: d.ach, lv: d.lv, lastSeen: fbx.FV.serverTimestamp() }; }
+function pubProfile() { const d = myCardData(); return { pilot: d.pilot, av: d.av, col: d.col, droid: d.droid, droidName: d.droidName, side: d.side, planet: d.planet, code: d.code, adv: d.adv, ach: d.ach, lv: d.lv, plv: d.plv || 0, acc: d.acc || '', frame: d.frame || '', lastSeen: fbx.FV.serverTimestamp() }; }
 async function netPushProfile() { if (!fbx || !fbUser || !prof) return; try { await fbx.db.collection('profiles').doc(fbUser.uid).set(pubProfile(), { merge: true }); } catch (e) { log('Red: ' + e.message); } }
 const isOnline = p => p.lastSeen && p.lastSeen.toMillis && Date.now() - p.lastSeen.toMillis() < 3 * 60000;
 function netStart() {
@@ -4575,7 +4608,7 @@ const BIPS = { hola: ['👋', 'un saludo'], risa: ['😂', 'una risa'], baile: [
 async function sendBip(to, kind) {
   if (!fbUser) return; const last = +(sessionStorage.getItem('bip_' + to) || 0); if (Date.now() - last < 8000) return toast('Espera un momento antes de mandar otro bip');
   sessionStorage.setItem('bip_' + to, Date.now());
-  try { await fbx.db.collection('bips').add({ from: fbUser.uid, fromName: prof.pilot, fromAv: prof.av, to, kind, ts: fbx.FV.serverTimestamp() }); toast('📡 ' + BIPS[kind][0] + ' enviado'); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); }
+  try { await fbx.db.collection('bips').add({ from: fbUser.uid, fromName: prof.pilot, fromAv: prof.av, to, kind, ts: fbx.FV.serverTimestamp() }); toast('📡 ' + BIPS[kind][0] + ' enviado'); if (typeof dayInc === 'function') dayInc('bipOut'); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); }
   catch (e) { toast('No se pudo enviar: ' + e.message); }
 }
 async function gotBip(b) {
@@ -4640,6 +4673,287 @@ function netUI() {
 }
 setInterval(() => { if (fbUser) drawNet(); if (prof && $('#pfMine')) $('#pfMine').innerHTML = cardHTML(myCardData()); }, 30000);
 profUI();
+
+/* =====================================================================
+   MASCOTA (estilo tamagotchi): necesidades, cuidados, misiones diarias,
+   racha, créditos, tienda, accesorios y niveles
+   ===================================================================== */
+const dayInc = (k, n = 1) => { const d = today(); mind.days[d] = mind.days[d] || {}; mind.days[d][k] = (mind.days[d][k] || 0) + n; };
+const dayGet = k => ((mind.days[today()] || {})[k] || 0);
+mind.pet = Object.assign({ bat: 80, oil: 70, fun: 70, shine: 80, last: Date.now(), cr: 20, xp: 0, own: ['bg_hangar'], acc: '', bg: 'bg_hangar', snacks: {}, streak: 0, lastDay: '', claimed: '', box: '', qdone: {}, qbonus: '', sleep: false, sick: false, zeroSince: 0, loveH: {}, lastReq: 0 }, mind.pet || {});
+const P = mind.pet, pclamp = v => Math.max(0, Math.min(100, v));
+const SNACKS = { s_tornillo: ['🔩', 'Tornillo crujiente', 8, { oil: 35, fun: 10 }], s_batido: ['🥤', 'Batido de voltios', 12, { oil: 30, bat: 30 }], s_helado: ['🍧', 'Helado de refrigerante', 15, { oil: 30, fun: 25 }], s_pastel: ['🎂', 'Pastel de chips', 20, { oil: 50, fun: 20, love: 10 }] };
+const ACCS = { a_gorro: ['🎅', 'Gorro navideño', 30, 1], a_flor: ['🌸', 'Flor', 20, 1], a_mono: ['🎀', 'Moño', 25, 1], a_gafas: ['😎', 'Gafas de sol', 40, 2], a_bufanda: ['🧣', 'Bufanda', 35, 2], a_sombrero: ['🎩', 'Sombrero elegante', 45, 3], a_casco: ['🪖', 'Casco de piloto', 50, 3], a_cuerno: ['🦄', 'Cuerno mágico', 60, 4], a_corona: ['👑', 'Corona', 80, 5], a_gema: ['💎', 'Cristal kyber', 120, 7] };
+const BGS = { bg_hangar: ['🛠️', 'Hangar', 0, 1, ['#1b2433', '#0b1018'], '#2a3242'], bg_desierto: ['🏜️', 'Desierto', 40, 2, ['#7fb2e0', '#f6cf8e'], '#d9a868'], bg_hielo: ['❄️', 'Planeta helado', 40, 2, ['#9fbfe0', '#e6f0fa'], '#eef4fb'], bg_bosque: ['🌲', 'Luna boscosa', 40, 3, ['#6f98b8', '#cfe0d0'], '#33502a'], bg_cantina: ['🍹', 'Cantina', 50, 4, ['#3a1d2e', '#120a12'], '#4a2a20'], bg_espacio: ['🌌', 'Espacio profundo', 60, 5, ['#02030a', '#141a3a'], '#1d2035'], bg_nave: ['🚀', 'Nave rebelde', 70, 6, ['#20262e', '#3a4350'], '#59616d'] };
+const FRAMES = { f_oro: ['🥇', 'Marco dorado', 100, 4, '#f3d27a'], f_arcoiris: ['🌈', 'Marco arcoíris', 150, 6, 'rainbow'] };
+const PSTAGE = [[1, '🥚', 'Recién salido de fábrica'], [2, '🐣', 'Aprendiz'], [4, '🛰️', 'Explorador'], [7, '🎖️', 'Veterano'], [10, '🌟', 'Leyenda galáctica']];
+const petLv = () => 1 + Math.floor(Math.sqrt(P.xp / 25));
+const stage = () => PSTAGE.filter(s => petLv() >= s[0]).pop();
+function addXP(n) { const l0 = petLv(); P.xp += n; if (petLv() > l0) { const r = 20 + petLv() * 5; P.cr += r; toast('⬆️ ¡Tu droide subió al nivel ' + petLv() + '! +' + r + ' ⚡'); diary('Subí al nivel ' + petLv() + ' 🎉'); if (bt.connected || bt.demo) { r2Say('excited', '¡Nivel ' + petLv() + '! Me siento más fuerte. ' + stage()[1], 54); rainbow(() => true, 2500); } } }
+function addCr(n, why) { P.cr += n; if (why) toast('⚡ +' + n + ' créditos · ' + why); petUI(); }
+// ---- paso del tiempo (también mientras la app está cerrada) ----
+function petDecay() {
+  const now = Date.now(), h = Math.min(72, (now - (P.last || now)) / 3600000); P.last = now; if (h <= 0) return 0;
+  const night = (() => { const hr = new Date().getHours(); return hr >= 22 || hr < 7; })(), k = (P.sleep ? 0.4 : 1) * (night ? 0.6 : 1);
+  P.oil = pclamp(P.oil - 3 * h * k); P.fun = pclamp(P.fun - 5 * h * k); P.shine = pclamp(P.shine - 1.6 * h);
+  P.bat = pclamp(P.bat + (P.sleep ? 12 * h : -4 * h * k));
+  const low = Math.min(P.oil, P.fun, P.bat);
+  if (low <= 0) { P.zeroSince = P.zeroSince || now; if (now - P.zeroSince > 3 * 3600000 && !P.sick) { P.sick = true; diary('Me averié porque nadie me cuidó 🤒'); } } else P.zeroSince = 0;
+  return h;
+}
+// ---- racha diaria y recompensas ----
+const STREAK_R = [10, 15, 20, 25, 30, 40, 60];
+function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function petNewDay() {
+  const t = today(); if (P.lastDay === t) return false;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  P.streak = P.lastDay === dayKey(y) ? P.streak + 1 : (P.freeze && P.lastDay ? (P.freeze--, P.streak + 1) : 1);
+  P.lastDay = t; P.qdone = {}; P.qbonus = ''; P.loveH = {}; saveMind(); return true;
+}
+function claimDaily() {
+  if (P.claimed === today()) return; const i = (P.streak - 1) % 7, r = STREAK_R[i]; P.claimed = today();
+  addCr(r, 'premio del día ' + P.streak); addXP(5);
+  if (i === 6) { const g = giftRandom(); toast('🎁 ¡Cofre de la semana! ' + g); }
+  if (bt.connected || bt.demo) r2Say('excited', pickArr(['¡Volviste! Racha de ' + P.streak + ' días. 🔥', '¡Día ' + P.streak + ' juntos seguidos! ¡Eres el mejor piloto!', '¡Premio diario! Bip-bip-hurra. 🎁']), 37);
+  saveMind(); petUI();
+}
+function giftRandom() {
+  const lv = petLv(), acc = Object.entries(ACCS).filter(([k, v]) => !P.own.includes(k) && v[3] <= lv + 1);
+  if (acc.length && Math.random() < 0.5) { const [k, v] = pickArr(acc); P.own.push(k); return v[0] + ' ' + v[1]; }
+  const [k, v] = pickArr(Object.entries(SNACKS)); P.snacks[k] = (P.snacks[k] || 0) + 2; return '2 × ' + v[0] + ' ' + v[1];
+}
+function openBox() {
+  if (P.box === today()) return toast('Ya abriste la caja de hoy. ¡Vuelve mañana! 📦');
+  P.box = today(); const r = Math.random(); let msg;
+  if (r < 0.15) msg = giftRandom(); else if (r < 0.45) { const k = pickArr(Object.keys(SNACKS)); P.snacks[k] = (P.snacks[k] || 0) + 1; msg = SNACKS[k][0] + ' ' + SNACKS[k][1]; } else { const c = 5 + Math.floor(Math.random() * 30); P.cr += c; msg = c + ' ⚡ créditos'; }
+  toast('📦 ¡Caja sorpresa! Te tocó: ' + msg); if (bt.connected || bt.demo) r2Say('excited', '¡Mira lo que salió de la caja! ' + msg, 50);
+  saveMind(); petUI();
+}
+// ---- misiones diarias ----
+const QUESTS = [
+  ['p_feed', 1, '🛢️ Dale de comer a tu droide'], ['p_clean', 1, '🧽 Púlelo hasta que brille'], ['p_charge', 1, '🔋 Carga su batería'], ['p_love', 3, '🤗 Dale 3 mimos'], ['p_play', 2, '🎾 Juega a la pelota 2 veces'],
+  ['chat', 3, '💬 Conversa 3 veces en el chat'], ['drive', 1, '🕹️ Llévalo a pasear (manejar)'], ['carol', 1, '🎄 Canten un villancico'], ['mission', 1, '🎖️ Haz una misión especial'], ['g_simon', 1, '🧠 Juega Simón dice'],
+  ['g_emo', 1, '🎭 Juega Adivina la emoción'], ['g_ppt', 1, '✊ Juega Piedra, papel o tijera'], ['g_maze', 1, '🌀 Juega al Laberinto'], ['g_code', 1, '🔐 Juega Código secreto'], ['g_star', 1, '🌌 Activa un modo galáctico'],
+  ['g_tickle', 1, '🫨 Hazle cosquillas'], ['holo', 1, '🌀 Proyecta un holograma'], ['joke', 1, '😂 Pídele un chiste'], ['praise', 1, '💙 Dile algo bonito en el chat'], ['special', 1, '🤸 Haz una animación especial'],
+  ['g_truth', 1, '🎯 Juega Verdad o reto'], ['g_detective', 1, '🕵️ Resuelve un caso de Detective'], ['g_freeze', 1, '🧊 Juega Congelados'], ['g_dance', 1, '💃 Haz una Batalla de baile'], ['g_force', 1, '✨ Usa el detector de la Fuerza'],
+  ['p_sleep', 1, '💤 Déjalo dormir una siesta'], ['g_hide', 1, '🙈 Juega al Escondite'], ['bipOut', 1, '📡 Manda un bip a un amigo'], ['g_song', 1, '🎵 Crea o adivina una canción'], ['g_light', 1, '🚦 Juega al Semáforo'],
+];
+const DAY_THEME = [['☀️', 'Domingo de descanso', ['p_sleep', 'p_love']], ['🎖️', 'Lunes de misiones', ['mission', 'g_star']], ['💃', 'Martes de baile', ['g_dance', 'g_freeze']], ['🎵', 'Miércoles musical', ['carol', 'g_song']], ['🎮', 'Jueves de juegos', ['g_simon', 'g_code', 'g_maze']], ['🎉', 'Viernes de fiesta', ['g_tickle', 'special']], ['🗺️', 'Sábado de exploración', ['drive', 'g_hide']]];
+function hashDay(s) { let h = 7; for (const c of today() + s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
+function todaysQuests() {
+  const care = QUESTS.filter(q => q[0].startsWith('p_')), other = QUESTS.filter(q => !q[0].startsWith('p_'));
+  const a = care[hashDay('a') % care.length], b = other[hashDay('b') % other.length]; let c = other[hashDay('c') % other.length]; if (c === b) c = other[(hashDay('c') + 1) % other.length];
+  const th = DAY_THEME[new Date().getDay()], tk = th[2][hashDay('t') % th[2].length], tq = QUESTS.find(q => q[0] === tk) || b;
+  return [[a, 15], [b, 20], [c, 20], [tq, 40, true]];
+}
+function questCheck() {
+  let changed = false;
+  todaysQuests().forEach(([q, r, th]) => { const id = q[0] + (th ? '*' : ''); if (!P.qdone[id] && dayGet(q[0]) >= q[1]) { P.qdone[id] = 1; changed = true; addCr(r, 'misión cumplida: ' + q[2]); addXP(8); if (bt.connected || bt.demo) r2Say('positive', '¡Misión del día cumplida! ' + q[2], 21); } });
+  if (Object.keys(P.qdone).length >= 4 && P.qbonus !== today()) { P.qbonus = today(); const g = giftRandom(); addCr(30, '¡todas las misiones de hoy!'); toast('🏅 ¡Completaste todo hoy! Regalo: ' + g); addXP(15); }
+  if (changed) { saveMind(); petUI(); }
+}
+// ---- cuidados ----
+const PREACT = {
+  feed: () => { mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; cmd.anim(40); },
+  clean: () => rainbow(() => true, 1500),
+  charge: async () => { for (let i = 0; i < 6; i++) { cmd.logic(i % 2 ? 255 : 40); await sleep(300); } },
+  play: () => wiggle(() => true, 6, 50),
+  love: () => { cmd.leds({ ...rgb(255, 40, 140) }); cmd.anim(pickArr([33, 46, 40])); },
+  repair: async () => { cmd.anim(14); await sleep(2500); cmd.anim(46); },
+  sleep: () => { cmd.leds({ ...rgb(0, 0, 20), [LED.LOGIC]: 5, [LED.HOLO]: 0 }); cmd.dome(-20); },
+};
+const petReact = k => { if ((bt.connected || bt.demo) && !busy()) try { PREACT[k](); } catch (e) {} };
+let pMode = null, pModeT = 0, spots = [], screws = [], ball = null, hearts = [];
+function careFeed(k) {
+  if (P.sick) return toast('🤒 Primero hay que repararlo');
+  if (P.oil > 92) { petSay('¡Estoy lleno! Ya no me cabe ni un tornillo. 😵'); return; }
+  let fx = { oil: 25 }, name = 'Aceite normal', e = '🛢️';
+  if (k) { if (!(P.snacks[k] > 0)) return; P.snacks[k]--; [e, name, , fx] = SNACKS[k]; }
+  P.oil = pclamp(P.oil + (fx.oil || 0)); P.fun = pclamp(P.fun + (fx.fun || 0)); P.bat = pclamp(P.bat + (fx.bat || 0)); if (fx.love) mind.mood.love = pclamp(mind.mood.love + fx.love);
+  dayInc('p_feed'); mindEvent('treat'); addXP(k ? 4 : 2); petReact('feed'); float(e);
+  petSay(k ? pickArr(['¡' + name + '! ¡Mi favorito! ' + e, '¡Ñam ñam! ' + e + ' Eso estuvo delicioso.']) : pickArr(['Glu glu… ¡aceite fresquito! 🛢️', '¡Gracias! Mis engranajes ya no rechinan.', 'Mmm… aceite de primera.']));
+  $('#snackBox').style.display = 'none'; saveMind(); petUI(); questCheck();
+}
+function careCharge() {
+  if (P.bat > 95) return petSay('¡Batería llena! ⚡ Tengo energía para rato.');
+  if (Date.now() - (P.lastCharge || 0) < 10 * 60000) return petSay('Todavía me estoy cargando… vuelve en un ratito. 🔌');
+  P.lastCharge = Date.now(); P.bat = pclamp(P.bat + 40); dayInc('p_charge'); addXP(2); petReact('charge'); float('⚡');
+  petSay(pickArr(['¡Bzzzt! Energía al máximo. ⚡', 'Ahhh… cargando… ¡qué rico!', '¡Batería recargada! Listo para la aventura.'])); saveMind(); petUI(); questCheck();
+}
+function careSleep() {
+  P.sleep = !P.sleep; if (P.sleep) { dayInc('p_sleep'); petReact('sleep'); petSay('Buenas noches… zzz 💤 (mientras duermo me recargo)'); } else { if (bt.connected || bt.demo) moodLights(); petSay(pickArr(['¡Buenos días! Dormí como un droide bebé. ☀️', '¡Bip! ¿Ya es hora de jugar?'])); cmd.dome(0); }
+  saveMind(); petUI(); questCheck();
+}
+function careLove() {
+  if (P.sleep) return petSay('Zzz… (sonríe dormido) 💤');
+  const h = new Date().getHours(); P.loveH[h] = (P.loveH[h] || 0) + 1;
+  if (P.loveH[h] > 12) return petSay('¡Ya, ya! Me vas a gastar la pintura de tanto cariño. 😆');
+  mind.mood.love = pclamp(mind.mood.love + 2); P.fun = pclamp(P.fun + 2); dayInc('p_love'); mindEvent('pet'); if (P.loveH[h] <= 5) addXP(1);
+  for (let i = 0; i < 4; i++) hearts.push({ x: 0.5 + (Math.random() - 0.5) * 0.3, y: 0.5, vy: 0.004 + Math.random() * 0.004, t: 0 });
+  if (Math.random() < 0.4) { petReact('love'); petSay(pickArr(['Mmm… 😌', '¡Jiji! 💙', 'Más, más… bip.', 'Te quiero, ' + ownerName() + '.'])); }
+  saveMind(); petUI(); questCheck();
+}
+function startClean() {
+  if (P.sleep) return petSay('Shhh… está dormido. 💤');
+  if (P.shine > 96) return petSay('¡Ya brillo como una estrella! ✨');
+  const n = Math.max(4, Math.round((100 - P.shine) / 7)); spots = Array.from({ length: n }, () => ({ x: 0.41 + Math.random() * 0.18, y: 0.4 + Math.random() * 0.27, r: 0.025 + Math.random() * 0.02, a: 1 }));
+  pMode = 'clean'; petHint('🧽 Frota con el dedo sobre tu droide para quitarle el polvo'); petUI();
+}
+function startPlay() {
+  if (P.sleep) return petSay('Shhh… está dormido. 💤'); if (P.sick) return toast('🤒 Primero hay que repararlo');
+  if (P.bat < 10) return petSay('Estoy sin batería… cárgame primero. 🪫');
+  ball = { x: 0.5, y: 0.3, n: 0, t: Date.now() }; pMode = 'play'; petHint('🎾 ¡Atrapa la pelota 6 veces antes de que se escape!'); petUI();
+}
+function startRepair() {
+  screws = Array.from({ length: 6 }, () => ({ x: 0.38 + Math.random() * 0.24, y: 0.36 + Math.random() * 0.32, ok: false }));
+  pMode = 'repair'; petHint('🔧 Toca los tornillos sueltos para apretarlos'); petReact('repair'); petUI();
+}
+function petHint(t) { $('#petHint').textContent = t; }
+function petSay(t) { if (bt.connected || bt.demo) { lastSpeak = Date.now(); bubble(t); } else bubble(t); $('#petHint').textContent = ''; }
+function float(e) { hearts.push({ x: 0.5, y: 0.45, vy: 0.006, t: 0, e }); }
+// ---- dibujo ----
+const pcv = () => $('#petCv');
+function petPos(ev) { const c = pcv(), r = c.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height]; }
+function drawPet() {
+  const c = pcv(); if (!c || !c.offsetParent) return; const W = c.width = c.clientWidth * 2, H = c.height = c.clientWidth * 1.5, g = c.getContext('2d'), t = Date.now() / 1000;
+  const bg = BGS[P.bg] || BGS.bg_hangar, sk = g.createLinearGradient(0, 0, 0, H * 0.7); sk.addColorStop(0, bg[4][0]); sk.addColorStop(1, bg[4][1]); g.fillStyle = sk; g.fillRect(0, 0, W, H);
+  if (P.bg === 'bg_espacio' || P.bg === 'bg_hangar' || P.bg === 'bg_nave') { g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { const x = (i * 97 % 100) / 100 * W, y = (i * 53 % 70) / 100 * H; g.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t + i)); g.fillRect(x, y, 2, 2); } g.globalAlpha = 1; }
+  if (P.bg === 'bg_desierto') { g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(W * 0.8, H * 0.15, 30, 0, 7); g.arc(W * 0.9, H * 0.22, 18, 0, 7); g.fill(); }
+  if (P.bg === 'bg_bosque') { g.fillStyle = '#22381c'; for (let i = 0; i < 7; i++) { const x = i / 6 * W; g.beginPath(); g.moveTo(x - 40, H * 0.68); g.lineTo(x, H * 0.38 + (i % 3) * 20); g.lineTo(x + 40, H * 0.68); g.fill(); } }
+  g.fillStyle = bg[5]; g.fillRect(0, H * 0.68, W, H * 0.32);
+  const cx = W / 2, by = H * 0.74, bob = P.sleep ? Math.sin(t) * 2 : Math.sin(t * 2.2) * 5, s = W / 600;
+  g.fillStyle = '#0005'; g.beginPath(); g.ellipse(cx, by + 4, 95 * s, 16 * s, 0, 0, 7); g.fill();
+  const dm = (prof && prof.droid) || model || 'r2d2';
+  g.save(); g.translate(cx, by - 10 * s + bob); g.scale(s, s);
+  if (dm === 'bb8' || dm === 'bb9e') {
+    const body = dm === 'bb8' ? '#f1f1ee' : '#24272d', acc = dm === 'bb8' ? '#ff8a2a' : '#a9b8c9';
+    g.fillStyle = body; g.beginPath(); g.arc(0, -85, 85, 0, 7); g.fill(); g.strokeStyle = acc; g.lineWidth = 14; g.beginPath(); g.arc(0, -85, 42, 0, 7); g.stroke();
+    g.fillStyle = body; g.beginPath(); g.ellipse(0, -172, 52, 34, 0, Math.PI, 0); g.fill(); g.fillStyle = acc; g.fillRect(-52, -175, 104, 8);
+    g.fillStyle = '#111'; g.beginPath(); g.arc(12, -190, 12, 0, 7); g.fill(); g.fillStyle = '#fff8'; g.beginPath(); g.arc(8, -194, 4, 0, 7); g.fill();
+  } else {
+    const body = dm === 'q5' ? '#1b1d22' : '#e9eef5', dome = dm === 'q5' ? '#2a2c33' : '#c9d3df', acc = dm === 'q5' ? '#e0b341' : '#1d6fd6';
+    g.fillStyle = dome; g.fillRect(-92, -150, 26, 150); g.fillRect(66, -150, 26, 150);
+    g.fillStyle = body; g.fillRect(-66, -165, 132, 150); g.fillStyle = acc; g.fillRect(-42, -130, 84, 14); g.fillRect(-42, -102, 36, 40); g.fillRect(6, -102, 36, 18);
+    g.fillStyle = dome; g.beginPath(); g.arc(0, -165, 66, Math.PI, 0); g.fill(); g.fillStyle = acc; g.fillRect(-66, -180, 132, 8);
+    g.fillStyle = '#111'; g.beginPath(); g.arc(0, -200, 13, 0, 7); g.fill(); g.fillStyle = P.sleep ? '#223' : (P.sick ? '#c33' : '#3af'); g.beginPath(); g.arc(0, -200, 6, 0, 7); g.fill();
+    g.fillStyle = Math.sin(t * 6) > 0 && !P.sleep ? '#f44' : '#622'; g.beginPath(); g.arc(30, -190, 6, 0, 7); g.fill();
+  }
+  if (P.acc && ACCS[P.acc]) { g.font = '64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ACCS[P.acc][0], 0, (dm === 'bb8' || dm === 'bb9e') ? -225 : -262); }
+  g.restore();
+  // polvo / brillo
+  const dust = pMode === 'clean' ? spots : Array.from({ length: Math.round((100 - P.shine) / 12) }, (_, i) => ({ x: 0.41 + (i * 37 % 18) / 100, y: 0.42 + (i * 53 % 24) / 100, r: 0.025, a: 1 }));
+  dust.forEach(d => { if (d.a <= 0) return; g.globalAlpha = 0.65 * d.a; g.fillStyle = '#7a5a33'; g.beginPath(); g.arc(d.x * W, d.y * H, d.r * W, 0, 7); g.fill(); g.globalAlpha = 1; });
+  if (P.shine > 90 && !P.sleep) { g.fillStyle = '#fff'; g.font = '26px sans-serif'; ['✨', '✨'].forEach((e, i) => { g.globalAlpha = Math.abs(Math.sin(t * 2 + i * 2)); g.fillText(e, W * (0.32 + i * 0.36), H * (0.3 + i * 0.12)); }); g.globalAlpha = 1; }
+  if (P.sleep) { g.fillStyle = '#0007'; g.fillRect(0, 0, W, H); g.fillStyle = '#cde'; g.font = 'bold 34px sans-serif'; for (let i = 0; i < 3; i++) { const p = (t * 0.4 + i / 3) % 1; g.globalAlpha = 1 - p; g.fillText('z', W * 0.62 + p * 60, H * 0.3 - p * 80); } g.globalAlpha = 1; }
+  if (pMode === 'repair') screws.forEach(sc => { g.font = '40px sans-serif'; g.textAlign = 'center'; g.globalAlpha = sc.ok ? 0.25 : 1; g.fillText(sc.ok ? '✅' : '🔩', sc.x * W, sc.y * H + Math.sin(t * 8 + sc.x * 9) * (sc.ok ? 0 : 3)); g.globalAlpha = 1; });
+  if (pMode === 'play' && ball) { const age = (Date.now() - ball.t) / 1000; g.font = '54px sans-serif'; g.textAlign = 'center'; g.fillText('🎾', ball.x * W, ball.y * H + Math.sin(age * 6) * 10); g.fillStyle = '#fff'; g.font = 'bold 26px sans-serif'; g.fillText(ball.n + ' / 6', W / 2, 40); if (age > 2.6) { pMode = null; ball = null; petSay(pickArr(['¡Uy, se escapó! Otra vez. 😄', '¡Casi! La pelota rodó debajo del sofá.'])); } }
+  hearts = hearts.filter(h => h.t < 1); hearts.forEach(h => { h.t += 0.012; h.y -= h.vy; g.globalAlpha = 1 - h.t; g.font = '34px sans-serif'; g.textAlign = 'center'; g.fillText(h.e || '💙', h.x * W, h.y * H); g.globalAlpha = 1; });
+  // estado
+  const need = petNeed(); g.font = '40px sans-serif'; g.textAlign = 'center'; g.fillText(need[0], W * 0.1, H * 0.13);
+}
+function petNeed() {
+  if (P.sick) return ['🤒', 'Está averiado: ¡repáralo!'];
+  if (P.sleep) return ['😴', 'Durmiendo y recargando…'];
+  const L = [[P.bat, '🪫', 'Tiene poca batería'], [P.oil, '🍽️', 'Tiene hambre de aceite'], [P.fun, '🥱', 'Está aburrido'], [P.shine, '🧽', 'Está sucio']].sort((a, b) => a[0] - b[0]);
+  if (L[0][0] < 30) return [L[0][1], L[0][2]];
+  const avg = (P.bat + P.oil + P.fun + P.shine) / 4; return avg > 80 ? ['🤩', '¡Está feliz y radiante!'] : avg > 55 ? ['😊', 'Está contento'] : ['🙂', 'Está bien, pero puede estar mejor'];
+}
+function petPointer(ev, down) {
+  const [x, y] = petPos(ev);
+  if (pMode === 'clean' && (down || ev.buttons || ev.pointerType === 'touch')) {
+    spots.forEach(s => { if (Math.hypot(s.x - x, (s.y - y) * 0.75) < s.r + 0.05) s.a -= 0.12; });
+    if (Math.random() < 0.15) sendFirst(DID.io, 7, [...u16(156), 0]);
+    if (spots.every(s => s.a <= 0)) { pMode = null; P.shine = 100; dayInc('p_clean'); addXP(3); petReact('clean'); petSay(pickArr(['¡Brillo como nuevo! ✨', '¡Gracias! Me veo espectacular.', 'Ahora sí, listo para una foto. 📸'])); saveMind(); petUI(); questCheck(); }
+    return;
+  }
+  if (!down) return;
+  if (pMode === 'play' && ball && Math.hypot(ball.x - x, (ball.y - y) * 0.75) < 0.12) {
+    ball.n++; sendFirst(DID.io, 7, [...u16(187), 0]); ball.x = 0.15 + Math.random() * 0.7; ball.y = 0.12 + Math.random() * 0.45; ball.t = Date.now();
+    if (ball.n >= 6) { pMode = null; ball = null; P.fun = pclamp(P.fun + 30); P.bat = pclamp(P.bat - 5); dayInc('p_play'); addXP(4); petReact('play'); petSay(pickArr(['¡Bien atrapada! ¡Otra, otra! 🎾', '¡Qué divertido! Mis circuitos se ríen.', '¡Eres un campeón de la pelota!'])); saveMind(); petUI(); questCheck(); }
+    return;
+  }
+  if (pMode === 'repair') { const sc = screws.find(s => !s.ok && Math.hypot(s.x - x, (s.y - y) * 0.75) < 0.08); if (sc) { sc.ok = true; sendFirst(DID.io, 7, [...u16(125), 0]); if (screws.every(s => s.ok)) { pMode = null; P.sick = false; P.zeroSince = 0; P.bat = Math.max(P.bat, 40); P.oil = Math.max(P.oil, 40); P.fun = Math.max(P.fun, 40); dayInc('p_repair'); addXP(5); petSay('¡Reparado! Gracias por no abandonarme. 💙'); if (bt.connected || bt.demo) cmd.anim(46); saveMind(); petUI(); } } return; }
+  if (!pMode && Math.hypot(x - 0.5, (y - 0.5) * 0.75) < 0.25) careLove();
+}
+// ---- interfaz ----
+function petUI() {
+  if (!$('#petBars')) return;
+  const bar = (e, t, v, col) => `<div class="pbar"><span>${e} ${t}</span><div class="mbar"><i style="width:${v}%;background:${v < 25 ? '#ff5d6c' : col}"></i></div></div>`;
+  $('#petBars').innerHTML = bar('🔋', 'Batería', P.bat, '#35d07f') + bar('🛢️', 'Aceite', P.oil, '#f5c542') + bar('🎾', 'Diversión', P.fun, '#5ac8fa') + bar('✨', 'Brillo', P.shine, '#c86bfa') + bar('💙', 'Cariño', mind.mood.love, '#ff4d8d');
+  const st = stage(), lv = petLv(), nx = Math.pow(lv, 2) * 25, pv = Math.pow(lv - 1, 2) * 25;
+  $('#petTop').innerHTML = `<span>${st[1]} <b>${esc((prof && prof.droidName) || MD().name)}</b> · Nivel ${lv} · ${st[2]}</span><span class="pcr">⚡ ${P.cr}</span>`;
+  $('#petXp').style.width = Math.round((P.xp - pv) / (nx - pv) * 100) + '%';
+  const nd = petNeed(); $('#petState').textContent = nd[0] + ' ' + nd[1];
+  $('#pRepair').style.display = P.sick ? '' : 'none'; $('#pSleep').innerHTML = P.sleep ? '☀️<br><small>Despertar</small>' : '💤<br><small>Dormir</small>';
+  // diario
+  const days = Math.floor((Date.now() - mind.met) / 86400000) + 1, th = DAY_THEME[new Date().getDay()];
+  $('#petDay').innerHTML = `<div class="pday"><b>🔥 Racha: ${P.streak} día${P.streak === 1 ? '' : 's'}</b><span>📅 Día ${days} juntos</span></div>
+    <div class="pstreak">${STREAK_R.map((r, i) => { const cur = (P.streak - 1) % 7; return `<div class="${i < cur || (i === cur && P.claimed === today()) ? 'got' : i === cur ? 'now' : ''}"><small>Día ${i + 1}</small>${i === 6 ? '🎁' : '⚡' + r}</div>`; }).join('')}</div>
+    ${P.claimed === today() ? '' : '<button class="b pri" id="pClaim" style="width:100%;margin-top:8px">🎁 Recoger premio de hoy</button>'}
+    <button class="b" id="pBox" style="width:100%;margin-top:6px" ${P.box === today() ? 'disabled' : ''}>📦 ${P.box === today() ? 'Caja sorpresa: vuelve mañana' : '¡Abrir la caja sorpresa de hoy!'}</button>
+    <p class="hint" style="margin:10px 0 4px">${th[0]} <b>Hoy es ${th[1]}</b> · Misiones del día:</p>
+    ${todaysQuests().map(([q, r, tm]) => { const id = q[0] + (tm ? '*' : ''), d = P.qdone[id], c = Math.min(dayGet(q[0]), q[1]); return `<div class="pq ${d ? 'done' : ''}"><span>${d ? '✅' : tm ? '⭐' : '⬜'} ${q[2]}${q[1] > 1 ? ` (${c}/${q[1]})` : ''}</span><b>⚡${r}</b></div>`; }).join('')}
+    ${P.qbonus === today() ? '<p class="hint" style="text-align:center">🏅 ¡Completaste todas las misiones de hoy! Vuelve mañana para nuevas.</p>' : '<p class="hint">Completa las 4 para ganar un regalo extra 🎁</p>'}`;
+  if ($('#pClaim')) $('#pClaim').onclick = claimDaily; $('#pBox').onclick = openBox;
+  drawShop();
+}
+let shopTab = 'snacks';
+function drawShop() {
+  const el = $('#shopList'); if (!el) return; const lv = petLv();
+  const item = (k, e, n, price, need, owned, eq, act) => `<div class="shi ${eq ? 'eq' : ''}"><span style="font-size:28px">${e}</span><div><b>${n}</b><small>${need > lv ? '🔒 Nivel ' + need : owned ? (eq ? 'Puesto ✔️' : 'Tuyo') : '⚡ ' + price}</small></div>${need > lv ? '' : `<button class="b" data-shop="${k}" data-act="${act}">${act === 'buy' ? 'Comprar' : act === 'use' ? 'Usar' : act === 'off' ? 'Quitar' : 'Poner'}</button>`}</div>`;
+  let h = '';
+  if (shopTab === 'snacks') h = Object.entries(SNACKS).map(([k, v]) => item(k, v[0], v[1] + (P.snacks[k] ? ' (tienes ' + P.snacks[k] + ')' : ''), v[2], 1, false, false, 'buy')).join('');
+  if (shopTab === 'accs') h = Object.entries(ACCS).map(([k, v]) => { const o = P.own.includes(k); return item(k, v[0], v[1], v[2], v[3], o, P.acc === k, !o ? 'buy' : P.acc === k ? 'off' : 'wear'); }).join('');
+  if (shopTab === 'bgs') h = Object.entries(BGS).map(([k, v]) => { const o = P.own.includes(k); return item(k, v[0], v[1], v[2], v[3], o, P.bg === k, !o ? 'buy' : 'wear'); }).join('');
+  if (shopTab === 'frames') h = Object.entries(FRAMES).map(([k, v]) => { const o = P.own.includes(k); return item(k, v[0], v[1], v[2], v[3], o, prof && prof.frame === k, !o ? 'buy' : (prof && prof.frame === k) ? 'off' : 'wear'); }).join('') + '<p class="hint">Los marcos se ven en tu tarjeta de piloto (pestaña Red).</p>' +
+    `<div class="shi"><span style="font-size:28px">🧊</span><div><b>Protector de racha</b><small>Si un día no entras, no pierdes tu racha · tienes ${P.freeze || 0} · ⚡ 50</small></div><button class="b" data-shop="freeze" data-act="buy">Comprar</button></div>`;
+  el.innerHTML = h;
+}
+function shopAct(k, act) {
+  const all = Object.assign({}, SNACKS, ACCS, BGS, FRAMES), it = all[k];
+  if (act === 'buy') {
+    const price = k === 'freeze' ? 50 : it[2]; if (P.cr < price) return toast('Te faltan ' + (price - P.cr) + ' ⚡ créditos. ¡Completa misiones!');
+    P.cr -= price; if (k === 'freeze') P.freeze = (P.freeze || 0) + 1; else if (SNACKS[k]) P.snacks[k] = (P.snacks[k] || 0) + 1; else { P.own.push(k); if (ACCS[k]) P.acc = k; if (BGS[k]) P.bg = k; if (FRAMES[k] && prof) { prof.frame = k; saveProf(); } }
+    toast('🛍️ ¡Compraste ' + (k === 'freeze' ? 'un protector de racha' : it[1]) + '!'); if (bt.connected || bt.demo) r2Say('excited', pickArr(['¡Me encanta! Gracias. 🛍️', '¡Wiii! ¿Cómo me veo?', '¡Qué buen regalo!']), 37); addXP(2);
+  } else if (act === 'wear') { if (ACCS[k]) P.acc = k; if (BGS[k]) P.bg = k; if (FRAMES[k] && prof) { prof.frame = k; saveProf(); } if (ACCS[k] && (bt.connected || bt.demo)) petSay('¿Cómo me veo con ' + it[1].toLowerCase() + '? ' + it[0]); }
+  else if (act === 'off') { if (ACCS[k]) P.acc = ''; if (FRAMES[k] && prof) { prof.frame = ''; saveProf(); } }
+  saveMind(); petUI(); if (typeof profUI === 'function') profUI(); if (typeof netPushProfile === 'function') netPushProfile();
+}
+$('#shopList').addEventListener('click', e => { const b = e.target.closest('[data-shop]'); if (b) shopAct(b.dataset.shop, b.dataset.act); });
+$$('#shopTabs [data-st]').forEach(b => b.onclick = () => { shopTab = b.dataset.st; $$('#shopTabs [data-st]').forEach(x => x.classList.toggle('act', x === b)); drawShop(); });
+$('#pFeed').onclick = () => { const own = Object.entries(SNACKS).filter(([k]) => P.snacks[k] > 0); $('#snackBox').innerHTML = '<button class="b" data-snack="">🛢️ Aceite normal (gratis)</button>' + own.map(([k, v]) => `<button class="b" data-snack="${k}">${v[0]} ${v[1]} ×${P.snacks[k]}</button>`).join('') + (own.length ? '' : '<p class="hint">Compra golosinas en la tienda para darle sorpresas. 🛍️</p>'); $('#snackBox').style.display = 'flex'; };
+$('#snackBox').onclick = e => { const b = e.target.closest('[data-snack]'); if (b) careFeed(b.dataset.snack); };
+$('#pCharge').onclick = careCharge; $('#pClean').onclick = startClean; $('#pPlay').onclick = startPlay; $('#pSleep').onclick = careSleep; $('#pLove').onclick = careLove; $('#pRepair').onclick = startRepair;
+$('#pGames').onclick = () => $('nav button[data-tab="t-games"]').click();
+$('#petCv').addEventListener('pointerdown', e => { e.preventDefault(); petPointer(e, true); });
+$('#petCv').addEventListener('pointermove', e => petPointer(e, false));
+// contar juegos para las misiones diarias y subir diversión
+const STAR = ['hyper', 'villain', 'repair', 'message', 'broken', 'pilot', 'force', 'destruct', 'rebel'];
+Object.keys(GAMES).forEach(k => { const f = GAMES[k]; GAMES[k] = (...a) => { dayInc('g_' + k); if (STAR.includes(k)) dayInc('g_star'); P.fun = pclamp(P.fun + 12); P.bat = pclamp(P.bat - 3); saveMind(); setTimeout(questCheck, 500); return f(...a); }; });
+$$('[data-g]').forEach(b => b.onclick = () => GAMES[b.dataset.g]());
+function petOnEvent(k) {
+  if (k === 'drive' || k === 'patrol' || k === 'path' || k === 'follow') { P.fun = pclamp(P.fun + 6); P.bat = pclamp(P.bat - 2); }
+  if (k === 'carol' || k === 'dance' || k === 'joke' || k === 'special' || k === 'holo') P.fun = pclamp(P.fun + 8);
+  if (k === 'chat') P.fun = pclamp(P.fun + 2);
+  if (k === 'fall') P.shine = pclamp(P.shine - 8);
+  setTimeout(questCheck, 300);
+}
+// el droide pide lo que necesita
+function petRequest() {
+  if (!(bt.connected || bt.demo) || busy() || P.sleep || Date.now() - P.lastReq < 6 * 60000 || Date.now() - lastUser < 20000) return;
+  const nd = petNeed(), M = { '🪫': ['¡' + cap(ownerName()) + ', me estoy quedando sin batería! 🪫', 'Bip… bip… cárgame, porfa…'], '🍽️': ['Tengo hambre… ¿me das un poquito de aceite? 🛢️', 'Mis engranajes rechinan… ¡aceite!'], '🥱': ['Me aburro… ¿jugamos a la pelota? 🎾', '¡Hagamos algo divertido!'], '🧽': ['Tengo polvo por todos lados… ¿me limpias? 🧽', 'Achís… estoy lleno de polvo.'], '🤒': ['Me siento averiado… 🤒 ¿me reparas?', 'Bzzt… algo anda mal en mis circuitos…'] };
+  if (!M[nd[0]]) return; P.lastReq = Date.now(); r2Say(nd[0] === '🤒' ? 'sad' : 'hey', pickArr(M[nd[0]]), nd[0] === '🤒' ? 47 : null);
+}
+// bienvenida diaria
+function petWelcome() {
+  const away = petDecay(), nw = petNewDay(); saveMind();
+  if (nw) { $('#petWelcome').style.display = ''; $('#petWelcome').innerHTML = `<b>☀️ ¡Un nuevo día con tu droide!</b><br>${P.streak > 1 ? '🔥 Llevas <b>' + P.streak + ' días</b> seguidos. ' : ''}${away > 6 ? 'Mientras no estabas te extrañó mucho. ' : ''}Tienes misiones nuevas, una caja sorpresa y un premio esperando. 🎁`; }
+  else if (away > 3) { $('#petWelcome').style.display = ''; $('#petWelcome').innerHTML = '<b>👋 ¡Volviste!</b> ' + petNeed()[1] + '.'; }
+}
+petWelcome(); petUI();
+setInterval(() => { petDecay(); if (petNewDay()) petWelcome(); saveMind(); petUI(); petRequest(); }, 60000);
+setInterval(questCheck, 20000);
+(function loop() { drawPet(); requestAnimationFrame(loop); })();
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
@@ -4915,7 +5229,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.39). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.40). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');

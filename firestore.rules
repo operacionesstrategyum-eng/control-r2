@@ -7,7 +7,7 @@ service cloud.firestore {
       allow read: if signed();
       allow create, update: if signed() && request.auth.uid == uid
         && str(request.resource.data.pilot, 22) && str(request.resource.data.droidName, 18)
-        && request.resource.data.keys().hasOnly(['pilot','av','col','droid','droidName','side','planet','code','adv','ach','lv','lastSeen']);
+        && request.resource.data.keys().hasOnly(['pilot','av','col','droid','droidName','side','planet','code','adv','ach','lv','plv','acc','frame','lastSeen']);
       allow delete: if signed() && request.auth.uid == uid;
       match /friends/{fid} { allow read, write: if signed() && request.auth.uid == uid; }
     }
