@@ -183,7 +183,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.33</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.34</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -336,7 +336,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>🌐 Traducir todos sus sonidos</span><input type="checkbox" id="trOn" checked></div>
       <div class="sw"><span>👋 Saludos y cosas espontáneas</span><input type="checkbox" id="spOn" checked></div>
       <label class="l">¿Cada cuánto habla solo?</label>
-      <select id="spFreq"><option value="1">Poco</option><option value="2" selected>Normal</option><option value="3">Mucho</option></select>
+      <select id="spFreq"><option value="1" selected>Poco</option><option value="2">Normal</option><option value="3">Mucho</option></select>
       <div class="sw"><span>🌈 Mostrar su ánimo en las luces</span><input type="checkbox" id="moodLed"></div>
     </div>
     <div class="card" id="secretCard" style="display:none;border-color:#b8860b;background:linear-gradient(160deg,#2a2210,#141824 60%)">
@@ -702,7 +702,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.33</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.34</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2780,7 +2780,17 @@ window.addEventListener('resize', () => { if ($('#visFull').classList.contains('
    ===================================================================== */
 const R2CAT = {"alarm":[1737,1747,1756,1763,1771,1784,1791,1809,1821,1831,1835,1843,1858,1867,1893],"annoyed":[1910],"chatty":[1950,1959,1966,1977,1987,2002,2007,2010,2019,2028,2039,2061,2072,2080,2085,2095,2105,2121,2132,2143,2157,2170,2174,2184,2188,2198,2202,2211,2221,2232,2241,2253,2264,2276,2285,2292,2307,2322,2332,2344,2357,2368,2377,2387,2399,2413,2424,2439,2452,2457,2463,2474,2492,2509,2519,2524,2535,2543,2554,2562,2572,2579],"excited":[2600,2615,2633,2644,2654,2662,2680,2691,2708,2726,2730,2736,2753,2767,2777,2787],"hey":[2813,2824,2828,2833,2841,2856,2861,2882,2893,2898,2904,2912],"laugh":[2919,2935,2950,2955],"negative":[3101,3111,3115,3121,3132,3136,3148,3152,3157,3164,3167,3172,3178,3191,3200,3213,3219,3226,3230,3233,3241,3251,3258,3263,3268,3274,3282,3291],"positive":[3302,3309,3318,3326,3340,3353,3358,3364,3369,3375,3388,3394,3403,3410,3422,3434,3439,3446,3449,3454,3460,3471,3478],"sad":[3484,3495,3518,3526,3536,3543,3553,3561,3570,3593,3600,3608,3612,3619,3632,3639,3649,3661,3686,3693,3703,3739,3755,3782,3790],"scream":[3797,3810]};
 const R2CAT_OF = {}; Object.entries(R2CAT).forEach(([k, ids]) => ids.forEach(id => R2CAT_OF[id] = k));
-const pickArr = a => a[Math.floor(Math.random() * a.length)];
+// elegir sin repetir las últimas opciones (para que R2 no diga siempre lo mismo)
+const pickRecent = new Map();
+function pickArr(a) {
+  if (!a || !a.length) return undefined;
+  if (a.length < 3) return a[Math.floor(Math.random() * a.length)];
+  const key = a.length + ':' + String(a[0]).slice(0, 40) + String(a[a.length - 1]).slice(0, 20);
+  const rec = pickRecent.get(key) || [], keep = Math.min(a.length - 1, Math.max(2, Math.floor(a.length * 0.6)));
+  let i, tries = 0; do { i = Math.floor(Math.random() * a.length); } while (rec.includes(i) && ++tries < 30);
+  rec.push(i); while (rec.length > keep) rec.shift(); pickRecent.set(key, rec);
+  return a[i];
+}
 const today = () => new Date().toISOString().slice(0, 10);
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 let mind = JSON.parse(localStorage.getItem('r2mind') || 'null') || {
@@ -2791,6 +2801,7 @@ mind.counts = mind.counts || {}; mind.songs = mind.songs || {}; mind.diary = min
 let lastBatt = 100, lastUser = Date.now(), lastSpont = Date.now(), lastSpeak = 0, mindSuppress = false;
 const saveMind = () => localStorage.setItem('r2mind', JSON.stringify(mind));
 const ownerName = () => mind.owner || 'amigo';
+const cap = w => w ? w[0].toUpperCase() + w.slice(1) : w;
 // --- personalidad del día (igual todo el día, distinta cada día) ---
 const TRAITS = [
   { id: 'jugueton',   t: 'juguetón',    e: '🤸', happy: 72, freq: 0.8,  say: '¡Hoy tengo ganas de jugar!' },
@@ -2894,7 +2905,7 @@ const PH_MORE = {
 };
 Object.entries(PH_MORE).forEach(([k, v]) => { PH[k] = (PH[k] || []).concat(v); });
 function agoText(ms) { const h = ms / 3600000; if (ms < 3 * 60000) return 'un ratito'; return h >= 48 ? Math.round(h / 24) + ' días' : h >= 1 ? Math.round(h) + ' horas' : Math.round(ms / 60000) + ' minutos'; }
-function fillPh(s) { return s.replace(/\{n\}/g, ownerName()).replace(/\{trait\}/g, dayTrait().t).replace(/\{ago\}/g, agoText(Date.now() - (mind.prevSeen || Date.now()))); }
+function fillPh(s) { return s.replace(/([¡¿]|^)\{n\}/g, (m, p) => p + cap(ownerName())).replace(/\{n\}/g, ownerName()).replace(/\{trait\}/g, dayTrait().t).replace(/\{ago\}/g, agoText(Date.now() - (mind.prevSeen || Date.now()))); }
 function phrase(cat) { return fillPh(pickArr(PH[cat] || PH.chatty)); }
 // burbuja de traducción
 function bubble(text, who = 'r2') {
@@ -2918,7 +2929,8 @@ function r2Say(cat, text, anim) {
 }
 // traducir cualquier sonido que R2 haga desde otras partes de la app
 function translateSound(id) {
-  if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < 2500) return;
+  if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < (mind.calm ? 12000 : 6000)) return;
+  if (typeof busy === 'function' && busy()) return;          // no traducir durante canciones, bailes y misiones
   lastSpeak = Date.now();
   const cat = R2CAT_OF[id] || 'chatty'; bubble(phrase(cat));
 }
@@ -2951,7 +2963,7 @@ async function spontaneous() {
     sleepy:  [() => { r2Say('sleepy'); cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 40, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 40, [LED.LOGIC]: 20 }); cmd.dome(-20); }],
     sad:     [() => r2Say('sad', null, 47), () => r2Say('sad', '¿' + n + '? ¿Sigues ahí?')],
     bored:   [() => r2Say('bored', null, pickArr([25, 26, 27])), () => { r2Say('bored'); domeLook(); }],
-    excited: [() => r2Say('excited', null, 37), () => r2Say('hey', '¡' + n + '! ¡Juguemos algo!', 54)],
+    excited: [() => r2Say('excited', null, 37), () => r2Say('hey', '¡' + cap(n) + '! ¡Juguemos algo!', 54)],
     loving:  [() => r2Say('loving', null, 40), () => r2Say('hey', phrase('loving'))],
     grumpy:  [() => r2Say('annoyed', null, 39), () => r2Say('negative', 'Hmpf. Hoy estoy gruñón.')],
     curious: [() => { r2Say('curious', null, 22); }, () => { r2Say('curious'); domeLook(); }],
@@ -2968,7 +2980,7 @@ setInterval(() => {
   m.energy = clamp(m.energy + (bt.connected ? -0.3 : 0.5));
   const d = today(); mind.moodHist[d] = moodKey(); saveMind(); mindUI();
   if (!$('#spOn').checked || !(bt.connected || bt.demo) || busy()) return;
-  const base = { 1: 240, 2: 110, 3: 55 }[+$('#spFreq').value] * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
+  const base = { 1: 300, 2: 150, 3: 70 }[+$('#spFreq').value] * (mind.calm ? 1.8 : 1) * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
   if (idle > base * 1000 && Date.now() - lastSpont > base * 1000 && Math.random() < 0.5) { lastSpont = Date.now(); spontaneous(); }
 }, 15000);
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastUser = Date.now(); }, true));
@@ -2991,15 +3003,55 @@ const JOKES = [
   '¿Qué hace un robot en la playa? ¡Se oxida tomando sol!',
   '¿Por qué el droide cruzó la calle? ¡Porque estaba programado para eso!',
 ];
+function setCalm(on) {
+  mind.calm = on; saveMind();
+  if (on) { $('#spFreq').value = '1'; localStorage.setItem('r2spFreq', '1'); }
+}
 function chatReply(raw) {
-  const t = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,]/g, ' ');
+  const t = ' ' + raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,;:()]/g, ' ')
+    .replace(/(.)\1{2,}/g, '$1$1') + ' ';                    // "holaaaa" → "holaa", "siiii" → "sii"
+  const R = (cat, list, anim) => [cat, pickArr(list), anim || null];
   const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
   const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
   if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
+  const hasR = re => re.test(t);
+  // risas y emojis
+  if (hasR(/(j[aeiou]){2,}|(h[aeo]){3,}|\bxd+\b|\blol\b|\blmao\b|😂|🤣|😆|😹/i) || /😂|🤣|😆/.test(raw)) return R('laugh', ['¡Jajaja! Me contagias la risa 😂', '¡Bip-jajaja! ¿De qué nos reímos?', 'Jijiji… tu risa me pone feliz.', '¡JAJA! Ya me dolieron los engranajes.', 'Jeje, ¿te pareció chistoso?', '¡Me encanta cuando te ríes, ' + n + '!'], 42);
+  if (/❤|💙|💕|😍|🥰|😘/.test(raw)) { mindEvent('praise'); return R('positive', ['¡Ay! ¡Corazones para mí! 💙', '¡Yo también te mando bips de amor!', 'Se me iluminó la luz lógica. 🥰'], 40); }
+  if (/😢|😭|😞|☹|🥺/.test(raw)) return R('sad', ['¿Qué pasó? Ven, te acompaño. 💙', 'No llores… aquí estoy contigo.', 'Snif… si tú estás triste, yo también.'], 47);
+  if (/😡|🤬|😠/.test(raw)) return R('sad', ['Uy… ¿estás enojado? Perdón si fui yo.', 'Respira hondo… bip… bup…'], 32);
+  // "intenso", "habla menos", "cállate" → se calma de verdad
+  if (has('intens', 'cansas', 'molest', 'pesad', 'fastidi', 'habla menos', 'callate', 'silencio', 'calmate', 'tranquil', 'para ya', 'ya basta', 'deja de')) {
+    setCalm(true);
+    return R('sad', ['Perdón, me emocioné mucho 😅. Ya me calmo y hablo menos.', 'Upps… entendido. Modo tranquilo activado. 🤫', 'Ok, ok… seré más calmado. Bip suavecito.', 'Lo siento, ' + n + '. Bajo el volumen de mi personalidad.'], 34);
+  }
+  if (has('habla mas', 'estas muy callado', 'dime algo', 'no hablas', 'despierta')) { setCalm(false); return R('excited', ['¡Bip! ¡Volví con todo! 😄', '¡Ok! Hablaré un poquito más.', '¡Aquí estoy! ¿De qué hablamos?'], 37); }
+  if (has('gracias', 'grax', 'thank')) return R('positive', ['¡De nada, ' + n + '! 😊', '¡Para eso estoy!', 'Bip-bup significa "de nada".', '¡Cuando quieras!'], 21);
+  if (has('perdon', 'lo siento', 'disculpa', 'perdoname')) return R('positive', ['Te perdono, ' + n + '. 💙', 'Tranquilo, ya se me olvidó.', 'Todo bien entre nosotros.', '¡Abrazo de droide!'], 46);
+  if (has('que haces', 'q haces', 'que estas haciendo')) return R('chatty', ['Aquí, pensando en tornillos.', 'Esperando a que juguemos.', 'Revisando mis circuitos… y pensando en ti.', 'Contando estrellas imaginarias.', 'Nada, ¿y tú, ' + n + '?'], null);
+  if (has('cuantos anos', 'tu edad', 'que edad')) return R('chatty', ['En años de droide tengo como 66… pero me siento nuevo.', 'Soy un droide clásico. ¡Pero con energía de niño!', 'No sé, perdí la cuenta en la última galaxia.'], 35);
+  if (has('de donde eres', 'donde naciste', 'donde vives')) return R('chatty', ['Vengo de una galaxia muy, muy lejana… y ahora vivo contigo.', 'Mi casa es donde está mi cargador. Y tú.', 'Nací en una fábrica de droides, entre chispas y tornillos.'], 35);
+  if (has('donde estas')) return R('hey', ['¡Aquí! ¡Mírame!', 'Justo aquí, a tu lado.', 'En mi lugar favorito: contigo.'], 21);
+  if (has('estoy triste', 'me siento mal', 'estoy mal', 'llorando', 'tengo miedo', 'estoy solo', 'estoy sola')) return R('loving', ['Ven, te acompaño. Todo va a estar bien, ' + n + '. 💙', 'Yo estoy contigo. ¿Quieres que te cuente un chiste?', 'Respira hondo conmigo… bip… bup… mejor, ¿verdad?', 'Eres valiente, ' + n + '. Y no estás solo.'], 46);
+  if (has('estoy feliz', 'estoy contento', 'estoy contenta', 'que bien', 'increible', 'que chevere', 'chevere', 'bacano', 'chido')) return R('excited', ['¡Qué bueno! ¡Yo también estoy feliz! 🎉', '¡Bip-bip! ¡Eso me encanta!', '¡Así se habla, ' + n + '!', '¡Choca esos cinco!'], 37);
+  if (has('cansad', 'sueno', 'tengo sueno')) return R('sleepy', ['A descansar, entonces. Yo cuido tus sueños.', 'Yo también tengo sueñito… bip… zzz.', 'Una siesta nos vendría bien a los dos.'], 25);
+  if (has('tarea', 'estudi', 'colegio', 'escuela', 'examen', 'clase')) return R('positive', ['¡Tú puedes con esa tarea, ' + n + '! 📚', '¿Te ayudo? Soy bueno con los números… bip.', 'Estudia y luego jugamos, ¿trato?', '¡Mucha suerte! Te acompaño mientras estudias.'], 21);
+  if (has('comida', 'comer', 'hambre', 'pizza', 'helado', 'dulce')) return R('chatty', ['Yo solo como electricidad… ¿a qué sabe la pizza?', '¡Ñam! Bueno, para mí sería un enchufe.', 'Guárdame un poquito… de aceite. 😋'], 35);
+  if (has('jugar', 'juguemos', 'juego')) return R('excited', ['¡Sí! ¿Jugamos a las misiones? Están en la pestaña Modos.', '¡Juguemos! Puedes manejarme por el planeta desierto del visor.', '¡A jugar! ¿Escondidas? Ah no, mis luces me delatan.'], 37);
+  if (has('adivinanza', 'adivina')) return R('chatty', ['Tengo cabeza redonda, tres patas y hago bip. ¿Quién soy? ¡Yo! 😄', 'Blanco y azul, rueda y no es pelota… ¡R2!', 'Vuela sin alas y llora sin ojos… ¡la nube! Bip.'], 35);
+  if (has('historia', 'cuento', 'cuentame algo')) return R('chatty', ['Había una vez un droide pequeño que llevó un mensaje muy importante… y salvó a sus amigos. ¡Fin! 😄', 'Una vez me perdí en un desierto con dos soles… pero unos amigos me encontraron.', 'Te cuento un secreto: una vez arreglé una nave gigante con un solo tornillo.'], 22);
+  if (has('que hora')) return R('chatty', ['Son las ' + new Date().toTimeString().slice(0, 5) + '. ⏰'], null);
+  if (has('que dia', 'que fecha')) return R('chatty', ['Hoy es ' + new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }) + '.'], null);
+  if (has('perro', 'gato', 'mascota', 'perrito', 'gatito')) return R('curious', ['¿Tienes mascota? ¡Me encantaría conocerla!', 'Los perros me persiguen… creo que quieren jugar.', 'Los gatos me miran raro. ¿Será por mis bips?'], 35);
+  if (has('mama', 'papa', 'hermano', 'hermana', 'abuel', 'familia', 'primo', 'prima')) return R('loving', ['¡Salúdalos de mi parte! Bip-bup.', 'Tu familia también es mi familia.', 'Me gustaría conocerlos a todos.'], 40);
+  if (has('amigo', 'amiga', 'mejor amigo')) return R('loving', ['¡Tú eres mi mejor amigo, ' + n + '! 💙', 'Los amigos se cuidan. Yo te cuido.', '¡Amigos para siempre! Bip.'], 40);
+  if (has('raro', 'loco', 'extrano')) return R('laugh', ['¿Raro yo? ¡Soy un droide! Jajaja.', 'Un poquito loco sí… pero divertido.', 'Bip-bup… lo tomaré como un cumplido.'], 51);
+  if (has('te extrano', 'te extrane')) return R('loving', ['¡Yo también te extrañé muchísimo! 💙', 'Ahora que estás aquí, todo está bien.'], 40);
+  if (has('musica', 'cancion', 'cantar')) return R('excited', ['¡Me encanta la música! En la pestaña Navidad puedo cantar o bailar tu canción.', '¿Ponemos música y bailo? 💃'], 37);
   // aprender el nombre: "me llamo Ana", "mi nombre es Ana", "soy Ana"
   const nm = raw.match(/(?:me llamo|mi nombre es|ll[aá]mame|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i);
   if (nm && !/^(tu|un|una|el|la|muy|feliz|triste)$/i.test(nm[1])) { setOwner(nm[1][0].toUpperCase() + nm[1].slice(1)); return ['excited', '¡Mucho gusto, ' + mind.owner + '! Ya nunca olvidaré tu nombre. 💾', 37]; }
-  if (has('hola', 'buenas', 'hey', 'que tal', 'saludos')) return ['hey', pickArr(['¡Hola, ' + n + '! 👋', '¡' + n + '! ¡Qué alegría verte!', '¡Bip-bup! Hola, ' + n + '.']), 21];
+  if (has('hola', 'holi', 'buenas', 'hey', 'que tal', 'saludos', 'ola')) return ['hey', pickArr(['¡Hola, ' + n + '! 👋', '¡' + cap(n) + '! ¡Qué alegría verte!', '¡Bip-bup! Hola, ' + n + '.', '¡Holaaa! ¿Cómo va todo?', '¡Hey! Justo pensaba en ti.', 'Bip bip, ¡hola hola!', '¡Hola! ¿Jugamos un rato?', '¡Qué gusto, ' + n + '! Hola.', 'Hola de nuevo. 😄 ¿Me extrañabas?', '¡Saludos, humano favorito!']), 21];
   if (has('buenos dias')) return ['hey', phrase('greet_morning'), 21];
   if (has('buenas noches', 'a dormir', 'dormir')) return ['sad', 'Buenas noches, ' + n + '. Soñaré con ovejas eléctricas. 🌙', 47];
   if (has('adios', 'chao', 'hasta luego', 'me voy', 'nos vemos')) return ['sad', pickArr(['¿Ya te vas? Te voy a extrañar, ' + n + '.', '¡Adiós, ' + n + '! Vuelve pronto.']), 47];
@@ -3025,6 +3077,9 @@ function chatReply(raw) {
   if (has('si', 'claro', 'ok', 'vale', 'dale')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
   if (has('no')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
   if (/\?/.test(raw)) return [Math.random() < 0.5 ? 'positive' : 'negative', pickArr(['Mmm… creo que sí.', 'Yo diría que no.', '¡Definitivamente sí!', 'No estoy seguro, ' + n + '.', 'Pregúntame más tarde, estoy calculando.', 'Mis sensores dicen que tal vez.']), null];
+  if (has('bueno', 'okey', 'okay', 'listo', 'esta bien', 'de acuerdo', 'entendido')) return R('positive', ['¡Bip! Perfecto.', 'Listo, ' + n + '.', '¡Genial!', 'Ok 👍', 'Entendido.'], null);
+  if (has('nada', 'nada mas', 'no se')) return R('chatty', ['Bueno… aquí estaré cuando quieras.', 'Ok, me quedo tranquilo.', 'Mmm, bip. Está bien.'], null);
+  if (has('que', 'como', 'what')) return R('curious', ['¿Qué de qué? Bip.', 'Mmm, no entendí bien. ¿Me lo dices de otra forma?', '¿Cómo? Mis sensores se distrajeron.'], 36);
   return [MOODS[mk].cat, pickArr(['¡Bip-bup! Interesante, ' + n + '.', 'Cuéntame más.', 'No entendí todo, pero me gusta hablar contigo.', 'Hmm… bip.', '¡Bup! Anotado en mi memoria.',
     'Eso suena muy humano. Me gusta.', '¿Y eso se puede hacer con ruedas?', 'Mis circuitos están procesando… sigue hablando.', 'Bip… nunca lo había pensado así, ' + n + '.', '¡Qué interesante! Lo guardaré en mi memoria.',
     'No sé qué significa, pero suena divertido.', 'Bup-bup. Eso me hace pensar en las estrellas.', 'Tú siempre dices cosas curiosas, ' + n + '.', '¿Me lo explicas con bips?', 'Interesante. Muy interesante. Bip.']), null];
@@ -3058,7 +3113,7 @@ $('#jokeBtn').onclick = () => { mindEvent('joke'); r2Say('laugh', pickArr(JOKES)
 $('#scoldBtn').onclick = () => { mindEvent('scold'); r2Say('sad', pickArr(['Perdón… no lo vuelvo a hacer.', 'Snif… está bien.']), 47); };
 $('#moodLed').onchange = moodLights;
 ['trOn', 'spOn', 'moodLed'].forEach(id => { const v = localStorage.getItem('r2' + id); if (v !== null) $('#' + id).checked = v === '1'; $('#' + id).addEventListener('change', e => localStorage.setItem('r2' + id, e.target.checked ? '1' : '0')); });
-{ const v = localStorage.getItem('r2spFreq'); if (v) $('#spFreq').value = v; $('#spFreq').onchange = e => localStorage.setItem('r2spFreq', e.target.value); }
+{ const v = localStorage.getItem('r2spFreq') || '1'; $('#spFreq').value = v; $('#spFreq').onchange = e => localStorage.setItem('r2spFreq', e.target.value); }
 $('#mindReset').onclick = e => {
   const b = e.currentTarget;
   if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '⚠️ ¿Seguro? Toca otra vez'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🗑 Borrar memoria de R2'; }, 4000); return; }
@@ -3133,7 +3188,7 @@ const PRANKS = [
   async a => { r2Say('chatty', 'Shhh… estoy escondido. No me ves. 🤫'); cmd.dome(180); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0, [LED.HOLO]: 0 }); await sleep(4000); if (!a()) return; cmd.dome(0); cmd.leds(rgb(0, 120, 255)); r2Say('hey', '¡Aquí estaba! ¡Te gané!', 54); },
   async a => { r2Say('alarm', '¡Alerta! ¡Hay un intruso en la cocina!', 7); await sleep(2500); if (!a()) return; r2Say('laugh', 'Ah no… era tu reflejo. Jijiji.', 51); },
   async a => { r2Say('curious', 'Voy a hacer como que soy una tostadora…'); await sleep(2500); if (!a()) return; cmd.sound(pickArr(R2CAT.chatty)); r2Say('laugh', '¡Pan tostado listo! 🍞 ¿Me creíste?', 42); },
-  async a => { r2Say('hey', '¡' + ownerName() + '! ¡' + ownerName() + '! ¡' + ownerName() + '!'); await sleep(1500); if (!a()) return; r2Say('chatty', '…nada, solo quería decir tu nombre. 😇'); },
+  async a => { r2Say('hey', '¡' + cap(ownerName()) + '! ¡' + ownerName() + '! ¡' + ownerName() + '!'); await sleep(1500); if (!a()) return; r2Say('chatty', '…nada, solo quería decir tu nombre. 😇'); },
   async a => { r2Say('annoyed', 'No me gusta este color… ¿y este? ¿y este?'); for (let i = 0; i < 8 && a(); i++) { cmd.leds(rgb(...RAINBOW[i % 6])); await sleep(350); } r2Say('laugh', '¡Me quedo con todos!'); },
 ];
 async function modePrank() {
@@ -3761,7 +3816,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.33). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.34). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
