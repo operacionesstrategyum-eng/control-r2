@@ -95,6 +95,7 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 #chatLog .r2{background:#123a52;align-self:flex-start;border-bottom-left-radius:4px}
 #chatLog .me{background:#3b2d6b;align-self:flex-end;border-bottom-right-radius:4px}
 #chatChips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#chatChips button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:6px 10px;font-size:13px}
+#secretGrid .b.on{background:#5a4510;border-color:#e0b030}
 #diaryList{list-style:none;padding:0;margin:0;font-size:13px}#diaryList li{padding:5px 0;border-bottom:1px solid var(--line)}#diaryList small{color:var(--mut);margin-right:6px}
 #joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1b3446 0%,#162232 45%,#121a28 46%,#141b28 70%);border:2px solid var(--blue);box-shadow:0 0 0 1px #0000,inset 0 0 0 55px #0000;
   position:relative;touch-action:none}
@@ -181,7 +182,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.31</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.32</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -336,6 +337,29 @@ window.addEventListener('error', function (e) {
       <label class="l">¿Cada cuánto habla solo?</label>
       <select id="spFreq"><option value="1">Poco</option><option value="2" selected>Normal</option><option value="3">Mucho</option></select>
       <div class="sw"><span>🌈 Mostrar su ánimo en las luces</span><input type="checkbox" id="moodLed"></div>
+    </div>
+    <div class="card" id="secretCard" style="display:none;border-color:#b8860b;background:linear-gradient(160deg,#2a2210,#141824 60%)">
+      <h2>🤫 Funciones secretas</h2>
+      <div class="grid" id="secretGrid">
+        <button class="b" data-s="bday">🎂<br><small>Cumpleaños</small></button>
+        <button class="b" data-s="xmas">🎄<br><small>Navidad</small></button>
+        <button class="b" data-s="prank">😈<br><small>Travieso</small></button>
+        <button class="b" data-s="alarm">⏰<br><small>Despertador</small></button>
+        <button class="b" data-s="company">🫂<br><small>Compañía</small></button>
+        <button class="b" data-s="random">🎲<br><small>Aleatorio</small></button>
+        <button class="b" data-s="party">🎉<br><small>Celebración</small></button>
+        <button class="b" data-s="movie">🎬<br><small>Película</small></button>
+        <button class="b danger" id="secretStop">■<br><small>Parar</small></button>
+      </div>
+      <p class="hint" id="secretNow" style="text-align:center;color:var(--txt);min-height:18px;margin-top:8px"></p>
+      <button class="b pri" id="bdBlow" style="display:none;width:100%">🕯️ Soplar velas</button>
+      <label class="l">🎂 Cumpleañero/a y edad</label>
+      <div class="row"><input type="text" id="bdName" placeholder="Nombre" style="flex:2"><input type="number" id="bdAge" placeholder="Edad" min="1" max="120" style="flex:1"></div>
+      <label class="l">⏰ Despertador</label>
+      <div class="row"><input type="time" id="alarmTime" style="flex:2"><button class="b pri" id="alarmSet" style="flex:1">Activar</button></div>
+      <p class="hint" id="alarmStatus"></p>
+      <div class="grid g2"><button class="b pri" id="alarmStop" style="display:none">☀️ Ya desperté</button><button class="b" id="alarmSnooze" style="display:none">😴 5 min más</button></div>
+      <p class="hint" style="margin-top:8px">El despertador solo funciona con la app <b>abierta</b>, la pantalla encendida y el iPhone cargando (el iPhone no deja que una página web suene en segundo plano).</p>
     </div>
     <div class="card">
       <h2>📔 Diario de R2</h2>
@@ -652,7 +676,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.31</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.32</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -1993,7 +2017,7 @@ $('#pyrBtn').onclick = async () => {
   x.style.cssText = 'position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;opacity:.35;padding:6px 10px;font-size:12px';
   pyrEl.appendChild(c); pyrEl.appendChild(x); document.body.appendChild(pyrEl);
   x.onclick = closePyr;
-  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  try { if (navigator.wakeLock) alarmLock = await navigator.wakeLock.request('screen'); } catch (e) {}
   const d = window.devicePixelRatio || 1, g = c.getContext('2d');
   function draw() {
     if (!pyrEl) return;
@@ -2894,7 +2918,7 @@ async function mindOnConnect() {
   setTimeout(moodLights, 6000);
 }
 // --- conducta espontánea ---
-function busy() { return carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
+function busy() { return secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
 async function spontaneous() {
   const mk = moodKey(), n = ownerName();
   const acts = {
@@ -2945,6 +2969,7 @@ function chatReply(raw) {
   const t = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,]/g, ' ');
   const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
   const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
+  if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
   // aprender el nombre: "me llamo Ana", "mi nombre es Ana", "soy Ana"
   const nm = raw.match(/(?:me llamo|mi nombre es|ll[aá]mame|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i);
   if (nm && !/^(tu|un|una|el|la|muy|feliz|triste)$/i.test(nm[1])) { setOwner(nm[1][0].toUpperCase() + nm[1].slice(1)); return ['excited', '¡Mucho gusto, ' + mind.owner + '! Ya nunca olvidaré tu nombre. 💾', 37]; }
@@ -3014,6 +3039,241 @@ $('#mindReset').onclick = e => {
   localStorage.removeItem('r2mind'); location.reload();
 };
 mindUI();
+
+/* =====================================================================
+   FUNCIONES SECRETAS (se desbloquean tocando 5 veces la carita de R2
+   en la pestaña Amigo, o escribiéndole "funciones secretas")
+   ===================================================================== */
+const BDAY = { id: 'bday', t: 'Feliz cumpleaños', e: '🎂', bpm: 110,
+  n: 'D4 .75 D4 .25 E4 1 D4 1 G4 1 F#4 2 D4 .75 D4 .25 E4 1 D4 1 A4 1 G4 2 D4 .75 D4 .25 D5 1 B4 1 G4 1 F#4 1 E4 2 C5 .75 C5 .25 B4 1 G4 1 A4 1 G4 3' };
+let secretTok = 0, alarmLock = null, alarmTimer = null, alarmRinging = false;
+const sAlive = tk => () => secretTok === tk;
+function stopSecret() {
+  secretTok = 0; alarmRinging = false; $('#secretNow').textContent = '';
+  if (bt.connected || bt.demo) { cmd.soundStop(); cmd.dome(0); cmd.stop(); cmd.holo(0); cmd.logic(0); }
+  $$('#secretGrid button').forEach(b => b.classList.remove('on'));
+}
+function secretStart(id, label) {
+  if (needConn()) return 0;
+  stopSecret(); stopCarol(); stopPatrol(); stopMovie(); seqStopNow();
+  const tk = Date.now(); secretTok = tk;
+  $('#secretNow').textContent = '▶ ' + label;
+  const b = $(`#secretGrid [data-s="${id}"]`); if (b) b.classList.add('on');
+  diary('Activamos el ' + label.toLowerCase());
+  return tk;
+}
+const rgb = (r, g, b) => ({ [LED.FR]: r, [LED.FG]: g, [LED.FB]: b, [LED.BR]: r, [LED.BG]: g, [LED.BB]: b });
+const RAINBOW = [[255, 0, 0], [255, 120, 0], [255, 255, 0], [0, 255, 0], [0, 120, 255], [160, 0, 255]];
+async function rainbow(alive, ms) { const t0 = Date.now(); let i = 0; while (alive() && Date.now() - t0 < ms) { cmd.leds({ ...rgb(...RAINBOW[i % 6]), [LED.HOLO]: i % 2 ? 255 : 0, [LED.LOGIC]: i % 2 ? 0 : 255 }); i++; await sleep(250); } }
+async function wiggle(alive, n = 4, a = 60) { for (let i = 0; i < n && alive(); i++) { cmd.dome(i % 2 ? a : -a); await sleep(450); } cmd.dome(0); }
+// ---------- 🎂 Cumpleaños ----------
+async function modeBirthday() {
+  const who = ($('#bdName').value || mind.owner || 'amigo').trim(), age = +$('#bdAge').value || 0;
+  const tk = secretStart('bday', 'Modo cumpleaños'); if (!tk) return; const alive = sAlive(tk);
+  r2Say('excited', '¡Hoy es un día especial! 🎉', 37); await sleep(2500); if (!alive()) return;
+  r2Say('hey', '¡' + who + ', esto es para ti!'); await sleep(2000); if (!alive()) return;
+  holoText('🎂 ¡Feliz cumpleaños, ' + who + '! 🎂');
+  const c = { ...BDAY, t: 'Feliz cumpleaños, ' + who };
+  await singCarol(c);                       // usa la voz elegida en Navidad (teléfono o R2 solito)
+  if (!alive()) return;
+  secretTok = tk;                           // singCarol no toca este token
+  await rainbow(alive, 2500);
+  r2Say('excited', age ? '¡' + age + ' años! ¡Qué grande estás, ' + who + '!' : '¡Que cumplas muchos más, ' + who + '!', 54);
+  await sleep(2500); if (!alive()) return;
+  $('#secretNow').textContent = '🕯️ Toca "Soplar velas" cuando estés listo';
+  $('#bdBlow').style.display = 'block';
+}
+$('#bdBlow').onclick = async () => {
+  $('#bdBlow').style.display = 'none'; const tk = secretTok || Date.now(); secretTok = tk; const alive = sAlive(tk);
+  r2Say('excited', '¡Pide un deseo! ✨ … ¡Fuuuu! 🎉', 37); await rainbow(alive, 4000);
+  if (alive()) { cmd.anim(54); r2Say('loving', '¡Feliz cumpleaños! Te quiero mucho. 💙'); mindEvent('praise'); }
+  await sleep(3000); if (secretTok === tk) stopSecret();
+};
+function holoText(t) { const orig = window.prompt; window.prompt = () => t; try { builtIn('msg'); } catch (e) {} finally { window.prompt = orig; } }
+// ---------- 🎄 Navidad ----------
+async function modeXmas() {
+  const tk = secretStart('xmas', 'Modo Navidad'); if (!tk) return;
+  if (!snowEl) $('#xSnow').click();
+  r2Say('excited', '¡Jo, jo, jo! ¡Feliz Navidad, ' + ownerName() + '! 🎄', 40);
+  await sleep(2500); if (secretTok !== tk) return;
+  $('nav button[data-tab="t-xmas"]').click();
+  $('#carolAll').click();
+}
+// ---------- 😈 Travieso ----------
+const PRANKS = [
+  async a => { r2Say('sleepy', 'Zzz… zzz… (finge dormir)'); cmd.leds({ ...rgb(0, 0, 20), [LED.LOGIC]: 0 }); await sleep(5000); if (!a()) return; cmd.leds({ ...rgb(255, 0, 0), [LED.HOLO]: 255 }); r2Say('alarm', '¡BU! 😈 ¿Te asusté?', 9); await sleep(2500); r2Say('laugh', null, 42); },
+  async a => { r2Say('sad', 'Batería al 1%… me apago… adiós… 💀', 47); for (let i = 0; i < 6 && a(); i++) { cmd.leds(rgb(i % 2 ? 80 : 0, 0, 0)); await sleep(400); } await sleep(1500); if (!a()) return; cmd.leds(rgb(0, 255, 0)); r2Say('laugh', '¡Era broma! Estoy al 100% 😜', 42); },
+  async a => { r2Say('negative', 'No te escucho, no te escucho… 🙉'); for (let i = 0; i < 6 && a(); i++) { cmd.dome(i % 2 ? 170 : -150); await sleep(600); } cmd.dome(0); },
+  async a => { r2Say('chatty', 'Shhh… estoy escondido. No me ves. 🤫'); cmd.dome(180); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0, [LED.HOLO]: 0 }); await sleep(4000); if (!a()) return; cmd.dome(0); cmd.leds(rgb(0, 120, 255)); r2Say('hey', '¡Aquí estaba! ¡Te gané!', 54); },
+  async a => { r2Say('alarm', '¡Alerta! ¡Hay un intruso en la cocina!', 7); await sleep(2500); if (!a()) return; r2Say('laugh', 'Ah no… era tu reflejo. Jijiji.', 51); },
+  async a => { r2Say('curious', 'Voy a hacer como que soy una tostadora…'); await sleep(2500); if (!a()) return; cmd.sound(pickArr(R2CAT.chatty)); r2Say('laugh', '¡Pan tostado listo! 🍞 ¿Me creíste?', 42); },
+  async a => { r2Say('hey', '¡' + ownerName() + '! ¡' + ownerName() + '! ¡' + ownerName() + '!'); await sleep(1500); if (!a()) return; r2Say('chatty', '…nada, solo quería decir tu nombre. 😇'); },
+  async a => { r2Say('annoyed', 'No me gusta este color… ¿y este? ¿y este?'); for (let i = 0; i < 8 && a(); i++) { cmd.leds(rgb(...RAINBOW[i % 6])); await sleep(350); } r2Say('laugh', '¡Me quedo con todos!'); },
+];
+async function modePrank() {
+  const tk = secretStart('prank', 'Modo travieso'); if (!tk) return; const alive = sAlive(tk);
+  r2Say('laugh', 'Jejeje… hoy voy a hacer travesuras. 😈', 51);
+  let last = -1;
+  while (alive()) {
+    await sleep(6000 + Math.random() * 12000); if (!alive()) return;
+    let i; do { i = Math.floor(Math.random() * PRANKS.length); } while (i === last); last = i;
+    await PRANKS[i](alive);
+  }
+}
+// ---------- ⏰ Despertador ----------
+async function keepAwake() { try { if (navigator.wakeLock) alarmLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function alarmArm() {
+  clearInterval(alarmTimer);
+  const t = $('#alarmTime').value; if (!t) return showMsg('Elige la hora del despertador.');
+  localStorage.setItem('r2alarm', t); keepAwake();
+  $('#alarmStatus').textContent = '⏰ Despertador listo para las ' + t + '. Deja la app abierta, el iPhone cargando y la pantalla encendida.';
+  r2Say('positive', 'Entendido. Te despierto a las ' + t + ', ' + ownerName() + '. 😴', 21);
+  alarmTimer = setInterval(() => {
+    const now = new Date(), hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if (hm === t && !alarmRinging) { clearInterval(alarmTimer); alarmRing(); }
+  }, 5000);
+}
+async function alarmRing() {
+  if (!(bt.connected || bt.demo)) { showMsg('⏰ ¡Hora de despertar! (R2 no estaba conectado)'); return; }
+  const tk = secretStart('alarm', 'Despertador'); if (!tk) return; const alive = sAlive(tk); alarmRinging = true;
+  $('#alarmStop').style.display = 'block'; $('#alarmSnooze').style.display = 'block';
+  const hr = new Date().getHours();
+  r2Say('hey', (hr < 12 ? '¡Buenos días, ' : '¡Hola, ') + ownerName() + '! ¡Hora de despertar! ⏰', 9);
+  cmd.volume(120); let level = 0;
+  while (alive()) {
+    level++;
+    cmd.volume(Math.min(255, 120 + level * 20));
+    cmd.leds({ ...rgb(level % 2 ? 255 : 0, level % 2 ? 160 : 0, 0), [LED.HOLO]: level % 2 ? 255 : 0, [LED.LOGIC]: 255 });
+    cmd.sound(pickArr(level < 4 ? R2CAT.hey : level < 8 ? R2CAT.excited : R2CAT.alarm));
+    if (level % 3 === 0) { cmd.dome(level % 2 ? 90 : -90); r2Say(level < 6 ? 'hey' : 'alarm', pickArr(['¡Arriba, ' + ownerName() + '!', '¡Despierta, dormilón!', '¡El sol ya salió!', '¡Vamos, vamos, que se hace tarde!', '¡Bip bip bip! ¡ARRIBA!'])); }
+    await sleep(2500);
+  }
+}
+$('#alarmSet').onclick = alarmArm;
+$('#alarmStop').onclick = () => { $('#alarmStop').style.display = 'none'; $('#alarmSnooze').style.display = 'none'; stopSecret(); cmd.volume(+$('#vol').value); r2Say('excited', '¡Buenos días! Que tengas un día genial. ☀️', 40); $('#alarmStatus').textContent = ''; if (alarmLock) { alarmLock.release(); alarmLock = null; } };
+$('#alarmSnooze').onclick = () => {
+  $('#alarmStop').style.display = 'none'; $('#alarmSnooze').style.display = 'none'; stopSecret(); cmd.volume(+$('#vol').value);
+  const d = new Date(Date.now() + 5 * 60000); $('#alarmTime').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  alarmArm(); r2Say('sleepy', 'Bueno… 5 minutitos más. 😴');
+};
+{ const t = localStorage.getItem('r2alarm'); if (t) $('#alarmTime').value = t; }
+// ---------- 🫂 Compañía ----------
+const COMPANY = ['Aquí estoy contigo, {n}.', '¿Cómo vas? Yo te acompaño.', 'No estás solo, {n}. 💙', 'Si necesitas algo, solo dime.', 'Me gusta estar a tu lado.', 'Respira hondo… así… muy bien.', '¿Quieres que te cuente un chiste?', 'Tranquilo, yo vigilo.', 'Eres muy importante para mí, {n}.', 'Estoy orgulloso de ti.', '¿Ya tomaste agua? Los humanos necesitan agua.', 'Bip suave… sigo aquí.'];
+async function modeCompany() {
+  const tk = secretStart('company', 'Modo compañía'); if (!tk) return; const alive = sAlive(tk);
+  r2Say('loving', 'Me quedo aquí contigo, ' + ownerName() + '. 💙', 46);
+  let t = 0, nextTalk = 40 + Math.random() * 60;
+  while (alive()) {
+    const v = Math.round((Math.sin(t / 3) + 1) / 2 * 200) + 20;           // luz que "respira"
+    cmd.leds({ ...rgb(0, v >> 2, v), [LED.LOGIC]: v, [LED.HOLO]: 0 });
+    await sleep(600); t++;
+    if (t * 0.6 > nextTalk) { nextTalk = t * 0.6 + 60 + Math.random() * 120; r2Say(pickArr(['loving', 'positive', 'chatty']), fillPh(pickArr(COMPANY))); if (Math.random() < 0.4) { cmd.dome(pickArr([-30, 30])); setTimeout(() => cmd.dome(0), 1500); } }
+  }
+}
+// ---------- 🎲 Aleatorio ----------
+async function modeRandom() {
+  const tk = secretStart('random', 'Modo aleatorio'); if (!tk) return; const alive = sAlive(tk);
+  r2Say('excited', '¡Modo sorpresa activado! Ni yo sé qué voy a hacer. 🎲', 37);
+  const acts = [
+    () => cmd.anim(pickArr([...ANIMS_EMO, ...ANIMS_WWM].map(x => x[1]))),
+    () => r2Say(pickArr(Object.keys(PH).filter(k => !/greet|missed/.test(k)))),
+    () => wiggle(alive, 4, pickArr([40, 70, 100])),
+    () => rainbow(alive, 3000),
+    () => r2Say('laugh', pickArr(JOKES), 42),
+    () => { cmd.leds(rgb(...pickArr(RAINBOW))); cmd.holo(255); r2Say('chatty', 'Proyectando un mensaje secreto… ✨'); },
+    () => { cmd.dome(pickArr([-120, 120, 180])); setTimeout(() => alive() && cmd.dome(0), 2000); },
+    () => r2Say('hey'),
+  ];
+  while (alive()) { await sleep(8000 + Math.random() * 15000); if (alive()) pickArr(acts)(); }
+}
+// ---------- 🎉 Celebración ----------
+async function modeParty() {
+  const tk = secretStart('party', 'Modo celebración'); if (!tk) return; const alive = sAlive(tk);
+  r2Say('excited', '¡¡Fiesta!! ¡Lo logramos, ' + ownerName() + '! 🎉🎉', 54);
+  const party = rainbow(alive, 30000);
+  for (let i = 0; i < 6 && alive(); i++) {
+    cmd.anim(pickArr([37, 40, 54, 12])); await sleep(3500); if (!alive()) break;
+    await wiggle(alive, 4, 80);
+    if (i % 2 === 0) r2Say('excited', pickArr(['¡Bravo! 👏', '¡Somos los mejores!', '¡Que viva la fiesta!', '¡Choca esos cinco!', '¡Hip, hip, hurra!']));
+  }
+  await party; if (secretTok === tk) { r2Say('positive', '¡Qué gran celebración! 🥳'); stopSecret(); }
+}
+// ---------- 🎬 Película: aventura espacial ----------
+const EPISODES = [
+  { t: 'Episodio I: El mensaje secreto', s: [
+    ['📽️ Una nave pequeña huye por el espacio…', 'chatty', 22, [0, 0, 255], 0],
+    ['💥 ¡Disparos! La nave es atacada.', 'alarm', 7, [255, 0, 0], 'flash'],
+    ['😱 R2 se asusta y gira la cabeza buscando salida.', 'scream', 32, [255, 0, 0], 'look'],
+    ['🔵 Una princesa le confía un mensaje holográfico.', 'chatty', null, [0, 120, 255], 'holo'],
+    ['🤫 R2 guarda el mensaje en su memoria. ¡Misión aceptada!', 'positive', 19, [0, 255, 0], 0],
+    ['🚀 R2 escapa en una cápsula hacia un planeta desierto.', 'excited', 17, [255, 160, 0], 'wiggle'],
+    ['🏜️ Dos soles brillan en el horizonte… la aventura comienza.', 'curious', 35, [255, 200, 80], 0] ] },
+  { t: 'Episodio II: Perdido en el desierto', s: [
+    ['🏜️ R2 rueda solo por las dunas…', 'sad', 34, [255, 160, 60], 0],
+    ['👀 Unas criaturas pequeñas lo observan desde las rocas.', 'curious', 41, [255, 120, 0], 'look'],
+    ['⚡ ¡Lo atrapan! R2 se apaga por un momento.', 'scream', 14, [0, 0, 0], 'off'],
+    ['🔌 R2 despierta dentro de un transporte lleno de droides.', 'chatty', 25, [80, 80, 255], 0],
+    ['🙋 Un joven granjero lo elige. ¡Tiene un nuevo amigo!', 'excited', 37, [0, 255, 100], 'wiggle'],
+    ['🔵 R2 proyecta el mensaje: "Eres mi única esperanza".', 'chatty', null, [0, 120, 255], 'holo'],
+    ['✨ Y así, un pequeño droide cambia el destino de la galaxia.', 'positive', 40, [255, 255, 255], 0] ] },
+  { t: 'Episodio III: El gran rescate', s: [
+    ['🛰️ R2 entra a una estación espacial enemiga.', 'chatty', 22, [80, 80, 80], 0],
+    ['🔌 Se conecta a la computadora para abrir las puertas.', 'positive', 13, [0, 255, 200], 'look'],
+    ['🚨 ¡Alarma! ¡Los guardias los descubrieron!', 'alarm', 9, [255, 0, 0], 'flash'],
+    ['🗑️ Sus amigos caen en un compactador… ¡R2 debe apagarlo!', 'scream', 32, [255, 80, 0], 'flash'],
+    ['💪 R2 apaga el compactador justo a tiempo.', 'excited', 37, [0, 255, 0], 'wiggle'],
+    ['🚀 ¡Todos escapan en la nave más rápida de la galaxia!', 'excited', 54, [0, 120, 255], 'wiggle'],
+    ['🏅 Ceremonia de medallas. R2 hace bip de orgullo.', 'positive', 33, [255, 200, 0], 0] ] },
+  { t: 'Episodio IV: La batalla final', s: [
+    ['⭐ Escuadrón de naves despegando… R2 va como copiloto.', 'excited', 11, [0, 0, 255], 0],
+    ['🎯 Volando por una trinchera gigante.', 'alarm', 9, [255, 255, 255], 'look'],
+    ['💥 ¡Un disparo alcanza a R2! Chispas por todos lados.', 'scream', 14, [255, 80, 0], 'flash'],
+    ['🔧 R2 se repara solo mientras vuelan.', 'chatty', 22, [0, 255, 200], 0],
+    ['🎯 El piloto usa la Fuerza… ¡disparo perfecto!', 'positive', 19, [0, 255, 0], 0],
+    ['💥 ¡BOOM! La gran estación enemiga explota.', 'excited', 54, [255, 255, 0], 'wiggle'],
+    ['🎉 ¡Victoria! R2 es un héroe de la galaxia.', 'excited', 40, [255, 0, 255], 'party'] ] },
+];
+async function modeMovie() {
+  const ep = EPISODES[(+(localStorage.getItem('r2ep') || 0)) % EPISODES.length];
+  localStorage.setItem('r2ep', String((+(localStorage.getItem('r2ep') || 0) + 1) % EPISODES.length));
+  const tk = secretStart('movie', 'Película: ' + ep.t); if (!tk) return; const alive = sAlive(tk);
+  if (cmd && stance !== 1) { cmd.legs(1); await sleep(1500); }
+  bubble('🎬 ' + ep.t); await sleep(3000);
+  for (const [narr, cat, anim, col, fx] of ep.s) {
+    if (!alive()) return;
+    $('#secretNow').textContent = '🎬 ' + narr;
+    cmd.leds({ ...rgb(...col), [LED.HOLO]: fx === 'holo' ? 255 : 0, [LED.LOGIC]: fx === 'off' ? 0 : 255 });
+    r2Say(cat, narr, anim);
+    if (fx === 'flash') for (let i = 0; i < 8 && alive(); i++) { cmd.leds(rgb(i % 2 ? col[0] : 0, i % 2 ? col[1] : 0, i % 2 ? col[2] : 0)); await sleep(250); }
+    else if (fx === 'look') await wiggle(alive, 4, 90);
+    else if (fx === 'wiggle') await wiggle(alive, 6, 50);
+    else if (fx === 'party') await rainbow(alive, 4000);
+    else if (fx === 'off') { cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0 }); await sleep(2500); }
+    await sleep(4500);
+  }
+  if (alive()) { bubble('🎬 FIN · ' + ep.t + ' · Protagonista: R2 · Productor: ' + ownerName()); await sleep(2000); stopSecret(); }
+}
+// ---------- desbloquear y botones ----------
+const SECRET_FN = { bday: modeBirthday, xmas: modeXmas, prank: modePrank, alarm: () => $('#alarmTime').focus(), company: modeCompany, random: modeRandom, party: modeParty, movie: modeMovie };
+function unlockSecrets(say) {
+  localStorage.setItem('r2secret', '1'); $('#secretCard').style.display = '';
+  if (say) { r2Say('excited', '¡Descubriste mis funciones secretas! 🤫✨', 37); setTimeout(() => $('#secretCard').scrollIntoView({ behavior: 'smooth' }), 600); }
+}
+if (localStorage.getItem('r2secret')) $('#secretCard').style.display = '';
+let emojiTaps = 0, emojiT = 0;
+$('#moodEmoji').addEventListener('click', () => {
+  if (Date.now() - emojiT > 1500) emojiTaps = 0; emojiT = Date.now();
+  if (++emojiTaps >= 5) { emojiTaps = 0; unlockSecrets(true); }
+});
+$$('#secretGrid button').forEach(b => b.onclick = () => SECRET_FN[b.dataset.s]());
+$('#secretStop').onclick = () => { stopSecret(); stopCarol(); $('#bdBlow').style.display = 'none'; $('#alarmStop').style.display = 'none'; $('#alarmSnooze').style.display = 'none'; };
+// palabras secretas en la conversación
+function secretChat(t) {
+  if (/funciones? secretas?|modo secreto/.test(t)) { unlockSecrets(true); return true; }
+  const map = [[/cumplea/, 'bday'], [/modo navidad/, 'xmas'], [/travies|broma/, 'prank'], [/compa[nñ]ia|acompa/, 'company'], [/aleatori|sorpresa/, 'random'], [/celebra|fiesta/, 'party'], [/pelicula|aventura espacial/, 'movie']];
+  for (const [re, k] of map) if (re.test(t) && /modo|activa|hazme|pon|quiero|vamos|celebr|fiesta|pelicula|cumple/.test(t)) { unlockSecrets(false); setTimeout(() => SECRET_FN[k](), 300); return true; }
+  return false;
+}
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
@@ -3289,7 +3549,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.31). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.32). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
