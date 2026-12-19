@@ -290,6 +290,7 @@ label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8p
 .alienMsg{background:#04140a;border:1px solid #3cff8a;border-radius:12px;padding:10px;color:#3cff8a;font-family:monospace}.alienGly{font-size:26px;letter-spacing:4px;margin-bottom:6px}.diag div{font-family:monospace;padding:3px 0}.medTxt{text-align:center;font-size:26px;padding:20px 0}.virus{border:1px solid #3cff8a;border-radius:12px;padding:10px;background:#061208}
 .qrGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.qrCard{background:#fff;color:#000;border-radius:10px;padding:8px;text-align:center}.qrCard svg{width:100%;height:auto}.scBtn{display:flex;gap:6px;align-items:center;margin:4px 0}.scBtn .pri{flex:1}.scBtn small{color:var(--mut)}.scStep{margin:3px 0;align-items:center}.scStep .b{flex:0 0 44px;padding:8px 0}.scStep input{flex:0 0 64px}
 [data-xl].sel{outline:2px solid #f5a142}
+.scanCard{border:1px dashed #ff8a3a;border-radius:12px;padding:10px;margin:10px 0}
 </style>
 <script>
 window.__errs = [];
@@ -369,6 +370,17 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>🛑 Freno automático cerca de objetos</span><input type="checkbox" id="obBrake" checked></div>
       <div class="sw"><span>💥 Detectar choques y marcarlos en el mapa</span><input type="checkbox" id="obDetect" checked></div>
       <p class="hint">R2 no tiene cámara ni sensores de distancia. Por eso <b>tú le enseñas tu cuarto</b>: elige un objeto y tócalo en el <b>Mapa</b> donde está (el punto verde es donde empezó R2). Cuando R2 choca con algo, lo marca solo con 💥. Luego los verás en la vista de <b>Ojos</b> con su distancia, y R2 frenará antes de chocar.</p>
+      <div class="scanCard">
+        <b>📹 Escanear el cuarto con video</b>
+        <p class="hint" style="margin:4px 0">En vez de marcar los muebles a mano: <b>1)</b> párate justo detrás de R2 y sostén el teléfono encima de él, con la cámara de atrás mirando hacia donde mira R2 y un poco hacia el piso. <b>2)</b> Toca grabar y <b>gira despacio</b> una vuelta completa. La app busca dónde termina el piso y pone los muebles y paredes en el mapa. Funciona mejor con piso liso, buena luz y el piso justo delante libre.</p>
+        <div class="row"><label style="flex:1">📏 Altura del teléfono <input type="number" id="scanH" value="1" step="0.1" min="0.3" max="1.8" style="width:64px"> m</label></div>
+        <button class="b pri" id="scanGo" style="width:100%;margin-top:6px">📹 Grabar escaneo</button>
+        <p class="hint" id="scanTip" style="margin:6px 0 0"></p>
+        <div id="scanBox" style="display:none;margin-top:6px"><canvas id="scanCv" style="width:100%;border-radius:12px;background:#000"></canvas></div>
+        <canvas id="scanPol" width="420" height="420" class="mapCv" style="margin-top:6px;max-width:320px;display:block;margin-left:auto;margin-right:auto"></canvas>
+        <div class="grid g2" id="scanRes" style="display:none;margin-top:6px"><button class="b pri" id="scanSave">✅ Guardar en el mapa</button><button class="b" id="scanDrop">🗑️ Descartar</button></div>
+        <button class="b" id="scanDel" style="width:100%;margin-top:6px">🧹 Borrar lo detectado con video</button>
+      </div>
       <div class="grid g4" id="obKinds"></div>
       <button class="b" id="obClear" style="width:100%;margin-top:8px">🧹 Borrar todos los objetos</button>
       <p class="hint" style="margin-top:8px">💡 Para que los objetos queden en su lugar: pon a R2 siempre en el mismo punto de partida, mirando al mismo lado, y toca <b>📍 Reiniciar posición</b> antes de manejar.</p>
@@ -1367,10 +1379,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.52</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.53</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.52</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.53</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -4240,7 +4252,7 @@ function chatReply(raw) {
   return chatFallback(t, n);
 }
 /* =====================================================================
-   💬 MÁS FRASES (v1.52): temas nuevos, chistes, adivinanzas, cuentos y datos
+   💬 MÁS FRASES (v1.53): temas nuevos, chistes, adivinanzas, cuentos y datos
    ===================================================================== */
 JOKES.push(
   '¿Qué le dijo un tornillo a otro? ¡Nos vemos en la tuerca!',
@@ -8088,7 +8100,7 @@ $('#telePhone').onclick = async () => { if (phoneOn) { phoneOn = false; window.r
 skUI(); calUI(); smFavUI(); mmUI(); advRecUI(); xpUI(); evUI(); wildUI(); traitUI(); bbUI();
 
 /* =====================================================================
-   😏 R2 RESPONDÓN (v1.52): jerga, cansonería y menos "educado"
+   😏 R2 RESPONDÓN (v1.53): jerga, cansonería y menos "educado"
    ===================================================================== */
 const sassOn = () => localStorage.getItem('r2sass') !== '0';
 const PH_SASSY = {
@@ -8159,7 +8171,7 @@ let sassFloodT = 0;
 { const sw = document.getElementById('sassOn'); if (sw) { sw.checked = sassOn(); sw.onchange = e => { localStorage.setItem('r2sass', e.target.checked ? '1' : '0');
   if (bt.connected || bt.demo) r2Say(e.target.checked ? 'excited' : 'positive', e.target.checked ? '¡Uy, volví! Y con actitud, parce. 😏' : 'Ok, ok… seré un droide educadito. Qué pereza, pero bueno.', e.target.checked ? 51 : null); }; } }
 /* =====================================================================
-   ✨ R2 ALIVE (v1.52): cerebro digital que une todo
+   ✨ R2 ALIVE (v1.53): cerebro digital que une todo
    ===================================================================== */
 const ALIVE = Object.assign({ trust: 30, rew: {}, likes: 0, dislikes: 0, missions: 0, bad: [] }, JSON.parse(localStorage.getItem('r2alive') || '{}'));
 ALIVE.on = false; ALIVE.last = null; ALIVE.log = []; ALIVE.goalTxt = ''; ALIVE.fear = 0; ALIVE.hits = [];
@@ -8412,7 +8424,7 @@ setInterval(() => { if (tabOn('t-alive')) { aliveUI(); } }, 1500);
 setTimeout(secCheck, 6000);
 dnaUI(); secUI(); aliveUI();
 /* =====================================================================
-   🧪 LABORATORIO (v1.52): modos especiales, gravedad, cine, silbidos, metrónomo
+   🧪 LABORATORIO (v1.53): modos especiales, gravedad, cine, silbidos, metrónomo
    ===================================================================== */
 let xlTok = 0, xlSeq = 0, cineOn = false, whOn = false, metTok = 0, eyeOn = false, qrOn = false, scTok = 0;
 { const b0 = busy; busy = function () { return b0() || xlTok || metTok || scTok || (ALIVE && ALIVE.on); }; }
@@ -8888,6 +8900,108 @@ $('#arRoute').onclick = () => { if (!SMAP.route.length) { toast('Pon primero pun
 $('#arLand').onclick = async () => { await smGo(SMAP.base.x, SMAP.base.y, '🛬 Aterrizando en la plataforma…'); };
 $('#arClear').onclick = () => { if (!confirm('¿Borrar destinos, puntos de control y paredes del mapa?')) return; SMAP.fav = []; SMAP.route = []; SMAP.zones = []; saveSmap(); toast('🧹 Limpio'); };
 scUI(); scSim(true); ttUI(); setInterval(() => { if (tabOn('t-xlab')) ttUI(); }, 5000);
+/* =====================================================================
+   📹 ESCANEAR EL CUARTO CON VIDEO (v1.53)
+   ===================================================================== */
+OKINDS.video = ['🟧', 'Detectado con video', 0.14, 0.5];
+const SCAN = { on: false, stream: null, vid: null, raf: 0, beta: 55, head: null, h0: null, w0: 0, o: null, bins: [], hasHead: false, t0: 0, cv: null, small: null };
+const SCAN_BINS = 72, SCAN_MAX = 3.2;
+function scanOri(e) {
+  if (e.beta != null) { SCAN.beta = SCAN.hasBeta ? SCAN.beta * 0.6 + e.beta * 0.4 : e.beta; SCAN.hasBeta = true; }
+  const h = e.webkitCompassHeading != null ? e.webkitCompassHeading : (e.alpha != null ? 360 - e.alpha : null);
+  if (h != null) { SCAN.head = h; SCAN.hasHead = true; }
+}
+async function scanStart() {
+  if (SCAN.on) return scanFinish();
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+  window.addEventListener('deviceorientation', scanOri);
+  try { SCAN.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: 640, height: 480 }, audio: false }); }
+  catch (e) { toast('📷 No pude abrir la cámara: ' + e.message); window.removeEventListener('deviceorientation', scanOri); return; }
+  SCAN.vid = document.createElement('video'); SCAN.vid.playsInline = true; SCAN.vid.muted = true; SCAN.vid.setAttribute('playsinline', ''); SCAN.vid.srcObject = SCAN.stream; await SCAN.vid.play();
+  SCAN.cov = null; SCAN.hasBeta = false; SCAN.hasHead = false; SCAN.on = true; SCAN.bins = Array.from({ length: SCAN_BINS }, () => []); SCAN.h0 = null; SCAN.t0 = Date.now();
+  SCAN.o = { x: odo.x, y: odo.y }; SCAN.w0 = lastHeading + odo.off;
+  SCAN.small = document.createElement('canvas'); SCAN.small.width = 64; SCAN.small.height = 48;
+  $('#scanBox').style.display = ''; $('#scanRes').style.display = 'none'; $('#scanGo').textContent = '⏹️ Terminar escaneo';
+  $('#scanTip').textContent = '🔄 Gira despacio sobre R2, con la cámara mirando al piso…';
+  scanLoop();
+}
+function scanStopCam() { SCAN.on = false; cancelAnimationFrame(SCAN.raf); if (SCAN.stream) SCAN.stream.getTracks().forEach(t => t.stop()); SCAN.stream = null; window.removeEventListener('deviceorientation', scanOri); $('#scanGo').textContent = '📹 Grabar escaneo'; }
+function scanGeom() {
+  const vw = SCAN.vid.videoWidth || 480, vh = SCAN.vid.videoHeight || 640, portrait = vh >= vw;
+  return { vf: portrait ? 63 : 49, hf: portrait ? 49 : 63, H: +$('#scanH').value || 1, pitch: 90 - SCAN.beta };
+}
+function scanLoop() {
+  if (!SCAN.on) return; SCAN.raf = requestAnimationFrame(scanLoop);
+  const now = performance.now(); if (now - (SCAN.t || 0) < 90) return; SCAN.t = now;
+  const c = $('#scanCv'), g = c.getContext('2d'), W = c.width = 480, H = c.height = Math.round(480 * (SCAN.vid.videoHeight || 640) / (SCAN.vid.videoWidth || 480));
+  g.drawImage(SCAN.vid, 0, 0, W, H);
+  const sm = SCAN.small, sg = sm.getContext('2d', { willReadFrequently: true }), w = sm.width, h = sm.height = Math.round(64 * H / W); sg.drawImage(SCAN.vid, 0, 0, w, h);
+  const px = sg.getImageData(0, 0, w, h).data, P = (x, y) => { const i = (y * w + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
+  // modelo del piso: franja de abajo al centro
+  let n = 0, m = [0, 0, 0]; const ref = [];
+  for (let y = h - 4; y < h; y++) for (let x = Math.round(w * 0.35); x < Math.round(w * 0.65); x++) { const p = P(x, y); ref.push(p); m[0] += p[0]; m[1] += p[1]; m[2] += p[2]; n++; }
+  m = m.map(v => v / n); const sd = Math.sqrt(ref.reduce((a, p) => a + (p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2 + (p[2] - m[2]) ** 2, 0) / n);
+  const thr = Math.max(38, sd * 2.6), lum = q => (q[0] + q[1] + q[2]) / 3, mL = lum(m);
+  const diff = q => { const dl = Math.abs(lum(q) - mL), dc = Math.hypot(q[0] - m[0] - (lum(q) - mL), q[1] - m[1] - (lum(q) - mL), q[2] - m[2] - (lum(q) - mL)); return dc * 1.4 + dl * 0.6; };
+  const G = scanGeom(), cols = 16, heading = SCAN.hasHead ? SCAN.head : 0; if (SCAN.h0 == null) SCAN.h0 = heading;
+  if (!SCAN.hasBeta && Date.now() - SCAN.t0 > 1500) { SCAN.hasBeta = 'fijo'; SCAN.beta = 45; toast('📐 No recibo la inclinación del teléfono: inclínalo unos 45° hacia el piso'); }
+  const dHead = SCAN.hasHead ? angDiff(SCAN.h0, heading) : 0, tooFlat = G.pitch < 12, tooSteep = G.pitch > 80;
+  g.lineWidth = 3; const pts = []; let centerD = null;
+  for (let ci = 0; ci < cols; ci++) {
+    const x = Math.round((ci + 0.5) * w / cols); let yb = -1, run = 0;
+    for (let y = h - 1; y >= 0; y--) { if (diff(P(x, y)) > thr) { if (++run >= 2) { yb = y + 1; break; } } else run = 0; }
+    const yn = yb < 0 ? 0 : yb / h, xn = (x + 0.5) / w, dep = G.pitch + (yn - 0.5) * G.vf;
+    const X = xn * W, Y = yn * H;
+    g.strokeStyle = 'rgba(60,255,138,.55)'; g.beginPath(); g.moveTo(X, H); g.lineTo(X, Y); g.stroke();
+    if (yb < 0 || dep < 3 || tooFlat || tooSteep || !SCAN.hasBeta) continue;
+    const side = Math.atan2((xn - 0.5) * 2 * Math.tan(G.hf / 2 * Math.PI / 180), 1) * 180 / Math.PI, dist = G.H / Math.tan(dep * Math.PI / 180) / Math.cos(side * Math.PI / 180);
+    if (dist > SCAN_MAX || dist < 0.12) continue;
+    g.fillStyle = '#ff5050'; g.beginPath(); g.arc(X, Y, 6, 0, 7); g.fill();
+    if (ci === 7 || ci === 8) centerD = centerD == null ? dist : Math.min(centerD, dist);
+    pts.push([dHead + side, dist]);
+  }
+  for (const [ang, d] of pts) { const b = ((Math.round(ang / (360 / SCAN_BINS)) % SCAN_BINS) + SCAN_BINS) % SCAN_BINS; SCAN.bins[b].push(d); if (SCAN.bins[b].length > 40) SCAN.bins[b].shift(); }
+  const cov = SCAN.cov = SCAN.cov || new Set(); for (let a = -G.hf / 2; a <= G.hf / 2; a += 5) cov.add(((Math.round((dHead + a) / 5) % 72) + 72) % 72);
+  g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, H - 54, W, 54); g.fillStyle = '#fff'; g.font = '17px sans-serif';
+  g.fillText(tooFlat ? '⬇️ Apunta más hacia el piso' : tooSteep ? '⬆️ Levanta un poco la cámara' : (centerD != null ? '🟥 Obstáculo al frente a ~' + Math.round(centerD * 100) + ' cm' : '🟩 Piso libre al frente'), 10, H - 32);
+  g.fillText('Inclinación ' + Math.round(G.pitch) + '° · giro ' + Math.round(((dHead % 360) + 360) % 360) + '° · cubierto ' + Math.round(cov.size / 72 * 100) + '%' + (SCAN.hasHead ? '' : ' · ⚠️ sin brújula'), 10, H - 10);
+  scanPolar();
+  if (cov.size >= 72 && Date.now() - SCAN.t0 > 8000) scanFinish();
+}
+function scanResult() {
+  const med = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  return SCAN.bins.map((a, i) => a.length >= 3 ? [i * 360 / SCAN_BINS, med(a)] : null).filter(Boolean);
+}
+function scanPolar() {
+  const c = $('#scanPol'), g = c.getContext('2d'), W = c.width, H = c.height, cx = W / 2, cy = H / 2, s = (W / 2 - 14) / SCAN_MAX;
+  g.fillStyle = '#0b1020'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e2a44'; g.fillStyle = '#5a6a8a'; g.font = '13px sans-serif';
+  for (let r = 1; r <= 3; r++) { g.beginPath(); g.arc(cx, cy, r * s, 0, 7); g.stroke(); g.fillText(r + ' m', cx + r * s - 22, cy - 4); }
+  const cov = SCAN.cov || new Set(); g.fillStyle = 'rgba(60,255,138,.12)'; for (const b of cov) { const a0 = (b * 5 - 2.5 - 90) * Math.PI / 180, a1 = (b * 5 + 2.5 - 90) * Math.PI / 180; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, SCAN_MAX * s, a0, a1); g.fill(); }
+  g.fillStyle = '#ff5050'; for (const [a, d] of scanResult()) { const r = (a - 90) * Math.PI / 180; g.beginPath(); g.arc(cx + Math.cos(r) * d * s, cy + Math.sin(r) * d * s, 5, 0, 7); g.fill(); }
+  g.font = '26px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('🤖', cx, cy); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#4aa8ff'; g.font = '13px sans-serif'; g.fillText('⬆ frente de R2', cx - 40, 14);
+}
+function scanFinish() {
+  scanStopCam(); const R = scanResult(); SCAN.cov = SCAN.cov || new Set();
+  $('#scanBox').style.display = 'none'; $('#scanRes').style.display = ''; scanPolar();
+  $('#scanTip').textContent = R.length ? '🔎 Encontré ' + R.length + ' puntos de muebles o paredes. Revisa el radar y guárdalos en el mapa.' : '🤔 No encontré obstáculos. Prueba con más luz, apuntando al piso y girando más despacio.';
+  $('#scanSave').disabled = !R.length; SCAN.res = R; SCAN.cov = null;
+}
+function scanSave() {
+  const R = SCAN.res || []; if (!R.length) return;
+  for (let i = OBST.length - 1; i >= 0; i--) if (OBST[i].k === 'video') OBST.splice(i, 1);
+  const pts = R.map(([a, d]) => { const w = (SCAN.w0 + a) * Math.PI / 180; return [SCAN.o.x + Math.sin(w) * (d + 0.08), SCAN.o.y + Math.cos(w) * (d + 0.08)]; });
+  const kept = []; for (const p of pts) if (!kept.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.16)) kept.push(p);
+  kept.forEach(([x, y]) => OBST.push({ x: +x.toFixed(3), y: +y.toFixed(3), k: 'video', r: OKINDS.video[2] }));
+  while (OBST.length > 260) OBST.shift(); saveObst();
+  toast('🗺️ ' + kept.length + ' obstáculos del video guardados en el mapa'); bbLog('📹', 'Escaneo del cuarto: ' + kept.length + ' obstáculos');
+  if (bt.connected || bt.demo) r2Say('excited', pickArr(['¡Ya conozco tu cuarto! 📹 Ahora no me voy a estrellar tanto.', 'Mapa actualizado. ¡Veo los muebles con mis ojos nuevos! 👀', 'Escaneo completo. Mis sensores te lo agradecen 🗺️']), 37);
+  $('#scanRes').style.display = 'none'; $('#scanTip').textContent = '✅ Guardado. Los ves como 🟧 en el mapa de Manejar. Puedes repetir el escaneo cuando muevas los muebles.';
+}
+$('#scanGo').onclick = scanStart;
+$('#scanSave').onclick = scanSave;
+$('#scanDrop').onclick = () => { SCAN.res = null; $('#scanRes').style.display = 'none'; $('#scanTip').textContent = 'Escaneo descartado.'; };
+$('#scanDel').onclick = () => { const n = OBST.filter(o => o.k === 'video').length; for (let i = OBST.length - 1; i >= 0; i--) if (OBST[i].k === 'video') OBST.splice(i, 1); saveObst(); toast('🧹 ' + n + ' obstáculos del video borrados'); };
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -9160,7 +9274,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.52). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.53). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
