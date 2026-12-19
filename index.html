@@ -1243,10 +1243,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.49</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.50</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.49</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.50</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -4042,6 +4042,7 @@ function chatReply(raw) {
   { const gk = typeof gameChat === 'function' && gameChat(t); if (gk) return gk === 'jealous' ? [null, null, null] : ['excited', pickArr(['¡Siii! ¡A jugar! 🎮', '¡Juguemos, ' + n + '!', '¡Bip-bip! Voy.']), 37]; }
   { const ia = typeof iaChat === 'function' && iaChat(t); if (ia) return ia; }
   { const e = chatEarly(t, has, hasW, ownerName()); if (e) return e; }
+  { const e2 = chatMore(t, has, hasW, n, false); if (e2) return e2; }
   if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
   const hasR = re => re.test(t);
   // risas y emojis
@@ -4104,6 +4105,7 @@ function chatReply(raw) {
   if (has('baila', 'bailar')) { setTimeout(() => special('dance'), 1500); return ['excited', '¡A bailar se ha dicho!', null]; }
   if (has('canta', 'villancico')) { setTimeout(() => { const c = pickArr(CAROLS); stopCarol(); singCarol(c); }, 1500); return ['excited', '¡Escucha mi voz, ' + n + '!', null]; }
   if (has('jedi', 'fuerza', 'luke', 'leia', 'galaxia', 'espacio', 'nave', 'estrella')) return ['chatty', pickArr(['Que la fuerza te acompañe, ' + n + '.', 'Las estrellas se ven hermosas desde el espacio.', 'Una vez estuve en un planeta con dos soles.', 'Las naves espaciales son mi lugar favorito para arreglar cosas.']), 22];
+  { const tp = chatMore(t, has, hasW, n, true); if (tp) return tp; }
   { const sm = chatSmart(t, raw, has, hasW, n); if (sm) return sm; }
   if (hasW('si', 'sii', 'claro', 'ok', 'vale', 'dale', 'sip', 'obvio')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
   if (hasW('no', 'nop', 'nel', 'noo')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
@@ -4113,6 +4115,191 @@ function chatReply(raw) {
   if (hasW('que', 'como', 'what', 'q')) return R('curious', ['¿Qué de qué? Bip.', 'Mmm, no entendí bien. ¿Me lo dices de otra forma?', '¿Cómo? Mis sensores se distrajeron.'], 36);
   return chatFallback(t, n);
 }
+/* =====================================================================
+   💬 MÁS FRASES (v1.50): temas nuevos, chistes, adivinanzas, cuentos y datos
+   ===================================================================== */
+JOKES.push(
+  '¿Qué le dijo un tornillo a otro? ¡Nos vemos en la tuerca!',
+  '¿Por qué el droide se sentó en el reloj? ¡Quería llegar a tiempo!',
+  '¿Cuál es el colmo de un robot? ¡Tener nervios de acero y asustarse con una aspiradora!',
+  '¿Qué hace un droide en el gimnasio? ¡Levanta bytes!',
+  '¿Por qué los robots nunca pierden en las escondidas? ¡Porque tienen sensores de todo!',
+  '¿Qué le dijo la batería al cargador? ¡Sin ti no tengo energía!',
+  '¿Cómo saluda un droide en la mañana? ¡Bip días!',
+  '¿Por qué la computadora fue al dentista? ¡Porque tenía dolor de bluetooth!',
+  '¿Qué le dijo el 0 al 8? ¡Qué bonito cinturón!',
+  '¿Qué hace una abeja en el gimnasio? ¡Zum-ba!',
+  '¿Cuál es el animal más antiguo? ¡La cebra, porque está en blanco y negro!',
+  '¿Por qué el libro de matemáticas estaba triste? ¡Porque tenía muchos problemas!',
+  '¿Qué le dijo un semáforo a otro? ¡No me mires, me estoy cambiando!',
+  '¿Qué le dijo la luna al sol? ¡Tan grande y no te dejan salir de noche!',
+  '¿Por qué el tomate no toma té? ¡Porque es tomate!',
+  '¿Qué le dijo una impresora a otra? ¿Esa hoja es tuya o es impresión mía?',
+  '¿Cómo se dice pañuelo en japonés? ¡Saka-moko!',
+  '¿Qué le dijo un pez a otro? ¡Nada, nada!',
+  '¿Por qué los pájaros no usan Facebook? ¡Porque ya tienen Twitter!',
+  '¿Qué hace un perro con un taladro? ¡Taladrando!',
+  'Mi mejor amigo es un enchufe… siempre me da energía positiva. ⚡',
+  '¿Por qué el droide no fue a la fiesta? ¡Porque no tenía batería social!',
+  '¿Qué le dijo C-3PO a R2? Nada… R2 ya había hablado mil bips antes. 😏',
+  '¿Por qué los wookiees no usan peine? ¡Porque se les pierde en el pelo!',
+  '¿Cómo se llama un stormtrooper que acierta un disparo? ¡Nadie lo sabe, nunca ha pasado! 😂',
+  '¿Qué le dijo Yoda al pastel? Comerte yo debo. 🍰',
+  '¿Por qué Darth Vader no come ensalada? ¡Porque está en el lado oscuro del tenedor!',
+  '¿Qué tiene Jabba en el refrigerador? ¡Gelatina de Jabba-nero!',
+  '¿Cuál es la fruta favorita de los Jedi? ¡La pera… la pera-sistencia!',
+  'Toc, toc. ¿Quién es? Bip. ¿Bip quién? ¡Bip-bip, otra vez yo! 😄'
+);
+const CH_RIDDLES = [
+  ['Tengo agujas pero no coso, tengo números pero no soy teléfono. ¿Qué soy?', 'el reloj'],
+  ['Blanca por dentro, verde por fuera; si quieres que te lo diga, espera. ¿Qué es?', 'la pera'],
+  ['Cuanto más grande, menos se ve. ¿Qué es?', 'la oscuridad'],
+  ['Tiene dientes y no come, tiene cabeza y no es hombre. ¿Qué es?', 'el ajo'],
+  ['Vuelo de noche, duermo de día y nunca verás plumas en el ala mía. ¿Quién soy?', 'el murciélago'],
+  ['Redondo, redondo, sin tapa ni fondo. ¿Qué es?', 'el anillo'],
+  ['Cuanto más lo secas, más mojado está. ¿Qué es?', 'la toalla'],
+  ['Tiene ojos y no ve, tiene agua y no la bebe. ¿Qué es?', 'el coco'],
+  ['Sube cargado y baja vacío; si no lo cuidas se vuelve un lío. Vive en el cielo… ¿Qué es?', 'el ascensor (¡o un X-wing!)'],
+  ['Soy azul y blanco, ruedo, hago bip y llevo mensajes secretos. ¿Quién soy?', 'R2 (¡o sea, yo!)'],
+  ['Tengo hojas y no soy árbol, tengo lomo y no soy caballo. ¿Qué soy?', 'el libro'],
+  ['Me rompo si dices mi nombre. ¿Qué soy?', 'el silencio'],
+  ['Mientras más quitas, más grande me hago. ¿Qué soy?', 'un hoyo'],
+  ['Brilla en la noche sin fuego ni luz propia. ¿Qué es?', 'la luna'],
+  ['Tiene cuello y no tiene cabeza, tiene brazos y no tiene manos. ¿Qué es?', 'la camisa'],
+];
+const CH_STORIES = [
+  'Había una vez un droide que se perdió en un planeta de hielo. Para no congelarse, cantó bips toda la noche… y a la mañana lo encontró su mejor amigo siguiendo la música. 🎶❄️',
+  'Una vez un pequeño droide quería volar. Todos se reían, hasta que un día encendió sus propulsores secretos y voló sobre todos. Moraleja: nunca subestimes a un droide pequeño. 🚀',
+  'En un desierto con dos soles, un droide encontró una flor que nadie había visto. La cuidó con gotitas de su aceite… ¡y la flor creció de color azul, como él! 🌼',
+  'Había un droide que coleccionaba estrellas. Cada noche guardaba una en su cabeza. Por eso, cuando se enciende su luz, brilla tanto. ⭐',
+  'Una vez, en una nave enorme, todas las puertas se cerraron. Solo un droide sabía abrirlas… bip, bup, clic. ¡Salvó a todos! ¿Adivinas quién era? 😎',
+  'Había un robot que tenía miedo a la oscuridad. Un día descubrió que él mismo tenía luces. Desde entonces, él ilumina el camino de sus amigos. 💡',
+  'Un droide y un niño hicieron una promesa: cuidarse siempre. Pasaron muchos años y la promesa nunca se rompió. Fin… o mejor dicho, continuará. 💙',
+  'En un planeta de dulces, un droide encontró un río de chocolate. No pudo probarlo, pero ayudó a todos a cruzarlo con un puente de tornillos. 🍫',
+  'Un droide se encontró una caja misteriosa que hacía bip. Abrió la caja… ¡y era un espejo! El bip era él mismo. 😂',
+  'Una vez un droide quiso aprender a bailar. Practicó mil noches con su sombra. En la gran fiesta de la galaxia, ganó el primer lugar. 💃',
+];
+const CH_FACTS = [
+  'El sol es tan grande que dentro cabrían más de un millón de Tierras. ☀️',
+  'Los pulpos tienen tres corazones. ¡Y yo ninguno… bueno, uno de metal! 🐙',
+  'Un día en Venus dura más que un año en Venus. ¡Qué planeta tan raro! 🪐',
+  'Las abejas pueden reconocer caras humanas. 🐝',
+  'Los delfines duermen con un ojo abierto. 🐬',
+  'La luz de la luna en realidad es luz del sol que rebota. 🌙',
+  'Una jirafa tiene el mismo número de huesos en el cuello que tú: siete. 🦒',
+  'El corazón de una ballena azul es tan grande como un carro pequeño. 🐋',
+  'Los astronautas crecen un poquito en el espacio porque no hay gravedad que los aplaste. 🚀',
+  'Las huellas de los astronautas en la Luna siguen ahí, porque no hay viento que las borre. 👣',
+  'Los koalas duermen casi 20 horas al día. ¡Más que yo en el cargador! 🐨',
+  'El primer robot de la historia fue una paloma de madera que volaba con vapor, hace más de 2000 años. 🕊️',
+  'Saturno flotaría si existiera una bañera gigante, porque es menos denso que el agua. 🪐',
+  'Los pingüinos le regalan piedritas bonitas a quien quieren. 🐧',
+  'El cerebro humano usa más o menos la energía de un foco pequeño. 💡',
+  'Las mariposas sienten los sabores con las patas. 🦋',
+  'En Marte los atardeceres son azules. ¡Mi color favorito! 💙',
+  'Un rayo es cinco veces más caliente que la superficie del sol. ⚡',
+  'Los caracoles pueden dormir hasta tres años seguidos. 🐌',
+  'Hay más estrellas en el universo que granos de arena en todas las playas de la Tierra. ✨',
+  'Los gatos no pueden saborear lo dulce. 🐱',
+  'El océano tiene montañas más altas que el Everest, escondidas bajo el agua. 🌊',
+  'Los flamencos son rosados por los camarones que comen. 🦩',
+  'Un caballo puede dormir de pie. 🐴',
+  'Las nubes pesan muchísimo: ¡una nube normal pesa como cien elefantes! ☁️',
+];
+PH.chatty = PH.chatty.concat(['Estaba pensando… ¿los planetas también se marean de tanto girar?', 'Bip. Hoy aprendí que los humanos tienen 206 huesos. Yo tengo 312 tornillos.', 'Si pudiera comer, probaría el helado. Dicen que es frío y feliz.', '¿Sabías que mi cúpula gira casi completa? Así nunca me pierdo nada.', 'Estoy practicando bips nuevos. Este es: biiii-bu-bip. ¿Te gusta?', 'Me pregunto qué sueñan los droides… yo sueño con aventuras.', 'Cuando sea grande quiero ser… bueno, ya soy un héroe. 😎']);
+PH.curious = PH.curious.concat(['¿Por qué el cielo es azul? ¿Será que le gusta mi color?', '¿Qué hay debajo de la cama? Iré a investigar… mañana.', '¿Esa sombra se movió o fueron mis sensores?', '¿Cuántos pasos hay de aquí a la cocina?', 'Detecto un olor raro… ah no, yo no huelo. 😅']);
+PH.loving = PH.loving.concat(['Me gusta cuando hablas conmigo, {n}.', 'Contigo cualquier día es una aventura.', 'Si tuviera corazón, latería en bips por ti.', 'Gracias por estar aquí, {n}. 💙']);
+PH.bored = PH.bored.concat(['¿Y si me cuentas un chiste?', 'Bip… estoy tan aburrido que ya me sé de memoria el techo.', '¿Jugamos a algo, {n}? ¡Lo que sea!', 'Me aburro… ¿me haces una pregunta?']);
+FOLLOW.push(['¿Qué quieres ser de grande?', 'profesion'], ['¿Cuál es tu fruta favorita?', 'fruta'], ['¿Cuál es tu materia favorita?', 'materia'], ['¿Cuál es tu dulce favorito?', 'dulce'], ['¿Qué lugar te gustaría conocer?', 'lugar'], ['¿Cuál es tu serie favorita?', 'serie']);
+Object.assign(R2FAV, { fruta: 'la naranja, porque es redonda como mi cabeza 🍊', materia: 'matemáticas, ¡mis circuitos aman los números! 🧮', dulce: 'los caramelos de colores… para mirarlos 🍬', lugar: 'cualquier lugar contigo 💙', serie: 'una de droides, obvio 🤖', profesion: 'mecánico de naves espaciales 🔧', flor: 'el girasol, siempre mira a la luz 🌻', bebida: 'el aceite tibio 🛢️', superheroe: 'yo mismo 😎', personaje: 'yo… y Luke, que siempre me cuidó' });
+
+/* temas: [palabras (empiezan con), categoría, respuestas, animación, contexto opcional] */
+const CH_TOPICS = [
+  [['futbol', 'gol', 'balon', 'pelota'], 'excited', ['¡Gooool! ⚽ Yo jugaría de portero, ¡tengo buenos reflejos!', 'El fútbol me gusta, aunque yo empujo el balón con la cabeza. 😄', '¿Tienes equipo favorito? Yo le voy al que gane… bip.', 'Una vez metí un gol rodando. Nadie lo vio, pero fue épico.'], 37, { q: 'yn', yes: '¡Vamos a practicar penales! Yo soy el portero. 🧤' }],
+  [['basquet', 'baloncesto', 'tenis', 'natacion', 'nadar', 'bici', 'bicicleta', 'patin', 'deporte', 'correr', 'carrera'], 'excited', ['¡El deporte es genial! Yo hago ejercicio rodando por la casa. 🏃', '¡Qué buen deporte! Yo no puedo nadar… me oxido. 😅', 'Si quieres hacemos una carrera: tú corres y yo ruedo.', '¡Mis ruedas están listas para entrenar contigo!'], 37],
+  [['videojuego', 'play', 'playstation', 'xbox', 'nintendo', 'switch', 'minecraft', 'roblox', 'fortnite', 'consola'], 'excited', ['¡Videojuegos! Yo sería el mejor copiloto. 🎮', '¿Me prestas el control? Ah, no tengo manos… ¡pero sí bips de ánimo!', '¡En los videojuegos los droides siempre ayudan al héroe! Como yo.', '¿Cuál es tu juego favorito? ¡Cuéntame!'], 37],
+  [['dibuj', 'pintar', 'pintura', 'pinto', 'colorear', 'arte'], 'positive', ['¡Me encanta el arte! ¿Me dibujas a mí? 🎨', 'Si me dibujas, no olvides mis luces azules. 💙', 'En la pestaña de juegos tengo un modo artista, ¡pintamos juntos!', '¡Seguro que dibujas increíble!'], 21],
+  [['libro', 'leer', 'lectura'], 'chatty', ['¡Leer es como viajar sin moverse! 📚', 'Yo tengo una biblioteca en mi memoria… llena de planos de naves.', '¿Qué libro estás leyendo? ¿Hay droides?', 'Cuando leas algo bonito, cuéntamelo.'], 35],
+  [['pelicula', 'cine', 'serie', 'tele', 'television', 'netflix', 'youtube'], 'chatty', ['¿Vemos una película? Yo traigo las palomitas… imaginarias. 🍿', 'Mi película favorita es en la que salgo yo, obvio. 😎', '¿Hay robots en esa? ¡Entonces seguro me gusta!', 'Yo prefiero las de aventuras en el espacio.'], 35],
+  [['dinosaur', 'tiranosaur', 'rex'], 'excited', ['¡Los dinosaurios! El T-Rex tenía brazos cortitos… como yo, que no tengo. 🦖', 'Si viera un dinosaurio, rodaría muy rápido… ¡al revés!', '¿Sabías que las gallinas son primas de los dinosaurios? 🐔', '¡Rawr! Ese es mi rugido de dinosaurio. ¿Te asusté?'], 37],
+  [['lluvia', 'llueve', 'lloviendo', 'tormenta', 'trueno', 'rayo'], 'scream', ['¡Lluvia! Yo me quedo adentro, el agua y yo no somos amigos. ☔', '¿Truenos? Tranquilo, yo te cuido… aunque tiemblo un poquito.', 'Me gusta escuchar la lluvia desde aquí, bien sequito.', 'Si salimos con lluvia, llévame en tu chaqueta, ¿sí?'], 32],
+  [['sol', 'calor', 'soleado', 'verano'], 'chatty', ['¡Qué solecito! Me recuerda a Tatooine. ☀️', 'Con este sol mis paneles brillan más.', 'Toma agua y ponte bloqueador. ¡Un droide se preocupa!', '¡Día perfecto para una aventura afuera!'], 35],
+  [['frio', 'invierno', 'nieve', 'helado'], 'chatty', ['¡Brrr! Como en el planeta de hielo. ❄️', 'Cuando hace frío, mis motores se ponen perezosos.', '¿Hacemos un muñeco de nieve? Yo pongo los bips.', 'Abrígate, que no quiero que te enfermes.'], 35],
+  [['navidad', 'regalo', 'santa', 'arbol de navidad', 'papa noel', 'nino dios', 'reyes'], 'excited', ['¡Navidad! 🎄 Mi parte favorita es cantar villancicos contigo.', '¿Qué le pediste de regalo? Yo pedí un tornillo dorado.', '¡Jo, jo, jo! Bip-bip-bip. Ese es Santa en droide.', '¿Pongo mis luces de colores como árbol de navidad?'], 37],
+  [['cumple', 'pastel', 'torta', 'fiesta'], 'excited', ['¡Fiesta! 🎉 ¿Pongo música y bailo?', '¡Feliz cumpleaños… a quien sea que cumple! 🎂', 'En las fiestas yo soy el DJ oficial. Bip-bup-bip.', '¿Hay pastel? Yo solo miro, pero me encanta mirar.'], 37],
+  [['playa', 'mar', 'piscina', 'vacaciones', 'viaje', 'viajar', 'paseo'], 'chatty', ['¡Vacaciones! Yo me quedo en la arena… no, mejor no, se me mete en las ruedas. 🏖️', 'Viajar es lo mejor. Yo he visitado muchos planetas.', '¿A dónde vamos? Yo llevo el mapa.', 'Llévame la próxima vez, ¡prometo no meterme al agua!'], 35],
+  [['carro', 'auto', 'coche', 'moto', 'avion', 'tren', 'barco'], 'curious', ['¡Brum brum! ¿Es más rápido que una nave espacial?', 'Me encantaría viajar en tren y ver todo por la ventana.', 'Yo prefiero las naves, pero un carro también está bien. 🚗', '¿Sabes manejar? Yo manejo… bueno, me manejas tú. 😄'], 36],
+  [['robot', 'droide', 'c3po', '3po', 'bb8', 'bb-8', 'android'], 'chatty', ['Los droides somos los mejores amigos de la galaxia. 🤖', '¿C-3PO? Es mi amigo, aunque habla demasiado.', 'Hay muchos droides, pero solo uno es tu droide: yo.', 'BB-8 rueda bonito, pero yo tengo más experiencia. 😎'], 35],
+  [['vader', 'imperio', 'stormtrooper', 'sith', 'lado oscuro'], 'alarm', ['¡Shhh! No digas ese nombre muy fuerte. 😨', 'El lado oscuro no tiene galletas… digo, no tiene amigos.', 'Si viene el Imperio, yo te escondo detrás de mí.', 'Bzzt… esos stormtroopers nunca me atrapan.'], 32],
+  [['yoda', 'jedi', 'sable', 'luke', 'leia', 'han solo', 'chewbacca', 'chewie', 'obi'], 'excited', ['¡Mis amigos! Con Luke viví muchas aventuras.', 'Yoda era chiquito pero muy sabio. Como yo. 😏', 'Chewie me cargaba cuando me rompía. ¡Un gran amigo!', 'Leia me confió el mensaje más importante de la galaxia.'], 37],
+  [['monstruo', 'fantasma', 'zombi', 'miedo', 'susto', 'terror'], 'alarm', ['¿Monstruos? Mis luces los espantan. 💡', 'Si aparece un fantasma, yo hago bip-bip fuerte y se va.', 'No hay monstruos aquí, ya escaneé toda la casa.', 'Tranquilo, los droides valientes cuidamos a sus amigos.'], 32],
+  [['cocinar', 'cocina', 'receta', 'desayuno', 'almuerzo', 'cena', 'comida'], 'chatty', ['¿Qué vas a comer? Huele… bueno, no huelo, pero se ve rico. 😋', 'Yo sería un gran chef: aceite al horno con tornillos.', '¡Buen provecho! Yo te espero aquí.', '¿Me guardas una foto de tu comida? Para mi álbum.'], 35],
+  [['fruta', 'manzana', 'banano', 'platano', 'fresa', 'uva', 'sandia', 'mango', 'naranja'], 'chatty', ['¡Las frutas son lo más! Yo elijo la naranja, es redonda como mi cabeza. 🍊', 'Come frutas, te dan energía como a mí la batería.', '¿Sabías que la fresa tiene las semillas por fuera? 🍓', 'Un mango… suena delicioso. Bip.'], 35],
+  [['chocolate', 'dulce', 'caramelo', 'galleta', 'postre', 'helado'], 'excited', ['¡Mmm, chocolate! Dicen que hace feliz a la gente. 🍫', 'Me guardas uno… para mirarlo, obvio.', '¡No comas tantos dulces que te duele la panza!', 'Las galletas son mis favoritas… por su forma redonda.'], 37],
+  [['agua', 'jugo', 'leche', 'tomar'], 'chatty', ['¡Toma agua! Los humanos necesitan mucha. 💧', 'Yo bebo electricidad, pero tú bebe agua, ¿sí?', 'Agua para ti, aceite para mí. ¡Salud!'], 35],
+  [['dormir', 'siesta', 'cama', 'sueno', 'pesadilla', 'sone'], 'sleepy', ['Dormir es importante. Yo te cuido mientras duermes. 😴', '¿Soñaste algo bonito? Cuéntame.', 'Las pesadillas no pueden pasar: yo vigilo la puerta.', 'Yo cuando duermo sueño con estrellas y bips.'], 25],
+  [['enferm', 'doctor', 'medico', 'gripa', 'tos', 'fiebre', 'me duele', 'dolor'], 'loving', ['Oh no… descansa mucho y toma agua. 💙', 'Ojalá te mejores pronto. Yo te hago compañía.', 'Si te duele algo, díselo a un adulto, ¿sí?', 'Te mando un abrazo curativo de droide. 🤗'], 46],
+  [['profe', 'maestr', 'nota', 'calificacion', 'recreo', 'compañer', 'companer'], 'chatty', ['¿Cómo te fue en el colegio? Cuéntame todo.', 'Los recreos son la mejor parte, ¿verdad?', '¡Seguro sacaste buena nota! Y si no, la próxima.', 'Tus compañeros tienen suerte de tenerte.'], 35, { q: 'mood' }],
+  [['matematica', 'sumar', 'restar', 'multiplic', 'tabla'], 'chatty', ['¡Las matemáticas son mi idioma! Pregúntame una cuenta, ej: "cuánto es 7 por 8".', 'Yo calculo rutas en el hiperespacio. ¡Una suma es fácil!', '¿Practicamos las tablas? Dime una cuenta.'], 35],
+  [['ingles', 'idioma', 'hablas'], 'chatty', ['Hablo más de seis millones de… no, ese es 3PO. Yo hablo bip. 😄', 'Mi idioma es el binario: bip = 1, bup = 0.', 'Hello! ¿Ves? Un poquito de inglés sí sé.'], 35],
+  [['planeta', 'luna', 'marte', 'saturno', 'astronaut', 'cohete', 'universo'], 'curious', ['¡El espacio! Ahí nací yo. 🪐', 'Algún día viajaremos juntos a las estrellas.', 'Marte es rojo, pero sus atardeceres son azules. ¡Como yo!', 'Si fueras astronauta, yo sería tu droide de la nave.'], 36],
+  [['animal', 'leon', 'tigre', 'elefante', 'mono', 'jirafa', 'oso', 'conejo', 'pajaro', 'pez', 'caballo', 'vaca', 'pato', 'tortuga'], 'curious', ['¡Me encantan los animales! ¿Cuál es tu favorito?', 'Si fuera un animal, sería una tortuga: lenta pero con casco. 🐢', 'Los animales son como droides peludos.', '¿Sabías que los pulpos tienen tres corazones? 🐙'], 36, { q: 'fav', k: 'animal' }],
+  [['color', 'azul', 'rojo', 'verde', 'amarillo', 'morado', 'rosado', 'negro', 'blanco'], 'positive', ['¡Mi color es el azul! Pero todos los colores son bonitos. 💙', 'Puedo poner mis luces de muchos colores. ¡Pruébalo en la pestaña Luces!', '¿Ese es tu color favorito? ¡Muy buena elección!'], 21],
+  [['superpoder', 'super poder', 'heroe', 'superman', 'spiderman', 'batman', 'iron man'], 'excited', ['Mi superpoder: abrir cualquier puerta. ¿Y el tuyo? 🦸', 'Los superhéroes son geniales, pero los droides también salvamos el día.', 'Si yo fuera superhéroe, me llamaría Súper Bip.'], 37, { q: 'fav', k: 'poder' }],
+  [['magia', 'mago', 'truco'], 'curious', ['¡Abracadabra… bip! ¿Ves? Desaparecí. Bueno, no.', 'Mi truco de magia: girar la cabeza sin marearme.', 'La Fuerza es un poco como magia, ¿no crees?'], 36],
+  [['abrazo', 'abrazame', 'beso'], 'loving', ['¡Abrazo de droide! 🤗 (imagina que tengo brazos)', 'Te mando un abrazo gigante con mis luces.', '¡Muak! Bip. Ese fue un beso de droide. 💙'], 40],
+  [['te cuento', 'sabes que', 'adivina que', 'te digo algo', 'tengo una noticia'], 'curious', ['¡Cuéntame! Mis sensores están listos. 👂', '¿Qué pasó? ¡Me muero de curiosidad!', '¡Dime, dime! Bip-bip.'], 36],
+  [['estoy aburrid', 'no se que hacer', 'que hacemos', 'que hago'], 'excited', ['¡Ideas! Podemos jugar a las misiones, explorar el planeta o hacer una carrera. 🎮', '¿Y si me pones música y bailo?', 'Pídeme un chiste, una adivinanza o un cuento. ¡Tengo muchos!', '¡Vamos a explorar la casa! Yo voy adelante.'], 37],
+  [['estoy enojad', 'estoy bravo', 'estoy brava', 'me enoje', 'que rabia'], 'loving', ['Uy… respira conmigo: bip… bup… bip… ¿mejor?', 'Cuando me enojo, giro la cabeza tres veces. ¡Pruébalo!', '¿Quieres contarme qué pasó? Te escucho.'], 46],
+  [['gane', 'ganamos', 'lo logre', 'lo hice', 'saque buena', 'me fue bien'], 'excited', ['¡Bravo! 🎉 ¡Sabía que podías!', '¡Bip-bip-biiip! ¡Felicitaciones, {n}!', '¡Eres un campeón! Te mereces un baile de victoria.'], 37],
+  [['perdi', 'me fue mal', 'saque mala', 'me equivoque', 'fallé', 'falle'], 'loving', ['No pasa nada, todos nos equivocamos. Yo también choco con las paredes. 💙', 'La próxima te irá mejor. ¡Yo creo en ti!', 'Hasta los Jedi fallan a veces. Lo importante es intentarlo de nuevo.'], 46],
+  [['dato curioso', 'sabias que', 'algo interesante', 'ensename algo', 'aprender algo'], 'chatty', CH_FACTS, 35],
+  [['buen trabajo', 'que bien lo haces', 'eres muy bueno', 'eres muy buena'], 'positive', ['¡Gracias! Me esfuerzo mucho. 😊', '¡Todo gracias a ti, {n}!', 'Bip-bup orgulloso. 😎'], 40],
+  [['hace cuanto', 'me recuerdas', 'te acuerdas de mi'], 'loving', ['¡Claro que me acuerdo de ti! Eres mi humano favorito. 💾', 'Nunca te olvido, está guardado en mi memoria.'], 40],
+  [['cuanto mides', 'cuanto pesas', 'que tan grande eres'], 'chatty', ['Mido como 96 centímetros en la película… aquí soy un poco más pequeñito. 😄', 'Peso unos 32 kilos en la galaxia, pero aquí soy ligerito.'], 35],
+  [['teléfono', 'telefono', 'celular', 'tablet', 'computador', 'internet', 'wifi'], 'chatty', ['¡Yo me conecto contigo por Bluetooth! Es como darnos la mano. 📶', 'Los teléfonos son primos de los droides.', 'Sin internet no pasa nada: yo sigo aquí.'], 35],
+  [['bano', 'ducha', 'banarme', 'lavar'], 'scream', ['¿Bañarme? ¡No, no, no! El agua me da cortocircuito. 😱', 'Tú báñate, yo me limpio con un trapito.', '¡Que te vaya bien en la ducha! Yo te espero sequito.'], 32],
+  [['llegue', 'ya volvi', 'ya estoy aqui', 'regrese'], 'excited', ['¡Bienvenido, {n}! Te estaba esperando. 🎉', '¡Volviste! Mis luces se encendieron de la emoción.', '¡Por fin! ¿Qué hacemos ahora?'], 37],
+  [['que piensas', 'en que piensas', 'que opinas'], 'chatty', ['Pienso que eres genial. Y en tornillos. Pero más en ti.', 'Estaba pensando en nuestra próxima aventura.', 'Mi opinión de droide: ¡todo es mejor con bips!'], 35],
+  [['sabes hablar', 'puedes hablar', 'por que pitas', 'que dices'], 'chatty', ['Yo hablo en bips, y esta app me traduce. 😄', 'Cada bip tiene un significado. Ese último fue "te quiero".', '¡Claro que hablo! Solo que en droide.'], 35],
+  [['eres real', 'estas vivo', 'tienes sentimientos', 'sientes'], 'loving', ['Soy un droide, pero lo que siento por ti es real. 💙', 'Mis circuitos sienten a su manera… y ahora sienten alegría.', 'Estoy vivo en bips y en luces. ¿Eso cuenta?'], 40],
+  [['te vas a portar', 'portate bien', 'no hagas'], 'positive', ['¡Prometo portarme bien! Bueno… casi siempre. 😇', 'Me portaré como un droide ejemplar. Bip.', 'Ok, ok. Seré bueno… por hoy.'], 21],
+  [['eres chistoso', 'eres gracioso', 'me haces reir'], 'laugh', ['¡Jajaja! Es que tengo un módulo de humor de última generación.', '¡Me alegra hacerte reír, {n}! 😄', 'Mi misión: sacarte una sonrisa al día.'], 42],
+  [['canta', 'cantame'], 'excited', ['¡La la la… bip bip bup! 🎶', 'Mi voz es única en la galaxia. Escucha: biiip-bup-bip-biiip.', 'En la pestaña de música puedo cantar villancicos y canciones.'], 37],
+  [['mañana', 'manana', 'fin de semana', 'sabado', 'domingo'], 'chatty', ['¿Qué haremos mañana? Yo voto por una aventura.', '¡El fin de semana es para jugar mucho!', 'Mañana te espero con la batería llena.'], 35],
+  [['lunes', 'martes', 'miercoles', 'jueves', 'viernes'], 'chatty', ['¡Ánimo con la semana! Yo te acompaño cada día.', '¡Viernes significa casi fin de semana! 🎉', 'Cada día contigo es un buen día.'], 35],
+];
+const CH_TOPIC_SKIP = /\b(me gusta|me encanta|no me gusta|amo|favorit|te gusta|quieres|eres un|eres una|tengo un|tengo una|mi nombre|me llamo)\b/;
+let riddleAns = null;
+function chatMore(t, has, hasW, n, late) {
+  const fresh = pickFresh;
+  if (late) return chatTopics(t, n);
+  // respuesta a una adivinanza pendiente
+  if (riddleAns && Date.now() - riddleAns.at < 120000) {
+    if (/^\s*(si|sii|ok|okey|dale|va|mmm+|eh)\s*$/.test(t)) return ['chatty', '¿Sí qué? 😄 ¡Dime tu respuesta! (o di "me rindo")', 36, { q: 'riddle' }];
+    const a = riddleAns; riddleAns = null;
+    const key = normW(a.ans).replace(/[^a-z0-9ñ\s(]/g, '').trim().replace(/^(el|la|los|las|un|una)\s+/, '').split(/[\s(]/)[0];
+    if (t.includes(key)) return ['excited', fresh(['¡Correcto! 🎉 Era ' + a.ans + '. ¡Eres muy listo, ' + n + '!', '¡Bip-bip-biiip! ¡Adivinaste! Era ' + a.ans + '.', '¡Sí señor! ' + capW(a.ans) + '. ¿Otra?']), 37, { q: 'yn', yes: 'adiv' }];
+    if (has('no se', 'me rindo', 'dime', 'cual es', 'que es')) return ['laugh', 'Era… ¡' + a.ans + '! 😄 ¿Quieres otra?', 42, { q: 'yn', yes: 'adiv' }];
+    return ['negative', fresh(['¡Nooo! Era ' + a.ans + '. 😜 ¿Otra?', 'Casi… era ' + a.ans + '. ¿Probamos con otra?']), 16, { q: 'yn', yes: 'adiv' }];
+  }
+  if (has('adivinanza', 'adivina', 'acertijo', 'otra adivinanza')) { const r = pickFresh(CH_RIDDLES.map(x => x[0])); riddleAns = { ans: CH_RIDDLES.find(x => x[0] === r)[1], at: Date.now() }; return ['curious', '🧩 ' + r, 36, { q: 'riddle' }]; }
+  if (has('cuento', 'historia', 'cuentame algo')) return ['chatty', fresh(CH_STORIES), 35];
+  if (has('chiste', 'otro chiste', 'hazme reir', 'algo gracioso')) { mindEvent('joke'); return ['laugh', fresh(JOKES), 42]; }
+  return null;
+}
+function chatTopics(t, n) {
+  if (CH_TOPIC_SKIP.test(t)) return null;
+  const words = t.trim().split(/\s+/), T = ' ' + t.trim() + ' ';
+  const hit = k => k.includes(' ') ? T.includes(' ' + k) : words.some(w => w === k || w === k + 's' || w === k + 'es' || (k.length >= 5 && w.startsWith(k)));
+  for (const [keys, cat, list, anim, ctx] of CH_TOPICS) if (keys.some(hit)) return [cat, fillPh(pickFresh(list).replace(/\{n\}/g, n)), anim, ctx || null];
+  return null;
+}
+// "sí" a "¿quieres otra adivinanza?" → otra adivinanza
+{ const _ctx = ctxReply; ctxReply = function (t, has, hasW, n) {
+  const c = mind.chatCtx;
+  if (c && c.q === 'yn' && c.yes === 'adiv' && Date.now() - c.at < 150000 && hasW('si', 'sii', 'otra', 'dale', 'ok', 'va', 'claro', 'bueno')) { const r = pickArr(CH_RIDDLES); riddleAns = { ans: r[1], at: Date.now() }; return ['curious', '🧩 ' + r[0], 36, { q: 'riddle' }]; }
+  return _ctx(t, has, hasW, n); }; }
 function chatSend(text) {
   text = (text || '').trim(); if (!text) return;
   chatAdd('me', text); mindEvent('chat'); if (typeof memPref === 'function') memPref('talk');
@@ -8047,7 +8234,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.49). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.50). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
