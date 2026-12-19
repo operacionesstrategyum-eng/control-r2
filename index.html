@@ -556,6 +556,7 @@ window.addEventListener('error', function (e) {
       <p class="hint" id="metTxt" style="margin-top:8px"></p>
       <div class="sw"><span>🌐 Traducir todos sus sonidos</span><input type="checkbox" id="trOn" checked></div>
       <div class="sw"><span>🎬 Personalidad de película (valiente, pícaro y terco)</span><input type="checkbox" id="movieOn" checked></div>
+      <div class="sw"><span>😏 R2 respondón (cansón, pícaro y con jerga)</span><input type="checkbox" id="sassOn" checked></div>
       <div class="sw"><span>👋 Saludos y cosas espontáneas</span><input type="checkbox" id="spOn" checked></div>
       <label class="l">⚡ Energía de R2 (cuánto habla y hace cosas solo, también en Modo IA)</label>
       <select id="spFreq"><option value="1" selected>😌 Tranquilo</option><option value="2">🙂 Normal</option><option value="3">🤪 Intenso</option></select>
@@ -1243,10 +1244,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.50</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.51</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.50</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.51</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -4068,7 +4069,7 @@ function chatReply(raw) {
   if (has('cansad', 'sueno', 'tengo sueno')) return R('sleepy', ['A descansar, entonces. Yo cuido tus sueños.', 'Yo también tengo sueñito… bip… zzz.', 'Una siesta nos vendría bien a los dos.'], 25);
   if (has('tarea', 'estudi', 'colegio', 'escuela', 'examen', 'clase')) return R('positive', ['¡Tú puedes con esa tarea, ' + n + '! 📚', '¿Te ayudo? Soy bueno con los números… bip.', 'Estudia y luego jugamos, ¿trato?', '¡Mucha suerte! Te acompaño mientras estudias.'], 21);
   if (has('comida', 'comer', 'hambre', 'pizza', 'helado', 'dulce')) return R('chatty', ['Yo solo como electricidad… ¿a qué sabe la pizza?', '¡Ñam! Bueno, para mí sería un enchufe.', 'Guárdame un poquito… de aceite. 😋'], 35);
-  if (has('jugar', 'juguemos', 'juego')) return R('excited', ['¡Sí! ¿Jugamos a las misiones? Están en la pestaña Modos.', '¡Juguemos! Puedes manejarme por el planeta desierto del visor.', '¡A jugar! ¿Escondidas? Ah no, mis luces me delatan.'], 37);
+  if (has('jugar', 'juguemos', 'jugamos', 'juego')) return R('excited', ['¡Sí! ¿Jugamos a las misiones? Están en la pestaña Modos.', '¡Juguemos! Puedes manejarme por el planeta desierto del visor.', '¡A jugar! ¿Escondidas? Ah no, mis luces me delatan.'], 37);
   if (has('adivinanza', 'adivina')) return R('chatty', ['Tengo cabeza redonda, tres patas y hago bip. ¿Quién soy? ¡Yo! 😄', 'Blanco y azul, rueda y no es pelota… ¡R2!', 'Vuela sin alas y llora sin ojos… ¡la nube! Bip.'], 35);
   if (has('historia', 'cuento', 'cuentame algo')) return R('chatty', ['Había una vez un droide pequeño que llevó un mensaje muy importante… y salvó a sus amigos. ¡Fin! 😄', 'Una vez me perdí en un desierto con dos soles… pero unos amigos me encontraron.', 'Te cuento un secreto: una vez arreglé una nave gigante con un solo tornillo.'], 22);
   if (has('que hora')) return R('chatty', ['Son las ' + new Date().toTimeString().slice(0, 5) + '. ⏰'], null);
@@ -4116,7 +4117,7 @@ function chatReply(raw) {
   return chatFallback(t, n);
 }
 /* =====================================================================
-   💬 MÁS FRASES (v1.50): temas nuevos, chistes, adivinanzas, cuentos y datos
+   💬 MÁS FRASES (v1.51): temas nuevos, chistes, adivinanzas, cuentos y datos
    ===================================================================== */
 JOKES.push(
   '¿Qué le dijo un tornillo a otro? ¡Nos vemos en la tuerca!',
@@ -4298,6 +4299,7 @@ function chatTopics(t, n) {
 // "sí" a "¿quieres otra adivinanza?" → otra adivinanza
 { const _ctx = ctxReply; ctxReply = function (t, has, hasW, n) {
   const c = mind.chatCtx;
+  if (c && c.q === 'fav' && /(^|\s)(gracias|hola|jaja\w*|ok|okey|bueno|chao|adios|que|como|ya|nada)(\s|$)/.test(t)) mind.chatCtx = null;
   if (c && c.q === 'yn' && c.yes === 'adiv' && Date.now() - c.at < 150000 && hasW('si', 'sii', 'otra', 'dale', 'ok', 'va', 'claro', 'bueno')) { const r = pickArr(CH_RIDDLES); riddleAns = { ans: r[1], at: Date.now() }; return ['curious', '🧩 ' + r[0], 36, { q: 'riddle' }]; }
   return _ctx(t, has, hasW, n); }; }
 function chatSend(text) {
@@ -7962,6 +7964,77 @@ $('#telePing').onclick = () => { if (!v2bot()) { toast('Conecta a R2-D2 / R2-Q5 
 $('#telePhone').onclick = async () => { if (phoneOn) { phoneOn = false; window.removeEventListener('devicemotion', phoneMotion); $('#telePhone').textContent = '📱 Usar teléfono'; return; } if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') try { await DeviceMotionEvent.requestPermission(); } catch (e) {} phoneOn = true; window.addEventListener('devicemotion', phoneMotion); $('#telePhone').textContent = '📱 Dejar de usar'; };
 skUI(); calUI(); smFavUI(); mmUI(); advRecUI(); xpUI(); evUI(); wildUI(); traitUI(); bbUI();
 
+/* =====================================================================
+   😏 R2 RESPONDÓN (v1.51): jerga, cansonería y menos "educado"
+   ===================================================================== */
+const sassOn = () => localStorage.getItem('r2sass') !== '0';
+const PH_SASSY = {
+  annoyed: ['¡Ay, qué cansonería!', '¡Qué jartera, {n}!', 'Bip… hoy me tienen mamado.', '¡No seas cansón!', 'Uy, no. Hoy no estoy pa\' eso.', '¡Qué fastidio tan berraco!', 'Bip-bup-ash. 🙄'],
+  bored: ['¡Qué mamera, {n}! Aquí no pasa nada.', 'Uff, qué aburrimiento tan berraco.', 'Aquí, contando pelusas. Qué nota… no.', '¿Me vas a tener aquí parado todo el día o qué?', 'Qué pereza estar quieto. ¡Haz algo, pues!'],
+  hey: ['¡Quiubo, {n}!', '¡Ey, parce! ¿Qué más?', '¡Pilas, {n}, aquí estoy!', '¿Qué hubo pues? ¿Nos vamos o qué?', '¡Eeeh, {n}! ¿Me vas a ignorar?'],
+  excited: ['¡Qué bacano!', '¡Severo, {n}!', '¡Uy, qué nota!', '¡Esto está muy berraco!', '¡De una, de una!', '¡Qué chévere, parce!'],
+  laugh: ['¡Jajaja, qué oso!', '¡Me muero de la risa, parce!', '¡Jajaja, tan bobito!', '¡Jaja, qué boleta!', '¡No, no, no, me tiemblan los tornillos de la risa!'],
+  chatty: ['Yo aquí, de lo más juicioso… bueno, más o menos.', 'Aquí el que manda soy yo. Bip.', 'No me mires así, que yo no fui. 😏', 'Bip. Eso significa "¿qué más, pues?".', 'Ando de buenas… por ahora. No me hagas enojar. 😏', 'Soy chiquito pero picante. 🌶️'],
+  sleepy: ['Uy, qué sueño tan berraco… zzz', 'Déjame dormir, no seas cansón. 😴', 'Cinco minutos más… o cincuenta.'],
+  positive: ['¡De una!', '¡Hágale!', '¡Listo, parce!', '¡Obvio, llave!', 'Va pues.', 'Ash, bueno, está bien.'],
+  curious: ['¿Y eso qué es, pues?', '¿Ah, sí? Cuéntame el chisme. 👀', 'Uy, ¿qué es esa vaina?', 'Mmm, sospechoso…'],
+};
+const SASS_OPEN = {
+  positive: ['¡De una! ', '¡Hágale! ', 'Ash, bueno… ', '¡Listo, parce! ', 'Va pues. ', '¡Obvio! '],
+  negative: ['¡Ash! ', '¡Qué pereza! ', '¡Ni de riesgos! ', 'Mmm… ¿y yo por qué? ', '¡Uy, no! '],
+  excited: ['¡Qué bacano! ', '¡Severo! ', '¡Uy, qué nota! ', '¡Qué berraquera! '],
+  laugh: ['¡Jajaja, qué oso! ', '¡Me muero! '],
+  chatty: ['Mmm, a ver… ', 'Pues mira… ', 'Bueno, bueno… ', 'Ay, ' ],
+  curious: ['¿Ah, sí? ', 'Uy, ¿en serio? ', 'Ajá… '],
+  hey: ['¡Quiubo! ', '¡Ey, parce! '],
+};
+const SASS_CLOSE = [' ¿Sí o qué?', ' Pilas, ah.', ' Y no me mires así. 😒', ' Bip, dije.', ' 😏', ' ¿Entendido o te lo repito?', ' Ya sabes.', ' Así es la vaina.'];
+const SASS_HUH = ['¿Ah? Habla claro, que no te entendí ni un bip. 😒', '¿Qué? Eso no lo entiende ni C-3PO, y él habla seis millones de idiomas.', 'Mmm… repítelo, que me desconecté. 🙄', '¿Eso es español o idioma wookiee? 🤨', 'No te entendí, y me da pereza adivinar. ¿Otra vez?'];
+const SASS_REPEAT = ['¡Ay, qué cansón! Ya te respondí eso. 😒', '¿Otra vez? Pareces disco rayado, {n}.', 'Bip… bip… ¡ya te dije! No seas cansón.', 'Repetirlo no cambia mi respuesta. Bueno, a veces sí. 😏 Pero qué cansonería.', '¡Ash! ¿Me estás probando o qué?', 'Mismo mensaje, misma pereza. 🙄'];
+const SASS_FLOOD = ['¡Uff, cuántas preguntas! Me tienes mareado. 😵', 'Calma, calma… que me fundo. ¿Una a la vez, sí?', '¡Qué intensidad, {n}! Respira, que yo no me voy.', '¡Para, para! Mis circuitos no dan para tanto. 😵‍💫'];
+const SASS_BACK = ['¿Cansón yo? ¡Cansón serás tú! 😤 …bueno, un poquito sí.', 'Cansón no, insistente. Es diferente. 😏', 'Hmpf. Y así me quieres.', '¿Jarto yo? Pues tú tampoco eres un paseo por Tatooine. 😒', 'Bip-bup-ash. Me voy a hacer el ofendido… 3, 2, 1… ya se me pasó.'];
+const sassHist = [];
+let sassFloodT = 0;
+{ const _chatSend = chatSend; chatSend = function (text) {
+  const k = normW((text || '').trim()).replace(/[¿?¡!.,]/g, '');
+  const now = Date.now(); sassHist.push([now, k]); while (sassHist.length > 8) sassHist.shift();
+  return _chatSend(text); }; }
+{ const _chatReply = chatReply; chatReply = function (raw) {
+  const res = _chatReply(raw);
+  if (!sassOn() || !res || res[1] == null) return res;
+  const n = ownerName(), calm = !!mind.calm, now = Date.now(), t = ' ' + normW(raw) + ' ';
+  const [cat, reply, anim, ctx] = res;
+  if (ctx && ctx.q === 'riddle') return res;
+  // le dicen cansón a R2
+  if (/(^|\s)(canson|cansona|jarto|jarta|cansoneria|lambon|lambona|sapo|sapa)(\s|$)/.test(t)) return ['annoyed', fillPh(pickFresh(SASS_BACK)), 51];
+  // repite lo mismo
+  const H = sassHist, last = H[H.length - 1], prev = H[H.length - 2];
+  if (last && prev && last[1] && last[1] === prev[1] && last[1].length > 1 && now - prev[0] < 120000 && !/^(si|no|ok|jaja+|ja)$/.test(last[1])) return ['annoyed', fillPh(pickFresh(SASS_REPEAT).replace(/\{n\}/g, n)), 51];
+  // muchos mensajes seguidos
+  if (H.length >= 6 && now - H[H.length - 6][0] < 15000 && now - sassFloodT > 60000) { sassFloodT = now; return ['annoyed', fillPh(pickFresh(SASS_FLOOD).replace(/\{n\}/g, n)), 51]; }
+  // "no entendí" → versión respondona
+  if (/no entend|se confundieron|no te entendi|otra forma|cuentame mas|^hmm/i.test(normW(reply)) && Math.random() < 0.6) return [cat, pickFresh(SASS_HUH), anim, ctx];
+  // ponerle actitud (nunca a las respuestas cariñosas o de consuelo, ni a textos largos)
+  if (['loving', 'sad'].includes(cat) || reply.length > 140 || /\d{1,2}:\d{2}|=/.test(reply)) return res;
+  if (Math.random() > (calm ? 0.25 : 0.45)) return res;
+  const op = SASS_OPEN[cat];
+  if (op && reply.charAt(0) !== '¿' && Math.random() < 0.6 && !/^[¡¿]?(de una|hagale|ash|listo|va pues|obvio|que pereza|ni de|uy|quiubo|ey)/i.test(normW(reply))) {
+    const r2 = reply.charAt(0) === '¡' || reply.charAt(0) === '¿' ? reply : reply.charAt(0).toLowerCase() + reply.slice(1);
+    return [cat, pickFresh(op) + (/^[A-ZÁÉÍÓÚÑ]{2}|^R2|^Yo\b/.test(reply) ? reply : r2), anim, ctx];
+  }
+  if (/[.!…]\s*$|\p{Extended_Pictographic}\s*$/u.test(reply) && !/\?\s*$/.test(reply)) return [cat, reply + pickFresh(SASS_CLOSE), anim, ctx];
+  return res;
+}; }
+// frases espontáneas con actitud
+{ const _phrase = phrase; phrase = function (cat) {
+  if (sassOn() && PH_SASSY[cat] && Math.random() < (mind.calm ? 0.2 : 0.35)) return fillPh(pickFresh(PH_SASSY[cat]));
+  return _phrase(cat); }; }
+// la IA real también habla con jerga
+{ const _ai = aiSystem; aiSystem = function () {
+  return _ai() + (sassOn() ? '\nTono: eres respondón y pícaro, nada "educadito". Usa a veces expresiones coloquiales colombianas juveniles (cansón, qué pereza, qué jartera, de una, hágale, parce, qué nota, bacano, berraco, ni de riesgos, qué oso, pilas), sin groserías. Si te repiten lo mismo, quéjate de que son cansones. Pero si tu dueño está triste o asustado, sé cariñoso.' : ''); }; }
+// interruptor
+{ const sw = document.getElementById('sassOn'); if (sw) { sw.checked = sassOn(); sw.onchange = e => { localStorage.setItem('r2sass', e.target.checked ? '1' : '0');
+  if (bt.connected || bt.demo) r2Say(e.target.checked ? 'excited' : 'positive', e.target.checked ? '¡Uy, volví! Y con actitud, parce. 😏' : 'Ok, ok… seré un droide educadito. Qué pereza, pero bueno.', e.target.checked ? 51 : null); }; } }
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -8234,7 +8307,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.50). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.51). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
