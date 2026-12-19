@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.26</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.27</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -560,7 +560,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.26</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.27</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2178,6 +2178,19 @@ function tuneUI() {
   $('#tuneKeys').innerHTML = NOTE_NAMES.map((n, i) => `<span style="flex:1;max-width:26px;padding:6px 0;border-radius:4px;font-size:9px;text-align:center;background:${pcs.has(i) ? '#3fae5a' : '#333'};color:#fff">${n}</span>`).join('');
   if (!tuneTok) $('#tuneMsg').textContent = r2Lib.length ? `✅ R2 afinado: ${r2Lib.length} sonidos con nota, ${pcs.size} de 12 notas. "R2 solito" ya los usa.` : 'Todavía no está afinado: "R2 solito" usa sus 5 tonos de prueba.';
 }
+// Detector combinado: primero por forma de onda (NSDF); si no es claro, por el pico
+// más fuerte del espectro (sirve para los silbidos de R2 que cambian de tono).
+function pitchOf(an, buf, sr) {
+  const [f, cl] = detectPitch(buf, sr);
+  if (cl > 0.7) return [f, cl];
+  const n = an.frequencyBinCount, fd = new Float32Array(n); an.getFloatFrequencyData(fd);
+  const hz = sr / an.fftSize, lo = Math.floor(300 / hz), hi = Math.min(n - 2, Math.ceil(7000 / hz));
+  let mx = -1e9, mi = 0, sum = 0, cnt = 0;
+  for (let i = lo; i <= hi; i++) { const v = fd[i]; if (!isFinite(v)) continue; sum += v; cnt++; if (v > mx) { mx = v; mi = i; } }
+  if (!cnt || mx - sum / cnt < 22 || mi <= lo) return [0, 0];
+  const a = fd[mi - 1], b = fd[mi], c = fd[mi + 1], sh = 0.5 * (a - c) / (a - 2 * b + c || 1);
+  return [(mi + sh) * hz, 0.72];
+}
 function detectPitch(buf, sr) {           // McLeod (NSDF): devuelve [frecuencia, claridad]
   const n = buf.length, minLag = Math.max(2, Math.floor(sr / 6500)), maxLag = Math.min(n >> 1, Math.ceil(sr / 250));
   let best = 0, bestLag = 0; const nsdf = new Float32Array(maxLag + 2);
@@ -2214,7 +2227,7 @@ async function runTune(deep) {
   const tok = Date.now(); tuneTok = tok; const alive = () => tuneTok === tok;
   stopCarol(); stopPatrol(); stopMovie();
   const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
-  const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser(); an.fftSize = 2048; src.connect(an);
+  const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; src.connect(an);
   const buf = new Float32Array(an.fftSize), sr = ac.sampleRate;
   const rms = () => { an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v * v; return Math.sqrt(e / buf.length); };
   cmd.animStop(); cmd.idle(false); cmd.volume(255);
@@ -2238,7 +2251,7 @@ async function runTune(deep) {
       const tm = (performance.now() - t0) / 1000, e = rms();
       if (e < thr) { frames.push([tm, 0, 0]); continue; }
       maxE = Math.max(maxE, e);
-      const [f, cl] = detectPitch(buf, sr); frames.push([tm, cl > 0.7 ? f : 0, cl]);
+      const [f, cl] = pitchOf(an, buf, sr); frames.push([tm, cl > 0.7 ? f : 0, cl]);
     }
     sendFirst(DID.io, 10); await sleep(140);
     // primer tramo estable (misma nota ±40 cents durante ≥ 3 lecturas)
@@ -2275,17 +2288,20 @@ $('#micTest').onclick = async () => {
   stopCarol(); if (carolEl) { carolEl.pause(); carolEl.removeAttribute('src'); carolEl.load(); }
   try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { $('#tuneMsg').textContent = '❌ Micrófono: ' + e.name + ' — ' + e.message; return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e0) {
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { $('#tuneMsg').textContent = '❌ Micrófono: ' + e.name + ' — ' + e.message; return; }
+  }
   const tok = Date.now(); micTestTok = tok; $('#micTest').textContent = '■ Dejar de probar';
   const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
-  const an = ac.createAnalyser(); an.fftSize = 2048; ac.createMediaStreamSource(stream).connect(an);
+  const an = ac.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; ac.createMediaStreamSource(stream).connect(an);
   const buf = new Float32Array(2048), t0 = Date.now();
   while (micTestTok === tok && Date.now() - t0 < 30000) {
     an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v * v; e = Math.sqrt(e / buf.length);
     $('#micBar').style.width = Math.min(100, e * 400) + '%';
-    const [f, cl] = detectPitch(buf, ac.sampleRate);
-    $('#tuneMsg').textContent = '🎤 Nivel ' + (e * 1000).toFixed(0) + (cl > 0.7 && e > 0.005 ? ' · nota ' + NOTE_NAMES[((Math.round(midiOf(f)) % 12) + 12) % 12] + ' (' + Math.round(f) + ' Hz)' : '') + ' — haz sonar a R2 o silba';
+    const [f, cl] = pitchOf(an, buf, ac.sampleRate);
+    $('#tuneMsg').textContent = '🎤 Nivel ' + (e * 1000).toFixed(0) + (cl > 0.7 && e > 0.003 ? ' · nota ' + NOTE_NAMES[((Math.round(midiOf(f)) % 12) + 12) % 12] + ' (' + Math.round(f) + ' Hz)' : '') + ' — haz sonar a R2 o silba';
     await sleep(80);
   }
   micTestTok = 0; stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (_) {}
@@ -2585,7 +2601,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.26). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.27). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
