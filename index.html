@@ -285,6 +285,11 @@ input[type=password]{width:100%;background:var(--bg);color:var(--txt);border:1px
 label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8px 0;line-height:1.3}
 .bbList li{font-family:ui-monospace,monospace;font-size:11.5px}
 [data-ges].sel,[data-smt].sel{border-color:#ffc36b;box-shadow:0 0 0 2px #ffc36b}
+.brain{background:linear-gradient(160deg,#0d1730,#0b0f1c);border:1px solid #2a4a80;border-radius:14px;padding:12px;margin-top:10px}.brTit{font-weight:800;letter-spacing:2px;color:#4aa8ff;display:flex;justify-content:space-between;align-items:center}.brTit small{letter-spacing:0;color:var(--mut);font-weight:600}.brLbl{font-size:12px;color:var(--mut);margin:10px 0 4px;text-transform:uppercase;letter-spacing:1px}.brThink{background:#ffffff0d;border-radius:10px;padding:10px;font-size:16px;font-style:italic}.brGoal{font-weight:700}.brLog{list-style:none;padding:0;margin:0;font-size:13px;max-height:220px;overflow:auto}.brLog li{padding:4px 0;border-bottom:1px solid #ffffff10}
+.dnaRow{display:flex;align-items:center;gap:8px;margin:6px 0}.dnaRow span{flex:0 0 42%;white-space:nowrap}.dnaRow input{flex:1}.dnaRow b{flex:0 0 44px;text-align:right}
+.alienMsg{background:#04140a;border:1px solid #3cff8a;border-radius:12px;padding:10px;color:#3cff8a;font-family:monospace}.alienGly{font-size:26px;letter-spacing:4px;margin-bottom:6px}.diag div{font-family:monospace;padding:3px 0}.medTxt{text-align:center;font-size:26px;padding:20px 0}.virus{border:1px solid #3cff8a;border-radius:12px;padding:10px;background:#061208}
+.qrGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.qrCard{background:#fff;color:#000;border-radius:10px;padding:8px;text-align:center}.qrCard svg{width:100%;height:auto}.scBtn{display:flex;gap:6px;align-items:center;margin:4px 0}.scBtn .pri{flex:1}.scBtn small{color:var(--mut)}.scStep{margin:3px 0;align-items:center}.scStep .b{flex:0 0 44px;padding:8px 0}.scStep input{flex:0 0 64px}
+[data-xl].sel{outline:2px solid #f5a142}
 </style>
 <script>
 window.__errs = [];
@@ -313,11 +318,13 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-art" data-sec="jugar">🎨 Artista</button>
   <button data-tab="t-lab" data-sec="jugar">🧪 Ciencia</button>
   <button data-tab="t-xp" data-sec="jugar">🪐 Explorar</button>
+  <button data-tab="t-xlab" data-sec="jugar">🛸 Especiales</button>
   <button data-tab="t-emo" data-sec="jugar">🎭 Emociones</button>
   <button data-tab="t-xmas" data-sec="jugar">🎄 Música</button>
   <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
   <button data-tab="t-voice" data-sec="amigo">🎙️ Voz</button>
   <button data-tab="t-net" data-sec="amigo">👥 Red</button>
+  <button data-tab="t-alive" data-sec="amigo">✨ R2 Alive</button>
   <button data-tab="t-wild" data-sec="amigo">🐾 Salvaje</button>
   <button data-tab="t-modes" data-sec="mas">🎖️ Modos</button>
   <button data-tab="t-fx" data-sec="mas">💡 Luces</button>
@@ -1057,6 +1064,122 @@ window.addEventListener('error', function (e) {
       </div>
     </div>
   </section>
+  <section class="tab" id="t-alive">
+    <div class="card" style="border-color:#4aa8ff">
+      <h2>✨ R2 Alive · Cerebro digital</h2>
+      <p class="hint">R2 vive por su cuenta: piensa, siente, decide sus propias misiones y te busca sin esperar órdenes. Une todo lo que sabe: instintos, mapa, recuerdos, sensores y personalidad. Ponlo en el suelo con espacio libre.</p>
+      <button class="b pri" id="alGo" style="width:100%;font-size:18px;padding:14px">✨ Despertar a R2</button>
+      <label class="tgl"><input type="checkbox" id="alSense"> 🎤📷 Usar micrófono y cámara para sentir (sustos, música, personas)</label>
+      <div class="brain">
+        <div class="brTit">🧠 R2 BRAIN <small id="alState">Dormido</small></div>
+        <div class="brLbl">Pensamiento actual</div>
+        <div class="brThink" id="alThink">«Zzz… estoy dormido.»</div>
+        <div id="alMeters"></div>
+        <div class="brLbl">🎯 Misión propia</div><div class="brGoal" id="alGoal">—</div>
+        <div class="brLbl">Registro de decisiones</div>
+        <ul class="brLog" id="alLog"></ul>
+      </div>
+      <div class="brLbl" style="margin-top:10px">¿Te gustó lo último que hizo? (aprende de tus valoraciones)</div>
+      <div class="grid g2"><button class="b" id="alUp">👍 Me gustó</button><button class="b" id="alDown">👎 No me gustó</button></div>
+      <p class="hint" id="alLearn"></p>
+    </div>
+    <div class="card">
+      <h2>🫳 Sentidos físicos</h2>
+      <p class="hint">Con los sensores de R2 intenta notar cuando lo levantas 🕊️, lo inclinas 📐 o lo mueves suavecito (cosquillas 😆). También recuerda dónde chocó para no repetir ese camino 🧩 y, si se atasca, activa su instinto de escape 🆘.</p>
+      <div class="brThink" id="alPhys" style="font-size:15px">—</div>
+    </div>
+    <div class="card">
+      <h2>🧬 Laboratorio de ADN robótico</h2>
+      <p class="hint">Diseña el código genético de R2. Cambia cómo decide en R2 Alive: más curioso explora más, más independiente busca sus propias misiones, más valiente se asusta menos…</p>
+      <div id="dnaBox"></div>
+      <div class="grid g2" id="dnaPre" style="margin-top:8px"></div>
+      <p class="hint" id="dnaTxt"></p>
+    </div>
+    <div class="card">
+      <h2>🤫 Secretos de R2 <small id="secCount"></small></h2>
+      <p class="hint">R2 tiene comportamientos ocultos que ni tú conoces todavía. Se desbloquean jugando, hablando y explorando con él…</p>
+      <div class="achg" id="secList"></div>
+    </div>
+  </section>
+  <section class="tab" id="t-xlab">
+    <div class="card">
+      <h2>✨ Modos especiales</h2>
+      <div class="grid g2" id="xlGrid">
+        <button class="b" data-xl="magnet">🧲 Modo magnético</button><button class="b" data-xl="storm">🌪️ Tormenta espacial</button>
+        <button class="b" data-xl="alien">🛸 Contacto alienígena</button><button class="b" data-xl="repair">⚙️ Reparación automática</button>
+        <button class="b" data-xl="meditate">🧘 Meditación</button><button class="b" data-xl="oracle">🔮 Oráculo</button>
+        <button class="b" data-xl="virus">🦠 Virus informático</button><button class="b" data-xl="gravity">🪐 Gravedad espacial</button>
+      </div>
+      <div id="xlBox" style="margin-top:10px"></div>
+      <button class="b danger" id="xlStop" style="width:100%;margin-top:8px;display:none">⏹️ Detener</button>
+    </div>
+    <div class="card">
+      <h2>🎬 Modo cine interactivo</h2>
+      <p class="hint">Pon el teléfono cerca de la tele. R2 escucha la película y adivina qué pasa por el sonido: se asusta en el suspenso, celebra cuando suena triunfal, protesta con música de villano, baila con las canciones y se queda quieto en las escenas tranquilas. (Es una adivinanza por el sonido: no siempre acierta.)</p>
+      <button class="b pri" id="cineGo" style="width:100%">🎬 Empezar película</button>
+      <div class="brThink" id="cineScene" style="margin-top:8px">🍿 Esperando la película…</div>
+      <div id="cineBars"></div><ul class="brLog" id="cineLog"></ul>
+    </div>
+    <div class="card">
+      <h2>🗺️ Realidad aumentada</h2>
+      <p class="hint">Pon el teléfono justo detrás de R2, mirando hacia donde él mira, a la altura indicada. Toca el suelo en la cámara para colocar destinos, estaciones, puntos de control, la plataforma de aterrizaje, paredes u obstáculos virtuales. Todo se guarda en el 🗺️ Mapa inteligente. (Es AR aproximada: calcula la distancia con la inclinación del teléfono.)</p>
+      <div class="row"><select id="arType" style="flex:2"><option value="dest">⭐ Destino</option><option value="station">🛰️ Estación espacial</option><option value="check">🚩 Punto de control</option><option value="pad">🛬 Plataforma de aterrizaje</option><option value="wall">🧱 Pared virtual</option><option value="rock">🪨 Obstáculo</option></select>
+        <label style="flex:1">Altura <input type="number" id="arH" value="1" step="0.1" min="0.2" max="2" style="width:60px"> m</label></div>
+      <button class="b pri" id="arGo" style="width:100%;margin-top:6px">📷 Abrir cámara AR</button>
+      <div id="arBox" style="display:none;margin-top:8px"><canvas id="arCv" style="width:100%;border-radius:12px;background:#000"></canvas></div>
+      <div class="grid g2" style="margin-top:6px"><button class="b" id="arDest">⭐ Ir al destino</button><button class="b" id="arRoute">🚩 Recorrer controles</button><button class="b" id="arLand">🛬 Aterrizar</button><button class="b" id="arClear">🧹 Borrar</button></div>
+    </div>
+    <div class="card">
+      <h2>👀 Control con la mirada</h2>
+      <p class="hint">La cámara frontal estima hacia dónde miras: mira a los lados y R2 gira la cabeza. Parpadea dos veces rápido y R2 pita. La primera vez descarga ~4 MB.</p>
+      <div class="grid g2"><button class="b pri" id="eyeGo">👀 Activar mirada</button><button class="b" id="eyeCal">🎯 Calibrar centro</button></div>
+      <label class="tgl"><input type="checkbox" id="eyeFlip"> ↔️ Invertir lado</label>
+      <div class="gesBox front" id="eyeBox" style="display:none"><canvas id="eyeCv"></canvas><div class="gesTag" id="eyeTag">…</div></div>
+      <p class="hint" id="eyeState"></p>
+    </div>
+    <div class="card">
+      <h2>😗 Órdenes con silbidos</h2>
+      <p class="hint">Silba y R2 obedece. Elige qué hace cada tipo de silbido:</p>
+      <div id="whMap"></div>
+      <button class="b pri" id="whGo" style="width:100%;margin-top:6px">😗 Escuchar silbidos</button>
+      <div class="mbar" style="margin-top:6px"><i id="whMeter" style="width:0%"></i></div>
+      <p class="hint" id="whState"></p>
+    </div>
+    <div class="card">
+      <h2>🥁 Metrónomo</h2>
+      <div class="row"><input type="range" id="metBpm" min="40" max="200" value="100" style="flex:3"><b id="metVal" style="flex:1">100 BPM</b></div>
+      <div class="row"><select id="metMode" style="flex:2"><option value="cabeza">↔️ Cabeza</option><option value="luces">🌈 Luces</option><option value="cuerpo">🕺 Cuerpo</option><option value="bips">🔊 Bips</option><option value="todo">✨ Todo junto</option></select><label class="tgl" style="flex:1"><input type="checkbox" id="metSnd" checked> 🔔 Clic</label></div>
+      <div class="grid g2"><button class="b pri" id="metGo">▶️ Empezar</button><button class="b" id="metTap">👆 Marcar ritmo</button></div>
+      <div class="brThink" id="metBeat" style="text-align:center;font-size:22px;margin-top:6px">○ ○ ○ ○</div>
+    </div>
+    <div class="card">
+      <h2>🔳 Tarjetas QR</h2>
+      <p class="hint">Imprime o muestra tarjetas: al escanearlas con la cámara de atrás, R2 hace la orden. Tus atajos también tienen tarjeta.</p>
+      <div class="grid g2"><button class="b pri" id="qrScan">📷 Escanear tarjetas</button><button class="b" id="qrShow">🖨️ Ver tarjetas</button></div>
+      <div id="qrBox" style="display:none;margin-top:8px"><canvas id="qrCv" style="width:100%;border-radius:12px;background:#000"></canvas></div>
+      <p class="hint" id="qrState"></p>
+      <div class="qrGrid" id="qrCards" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h2>🎛️ Atajos, entrenamiento y simulador</h2>
+      <p class="hint">Crea botones con tus propias secuencias. Ponle una palabra y R2 la aprende: cuando se la escribas en el chat, la hace. Pruébala primero en el simulador.</p>
+      <div id="scList"></div>
+      <button class="b" id="scNew" style="width:100%;margin-top:6px">➕ Nuevo atajo</button>
+      <div id="scEd" style="display:none;margin-top:8px">
+        <div class="row"><input id="scE" style="flex:0 0 56px" maxlength="4"><input id="scN" placeholder="Nombre" style="flex:2"></div>
+        <input id="scW" placeholder="Palabra que lo activa (opcional), ej: saluda" style="margin-top:6px">
+        <div id="scSteps" style="margin-top:6px"></div>
+        <div class="row"><select id="scAddSel" style="flex:3"></select><button class="b" id="scAdd" style="flex:1">➕</button></div>
+        <canvas id="scCv" width="600" height="400" class="mapCv" style="margin-top:6px"></canvas>
+        <div class="grid g2"><button class="b" id="scSimB">🖥️ Simular</button><button class="b" id="scRunB">🤖 Probar en R2</button><button class="b pri" id="scSave">💾 Guardar</button><button class="b danger" id="scDel">🗑️ Borrar</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>⏳ Viaje en el tiempo</h2>
+      <p class="hint">R2 repite el recorrido completo de una aventura anterior desde donde está ahora.</p>
+      <div id="ttList"></div>
+    </div>
+  </section>
   <section class="tab" id="t-wild">
     <div class="card" style="border-color:#7a4b1f;background:linear-gradient(160deg,#2a1a0c,#141824 65%)">
       <div class="ptop"><h2 style="margin:0">🐾 R2 en estado salvaje</h2><span class="pill" id="wildState">Dormido</span></div>
@@ -1244,10 +1367,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.51</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.52</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.51</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.52</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -4117,7 +4240,7 @@ function chatReply(raw) {
   return chatFallback(t, n);
 }
 /* =====================================================================
-   💬 MÁS FRASES (v1.51): temas nuevos, chistes, adivinanzas, cuentos y datos
+   💬 MÁS FRASES (v1.52): temas nuevos, chistes, adivinanzas, cuentos y datos
    ===================================================================== */
 JOKES.push(
   '¿Qué le dijo un tornillo a otro? ¡Nos vemos en la tuerca!',
@@ -7965,7 +8088,7 @@ $('#telePhone').onclick = async () => { if (phoneOn) { phoneOn = false; window.r
 skUI(); calUI(); smFavUI(); mmUI(); advRecUI(); xpUI(); evUI(); wildUI(); traitUI(); bbUI();
 
 /* =====================================================================
-   😏 R2 RESPONDÓN (v1.51): jerga, cansonería y menos "educado"
+   😏 R2 RESPONDÓN (v1.52): jerga, cansonería y menos "educado"
    ===================================================================== */
 const sassOn = () => localStorage.getItem('r2sass') !== '0';
 const PH_SASSY = {
@@ -8035,6 +8158,736 @@ let sassFloodT = 0;
 // interruptor
 { const sw = document.getElementById('sassOn'); if (sw) { sw.checked = sassOn(); sw.onchange = e => { localStorage.setItem('r2sass', e.target.checked ? '1' : '0');
   if (bt.connected || bt.demo) r2Say(e.target.checked ? 'excited' : 'positive', e.target.checked ? '¡Uy, volví! Y con actitud, parce. 😏' : 'Ok, ok… seré un droide educadito. Qué pereza, pero bueno.', e.target.checked ? 51 : null); }; } }
+/* =====================================================================
+   ✨ R2 ALIVE (v1.52): cerebro digital que une todo
+   ===================================================================== */
+const ALIVE = Object.assign({ trust: 30, rew: {}, likes: 0, dislikes: 0, missions: 0, bad: [] }, JSON.parse(localStorage.getItem('r2alive') || '{}'));
+ALIVE.on = false; ALIVE.last = null; ALIVE.log = []; ALIVE.goalTxt = ''; ALIVE.fear = 0; ALIVE.hits = [];
+const aliveSave = () => { try { const { on, last, log, goalTxt, fear, hits, ...k } = ALIVE; localStorage.setItem('r2alive', JSON.stringify(k)); } catch (e) {} };
+const DNA_K = { intel: ['🧠', 'Inteligencia'], curio: ['🔍', 'Curiosidad'], indep: ['🦅', 'Independencia'], brave: ['🦁', 'Valentía'], mischief: ['😈', 'Travesuras'], patience: ['⏳', 'Paciencia'], love: ['💙', 'Afecto'] };
+const DNA = Object.assign({ intel: 90, curio: 85, indep: 70, brave: 95, mischief: 60, patience: 45, love: 80 }, JSON.parse(localStorage.getItem('r2dna') || '{}'));
+const dna = k => (DNA[k] || 50) / 70;    // ~1 = normal
+const DNA_PRESETS = {
+  clasico: ['🤖 R2 clásico', { intel: 90, curio: 85, indep: 70, brave: 95, mischief: 60, patience: 45, love: 80 }],
+  explorador: ['🧭 Explorador', { intel: 80, curio: 100, indep: 90, brave: 85, mischief: 30, patience: 60, love: 50 }],
+  mimoso: ['🥰 Mimoso', { intel: 60, curio: 50, indep: 20, brave: 40, mischief: 30, patience: 80, love: 100 }],
+  rebelde: ['😈 Rebelde', { intel: 70, curio: 75, indep: 100, brave: 90, mischief: 100, patience: 15, love: 45 }],
+  zen: ['🧘 Zen', { intel: 85, curio: 40, indep: 50, brave: 60, mischief: 10, patience: 100, love: 75 }],
+};
+const trustName = () => ALIVE.trust < 20 ? 'Tímido contigo' : ALIVE.trust < 45 ? 'Conociéndote' : ALIVE.trust < 70 ? 'Buenos amigos' : ALIVE.trust < 90 ? 'Amigos de confianza' : 'Inseparables';
+function trustAdd(n) { ALIVE.trust = Math.max(0, Math.min(100, ALIVE.trust + n)); aliveSave(); }
+
+/* nuevas metas en el motor salvaje */
+Object.assign(WG, { mision: ['🎯', 'Misión propia'], jugar: ['🎮', 'Jugar contigo'], interactuar: ['💬', 'Hablar contigo'] });
+Object.assign(WILD.d, { mision: 10, jugar: 10, interactuar: 10 });
+const ALIVE_ONLY = ['mision', 'jugar', 'interactuar'];
+const rewW = g => Math.max(0.3, Math.min(2.5, 1 + (ALIVE.rew[g] || 0) * 0.12));
+wildPick = function () {
+  const lb = lowBatt(), en = energy(), m = mind.mood, A = ALIVE.on;
+  WILD.d.explorar += 7 * tw('curioso') * (A ? dna('curio') : 1);
+  WILD.d.atencion += 5 * tw('carinoso') * (A ? dna('love') / Math.max(0.5, dna('indep')) : 1);
+  WILD.d.travesura += 4 * tw('travieso') * (en / 2) * (A ? dna('mischief') : 1);
+  WILD.d.descansar += (lb ? 30 : 5) * tw('tranquilo') * (en === 1 ? 1.5 : en === 3 ? 0.6 : 1) * (A && m.energy < 35 ? 2 : 1);
+  WILD.d.curiosear += 2 * (A ? dna('curio') : 1);
+  if (A) { WILD.d.mision += 4 * dna('indep') * dna('intel'); WILD.d.jugar += 3 * (m.bored / 40) * dna('love'); WILD.d.interactuar += 3 * dna('love') * (ALIVE.trust / 50 + 0.4); }
+  for (const k in WILD.d) WILD.d[k] = Math.min(100, WILD.d[k]);
+  const ent = Object.entries(WILD.d).filter(([k]) => A || !ALIVE_ONLY.includes(k));
+  const tot = ent.reduce((a, [k, v]) => a + v * v * (A ? rewW(k) : 1), 0); let r = Math.random() * tot;
+  for (const [k, v] of ent) { r -= v * v * (A ? rewW(k) : 1); if (r <= 0) return k; } return 'explorar';
+};
+/* el pensamiento y el registro también van al cerebro */
+{ const s0 = wildSay; wildSay = function (t) { s0(t); if (ALIVE.on) { $('#alThink').textContent = '«' + t + '»'; } }; }
+{ const n0 = wildNote; wildNote = function (g, t) { n0(g, t); if (ALIVE.on) { ALIVE.last = { g, t, at: Date.now() }; aliveLog((WG[g] || ['🧠'])[0], t); } }; }
+function aliveLog(ico, t) { ALIVE.log.unshift([Date.now(), ico, t]); ALIVE.log.length = Math.min(ALIVE.log.length, 14); aliveUI(); }
+function aliveThink(t) { $('#alThink').textContent = '«' + t + '»'; }
+/* memoria de errores: no repetir rumbos que causaron choques */
+const isBad = (h, d) => { const w = (h + odo.off) * Math.PI / 180; return ALIVE.bad.some(b => { const x = odo.x + Math.sin(w) * Math.min(d || 0.6, 0.6), y = odo.y + Math.cos(w) * Math.min(d || 0.6, 0.6); return Math.hypot(b[0] - x, b[1] - y) < 0.3; }); };
+{ const f0 = freeDir; freeDir = function (maxD) {
+  if (!ALIVE.on) return f0(maxD);
+  const tries = Math.round(2 + dna('intel') * 3); let f = null;
+  for (let i = 0; i < tries; i++) { f = f0(maxD * (0.8 + 0.3 * dna('brave'))); if (!f || !isBad(f.h, f.d)) break; if (i === 0) aliveLog('🧩', 'Recordé que choqué por ahí y elegí otro camino'); }
+  return f; }; }
+/* nuevas metas */
+const ALIVE_MISSIONS = [
+  ['rincon', '🧭 Explorar el rincón menos conocido del mapa'], ['fav', '⭐ Visitar un lugar favorito'], ['base', '🏠 Revisar que la base esté en orden'],
+  ['patrulla', '🛡️ Hacer una ronda de vigilancia'], ['tesoro', '💎 Buscar un tesoro escondido'], ['cuadrado', '📐 Practicar un recorrido en cuadrado'],
+];
+{ const d0 = wildDo; wildDo = async function (g, alive, why) {
+  if (why === 'choque' || why === 'atascado') return aliveEscape(alive, why === 'atascado');
+  if (!ALIVE_ONLY.includes(g)) return d0(g, alive, why || (g === 'curiosear' ? 'idea' : why));
+  WILD.goal = g; wildUI();
+  if (g === 'mision') {
+    const opts = ALIVE_MISSIONS.filter(([k]) => k !== 'fav' || SMAP.fav.length); const [k, txt] = pickArr(opts);
+    ALIVE.goalTxt = txt; $('#alGoal').textContent = txt; wildSay(pickArr(['Ya sé qué quiero hacer: ', 'Nueva misión: ', 'Decidí algo: ']) + txt.replace(/^\S+\s/, '').toLowerCase());
+    wildNote(g, 'Inició su misión: ' + txt.replace(/^\S+\s/, '')); ALIVE.missions++; aliveSave(); secCheck();
+    if (k === 'rincon') { let best = null; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, x = SMAP.base.x + Math.sin(a) * 1.2, y = SMAP.base.y + Math.cos(a) * 1.2; let fr = 0; for (let s = 0.2; s <= 1.2; s += 0.2) if (!SMAP.cells[smKey(SMAP.base.x + Math.sin(a) * s, SMAP.base.y + Math.cos(a) * s)]) fr++; if (!best || fr > best.fr) best = { x, y, fr }; } await tripod(alive); await goTo(best.x, best.y, 65, alive); }
+    else if (k === 'fav') { const f = pickArr(SMAP.fav); await tripod(alive); await smGoPts([[f.x, f.y]], 65, alive); if (alive()) r2Say('excited', '¡Llegué a ' + f.n + '! ⭐', null); }
+    else if (k === 'base') { await tripod(alive); await smGoPts([[SMAP.base.x, SMAP.base.y]], 60, alive); for (const d of [-90, 90, 0]) { cmd.dome(d); await waitA(600, alive); } }
+    else if (k === 'patrulla') { await tripod(alive); const h = lastHeading; for (let i = 0; i < 4 && alive(); i++) { await driveFor(h + i * 90, 60, 900, alive); cmd.dome(i % 2 ? 60 : -60); await waitA(400, alive); } cmd.dome(0); }
+    else if (k === 'tesoro') { await tripod(alive); for (let i = 0; i < 3 && alive(); i++) { const f = freeDir(0.6); if (f) { await turnTo(f.h, alive); await driveFor(f.h, 55, 900, alive); } cmd.dome(-40); await waitA(300, alive); cmd.dome(40); await waitA(300, alive); }
+      cmd.dome(0); if (alive()) { const lucky = Math.random() < 0.35; r2Say(lucky ? 'excited' : 'chatty', lucky ? pickArr(['¡Encontré un tesoro! 💎 Bueno… un tornillo brillante.', '¡Tesoro! Una pelusa con forma de estrella ✨']) : 'Nada por aquí… el tesoro está bien escondido 🤔', lucky ? 37 : null); if (lucky && Math.random() < 0.5) secUnlock('anomalia'); } }
+    else if (k === 'cuadrado') { await tripod(alive); const h = lastHeading; for (let i = 0; i < 4 && alive(); i++) { await turnTo(h + i * 90, alive); await driveFor(h + i * 90, 60, 700, alive); } }
+    if (alive()) aliveLog('✅', 'Terminó: ' + txt.replace(/^\S+\s/, ''));
+    ALIVE.goalTxt = ''; $('#alGoal').textContent = '—';
+  } else if (g === 'jugar') {
+    const gm = pickArr(['adivinanza', 'baile', 'escondite', 'reto']);
+    if (gm === 'adivinanza' && typeof CH_RIDDLES !== 'undefined') { const r = pickArr(CH_RIDDLES); riddleAns = { ans: r[1], at: Date.now() }; mind.chatCtx = { q: 'riddle', at: Date.now() }; wildSay('¡Te tengo una adivinanza! 🧩'); wildNote(g, 'Te propuso una adivinanza'); r2Say('curious', '🧩 ' + r[0] + ' (respóndeme en el chat de Amigo)', 36); chatAdd('r2', '🧩 ' + r[0]); }
+    else if (gm === 'baile') { wildSay('¡Hora de bailar! 💃'); wildNote(g, 'Se puso a bailar para ti'); r2Say('excited', '¡Mira mi baile nuevo! 💃', null); await playChoreo(Array.from({ length: 6 }, () => pickArr(['dl', 'dr', 'tl', 'tr', 'lt', 'sn'])), alive); }
+    else if (gm === 'escondite') { wildSay('¿Jugamos a las escondidas? Cuento hasta 10… 🙈'); wildNote(g, 'Jugó a las escondidas'); r2Say('hey', '¡Escóndete! Cuento hasta 10… 🙈', null); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0 }); for (let i = 1; i <= 10 && alive(); i++) { await waitA(800, alive); } cmd.logic(255); cmd.front(0, 80, 255); if (alive()) { r2Say('excited', '¡Listos o no, allá voy! 👀', 35); for (const d of [-90, 0, 90, 0]) { cmd.dome(d); await waitA(700, alive); } } }
+    else { const rt = pickArr(['¿A que no puedes aplaudir 5 veces rápido? 👏', 'Reto: dame una vuelta completa caminando 🔄', 'Reto: dime una palabra que rime con "bip" 🎤', 'Reto: imita mi sonido… ¡bip-bup-biiip!']); wildSay('Te tengo un reto 😏'); wildNote(g, 'Te propuso un reto'); r2Say('excited', rt, 37); await waitA(6000, alive); }
+  } else if (g === 'interactuar') {
+    const f = typeof askFollow === 'function' && Math.random() < 0.5 ? askFollow() : null;
+    const lines = ALIVE.trust > 60 ? ['¿Sabes qué? Contigo me siento seguro 💙', 'Estaba pensando en lo bien que la pasamos juntos.', 'Oye, {n}… gracias por cuidarme.'] : ['¿Qué estás haciendo, {n}? 👀', 'Hola… ¿me prestas atención un ratito?', '¿Hablamos un poco?'];
+    const txt = f ? f[0] : fillPh(pickArr(lines));
+    wildSay('Quiero hablar con ' + ownerName() + ' 💬'); wildNote(g, 'Te habló por iniciativa propia'); cmd.dome(0); r2Say(f ? 'curious' : 'loving', txt, f ? 36 : 40);
+    chatAdd('r2', txt); if (f) mind.chatCtx = Object.assign({ at: Date.now() }, f[1]);
+    await waitA(5000, alive);
+  }
+  WILD.d[g] = Math.max(0, WILD.d[g] * 0.15 + rnd(0, 8)); WILD.goal = '';
+}; }
+/* choque → cambiar de dirección; varios choques → instinto de escape */
+async function aliveEscape(alive, stuck) {
+  WILD.goal = 'curiosear'; const h = lastHeading;
+  if (stuck) { wildSay('¡Estoy atascado! Instinto de escape activado 🆘'); wildNote('curiosear', 'Instinto de escape: salió de un lugar donde estaba atascado'); mindSuppress = true; cmd.sound(pickArr(R2CAT.scream)); mindSuppress = false;
+    await driveFor(h, -60, 1200, alive); for (const d of [-80, 80]) { cmd.dome(d); await waitA(400, alive); } cmd.dome(0); const nh = h + pickArr([150, 180, 210]); await turnTo(nh, alive); await driveFor(nh, 55, 900, alive); }
+  else { wildSay(pickArr(['¡Auch! Choqué… mejor voy por otro lado 💥', 'Obstáculo detectado. Cambio de rumbo.'])); wildNote('curiosear', 'Detectó un choque y cambió de dirección');
+    await driveFor(h, -50, 600, alive); const nh = h + pickArr([-120, -90, 90, 120]); await turnTo(nh, alive); }
+  WILD.goal = '';
+}
+{ const e0 = r2Event; r2Event = function (k, info) {
+  e0(k, info);
+  if (!ALIVE.on) return; const m = mind.mood;
+  if (k === 'choque') { const w = (lastHeading + odo.off) * Math.PI / 180; ALIVE.bad.push([+(odo.x + Math.sin(w) * 0.2).toFixed(2), +(odo.y + Math.cos(w) * 0.2).toFixed(2)]); ALIVE.bad = ALIVE.bad.slice(-40); aliveSave();
+    const now = Date.now(); ALIVE.hits = ALIVE.hits.filter(t => now - t < 8000); ALIVE.hits.push(now); wildInterrupt = ALIVE.hits.length >= 3 ? 'atascado' : 'choque'; if (ALIVE.hits.length >= 3) ALIVE.hits = []; m.happy = clamp(m.happy - 2); }
+  if (k === 'ruido') { const sc = Math.max(0, 1.3 - dna('brave')); ALIVE.fear = Math.min(100, ALIVE.fear + 40 * sc + 10); aliveLog('😱', 'Se sobresaltó por un ruido inesperado'); if (sc > 0.3) { mindSuppress = true; cmd.sound(pickArr(R2CAT.scream)); mindSuppress = false; } }
+  if (k === 'musica') { m.happy = clamp(m.happy + 4); m.bored = clamp(m.bored - 10); }
+  if (k === 'persona' || k === 'nombre') { m.bored = clamp(m.bored - 6); trustAdd(0.3); }
+  if (k === 'oscuro') aliveLog('🌑', 'Notó que se apagó la luz');
+}; }
+/* sentidos físicos: levantado, inclinado, cosquillas (con los sensores de R2) */
+const PHYS = { buf: [], last: '', t: 0 };
+function physTick() {
+  const st = $('#alPhys'); if (!sensFresh()) { if (st && tabOn('t-alive')) st.textContent = '📐 Sin datos de sensores de R2 (se necesitan para sentir cuando lo levantas o lo inclinas).'; return; }
+  const a = Math.hypot(SENS.ax, SENS.ay, SENS.az), now = Date.now(); PHYS.buf.push([now, a, SENS.pitch, SENS.roll, SENS.ax, SENS.ay]); PHYS.buf = PHYS.buf.filter(b => now - b[0] < 1500);
+  if (odo.spd > 0 || now - PHYS.t < 4000 || PHYS.buf.length < 5) { if (st && tabOn('t-alive')) st.textContent = '📡 Sintiendo… inclinación ' + Math.round(SENS.pitch) + '° / ' + Math.round(SENS.roll) + '°'; return; }
+  const dev = PHYS.buf.map(b => Math.abs(b[1] - 1)), mx = Math.max(...dev), avgDev = dev.reduce((x, y) => x + y, 0) / dev.length;
+  let sw = 0; for (let i = 2; i < PHYS.buf.length; i++) { const d1 = PHYS.buf[i][4] - PHYS.buf[i - 1][4], d0 = PHYS.buf[i - 1][4] - PHYS.buf[i - 2][4]; if (d1 * d0 < 0 && Math.abs(d1) > 0.08) sw++; }
+  let k = '';
+  if (avgDev > 0.18 && mx > 0.35) k = 'levantado'; else if (sw >= 4 && mx < 0.6) k = 'cosquillas'; else if (Math.abs(SENS.pitch) > 28 || Math.abs(SENS.roll) > 28) k = 'inclinado';
+  if (!k) { if (st && tabOn('t-alive')) st.textContent = '📡 Sintiendo… todo tranquilo'; return; }
+  PHYS.t = now; PHYS.last = k;
+  const R = { levantado: ['excited', ['¡Wiii, estoy volando! 🕊️', '¡Bájame con cuidado! 😵', '¡Qué alto se ve todo desde aquí!'], 37], cosquillas: ['laugh', ['¡Jijiji, cosquillas! 😆', '¡Para, para, que me río!', 'Bip-jajaja, eso hace cosquillas'], 42], inclinado: ['scream', ['¡Me voy a caer! 😱', '¡Ey, ey, enderézame!', 'Uy… todo está chueco'], 48] }[k];
+  if (st) st.textContent = { levantado: '🕊️ ¡Te detecté levantándome!', cosquillas: '😆 ¡Me estás moviendo suavecito: cosquillas!', inclinado: '📐 ¡Estoy inclinado!' }[k];
+  if (ALIVE.on || tabOn('t-alive')) { r2Say(R[0], pickArr(R[1]), R[2]); aliveLog('🫳', { levantado: 'Sintió que lo levantaste', cosquillas: 'Sintió cosquillas', inclinado: 'Sintió que lo inclinaste' }[k]); trustAdd(k === 'inclinado' ? -0.5 : 0.5); }
+}
+setInterval(() => { if (bt.connected || bt.demo) physTick(); }, 250);
+/* emociones simuladas */
+function aliveTick() {
+  if (!ALIVE.on) return; const m = mind.mood;
+  m.energy = clamp(m.energy - (WILD.goal && WILD.goal !== 'descansar' ? 0.25 : -0.4) * (lowBatt() ? 2 : 1)); if (lastBatt != null) m.energy = Math.min(m.energy, lastBatt + 15);
+  m.bored = clamp(m.bored + (WILD.goal === 'descansar' || !WILD.goal ? 0.3 : -0.5) / dna('patience'));
+  if (WILD.goal === 'jugar' || WILD.goal === 'interactuar') m.happy = clamp(m.happy + 0.3);
+  ALIVE.fear = Math.max(0, ALIVE.fear - 2);
+  aliveUI();
+}
+setInterval(aliveTick, 1000);
+function aliveMeters() {
+  const m = mind.mood, cur = Math.min(100, Math.round((WILD.d.explorar + WILD.d.curiosear) * 0.8 * dna('curio') + 10));
+  return [['🔍', 'Curiosidad', cur, '#4aa8ff'], ['😊', 'Felicidad', Math.round(m.happy), '#3cd17a'], ['🔋', 'Energía simulada', Math.round(Math.min(m.energy, lastBatt != null ? lastBatt + 15 : 100)), '#f5c542'], ['🥱', 'Aburrimiento', Math.round(m.bored), '#a070ff'], ['😱', 'Miedo', Math.round(ALIVE.fear), '#ff6b6b'], ['🤝', 'Confianza', Math.round(ALIVE.trust), '#ff9ad5']];
+}
+function aliveUI() {
+  if (!tabOn('t-alive')) return;
+  $('#alMeters').innerHTML = aliveMeters().map(([e, n, v, c]) => `<div class="drv"><b>${e} ${n}</b><span class="mbar"><i style="width:${v}%;background:${c}"></i></span><small>${v}%</small></div>`).join('');
+  $('#alLog').innerHTML = ALIVE.log.map(([t, i, x]) => `<li><small>${new Date(t).toTimeString().slice(0, 5)}</small> — ${i} ${esc(x)}</li>`).join('') || '<li><small>Despiértalo para ver sus decisiones.</small></li>';
+  $('#alState').textContent = ALIVE.on ? (WG[WILD.goal] ? WG[WILD.goal][0] + ' ' + WG[WILD.goal][1] : '💭 Pensando…') : 'Dormido';
+  $('#alGo').textContent = ALIVE.on ? '😴 Dormir a R2' : '✨ Despertar a R2';
+  const top = Object.entries(ALIVE.rew).sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0)[0], low = Object.entries(ALIVE.rew).sort((a, b) => a[1] - b[1]).filter(x => x[1] < 0)[0];
+  $('#alLearn').textContent = '🤝 ' + trustName() + (top ? ' · Aprendió que te gusta: ' + WG[top[0]][1].toLowerCase() : '') + (low ? ' · Evita: ' + WG[low[0]][1].toLowerCase() : '');
+}
+async function aliveStart() {
+  if (ALIVE.on) return aliveStop(); if (needConn()) return;
+  if (wildTok) wildStop(true);
+  wildStart(); ALIVE.on = true; ALIVE.t0 = Date.now(); aliveLog('✨', 'Despertó con cerebro propio');
+  aliveThink(pickArr(['Hace rato que no exploro. Voy a investigar los alrededores.', 'Sistemas encendidos. Hoy yo decido qué hacer.', '¿Qué aventura me espera hoy?']));
+  if ($('#alSense').checked && !DET.on) { try { await detStart(); } catch (e) {} }
+  diary('Desperté en modo R2 Alive ✨'); secCheck();
+}
+function aliveStop() { if (!ALIVE.on) return; ALIVE.on = false; wildStop(true); aliveLog('😴', 'Se fue a dormir'); aliveThink('Zzz… estoy dormido.'); $('#alGoal').textContent = '—'; aliveUI(); }
+$('#alGo').onclick = aliveStart;
+function aliveRate(up) {
+  const L = ALIVE.last; if (!L || Date.now() - L.at > 180000) { toast('Primero deja que R2 haga algo 🙂'); return; }
+  ALIVE.rew[L.g] = Math.max(-10, Math.min(10, (ALIVE.rew[L.g] || 0) + (up ? 1 : -1)));
+  if (up) { ALIVE.likes++; trustAdd(2); mindEvent('praise'); r2Say('excited', pickArr(['¡Bip! Lo haré más seguido 😄', '¡Anotado! Te gusta cuando ' + WG[L.g][1].toLowerCase() + '.', '¡Sí! Aprendí algo nuevo 💾']), 37); }
+  else { ALIVE.dislikes++; trustAdd(-1); r2Say('sad', pickArr(['Ok… lo haré menos 😔', 'Entendido, eso no te gustó. Bip.', 'Aprendido: menos ' + WG[L.g][1].toLowerCase() + '.']), 47); }
+  aliveLog(up ? '👍' : '👎', (up ? 'Le gustó a ' : 'No le gustó a ') + ownerName() + ': ' + L.t); aliveSave(); secCheck();
+}
+$('#alUp').onclick = () => aliveRate(true); $('#alDown').onclick = () => aliveRate(false);
+/* confianza progresiva: sube con el trato diario */
+{ const ms0 = mindEvent; mindEvent = function (k, extra) { ms0(k, extra); if (['chat', 'pet', 'treat', 'praise', 'joke', 'dance', 'carol'].includes(k)) trustAdd(0.25); if (k === 'scold') trustAdd(-2); }; }
+
+/* ---------- 🧬 ADN ---------- */
+function dnaUI() {
+  $('#dnaBox').innerHTML = Object.entries(DNA_K).map(([k, [e, n]]) => `<div class="dnaRow"><span>${e} ${n}</span><input type="range" min="0" max="100" value="${DNA[k]}" data-dna="${k}"><b>${DNA[k]}%</b></div>`).join('');
+  $('#dnaPre').innerHTML = Object.entries(DNA_PRESETS).map(([k, [n]]) => `<button class="b" data-dnap="${k}">${n}</button>`).join('') + '<button class="b" data-dnap="mut">🎲 Mutación</button>';
+  const top = Object.entries(DNA).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => DNA_K[k][1].toLowerCase());
+  $('#dnaTxt').textContent = 'Código genético: ' + Object.values(DNA).map(v => 'ACGT'[Math.floor(v / 26)]).join('') + '-' + Object.values(DNA).reduce((a, v) => a + v, 0) + ' · Lo que más define a R2: ' + top.join(' y ') + '.';
+}
+$('#dnaBox').oninput = e => { const k = e.target.dataset.dna; if (!k) return; DNA[k] = +e.target.value; e.target.nextElementSibling.textContent = DNA[k] + '%'; localStorage.setItem('r2dna', JSON.stringify(DNA)); };
+$('#dnaBox').onchange = () => { dnaUI(); if (bt.connected || bt.demo) r2Say('curious', pickArr(['Mmm… me siento diferente 🧬', 'Mis genes de droide están cambiando…', '¡Bzzt! Nueva personalidad cargada.']), 36); };
+$('#dnaPre').onclick = e => { const b = e.target.closest('[data-dnap]'); if (!b) return; const k = b.dataset.dnap;
+  if (k === 'mut') for (const x in DNA) DNA[x] = Math.max(0, Math.min(100, DNA[x] + rnd(-25, 25) | 0)); else Object.assign(DNA, DNA_PRESETS[k][1]);
+  localStorage.setItem('r2dna', JSON.stringify(DNA)); dnaUI(); if (bt.connected || bt.demo) r2Say('excited', k === 'mut' ? '¡Mutación! 🧬 ¿Quién soy ahora?' : '¡Soy ' + DNA_PRESETS[k][0] + '!', 37); };
+
+/* ---------- 🤫 SECRETOS ---------- */
+const SECRETS = [
+  ['noches7', '🌙', 'Saludo de las estrellas', 'Dile "buenas noches" 7 días seguidos'],
+  ['mis10', '📡', 'Transmisión misteriosa', 'Completa 10 misiones'],
+  ['anomalia', '🛸', 'La anomalía', 'Que R2 descubra algo raro explorando solo'],
+  ['aniv', '🎂', 'Aniversario', 'Cumplir un mes (o un año) juntos'],
+  ['pirata', '🏴‍☠️', 'Personalidad oculta', 'Una combinación secreta de palabras… (pista: bip, bup, bip, bup)'],
+  ['medianoche', '👻', 'La hora de los fantasmas', 'Hablar con R2 justo después de medianoche'],
+  ['likes50', '🎁', 'Regalo de R2', 'Darle 50 👍 en R2 Alive'],
+  ['fiel', '🏅', 'Droide fiel', 'Jugar con R2 30 días distintos'],
+  ['confianza', '💞', 'Inseparables', 'Llegar al máximo de confianza'],
+];
+const SEC = JSON.parse(localStorage.getItem('r2secrets') || '{}');
+const secSave = () => localStorage.setItem('r2secrets', JSON.stringify(SEC));
+function secUnlock(id) {
+  if (SEC[id]) return; SEC[id] = Date.now(); secSave(); const s = SECRETS.find(x => x[0] === id); if (!s) return;
+  toast('🤫 ¡Secreto descubierto! ' + s[1] + ' ' + s[2]); diary('🤫 Descubrimos un secreto: ' + s[2]); secUI(); setTimeout(() => secPlay(id), 900);
+}
+async function secPlay(id) {
+  if (!bt.connected && !bt.demo) return; const al = () => true;
+  if (id === 'noches7') { r2Say('loving', '🌙 Saludo secreto de las estrellas: siete noches me deseaste dulces sueños… ahora yo te regalo una constelación. ✨', 40); for (let i = 0; i < 7; i++) { cmd.holo(255); cmd.front(40, 40, 255); await sleep(300); cmd.holo(0); cmd.front(0, 0, 60); await sleep(300); } cmd.front(0, 80, 255); }
+  else if (id === 'mis10') { const msg = pickArr(['…—…  Aquí base Eco… R2, tu equipo está orgulloso… cambio y fuera.', '…TRANSMISIÓN CIFRADA… Coordenadas recibidas: debajo del sofá hay un secreto. …—…', '…bzzt… Habla la Rebelión. Diez misiones cumplidas. R2 es ascendido a Comandante. …bzzt…']); r2Say('alarm', '📡 Transmisión misteriosa entrante… ' + msg, 54); for (let i = 0; i < 6; i++) { mindSuppress = true; cmd.sound(pickArr(R2CAT.alarm)); mindSuppress = false; cmd.logic(i % 2 ? 255 : 0); await sleep(450); } cmd.logic(255); }
+  else if (id === 'anomalia') { r2Say('curious', '🛸 ¡Detecté una anomalía! Algo raro hay en este planeta… ¡nueva aventura desbloqueada en 🛸 Especiales → Contacto alienígena!', 36); cmd.holo(255); await sleep(1500); cmd.holo(0); }
+  else if (id === 'aniv') { await aniversario(); }
+  else if (id === 'pirata') { r2Say('excited', '🏴‍☠️ ¡Arrr! Personalidad oculta desbloqueada: R2 Pirata Espacial. Actívala en ✨ R2 Alive → Secretos.', 37); }
+  else if (id === 'medianoche') { r2Say('scream', '👻 ¡Uuuuh! Es la hora de los fantasmas droides… ¡bip-buuuuh!', 48); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0 }); await sleep(1500); cmd.holo(255); await sleep(800); cmd.holo(0); cmd.front(0, 80, 255); cmd.logic(255); }
+  else if (id === 'likes50') { r2Say('loving', '🎁 ¡Te tengo un regalo! Es… ¡mi tornillo favorito! (imaginario) 🔩 Gracias por enseñarme tanto.', 40); await playChoreo(['tl', 'tr', 'sn', 'lt'], al); }
+  else if (id === 'fiel') { r2Say('excited', '🏅 ¡30 días juntos! Eres oficialmente mi humano para siempre.', 54); }
+  else if (id === 'confianza') { r2Say('loving', '💞 Ya no tengo secretos contigo… bueno, solo algunos. Somos inseparables.', 40); }
+}
+async function aniversario() {
+  const d = Math.floor((Date.now() - mind.met) / 86400000);
+  r2Say('excited', '🎂 ¡Feliz aniversario, ' + ownerName() + '! Hoy cumplimos ' + (d >= 365 ? Math.floor(d / 365) + ' año(s)' : d >= 60 ? Math.floor(d / 30) + ' meses' : 'un mes') + ' juntos. ¡Fiesta! 🎉', 54);
+  for (let i = 0; i < 8; i++) { cmd.leds(rgb(...pickArr([[255, 0, 0], [0, 255, 0], [0, 80, 255], [255, 200, 0], [255, 0, 255]]))); await sleep(250); }
+  cmd.front(0, 80, 255); await playChoreo(['dl', 'dr', 'sn', 'tl', 'tr', 'lt'], () => true);
+}
+const PIRATE = localStorage.getItem('r2pirate') === '1';
+let pirateOn = PIRATE;
+{ const p0 = phrase; phrase = function (cat) { const s = p0(cat); return pirateOn ? pickArr(['¡Arrr! ', '¡Por mil tornillos! ', '¡Al abordaje! ', '']) + s + pickArr([' 🏴‍☠️', ' ¡Arrr!', '']) : s; }; }
+{ const c0 = chatReply; chatReply = function (raw) { const r = c0(raw); if (pirateOn && r && r[1] && Math.random() < 0.6) r[1] = pickArr(['¡Arrr! ', '¡Ahoy, grumete! ', '¡Por mil tornillos! ']) + r[1]; return r; }; }
+const SEC_SEQ = [];
+{ const cs0 = chatSend; chatSend = function (text) {
+  const t = normW((text || '').trim()).replace(/[¿?¡!.,]/g, '');
+  SEC_SEQ.push(t); while (SEC_SEQ.length > 4) SEC_SEQ.shift();
+  if (SEC_SEQ.join(' ') === 'bip bup bip bup' || /^bip bup bip bup$/.test(t)) { cs0(text); secUnlock('pirata'); return; }
+  if (/buenas noches/.test(t)) { const L = JSON.parse(localStorage.getItem('r2nights') || '[]'); const d = today(); if (L[L.length - 1] !== d) { L.push(d); localStorage.setItem('r2nights', JSON.stringify(L.slice(-10))); } }
+  const h = new Date().getHours(), mi = new Date().getMinutes(); if (h === 0 && mi < 30) setTimeout(() => secUnlock('medianoche'), 1500);
+  const r = cs0(text); secCheck(); return r; }; }
+function nightsStreak() {
+  const S = new Set(JSON.parse(localStorage.getItem('r2nights') || '[]')), key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const d = new Date(); if (!S.has(key(d))) d.setDate(d.getDate() - 1); let n = 0; while (S.has(key(d))) { n++; d.setDate(d.getDate() - 1); } return n;
+}
+function secCheck() {
+  const days = Object.keys(mind.days || {}).length;
+  if (nightsStreak() >= 7) secUnlock('noches7');
+  if (ALIVE.missions + (mind.counts.mission || 0) >= 10) secUnlock('mis10');
+  if (ALIVE.likes >= 50) secUnlock('likes50');
+  if (days >= 30) secUnlock('fiel');
+  if (ALIVE.trust >= 99) secUnlock('confianza');
+  const dm = Math.floor((Date.now() - (mind.met || Date.now())) / 86400000), met = new Date(mind.met || Date.now()), now = new Date();
+  if (dm >= 28 && met.getDate() === now.getDate() && localStorage.getItem('r2anivDay') !== today()) { localStorage.setItem('r2anivDay', today()); if (SEC.aniv) setTimeout(aniversario, 4000); else secUnlock('aniv'); }
+}
+{ const ms0 = missionStart; missionStart = function (id, label) { const r = ms0(id, label); if (r) { mind.counts.mission = (mind.counts.mission || 0) + 1; saveMind(); secCheck(); } return r; }; }
+function secUI() {
+  const n = SECRETS.filter(s => SEC[s[0]]).length; $('#secCount').textContent = n + '/' + SECRETS.length;
+  $('#secList').innerHTML = SECRETS.map(([id, e, t, h]) => SEC[id] ? `<div class="ach got"><div style="font-size:28px">${e}</div><b>${t}</b><small>${h}</small>${id === 'pirata' ? `<label class="tgl" style="margin-top:4px"><input type="checkbox" id="pirOn" ${pirateOn ? 'checked' : ''}> Activar</label>` : `<button class="b" data-secp="${id}" style="margin-top:4px">▶️ Repetir</button>`}</div>`
+    : `<div class="ach"><div style="font-size:28px">🔒</div><b>???</b><small>${n >= 3 ? h : 'Sigue jugando para descubrirlo…'}</small></div>`).join('');
+}
+$('#secList').onclick = e => { const b = e.target.closest('[data-secp]'); if (b) { if (needConn()) return; secPlay(b.dataset.secp); } };
+$('#secList').onchange = e => { if (e.target.id === 'pirOn') { pirateOn = e.target.checked; localStorage.setItem('r2pirate', pirateOn ? '1' : '0'); if (bt.connected || bt.demo) { r2Say(pirateOn ? 'excited' : 'positive', pirateOn ? '¡Arrr! El capitán R2 ha vuelto 🏴‍☠️' : 'Ok, dejo el parche de pirata. Bip.', pirateOn ? 37 : null); if (pirateOn) cmd.leds(rgb(255, 140, 0)); } } };
+setInterval(() => { if (tabOn('t-alive')) { aliveUI(); } }, 1500);
+setTimeout(secCheck, 6000);
+dnaUI(); secUI(); aliveUI();
+/* =====================================================================
+   🧪 LABORATORIO (v1.52): modos especiales, gravedad, cine, silbidos, metrónomo
+   ===================================================================== */
+let xlTok = 0, xlSeq = 0, cineOn = false, whOn = false, metTok = 0, eyeOn = false, qrOn = false, scTok = 0;
+{ const b0 = busy; busy = function () { return b0() || xlTok || metTok || scTok || (ALIVE && ALIVE.on); }; }
+{ const s0 = $('#stopAll').onclick; $('#stopAll').onclick = e => { xlTok = 0; metTok = 0; scTok = 0; if (ALIVE.on) aliveStop(); if (wildTok) wildStop(true); if (typeof smTok !== 'undefined') smTok = 0; if (typeof skTok !== 'undefined') skTok = 0; if (cineOn) cineStop(); s0(e); xlUI(); }; }
+const xlPanel = h => { $('#xlBox').innerHTML = h; };
+function xlUI() { $$('[data-xl]').forEach(b => b.classList.toggle('sel', xlTok && b.dataset.xl === xlUI.cur)); $('#xlStop').style.display = xlTok ? '' : 'none'; }
+async function xlRun(k, fn) {
+  if (xlTok && xlUI.cur === k) { xlTok = 0; cmd.stop(); xlUI(); return; }
+  if (needConn()) return; if (busy()) $('#stopAll').click();
+  const tk = ++xlSeq; xlTok = tk; xlUI.cur = k; xlUI(); const alive = () => xlTok === tk;
+  try { await fn(alive); } catch (e) { console.warn(e); } finally { if (xlTok === tk) { xlTok = 0; cmd.stop(); cmd.dome(0); cmd.front(0, 80, 255); cmd.logic(255); xlUI(); } }
+}
+const say = (c, t, a) => r2Say(c, t, a === undefined ? null : a);
+const xsnd = c => { mindSuppress = true; cmd.sound(pickArr(R2CAT[c] || R2CAT.chatty)); mindSuppress = false; };
+
+/* 🧲 Modo magnético */
+const MAG = { x: 0.8, y: 0.8, pol: 1 };
+function magDraw() {
+  const c = $('#magCv'); if (!c) return; const g = c.getContext('2d'), W = c.width, H = c.height, s = W / 3.2, cx = W / 2, cy = H / 2;
+  g.fillStyle = '#0b1020'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e2a44'; for (let i = -1.5; i <= 1.5; i += 0.5) { g.beginPath(); g.moveTo(cx + i * s, 0); g.lineTo(cx + i * s, H); g.moveTo(0, cy - i * s); g.lineTo(W, cy - i * s); g.stroke(); }
+  const rx = odo.x - SMAP.base.x, ry = odo.y - SMAP.base.y, mx = MAG.x, my = MAG.y;
+  g.font = Math.round(W / 10) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  g.fillText(MAG.pol > 0 ? '🧲' : '🌀', cx + mx * s, cy - my * s); g.fillText('🤖', cx + rx * s, cy - ry * s);
+  g.strokeStyle = MAG.pol > 0 ? 'rgba(255,80,80,.5)' : 'rgba(80,160,255,.5)'; for (let r = 1; r <= 3; r++) { g.beginPath(); g.arc(cx + mx * s, cy - my * s, r * s * 0.25, 0, 7); g.stroke(); }
+}
+function magMode() {
+  xlPanel(`<p class="hint">Toca el recuadro para poner el imán virtual (relativo a la base). R2 se siente atraído o repelido.</p><canvas id="magCv" width="600" height="420" class="mapCv"></canvas>
+  <div class="grid g2"><button class="b" id="magPol">🧲 Atrae (cambiar)</button><button class="b pri" id="magGo">▶️ Activar imán</button></div>`);
+  magDraw();
+  $('#magCv').onclick = e => { const r = e.target.getBoundingClientRect(), s = r.width / 3.2; MAG.x = (e.clientX - r.left - r.width / 2) / s; MAG.y = -(e.clientY - r.top - r.height / 2) / s; magDraw(); };
+  $('#magPol').onclick = () => { MAG.pol *= -1; $('#magPol').textContent = MAG.pol > 0 ? '🧲 Atrae (cambiar)' : '🌀 Repele (cambiar)'; magDraw(); };
+  $('#magGo').onclick = () => xlRun('magnet', async alive => {
+    say('curious', MAG.pol > 0 ? '¡Siento una fuerza que me jala! 🧲' : '¡Algo me empuja! 🌀', 36); await tripod(alive);
+    const t0 = Date.now();
+    while (alive() && Date.now() - t0 < 30000) {
+      const tx = SMAP.base.x + MAG.x, ty = SMAP.base.y + MAG.y, dx = tx - odo.x, dy = ty - odo.y, d = Math.hypot(dx, dy); magDraw();
+      if (MAG.pol > 0 && d < 0.2) { say('excited', '¡Clack! Me quedé pegado al imán 🧲', 37); break; }
+      if (MAG.pol < 0 && d > 1.6) { say('positive', 'Uf, ya escapé del campo repulsor 🌀', null); break; }
+      const w = Math.atan2(dx, dy) * 180 / Math.PI * 1 + (MAG.pol < 0 ? 180 : 0), h = ((w - odo.off) % 360 + 360) % 360;
+      const spd = Math.round(Math.max(40, Math.min(110, (MAG.pol > 0 ? 70 / Math.max(0.3, d) : 90 * Math.max(0.3, 1.2 - d)))));
+      cmd.dome(rnd(-15, 15)); if (Math.random() < 0.15) xsnd('chatty');
+      await driveFor(h, spd, 500, alive);
+    }
+    magDraw();
+  });
+}
+/* 🌪️ Tormenta espacial */
+const stormMode = () => xlRun('storm', async alive => {
+  xlPanel('<p class="hint">🌪️ ¡Turbulencia espacial! R2 se sacude con la tormenta…</p>');
+  say('alarm', '¡Tormenta espacial! ¡Agárrate! 🌪️', 48); await tripod(alive); const h0 = lastHeading;
+  for (let i = 0; i < 18 && alive(); i++) {
+    const k = i / 18, amp = Math.sin(k * Math.PI);
+    cmd.leds({ ...rgb(...pickArr([[255, 255, 255], [120, 0, 255], [0, 80, 255], [0, 0, 0]])), [LED.LOGIC]: Math.random() < 0.5 ? 255 : 0, [LED.HOLO]: Math.random() < 0.3 ? 255 : 0 });
+    cmd.dome(rnd(-90, 90) * amp); if (Math.random() < 0.4) xsnd(pickArr(['alarm', 'scream']));
+    if (Math.random() < 0.5) { cmd.roll(Math.round(45 * amp), h0 + rnd(-50, 50)); await waitA(300, alive); cmd.stop(); }
+    await waitA(rnd(250, 500), alive);
+  }
+  cmd.stop(); cmd.dome(0); cmd.front(0, 80, 255); say('positive', 'Uf… la tormenta pasó. Todos mis sistemas siguen funcionando 😮‍💨', null); trustAdd(0.5);
+});
+/* 🛸 Contacto alienígena */
+const ALIEN = [
+  ['⍙⟟⏃⋏ ⏚⟟⌿ ⏚⎍⌿', '«Saludos, criatura metálica. ¿Eres el jefe de este planeta?»'],
+  ['⋔⍜⌇⏁⍀⏃⏁⟒ ⌇⎍ ⍜⍀⏃', '«Muéstranos tu danza ritual para demostrar que vienes en paz.»'],
+  ['⏁⟒⋏⟒⋔⍜⌇ ⊑⏃⋔⏚⍀⟒', '«Nuestra nave tiene hambre. ¿Tienes un tornillo para compartir?»'],
+  ['⌰⏃ ⏁⟟⟒⍀⍀⏃ ⟒⌇ ⏚⍜⋏⟟⏁⏃', '«Hemos visto a tu humano. Parece amable. ¿Es tu amigo?»'],
+  ['⏃⎅⟟⍜⌇ ⏃⋔⟟☊⍜', '«Debemos irnos. Te dejamos un regalo: una melodía de las estrellas.»'],
+];
+const ALIEN_R = { saludar: ['hey', '¡Bip-bip! Hola, amigos del espacio 👋', 9], bailar: ['excited', '¡Aquí va mi danza de la paz! 💃', null], huir: ['scream', '¡Mejor me escondo! 😱', 48], beep: ['chatty', 'Bip-bup-bip-biiip (traducción: venimos en paz)', 35] };
+function alienMode() {
+  let i = 0; const show = () => {
+    const [g, t] = ALIEN[i];
+    xlPanel(`<div class="alienMsg"><div class="alienGly">${g}</div><div>📡 Decodificando… <b>${t}</b></div></div><p class="hint">Mensaje ${i + 1} de ${ALIEN.length}. ¿Cómo responde R2?</p>
+    <div class="grid g2"><button class="b" data-al="saludar">👋 Saludar</button><button class="b" data-al="bailar">💃 Bailar</button><button class="b" data-al="beep">📡 Responder en bips</button><button class="b" data-al="huir">🏃 Esconderse</button></div>`);
+    if (bt.connected || bt.demo) { xsnd('alarm'); cmd.holo(255); setTimeout(() => cmd.holo(0), 900); }
+  };
+  if (needConn()) return; show();
+  $('#xlBox').onclick = e => { const b = e.target.closest('[data-al]'); if (!b || !$('.alienMsg')) return; const k = b.dataset.al, [c, txt, an] = ALIEN_R[k];
+    xlRun('alien', async alive => {
+      say(c, txt, an);
+      if (k === 'bailar') await playChoreo(['dl', 'dr', 'tl', 'tr'], alive); else if (k === 'huir') { await tripod(alive); await driveFor(lastHeading, -55, 800, alive); } else { for (const d of [-40, 40, 0]) { cmd.dome(d); await waitA(400, alive); } }
+      await waitA(1200, alive);
+      if (i === ALIEN.length - 1) { say('excited', '¡Contacto completado! Los alienígenas se fueron felices 🛸✨', 54); for (let j = 0; j < 10 && alive(); j++) { cmd.leds(rgb(...pickArr([[0, 255, 120], [120, 0, 255], [0, 200, 255]]))); xsnd('chatty'); await waitA(220, alive); } xlPanel('<p class="hint">🛸 Los alienígenas se fueron. Dejaron un recuerdo en el diario de R2.</p>'); diary('🛸 Hicimos contacto con alienígenas'); }
+    }).then(() => { if (i < ALIEN.length - 1) { i++; show(); } });
+  };
+}
+/* ⚙️ Reparación automática */
+const repairMode = () => xlRun('repair', async alive => {
+  const steps = []; const out = () => xlPanel('<div class="diag">' + steps.map(s => `<div>${s}</div>`).join('') + '</div>');
+  const step = async (t, fn) => { steps.push('⏳ ' + t + '…'); out(); const r = await fn(); steps[steps.length - 1] = (r === false ? '⚠️ ' : '✅ ') + t + (typeof r === 'string' ? ': ' + r : ''); out(); await waitA(400, alive); };
+  say('chatty', 'Iniciando diagnóstico completo… 🔧', 35);
+  await step('Batería', () => lastBatt != null ? lastBatt + '%' + (lastBatt < 25 ? ' (baja)' : '') : 'sin dato');
+  await step('Bluetooth', async () => { if (typeof pingR2 === 'function') pingR2(); await waitA(700, alive); return SENS.lat != null ? Math.round(SENS.lat) + ' ms' : (bt.demo ? 'demo' : 'conectado'); });
+  await step('Sensores', () => sensFresh() ? 'transmitiendo' : 'usando estimación');
+  await step('Motor de la cabeza', async () => { for (const d of [-90, 90, 0]) { cmd.dome(d); await waitA(500, alive); } return 'gira bien'; });
+  await step('Luces', async () => { for (const c of [[255, 0, 0], [0, 255, 0], [0, 0, 255]]) { cmd.leds(rgb(...c)); await waitA(300, alive); } cmd.holo(255); cmd.logic(255); await waitA(300, alive); cmd.holo(0); return 'todas encienden'; });
+  await step('Altavoz', async () => { xsnd('positive'); await waitA(600, alive); return 'suena'; });
+  if (!MD().v1 && !MD().map9e) await step('Patas', async () => { cmd.legs(1); await waitA(1500, alive); cmd.legs(2); await waitA(1500, alive); return 'tres y dos patas OK'; });
+  await step('Memoria', () => Object.keys(SMAP.cells).length + ' zonas en el mapa, ' + (mind.diary || []).length + ' recuerdos');
+  if (!alive()) return;
+  say('excited', '¡Diagnóstico completo! Todo en orden. ¡A celebrar! 🎉', 54); await waitA(800, alive); await playChoreo(['dl', 'dr', 'sn', 'lt'], alive);
+});
+/* 🧘 Meditación */
+const meditateMode = () => xlRun('meditate', async alive => {
+  say('loving', 'Respiremos juntos… 🧘', null); xlPanel('<div class="medTxt" id="medTxt">Inhala…</div><p class="hint">Respira con las luces de R2: cuando se iluminan, inhala; cuando se apagan, exhala.</p>');
+  const t0 = Date.now(); let n = 0;
+  while (alive() && Date.now() - t0 < 90000) {
+    $('#medTxt') && ($('#medTxt').textContent = 'Inhala… 🌬️'); for (let i = 0; i <= 10 && alive(); i++) { const v = Math.round(i * 25); cmd.leds({ ...rgb(0, Math.round(v * 0.4), v), [LED.LOGIC]: v }); await waitA(350, alive); }
+    cmd.dome(n % 2 ? 20 : -20);
+    $('#medTxt') && ($('#medTxt').textContent = 'Exhala… 😌'); for (let i = 10; i >= 0 && alive(); i--) { const v = Math.round(i * 25); cmd.leds({ ...rgb(0, Math.round(v * 0.4), v), [LED.LOGIC]: v }); await waitA(400, alive); }
+    n++; if (n % 3 === 0) { mindSuppress = true; cmd.sound(pickArr(R2CAT.sad)); mindSuppress = false; }
+  }
+  if (alive()) say('positive', 'Namasté, ' + ownerName() + '. Me siento muy tranquilo 😌', null);
+});
+/* 🔮 Oráculo */
+const ORACLE = [
+  ['Veo… un tesoro escondido en un lugar que nunca revisas 💎', 'excited'], ['Mañana alguien te hará reír muchísimo 😂', 'laugh'], ['Cuidado… una media perdida aparecerá cuando menos lo esperes 🧦', 'curious'],
+  ['Un droide rojo se cruzará en tu camino… ¡corre! 😱', 'scream'], ['Las estrellas dicen que hoy es buen día para bailar 💃', 'excited'], ['Veo… una pizza en tu futuro 🍕', 'excited'],
+  ['El oráculo dice: alguien piensa en ti ahora mismo 💙', 'loving'], ['Peligro… se acerca la hora de la tarea 📚😨', 'scream'], ['Mmm… la bola de cristal está borrosa. Pregúntame luego 🔮', 'chatty'],
+  ['Veo un gran viaje… a la cocina 🍪', 'laugh'], ['Tu número de la suerte hoy es el ' + rnd(1, 99 | 0).toFixed(0) + ' 🍀', 'positive'], ['En 3 días encontrarás algo que creías perdido 🔍', 'curious'],
+];
+const oracleMode = () => xlRun('oracle', async alive => {
+  xlPanel('<div class="medTxt" id="orTxt">🔮 Consultando el futuro…</div>'); say('chatty', 'Mmmm… el oráculo está despertando… 🔮', null); await tripod(alive);
+  for (let i = 0; i < 8 && alive(); i++) { cmd.dome(i % 2 ? 120 : -120); cmd.leds({ ...rgb(140, 0, 255), [LED.HOLO]: i % 2 ? 255 : 0 }); await waitA(400, alive); }
+  cmd.dome(0); const [t, c] = pickArr(ORACLE); if (!alive()) return; $('#orTxt').textContent = '🔮 ' + t; say(c, t, { excited: 37, laugh: 42, scream: 48, loving: 40, curious: 36 }[c] || null);
+  await waitA(2500, alive); if (c === 'scream') await driveFor(lastHeading, -50, 600, alive); else if (c === 'excited') await playChoreo(['tl', 'tr'], alive);
+});
+/* 🦠 Virus informático */
+const virusMode = () => {
+  if (needConn()) return; let inf = 100, q = null; const R = (typeof CH_RIDDLES !== 'undefined' ? CH_RIDDLES : []).slice().sort(() => Math.random() - 0.5);
+  const next = () => { q = R.shift(); xlPanel(`<div class="virus"><b>🦠 Infección: <span id="vrP">${inf}</span>%</b><div class="mbar"><i style="width:${inf}%;background:#3cff8a"></i></div>
+    <p>Para desinfectar a R2 resuelve el acertijo del antivirus:</p><p><b>🧩 ${q[0]}</b></p><input id="vrIn" placeholder="Tu respuesta"><div class="grid g2" style="margin-top:6px"><button class="b pri" id="vrOk">💉 Responder</button><button class="b" id="vrHint">💡 Pista</button></div></div>`);
+    $('#vrOk').onclick = check; $('#vrIn').onkeydown = e => { if (e.key === 'Enter') check(); }; $('#vrHint').onclick = () => toast('💡 Empieza por "' + q[1].replace(/^(el|la|los|las|un|una)\s+/i, '').charAt(0).toUpperCase() + '"'); };
+  const check = () => { const a = normW($('#vrIn').value.trim()), key = normW(q[1]).replace(/[^a-z0-9ñ\s(]/g, '').trim().replace(/^(el|la|los|las|un|una)\s+/, '').split(/[\s(]/)[0];
+    if (a && a.includes(key)) { inf -= 34; if (inf <= 0) { xlTok = 0; xlPanel('<p class="hint">✅ ¡Virus eliminado! R2 está sano otra vez.</p>'); say('excited', '¡Me curaste! 🎉 El virus fue eliminado. ¡Eres mi antivirus favorito!', 54); cmd.front(0, 255, 80); setTimeout(() => cmd.front(0, 80, 255), 2000); trustAdd(2); return; }
+      say('positive', '¡Correcto! El virus se debilita… 💉', null); next(); }
+    else { say('annoyed', '¡Bzzzt! Respuesta incorrecta… el virus se ríe 🦠', 50); cmd.dome(rnd(-60, 60)); } };
+  xlRun('virus', async alive => {
+    say('alarm', '¡Bzzt! ¡Me infecté con un virus informático! 🦠 ¡Ayúdame resolviendo acertijos!', 48); next();
+    while (alive() && inf > 0) { cmd.leds({ ...rgb(...pickArr([[0, 255, 60], [255, 0, 0], [0, 0, 0]])), [LED.LOGIC]: Math.random() < 0.5 ? 255 : 0 }); if (Math.random() < 0.25) { cmd.dome(rnd(-50, 50)); xsnd(pickArr(['scream', 'negative'])); } await waitA(rnd(600, 1500), alive); }
+  });
+};
+/* 🪐 Gravedad espacial */
+const GRAV_PL = { tierra: ['🌍 Tierra', 1, 99, 0, 0], luna: ['🌙 Luna', 0.45, 9, 0, 0], marte: ['🔴 Marte', 0.7, 14, 0, 0], jupiter: ['🟠 Júpiter (pesado)', 0.35, 3, 0, 0], hoth: ['❄️ Hoth (hielo)', 0.8, 10, 1, 0], tatooine: ['🏜️ Tatooine (arena)', 0.75, 8, 0, 1] };
+let planet = 'tierra', plS = 0, plSlide = 0;
+{ const r0 = cmd.roll; cmd.roll = function (s, h, ...x) {
+  const P = GRAV_PL[planet]; if (planet === 'tierra' || !P) return r0.call(cmd, s, h, ...x);
+  clearTimeout(plSlide);
+  if (s) { const t = s * P[1]; plS = Math.sign(t) !== Math.sign(plS) ? Math.sign(t) * Math.min(P[2], Math.abs(t)) : Math.abs(t) > Math.abs(plS) ? plS + Math.sign(t) * Math.min(P[2], Math.abs(t - plS)) : t; s = Math.round(plS); if (P[4]) h = (h + rnd(-6, 6) + 360) % 360; }
+  else if (P[3] && Math.abs(plS) > 12) { const go = () => { plS *= 0.6; if (Math.abs(plS) < 10) { plS = 0; r0.call(cmd, 0, h); return; } r0.call(cmd, Math.round(plS), h); plSlide = setTimeout(go, 160); }; plSlide = setTimeout(go, 0); return; }
+  else plS = 0;
+  return r0.call(cmd, s, h, ...x); }; }
+function gravityMode() {
+  xlPanel(`<p class="hint">Elige un planeta: cambia cómo acelera y frena R2 (manejo, rutas y modos automáticos).</p><div class="grid g2">${Object.entries(GRAV_PL).map(([k, [n]]) => `<button class="b ${planet === k ? 'pri' : ''}" data-pl="${k}">${n}</button>`).join('')}</div>`);
+  $('#xlBox').onclick = e => { const b = e.target.closest('[data-pl]'); if (!b) return; planet = b.dataset.pl; plS = 0; if ($('#lunarOn')) { $('#lunarOn').checked = false; lunar = false; } gravityMode();
+    if (bt.connected || bt.demo) say('excited', planet === 'tierra' ? 'De vuelta en la Tierra 🌍' : 'Aterrizando en ' + GRAV_PL[planet][0] + '… ¡la gravedad aquí es distinta!', 37); bbLog('🪐', 'Gravedad: ' + GRAV_PL[planet][0]); };
+}
+const LAB_MODES = { magnet: magMode, storm: stormMode, alien: alienMode, repair: repairMode, meditate: meditateMode, oracle: oracleMode, virus: virusMode, gravity: gravityMode };
+$('#xlGrid').onclick = e => { const b = e.target.closest('[data-xl]'); if (!b) return; $('#xlBox').onclick = null; LAB_MODES[b.dataset.xl](); };
+$('#xlStop').onclick = () => { xlTok = 0; cmd.stop(); xlUI(); };
+
+/* ---------- 🎤 micrófono compartido ---------- */
+const MIC = { ctx: null, an: null, stream: null, users: 0, td: null, fd: null };
+async function micOpen() {
+  if (MIC.an) { MIC.users++; return MIC; }
+  MIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+  MIC.ctx = new (window.AudioContext || window.webkitAudioContext)(); await MIC.ctx.resume();
+  const src = MIC.ctx.createMediaStreamSource(MIC.stream); MIC.an = MIC.ctx.createAnalyser(); MIC.an.fftSize = 2048; MIC.an.smoothingTimeConstant = 0.3; src.connect(MIC.an);
+  MIC.td = new Float32Array(MIC.an.fftSize); MIC.fd = new Float32Array(MIC.an.frequencyBinCount); MIC.users = 1; return MIC;
+}
+function micClose() { if (--MIC.users > 0) return; MIC.users = 0; if (MIC.stream) MIC.stream.getTracks().forEach(t => t.stop()); try { MIC.ctx && MIC.ctx.close(); } catch (e) {} MIC.ctx = MIC.an = MIC.stream = null; try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} }
+function micFeat() {
+  MIC.an.getFloatTimeDomainData(MIC.td); MIC.an.getFloatFrequencyData(MIC.fd);
+  let s = 0; for (const v of MIC.td) s += v * v; const rms = Math.sqrt(s / MIC.td.length);
+  const bin = MIC.ctx.sampleRate / MIC.an.fftSize; let lo = 0, mid = 0, hi = 0, num = 0, den = 0;
+  for (let i = 1; i < MIC.fd.length; i++) { const p = Math.pow(10, MIC.fd[i] / 10), f = i * bin; if (f < 250) lo += p; else if (f < 2000) mid += p; else if (f < 8000) hi += p; num += f * p; den += p; }
+  const tot = lo + mid + hi + 1e-12; return { rms, lo: lo / tot, mid: mid / tot, hi: hi / tot, cen: den ? num / den : 0 };
+}
+
+/* ---------- 🎬 Modo cine ---------- */
+const CINE = { tm: 0, hist: [], base: 0.01, onsets: [], scene: 'calma', sceneT: 0, actT: 0, log: [] };
+const CINE_S = { calma: ['😌', 'Escena tranquila'], suspenso: ['😨', 'Suspenso'], susto: ['😱', '¡Susto!'], musica: ['🎵', 'Canción'], heroe: ['🏆', '¡Triunfo del héroe!'], villano: ['😈', 'Aparece el villano'], accion: ['💥', 'Acción'] };
+async function cineStart() {
+  if (cineOn) return cineStop(); if (needConn()) return;
+  try { await micOpen(); } catch (e) { toast('🎤 No pude usar el micrófono: ' + e.message); return; }
+  cineOn = true; CINE.hist = []; CINE.onsets = []; CINE.base = 0.01; CINE.scene = 'calma'; $('#cineGo').textContent = '⏹️ Terminar película';
+  say('excited', '🍿 ¡A ver la película! Pon el teléfono cerca de la tele.', 37); cineLog('🎬', 'Empezó la película');
+  CINE.tm = setInterval(cineTick, 120);
+}
+function cineStop() { if (!cineOn) return; cineOn = false; clearInterval(CINE.tm); micClose(); $('#cineGo').textContent = '🎬 Empezar película'; cmd.stop(); cmd.dome(0); cineLog('🎬', 'Terminó la película'); if (bt.connected || bt.demo) say('positive', '¡Qué buena película! ⭐⭐⭐⭐⭐', null); }
+function cineLog(i, t) { CINE.log.unshift([Date.now(), i, t]); CINE.log.length = Math.min(CINE.log.length, 10); $('#cineLog').innerHTML = CINE.log.map(([a, b, c]) => `<li><small>${fmtT(a)}</small> ${b} ${esc(c)}</li>`).join(''); }
+function cineTick() {
+  if (!cineOn || !MIC.an) return; const f = micFeat(), now = Date.now(); CINE.hist.push([now, f]); CINE.hist = CINE.hist.filter(h => now - h[0] < 6000);
+  CINE.base = CINE.base * 0.995 + f.rms * 0.005; const H = CINE.hist.map(h => h[1]), avg = k => H.reduce((a, x) => a + x[k], 0) / H.length;
+  const prev = H.slice(-14, -3), pr = prev.length ? prev.reduce((a, x) => a + x.rms, 0) / prev.length : f.rms;
+  if (f.rms > pr * 2.2 && f.rms > 0.02) CINE.onsets.push(now); CINE.onsets = CINE.onsets.filter(t => now - t < 6000);
+  const loud = avg('rms'), r = loud / Math.max(0.003, CINE.base), ivs = CINE.onsets.slice(1).map((t, i) => t - CINE.onsets[i]), mi = ivs.length ? ivs.reduce((a, b) => a + b, 0) / ivs.length : 0, sd = ivs.length > 2 ? Math.sqrt(ivs.reduce((a, b) => a + (b - mi) ** 2, 0) / ivs.length) : 999;
+  let s = 'calma';
+  if (f.rms > pr * 3 && f.rms > 0.05 && pr < loud * 0.8) s = 'susto';
+  else if (CINE.onsets.length >= 6 && sd < mi * 0.35 && mi > 280 && mi < 900) s = 'musica';
+  else if (r > 1.6 && avg('hi') > 0.18 && avg('cen') > 1500) s = 'heroe';
+  else if (r > 1.4 && avg('lo') > 0.55) s = 'villano';
+  else if (r > 1.8 || CINE.onsets.length >= 8) s = 'accion';
+  else if (r < 0.9 && avg('lo') > 0.45 && loud > 0.004) s = 'suspenso';
+  $('#cineBars').innerHTML = [['🔊 Volumen', Math.min(100, Math.round(r * 35))], ['🥁 Graves', Math.round(avg('lo') * 100)], ['🎻 Agudos', Math.round(avg('hi') * 100 * 3)], ['🎵 Ritmo', Math.min(100, CINE.onsets.length * 12)]].map(([n, v]) => `<div class="drv"><b>${n}</b><span class="mbar"><i style="width:${Math.min(100, v)}%"></i></span></div>`).join('');
+  if (s !== CINE.scene && (now - CINE.sceneT > 2500 || s === 'susto')) { CINE.scene = s; CINE.sceneT = now; $('#cineScene').textContent = CINE_S[s][0] + ' ' + CINE_S[s][1]; cineReact(s); }
+}
+async function cineReact(s) {
+  const now = Date.now(); if (now - CINE.actT < 1800 && s !== 'susto') return; CINE.actT = now; cineLog(CINE_S[s][0], CINE_S[s][1]);
+  const al = () => cineOn && CINE.scene === s;
+  if (s === 'susto') { say('scream', pickArr(['¡AAAH! 😱', '¡Qué susto!', '¡Me escondo!']), 48); cmd.dome(rnd(-90, 90)); setTimeout(() => cmd.dome(0), 700); }
+  else if (s === 'suspenso') { say('curious', pickArr(['Uy… algo va a pasar 😨', 'No me gusta esta música…', 'Shhh… 🤫']), null); cmd.logic(60); for (const d of [-25, 25, 0]) { cmd.dome(d); await waitA(900, al); } }
+  else if (s === 'musica') { say('excited', pickArr(['¡Esta canción me encanta! 🎵', '¡A bailar! 💃']), null); await playChoreo(['dl', 'dr', 'dl', 'dr'], al); }
+  else if (s === 'heroe') { say('excited', pickArr(['¡Bravo! ¡Ganó el héroe! 🏆', '¡Siii! ¡Lo lograron! 🎉']), 54); cmd.leds(rgb(0, 255, 80)); setTimeout(() => cmd.front(0, 80, 255), 1500); }
+  else if (s === 'villano') { say('annoyed', pickArr(['¡Buuu! ¡Fuera el villano! 😤', 'Ese me cae muy mal 😠', '¡Bip-#@%&! 🙊']), 50); cmd.leds(rgb(255, 0, 0)); setTimeout(() => cmd.front(0, 80, 255), 1500); }
+  else if (s === 'accion') { say('excited', pickArr(['¡Uy, qué acción! 💥', '¡Pum, pum!']), null); cmd.dome(rnd(-40, 40)); }
+  else { cmd.logic(255); cmd.dome(0); }
+}
+$('#cineGo').onclick = cineStart;
+
+/* ---------- 😗 Silbidos ---------- */
+const WH_PAT = { sube: '↗️ Silbido que sube', baja: '↘️ Silbido que baja', corto: '• Silbido cortito', largo: '— Silbido largo', doble: '•• Dos silbidos cortos' };
+const WH_ACT = { adelante: '⬆️ Avanzar un poco', atras: '⬇️ Retroceder un poco', girar: '🔄 Dar una vuelta', cabeza: '↔️ Mover la cabeza', bailar: '💃 Bailar', sonido: '🔊 Contestar con bips', parar: '⏹️ Detenerse', luces: '🌈 Cambiar luces' };
+const WH_MAP = Object.assign({ sube: 'adelante', baja: 'parar', corto: 'cabeza', largo: 'sonido', doble: 'bailar' }, JSON.parse(localStorage.getItem('r2whistle') || '{}'));
+const WH = { tm: 0, cur: null, last: 0, shorts: [] };
+function whUI() { $('#whMap').innerHTML = Object.entries(WH_PAT).map(([k, n]) => `<div class="row"><span style="flex:1">${n}</span><select data-wh="${k}" style="flex:1">${Object.entries(WH_ACT).map(([a, t]) => `<option value="${a}" ${WH_MAP[k] === a ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`).join(''); }
+$('#whMap').onchange = e => { const k = e.target.dataset.wh; if (!k) return; WH_MAP[k] = e.target.value; localStorage.setItem('r2whistle', JSON.stringify(WH_MAP)); };
+function whPitch(buf, sr) {
+  let rms = 0; for (const v of buf) rms += v * v; rms = Math.sqrt(rms / buf.length); if (rms < 0.01) return 0;
+  const minL = Math.floor(sr / 3500), maxL = Math.floor(sr / 450); let best = 0, bl = 0;
+  for (let l = minL; l <= maxL; l++) { let c = 0, n1 = 0, n2 = 0; for (let i = 0; i < 1024; i++) { c += buf[i] * buf[i + l]; n1 += buf[i] * buf[i]; n2 += buf[i + l] * buf[i + l]; } const r = c / Math.sqrt(n1 * n2 + 1e-12); if (r > best) { best = r; bl = l; } }
+  return best > 0.82 ? sr / bl : 0;
+}
+async function whStart() {
+  if (whOn) return whStop(); if (needConn()) return;
+  try { await micOpen(); } catch (e) { toast('🎤 No pude usar el micrófono: ' + e.message); return; }
+  whOn = true; $('#whGo').textContent = '⏹️ Dejar de escuchar'; $('#whState').textContent = '👂 Escuchando silbidos…';
+  WH.tm = setInterval(() => {
+    if (!MIC.an) return; MIC.an.getFloatTimeDomainData(MIC.td); const p = whPitch(MIC.td, MIC.ctx.sampleRate), now = Date.now();
+    $('#whMeter').style.width = (p ? Math.min(100, (p - 400) / 30) : 0) + '%';
+    if (p) { if (!WH.cur) WH.cur = { t0: now, ps: [] }; WH.cur.ps.push(p); WH.cur.t1 = now; }
+    else if (WH.cur && now - WH.cur.t1 > 160) { const w = WH.cur; WH.cur = null; whEnd(w); }
+    if (WH.shorts.length && now - WH.shorts[WH.shorts.length - 1] > 700) { const n = WH.shorts.length; WH.shorts = []; whDo(n >= 2 ? 'doble' : 'corto'); }
+  }, 40);
+}
+function whStop() { whOn = false; clearInterval(WH.tm); micClose(); $('#whGo').textContent = '😗 Escuchar silbidos'; $('#whState').textContent = ''; }
+function whEnd(w) {
+  const dur = w.t1 - w.t0, ps = w.ps; if (ps.length < 3) return;
+  const a = ps.slice(0, Math.max(1, ps.length / 4 | 0)).reduce((x, y) => x + y, 0) / Math.max(1, ps.length / 4 | 0), b = ps.slice(-Math.max(1, ps.length / 4 | 0)).reduce((x, y) => x + y, 0) / Math.max(1, ps.length / 4 | 0);
+  if (dur < 450) { WH.shorts.push(Date.now()); return; }
+  whDo(b > a * 1.15 ? 'sube' : b < a * 0.87 ? 'baja' : dur > 700 ? 'largo' : 'corto');
+}
+async function whDo(k) {
+  const a = WH_MAP[k]; $('#whState').textContent = '😗 Oí: ' + WH_PAT[k] + ' → ' + WH_ACT[a]; bbLog('😗', 'Silbido: ' + WH_PAT[k]);
+  if (!bt.connected && !bt.demo) return; const al = () => whOn;
+  if (a === 'adelante') { await tripod(al); await driveFor(lastHeading, 60, 700, al); } else if (a === 'atras') { await tripod(al); await driveFor(lastHeading, -55, 700, al); }
+  else if (a === 'girar') { for (let i = 1; i <= 4; i++) { cmd.roll(0, lastHeading + 90); await sleep(400); } } else if (a === 'cabeza') { cmd.dome(-60); await sleep(400); cmd.dome(60); await sleep(400); cmd.dome(0); }
+  else if (a === 'bailar') await playChoreo(['dl', 'dr', 'tl', 'tr'], al); else if (a === 'sonido') { xsnd(pickArr(['chatty', 'hey', 'positive'])); bubble('¡Fiuuu-fiuu! 😗 (te contesto el silbido)'); }
+  else if (a === 'parar') cmd.stop(); else cmd.leds(rgb(rnd(0, 255) | 0, rnd(0, 255) | 0, rnd(0, 255) | 0));
+}
+$('#whGo').onclick = whStart;
+
+/* ---------- 🥁 Metrónomo ---------- */
+let metBpm = +(localStorage.getItem('r2bpm') || 100), metTaps = [];
+$('#metBpm').value = metBpm; $('#metVal').textContent = metBpm + ' BPM';
+$('#metBpm').oninput = e => { metBpm = +e.target.value; $('#metVal').textContent = metBpm + ' BPM'; localStorage.setItem('r2bpm', metBpm); };
+$('#metTap').onclick = () => { const n = Date.now(); metTaps = metTaps.filter(t => n - t < 3000); metTaps.push(n); if (metTaps.length >= 3) { const iv = (metTaps[metTaps.length - 1] - metTaps[0]) / (metTaps.length - 1); metBpm = Math.max(40, Math.min(200, Math.round(60000 / iv))); $('#metBpm').value = metBpm; $('#metVal').textContent = metBpm + ' BPM'; } };
+let metAC = null;
+function metClick(acc) { try { metAC = metAC || new (window.AudioContext || window.webkitAudioContext)(); const o = metAC.createOscillator(), g = metAC.createGain(); o.frequency.value = acc ? 1500 : 1000; g.gain.setValueAtTime(0.3, metAC.currentTime); g.gain.exponentialRampToValueAtTime(0.001, metAC.currentTime + 0.06); o.connect(g); g.connect(metAC.destination); o.start(); o.stop(metAC.currentTime + 0.07); } catch (e) {} }
+$('#metGo').onclick = async () => {
+  if (metTok) { metTok = 0; $('#metGo').textContent = '▶️ Empezar'; cmd.dome(0); cmd.stop(); return; } if (needConn()) return;
+  const tk = Date.now(); metTok = tk; $('#metGo').textContent = '⏹️ Parar'; const al = () => metTok === tk, mode = $('#metMode').value; let b = 0;
+  if (mode === 'cuerpo') await tripod(al); const h0 = lastHeading;
+  while (al()) {
+    const acc = b % 4 === 0; if ($('#metSnd').checked) metClick(acc); $('#metBeat').textContent = '●○○○'.split('').map((c, i) => i === b % 4 ? '●' : '○').join(' ');
+    if (mode === 'cabeza') cmd.dome(b % 2 ? 45 : -45); else if (mode === 'luces') cmd.leds({ ...rgb(...(acc ? [255, 0, 80] : [0, 80, 255])), [LED.LOGIC]: b % 2 ? 255 : 0 });
+    else if (mode === 'cuerpo') cmd.roll(0, h0 + (b % 2 ? 20 : -20)); else if (mode === 'todo') { cmd.dome(b % 2 ? 45 : -45); cmd.leds(rgb(...(acc ? [255, 0, 80] : [0, 80, 255]))); if (acc) xsnd('chatty'); }
+    else if (mode === 'bips' && acc) xsnd('chatty');
+    b++; await waitA(60000 / metBpm, al);
+  }
+};
+whUI();
+/* ---------- 👀 Control con la mirada ---------- */
+const EYE = { fl: null, stream: null, vid: null, raf: 0, cx: 0.5, cy: 0.5, cal: null, sm: 0, blinkT: [], closed: false, lastDome: 0 };
+async function eyeLoad() {
+  if (EYE.fl) return EYE.fl; $('#eyeState').textContent = '⏳ Cargando el detector de ojos (~4 MB la primera vez)…';
+  const base = new URL('vendor/mediapipe/', location.href).href, mp = await import(base + 'vision_bundle.esm.js'), fs = await mp.FilesetResolver.forVisionTasks(base.replace(/\/$/, ''));
+  EYE.fl = await mp.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: base + 'face_landmarker.task', delegate: 'CPU' }, runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true });
+  return EYE.fl;
+}
+async function eyeStart() {
+  if (eyeOn) return eyeStop(); if (needConn()) return;
+  $('#eyeBox').style.display = '';
+  try { EYE.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false }); EYE.vid = document.createElement('video'); EYE.vid.playsInline = true; EYE.vid.muted = true; EYE.vid.setAttribute('playsinline', ''); EYE.vid.srcObject = EYE.stream; await EYE.vid.play(); }
+  catch (e) { $('#eyeState').textContent = '📷 No se pudo abrir la cámara frontal: ' + e.message; eyeStop(); return; }
+  try { await eyeLoad(); } catch (e) { $('#eyeState').textContent = '⚠️ No se pudo cargar el detector de ojos: ' + e.message; eyeStop(); return; }
+  eyeOn = true; EYE.cal = null; $('#eyeGo').textContent = '⏹️ Apagar mirada'; $('#eyeState').textContent = '👀 Mira al centro de la pantalla y toca "Calibrar". Luego mira a los lados: R2 gira la cabeza. Parpadea 2 veces rápido para que pite.';
+  say('curious', '👀 Te estoy mirando a los ojos…', 36); eyeLoop();
+}
+function eyeStop() { eyeOn = false; cancelAnimationFrame(EYE.raf); if (EYE.stream) EYE.stream.getTracks().forEach(t => t.stop()); EYE.stream = null; $('#eyeBox').style.display = 'none'; $('#eyeGo').textContent = '👀 Activar mirada'; if (bt.connected || bt.demo) cmd.dome(0); }
+function eyeLoop() {
+  if (!eyeOn) return; EYE.raf = requestAnimationFrame(eyeLoop);
+  const now = performance.now(); if (now - (EYE.t || 0) < 66) return; EYE.t = now;
+  let r; try { r = EYE.fl.detectForVideo(EYE.vid, now); } catch (e) { return; }
+  const c = $('#eyeCv'), g = c.getContext('2d'), W = c.width = EYE.vid.videoWidth || 320, H = c.height = EYE.vid.videoHeight || 240; g.drawImage(EYE.vid, 0, 0, W, H);
+  const L = r.faceLandmarks && r.faceLandmarks[0]; if (!L || L.length < 478) { $('#eyeTag').textContent = '🙈 No veo tu cara'; return; }
+  const irisX = (ic, a, b) => (L[ic].x - L[a].x) / ((L[b].x - L[a].x) || 1e-6), irisY = (ic, t, bt2) => (L[ic].y - L[t].y) / ((L[bt2].y - L[t].y) || 1e-6);
+  const gx = (irisX(468, 33, 133) + irisX(473, 362, 263)) / 2, gy = (irisY(468, 159, 145) + irisY(473, 386, 374)) / 2;
+  const yaw = (L[1].x - (L[234].x + L[454].x) / 2) / ((L[454].x - L[234].x) || 1e-6);
+  const v = gx + yaw * 1.2; EYE.sm = EYE.sm * 0.7 + v * 0.3; if (!EYE.cal) EYE.cal = { c: EYE.sm };
+  g.fillStyle = '#4aa8ff'; for (const i of [468, 473]) { g.beginPath(); g.arc(L[i].x * W, L[i].y * H, 4, 0, 7); g.fill(); }
+  const bs = r.faceBlendshapes && r.faceBlendshapes[0] ? Object.fromEntries(r.faceBlendshapes[0].categories.map(x => [x.categoryName, x.score])) : {};
+  const blink = ((bs.eyeBlinkLeft || 0) + (bs.eyeBlinkRight || 0)) / 2 > 0.55;
+  if (blink && !EYE.closed) { EYE.closed = true; EYE.blinkT.push(now); EYE.blinkT = EYE.blinkT.filter(t => now - t < 900); if (EYE.blinkT.length >= 2) { EYE.blinkT = []; xsnd('chatty'); bubble('😉 ¡Vi tu guiño doble!'); } } else if (!blink) EYE.closed = false;
+  if (blink) return;
+  const d = Math.max(-140, Math.min(140, -(EYE.sm - EYE.cal.c) * 900));
+  $('#eyeTag').textContent = d < -25 ? '👀 Miras a tu derecha' : d > 25 ? '👀 Miras a tu izquierda' : '👀 Miras al centro';
+  if (Math.abs(d - EYE.lastDome) > 10 && now - (EYE.dT || 0) > 120) { EYE.dT = now; EYE.lastDome = d; cmd.dome(Math.round($('#eyeFlip').checked ? -d : d)); }
+}
+$('#eyeGo').onclick = eyeStart; $('#eyeCal').onclick = () => { EYE.cal = { c: EYE.sm }; toast('🎯 Calibrado: este es el centro'); };
+
+/* ---------- 🔳 Tarjetas QR ---------- */
+const QR_CMDS = { baila: ['💃', 'Bailar'], giro: ['🔄', 'Dar una vuelta'], feliz: ['😄', 'Ponerse feliz'], triste: ['😢', 'Ponerse triste'], alarma: ['🚨', 'Alarma'], rojo: ['🔴', 'Luces rojas'], azul: ['🔵', 'Luces azules'], verde: ['🟢', 'Luces verdes'], cabeza: ['↔️', 'Mover la cabeza'], adelante: ['⬆️', 'Avanzar'], atras: ['⬇️', 'Retroceder'], mision: ['🎯', 'Misión sorpresa'], secreto: ['🤫', 'Mensaje secreto'], oraculo: ['🔮', 'Oráculo'], tormenta: ['🌪️', 'Tormenta espacial'], dormir: ['😴', 'Dormir'] };
+let qrLib = null;
+async function qrLoad() { if (!window.jsQR) await loadScript('vendor/qr/jsQR.js'); if (!window.qrcode) await loadScript('vendor/qr/qrcode.js'); }
+async function qrCards() {
+  try { await qrLoad(); } catch (e) { toast('No pude cargar el generador QR'); return; }
+  const box = $('#qrCards'); if (box.innerHTML && box.style.display !== 'none') { box.style.display = 'none'; return; } box.style.display = '';
+  box.innerHTML = Object.entries(QR_CMDS).concat(SC.list.map((s, i) => ['sc' + i, [s.e, s.n]])).map(([k, [e, n]]) => { const q = qrcode(0, 'M'); q.addData('R2:' + k); q.make(); return `<div class="qrCard">${q.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}<b>${e} ${esc(n)}</b></div>`; }).join('');
+  toast('📸 Toma captura de pantalla e imprímelas, o muéstralas desde otro teléfono');
+}
+const QR = { stream: null, vid: null, raf: 0, last: '', lastT: 0 };
+async function qrScan() {
+  if (qrOn) return qrStop(); if (needConn()) return;
+  try { await qrLoad(); QR.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: 640, height: 480 }, audio: false }); }
+  catch (e) { toast('📷 ' + e.message); return; }
+  QR.vid = document.createElement('video'); QR.vid.playsInline = true; QR.vid.muted = true; QR.vid.setAttribute('playsinline', ''); QR.vid.srcObject = QR.stream; await QR.vid.play();
+  qrOn = true; $('#qrBox').style.display = ''; $('#qrScan').textContent = '⏹️ Dejar de escanear'; $('#qrState').textContent = '🔳 Muestra una tarjeta a la cámara de atrás…'; qrLoop();
+}
+function qrStop() { qrOn = false; cancelAnimationFrame(QR.raf); if (QR.stream) QR.stream.getTracks().forEach(t => t.stop()); QR.stream = null; $('#qrBox').style.display = 'none'; $('#qrScan').textContent = '📷 Escanear tarjetas'; }
+function qrLoop() {
+  if (!qrOn) return; QR.raf = requestAnimationFrame(qrLoop); const now = performance.now(); if (now - (QR.t || 0) < 200) return; QR.t = now;
+  const c = $('#qrCv'), g = c.getContext('2d'), W = c.width = 320, H = c.height = 240; g.drawImage(QR.vid, 0, 0, W, H);
+  const r = jsQR(g.getImageData(0, 0, W, H).data, W, H, { inversionAttempts: 'dontInvert' }); if (!r || !/^R2:/.test(r.data)) return;
+  g.strokeStyle = '#3cff8a'; g.lineWidth = 3; const L = r.location; g.beginPath(); g.moveTo(L.topLeftCorner.x, L.topLeftCorner.y); g.lineTo(L.topRightCorner.x, L.topRightCorner.y); g.lineTo(L.bottomRightCorner.x, L.bottomRightCorner.y); g.lineTo(L.bottomLeftCorner.x, L.bottomLeftCorner.y); g.closePath(); g.stroke();
+  if (r.data === QR.last && Date.now() - QR.lastT < 4000) return; QR.last = r.data; QR.lastT = Date.now(); qrDo(r.data.slice(3));
+}
+async function qrDo(k) {
+  const al = () => qrOn; if (navigator.vibrate) navigator.vibrate(60);
+  if (/^sc\d+$/.test(k)) { const s = SC.list[+k.slice(2)]; if (s) { $('#qrState').textContent = '🔳 Tarjeta: ' + s.e + ' ' + s.n; scRun(s); } return; }
+  const c = QR_CMDS[k]; if (!c) { $('#qrState').textContent = '❓ Tarjeta desconocida'; return; } $('#qrState').textContent = '🔳 Tarjeta: ' + c[0] + ' ' + c[1]; bbLog('🔳', 'QR: ' + c[1]);
+  if (k === 'baila') await playChoreo(['dl', 'dr', 'tl', 'tr', 'sn'], al); else if (k === 'giro') { for (let i = 1; i <= 4; i++) { cmd.roll(0, lastHeading + 90); await sleep(420); } }
+  else if (k === 'feliz') say('excited', '¡Yupi! 😄', 37); else if (k === 'triste') say('sad', 'Snif… 😢', 47); else if (k === 'alarma') say('alarm', '¡Alerta! 🚨', 48);
+  else if (k === 'rojo') cmd.leds(rgb(255, 0, 0)); else if (k === 'azul') cmd.leds(rgb(0, 80, 255)); else if (k === 'verde') cmd.leds(rgb(0, 255, 60));
+  else if (k === 'cabeza') { for (const d of [-80, 80, 0]) { cmd.dome(d); await sleep(450); } } else if (k === 'adelante') { await tripod(al); await driveFor(lastHeading, 60, 800, al); } else if (k === 'atras') { await tripod(al); await driveFor(lastHeading, -55, 800, al); }
+  else if (k === 'mision') say('excited', pickArr(['🎯 Misión: ¡trae algo azul en 30 segundos!', '🎯 Misión: ¡esconde un juguete y yo lo busco!', '🎯 Misión: ¡haz 10 saltos conmigo!']), 54);
+  else if (k === 'secreto') say('curious', pickArr(['🤫 El código secreto de hoy es: bip-bup-bip.', '🤫 Detrás de la puerta hay algo… o no.', '🤫 Shhh: eres mi humano favorito.']), 36);
+  else if (k === 'oraculo') { const [t, cc] = pickArr(ORACLE); say(cc, '🔮 ' + t, null); } else if (k === 'tormenta') { qrStop(); stormMode(); } else if (k === 'dormir') { say('sleepy', 'Zzz… 😴', 25); cmd.logic(30); }
+}
+$('#qrScan').onclick = qrScan; $('#qrShow').onclick = qrCards;
+
+/* ---------- 🎛️ Atajos + entrenamiento + simulador ---------- */
+const SC_STEPS = { fwd: ['⬆️', 'Avanzar', 'cm', 40], back: ['⬇️', 'Retroceder', 'cm', 30], tl: ['↩️', 'Girar a la izquierda', '°', 90], tr: ['↪️', 'Girar a la derecha', '°', 90], dl: ['👈', 'Cabeza a la izquierda', '', 0], dr: ['👉', 'Cabeza a la derecha', '', 0], dc: ['⏺️', 'Cabeza al centro', '', 0],
+  red: ['🔴', 'Luces rojas', '', 0], blue: ['🔵', 'Luces azules', '', 0], green: ['🟢', 'Luces verdes', '', 0], happy: ['😄', 'Sonido feliz', '', 0], sad: ['😢', 'Sonido triste', '', 0], alarm: ['🚨', 'Alarma', '', 0], dance: ['💃', 'Bailecito', '', 0], wait: ['⏳', 'Esperar', 's', 1] };
+const SC = { list: JSON.parse(localStorage.getItem('r2shortcuts') || '[]'), edit: null };
+const scSave = () => localStorage.setItem('r2shortcuts', JSON.stringify(SC.list));
+if (!SC.list.length) { SC.list = [{ n: 'Saludo', e: '👋', w: 'saluda', steps: [['dl'], ['dr'], ['dc'], ['happy'], ['blue']] }, { n: 'Cuadrado', e: '🟦', w: 'cuadrado', steps: [['fwd', 40], ['tr', 90], ['fwd', 40], ['tr', 90], ['fwd', 40], ['tr', 90], ['fwd', 40], ['tr', 90]] }]; scSave(); }
+function scUI() {
+  $('#scList').innerHTML = SC.list.map((s, i) => `<div class="scBtn"><button class="b pri" data-scr="${i}">${s.e} ${esc(s.n)}</button><small>${s.w ? '🗣️ "' + esc(s.w) + '"' : ''}</small><button class="b" data-sce="${i}">✏️</button></div>`).join('') || '<p class="hint">Aún no tienes atajos.</p>';
+  const E = SC.edit; $('#scEd').style.display = E ? '' : 'none'; if (!E) return;
+  $('#scN').value = E.n; $('#scE').value = E.e; $('#scW').value = E.w || '';
+  $('#scSteps').innerHTML = E.steps.map(([k, v], i) => `<div class="row scStep"><span style="flex:1">${i + 1}. ${SC_STEPS[k][0]} ${SC_STEPS[k][1]}</span>${SC_STEPS[k][2] ? `<input type="number" value="${v}" data-scv="${i}" style="width:70px"> ${SC_STEPS[k][2]}` : ''}<button class="b" data-scx="${i}">✖</button></div>`).join('') || '<p class="hint">Agrega pasos abajo.</p>';
+}
+$('#scAddSel').innerHTML = Object.entries(SC_STEPS).map(([k, [e, n]]) => `<option value="${k}">${e} ${n}</option>`).join('');
+$('#scNew').onclick = () => { SC.edit = { n: 'Mi atajo', e: '⭐', w: '', steps: [], i: -1 }; scUI(); };
+$('#scList').onclick = e => { const r = e.target.closest('[data-scr]'), ed = e.target.closest('[data-sce]'); if (r) scRun(SC.list[+r.dataset.scr]); if (ed) { const i = +ed.dataset.sce; SC.edit = JSON.parse(JSON.stringify(SC.list[i])); SC.edit.i = i; scUI(); $('#scEd').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+$('#scAdd').onclick = () => { scRead(); const k = $('#scAddSel').value; SC.edit.steps.push([k, SC_STEPS[k][3]]); scUI(); scSim(true); };
+$('#scSteps').onclick = e => { const x = e.target.closest('[data-scx]'); if (x) { scRead(); SC.edit.steps.splice(+x.dataset.scx, 1); scUI(); scSim(true); } };
+$('#scSteps').oninput = e => { const i = e.target.dataset.scv; if (i != null) SC.edit.steps[+i][1] = +e.target.value; };
+const scRead = () => { const E = SC.edit; E.n = $('#scN').value.trim().slice(0, 20) || 'Atajo'; E.e = $('#scE').value.trim().slice(0, 4) || '⭐'; E.w = normW($('#scW').value.trim()).slice(0, 30); };
+$('#scSave').onclick = () => { scRead(); const E = SC.edit, { i, ...s } = E; if (i >= 0) SC.list[i] = s; else SC.list.push(s); scSave(); SC.edit = null; scUI(); toast('💾 Atajo guardado' + (s.w ? '. Escríbele "' + s.w + '" en el chat y lo hará.' : '')); if (s.w && (bt.connected || bt.demo)) say('excited', '¡Aprendí un truco nuevo! Cuando me digas "' + s.w + '", haré ' + s.n + '. 🧠', 37); };
+$('#scDel').onclick = () => { const i = SC.edit.i; if (i >= 0) SC.list.splice(i, 1); scSave(); SC.edit = null; scUI(); };
+$('#scSimB').onclick = () => { scRead(); scSim(false); };
+$('#scRunB').onclick = () => { scRead(); scRun(SC.edit); };
+async function scRun(s) {
+  if (!s || !s.steps.length) return; if (scTok) { scTok = 0; cmd.stop(); return; } if (needConn()) return; if (busy()) $('#stopAll').click();
+  const tk = Date.now(); scTok = tk; const al = () => scTok === tk; bbLog(s.e, 'Atajo: ' + s.n);
+  try { if (s.steps.some(([k]) => ['fwd', 'back', 'tl', 'tr'].includes(k))) await tripod(al);
+    let h = lastHeading;
+    for (const [k, v] of s.steps) { if (!al()) break;
+      if (k === 'fwd' || k === 'back') { const m = Math.abs(v || 30) / 100, spd = 60, ms = m / (M_PER_S_AT_FULL * spd / 255) * 1000; await driveFor(h, k === 'fwd' ? spd : -spd, ms, al); }
+      else if (k === 'tl' || k === 'tr') { h = (h + (k === 'tr' ? 1 : -1) * (v || 90) + 360) % 360; await turnTo(h, al); }
+      else if (k === 'dl' || k === 'dr' || k === 'dc') { cmd.dome(k === 'dl' ? -80 : k === 'dr' ? 80 : 0); await waitA(500, al); }
+      else if (k === 'red' || k === 'blue' || k === 'green') { cmd.leds(rgb(...{ red: [255, 0, 0], blue: [0, 80, 255], green: [0, 255, 60] }[k])); await waitA(200, al); }
+      else if (k === 'happy' || k === 'sad' || k === 'alarm') { xsnd({ happy: 'excited', sad: 'sad', alarm: 'alarm' }[k]); await waitA(900, al); }
+      else if (k === 'dance') await playChoreo(['dl', 'dr', 'tl', 'tr'], al);
+      else if (k === 'wait') await waitA((v || 1) * 1000, al);
+    }
+  } finally { if (scTok === tk) scTok = 0; cmd.stop(); }
+}
+async function scSim(still) {
+  const E = SC.edit; if (!E) return; const c = $('#scCv'), g = c.getContext('2d'), W = c.width, H = c.height, S = W / 3;
+  let x = 0, y = 0, h = 0, dome = 0, col = '#4aa8ff'; const path = [[0, 0]], tk = (scSim.tk = (scSim.tk || 0) + 1);
+  const draw = (msg) => { g.fillStyle = '#0b1020'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e2a44'; for (let i = -1.5; i <= 1.5; i += 0.25) { g.beginPath(); g.moveTo(W / 2 + i * S, 0); g.lineTo(W / 2 + i * S, H); g.moveTo(0, H / 2 + i * S); g.lineTo(W, H / 2 + i * S); g.stroke(); }
+    g.strokeStyle = '#f5a142'; g.lineWidth = 3; g.beginPath(); path.forEach(([px, py], i) => { const X = W / 2 + px * S, Y = H / 2 - py * S; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); g.lineWidth = 1;
+    const X = W / 2 + x * S, Y = H / 2 - y * S, a = h * Math.PI / 180; g.fillStyle = col; g.beginPath(); g.arc(X, Y, 14, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.sin(a) * 22, Y - Math.cos(a) * 22); g.stroke();
+    const da = (h + dome) * Math.PI / 180; g.fillStyle = '#fff'; g.beginPath(); g.arc(X + Math.sin(da) * 9, Y - Math.cos(da) * 9, 4, 0, 7); g.fill();
+    g.font = '16px sans-serif'; g.fillStyle = '#ccc'; g.fillText(msg || '🖥️ Simulador', 10, 22); };
+  if (still) { draw('🖥️ Toca "Simular" para ver el recorrido'); return; }
+  for (const [k, v] of E.steps) { if (scSim.tk !== tk) return;
+    if (k === 'fwd' || k === 'back') { const d = (v || 30) / 100 * (k === 'fwd' ? 1 : -1), n = 12; for (let i = 0; i < n; i++) { x += Math.sin(h * Math.PI / 180) * d / n; y += Math.cos(h * Math.PI / 180) * d / n; path.push([x, y]); draw(SC_STEPS[k][0] + ' ' + SC_STEPS[k][1]); await sleep(40); } }
+    else if (k === 'tl' || k === 'tr') { const t = (v || 90) * (k === 'tr' ? 1 : -1); for (let i = 0; i < 10; i++) { h += t / 10; draw(SC_STEPS[k][0] + ' ' + SC_STEPS[k][1]); await sleep(35); } }
+    else { if (k === 'dl') dome = -80; if (k === 'dr') dome = 80; if (k === 'dc') dome = 0; if (k === 'red') col = '#ff4040'; if (k === 'blue') col = '#4aa8ff'; if (k === 'green') col = '#3cd17a'; draw(SC_STEPS[k][0] + ' ' + SC_STEPS[k][1]); await sleep(k === 'wait' ? (v || 1) * 400 : 350); }
+  }
+  draw('✅ Simulación terminada · ' + Math.round(Math.hypot(x, y) * 100) + ' cm del inicio');
+}
+/* entrenamiento: si el chat dice la palabra, R2 hace el atajo */
+{ const c0 = chatReply; chatReply = function (raw) {
+  const t = normW(raw.trim()).replace(/[¿?¡!.,]/g, '').trim(), s = SC.list.find(x => x.w && (t === x.w || t === 'r2 ' + x.w || t.endsWith(' ' + x.w)));
+  if (s) { setTimeout(() => scRun(s), 600); return ['excited', pickArr(['¡Me acuerdo de ese truco! ' + s.e, '¡Entrenado y listo! ' + s.e + ' ' + s.n, '¡Allá voy! ' + s.e]), null]; }
+  return c0(raw); }; }
+
+/* ---------- ⏳ Viaje en el tiempo ---------- */
+function ttUI() { $('#ttList').innerHTML = ADVREC.slice(0, 6).map((a, i) => `<div class="row" style="margin:4px 0"><span style="flex:1">${a.ico} <b>${esc(a.name)}</b><br><small>${new Date(a.t).toLocaleString()}</small></span><button class="b" data-tt="${i}">⏳ Viajar</button></div>`).join('') || '<p class="hint">Aún no hay aventuras guardadas. Usa R2 Alive, el modo salvaje o la expedición y aparecerán aquí.</p>'; }
+$('#ttList').onclick = e => { const b = e.target.closest('[data-tt]'); if (!b) return; const btn = document.querySelector('[data-arr="' + b.dataset.tt + '"]'); if (needConn()) return; say('excited', '⏳ ¡Viajando al pasado! Voy a repetir esa aventura…', 37); if (btn) btn.click(); };
+
+/* ---------- 🗺️ Realidad aumentada (ligera) ---------- */
+const AR = { stream: null, vid: null, raf: 0, beta: 60, alpha: null, a0: null, items: [], perm: false };
+const AR_T = { dest: ['⭐', 'Destino'], station: ['🛰️', 'Estación espacial'], check: ['🚩', 'Punto de control'], pad: ['🛬', 'Plataforma de aterrizaje'], wall: ['🧱', 'Pared virtual'], rock: ['🪨', 'Obstáculo'] };
+function arOri(e) { if (e.beta != null) AR.beta = AR.beta * 0.7 + e.beta * 0.3; if (e.alpha != null) AR.alpha = e.webkitCompassHeading != null ? e.webkitCompassHeading : 360 - e.alpha; }
+async function arStart() {
+  if (AR.stream) return arStop();
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+  window.addEventListener('deviceorientation', arOri);
+  try { AR.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: 640, height: 480 }, audio: false }); }
+  catch (e) { toast('📷 ' + e.message); return; }
+  AR.vid = document.createElement('video'); AR.vid.playsInline = true; AR.vid.muted = true; AR.vid.setAttribute('playsinline', ''); AR.vid.srcObject = AR.stream; await AR.vid.play();
+  AR.a0 = AR.alpha; AR.h0 = lastHeading; AR.o = { x: odo.x, y: odo.y, w: lastHeading + odo.off };
+  $('#arBox').style.display = ''; $('#arGo').textContent = '⏹️ Cerrar cámara AR'; arLoop();
+}
+function arStop() { cancelAnimationFrame(AR.raf); if (AR.stream) AR.stream.getTracks().forEach(t => t.stop()); AR.stream = null; window.removeEventListener('deviceorientation', arOri); $('#arBox').style.display = 'none'; $('#arGo').textContent = '📷 Abrir cámara AR'; }
+const AR_VF = 62, AR_HF = 48;
+function arProj(x, y) {      // punto del mapa → pantalla
+  const H = +$('#arH').value || 1, dx = x - AR.o.x, dy = y - AR.o.y, w = (AR.o.w + (AR.alpha != null && AR.a0 != null ? angDiff(AR.a0, AR.alpha) : 0)) * Math.PI / 180;
+  const fwd = dx * Math.sin(w) + dy * Math.cos(w), side = dx * Math.cos(w) - dy * Math.sin(w); if (fwd < 0.15) return null;
+  const dep = Math.atan2(H, fwd) * 180 / Math.PI, pitch = 90 - AR.beta, sy = 0.5 + (dep - pitch) / AR_VF, sx = 0.5 + Math.atan2(side, fwd) * 180 / Math.PI / AR_HF; return [sx, sy, fwd];
+}
+function arUnproj(sx, sy) {   // pantalla → punto del mapa (sobre el suelo)
+  const H = +$('#arH').value || 1, pitch = 90 - AR.beta, dep = pitch + (sy - 0.5) * AR_VF; if (dep < 3) return null;
+  const fwd = H / Math.tan(dep * Math.PI / 180), side = Math.tan((sx - 0.5) * AR_HF * Math.PI / 180) * fwd, w = (AR.o.w + (AR.alpha != null && AR.a0 != null ? angDiff(AR.a0, AR.alpha) : 0)) * Math.PI / 180;
+  return [AR.o.x + fwd * Math.sin(w) + side * Math.cos(w), AR.o.y + fwd * Math.cos(w) - side * Math.sin(w)];
+}
+function arLoop() {
+  if (!AR.stream) return; AR.raf = requestAnimationFrame(arLoop);
+  const c = $('#arCv'), g = c.getContext('2d'), W = c.width = c.clientWidth * 2 || 640, H = c.height = Math.round(W * 0.75); g.drawImage(AR.vid, 0, 0, W, H);
+  g.strokeStyle = 'rgba(74,168,255,.35)'; for (let d = 0.5; d <= 3; d += 0.5) { const p = arProj(AR.o.x + Math.sin(AR.o.w * Math.PI / 180) * d, AR.o.y + Math.cos(AR.o.w * Math.PI / 180) * d); if (p && p[1] > 0 && p[1] < 1) { g.beginPath(); g.moveTo(0, p[1] * H); g.lineTo(W, p[1] * H); g.stroke(); g.fillStyle = 'rgba(74,168,255,.7)'; g.font = '20px sans-serif'; g.fillText(d + ' m', 8, p[1] * H - 4); } }
+  const all = [...SMAP.fav.map(f => [f.x, f.y, f.e || '⭐', f.n]), ...SMAP.route.map((r, i) => [r[0], r[1], '🚩', 'Control ' + (i + 1)]), ...SMAP.zones.map(z => [z.x, z.y, '🧱', 'Pared']), [SMAP.base.x, SMAP.base.y, '🛬', 'Base']];
+  for (const [x, y, e, n] of all) { const p = arProj(x, y); if (!p || p[0] < -0.1 || p[0] > 1.1 || p[1] < 0 || p[1] > 1.1) continue; const sz = Math.max(24, Math.min(90, 90 / p[2])); g.font = sz + 'px serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(e, p[0] * W, p[1] * H); g.font = '18px sans-serif'; g.fillText(n, p[0] * W, p[1] * H + 22); g.textAlign = 'left'; }
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, H - 34, W, 34); g.fillStyle = '#fff'; g.font = '20px sans-serif'; g.fillText('Inclinación ' + Math.round(90 - AR.beta) + '° · toca el suelo para poner: ' + AR_T[$('#arType').value].join(' '), 10, H - 10);
+}
+$('#arCv').onclick = e => {
+  const r = e.target.getBoundingClientRect(), p = arUnproj((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (!p) { toast('Toca más abajo, sobre el suelo'); return; }
+  const k = $('#arType').value, [x, y] = p.map(v => +v.toFixed(2));
+  if (k === 'dest' || k === 'station') SMAP.fav.push({ x, y, n: k === 'dest' ? 'Destino ' + (SMAP.fav.length + 1) : 'Estación ' + (SMAP.fav.length + 1), e: AR_T[k][0] });
+  else if (k === 'check') SMAP.route.push([x, y]);
+  else if (k === 'pad') { SMAP.base = { x, y }; }
+  else SMAP.zones.push({ x, y, r: k === 'wall' ? 0.25 : 0.15 });
+  saveSmap(); if (navigator.vibrate) navigator.vibrate(40); toast(AR_T[k][0] + ' ' + AR_T[k][1] + ' a ' + Math.round(Math.hypot(x - AR.o.x, y - AR.o.y) * 100) + ' cm');
+};
+$('#arGo').onclick = arStart;
+$('#arDest').onclick = () => { const f = SMAP.fav[SMAP.fav.length - 1]; if (!f) { toast('Pon primero un destino ⭐'); return; } smGo(f.x, f.y, f.e + ' Voy a ' + f.n); };
+$('#arRoute').onclick = () => { if (!SMAP.route.length) { toast('Pon primero puntos de control 🚩'); return; } smPatrol(1); };
+$('#arLand').onclick = async () => { await smGo(SMAP.base.x, SMAP.base.y, '🛬 Aterrizando en la plataforma…'); };
+$('#arClear').onclick = () => { if (!confirm('¿Borrar destinos, puntos de control y paredes del mapa?')) return; SMAP.fav = []; SMAP.route = []; SMAP.zones = []; saveSmap(); toast('🧹 Limpio'); };
+scUI(); scSim(true); ttUI(); setInterval(() => { if (tabOn('t-xlab')) ttUI(); }, 5000);
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -8307,7 +9160,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.51). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.52). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
