@@ -28,8 +28,8 @@ header h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400;le
 .dot.on{background:var(--ok)} .dot.demo{background:var(--warn)}
 .batt{font-size:12px;color:var(--mut);min-width:44px;text-align:right}
 main{flex:1;overflow-y:auto;padding:6px 14px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-nav{display:flex;margin:4px 14px 8px;background:var(--panel);border-radius:12px;overflow:hidden;flex-shrink:0}
-nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);padding:9px 0 7px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav{display:flex;margin:4px 14px 8px;background:var(--panel);border-radius:12px;overflow-x:auto;overflow-y:hidden;flex-shrink:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:46px;background:none;border:0;color:var(--mut);padding:9px 0 7px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
 nav button.act{background:var(--blue);color:#06202c;font-weight:700}
 nav button.act span{filter:none;opacity:1}
@@ -134,6 +134,10 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:5px 9px;border-radius:16px;color:var(--mut)}
 .sw{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.gbtns{margin-top:8px}.gbtns.g4{grid-template-columns:repeat(4,1fr)}.gbtns .b{padding:10px 6px;font-size:13px}
+.ggrid .b{padding:10px 4px;font-size:12px;line-height:1.25}.ggrid .b span{font-size:24px;display:block}
+.jrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.jrow small{color:var(--mut);white-space:nowrap}.jrow .b{padding:6px 8px;font-size:12px;white-space:nowrap}.jrow.done span{color:var(--txt)}
+.achg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.ach{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;opacity:.55;font-size:13px}.ach small{display:block;color:var(--mut);font-size:11px;margin-top:3px}.ach.got{opacity:1;border-color:#f5c542;background:linear-gradient(160deg,#2b2510,#1a1d28)}
 .sw input{width:44px;height:26px;accent-color:var(--blue)}
 .sched{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel2);font-size:13px}
 .sched .t{flex:1}
@@ -178,12 +182,13 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-path"><span>🗺️</span>Rutas</button>
   <button data-tab="t-holo"><span>🌀</span>Holo</button>
   <button data-tab="t-xmas"><span>🎄</span>Navidad</button>
+  <button data-tab="t-games"><span>🎮</span>Juegos</button>
   <button data-tab="t-modes"><span>⚙️</span>Modos</button>
 </nav>
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.34</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.35</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -630,6 +635,18 @@ window.addEventListener('error', function (e) {
   </section>
 
   <!-- ===== MODOS ===== -->
+  <section class="tab" id="t-games">
+    <div class="card" id="gCard" style="display:none;border-color:#f5c542">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="gTitle" style="margin:0"></h2><button class="b danger" id="gStop">■ Salir</button></div>
+      <div id="gPanel" style="margin-top:8px"></div>
+    </div>
+    <div class="card"><h2>🎮 Juegos interactivos</h2><div class="grid ggrid"><button class="b" data-g="simon"><span>🧠</span>Simón dice</button><button class="b" data-g="maze"><span>🌀</span>Laberinto</button><button class="b" data-g="emo"><span>🎭</span>Adivina la emoción</button><button class="b" data-g="dance"><span>💃</span>Batalla de baile</button><button class="b" data-g="jedi"><span>🧘</span>Entrenamiento Jedi</button><button class="b" data-g="ppt"><span>✊</span>Piedra, papel o tijera</button></div></div>
+    <div class="card"><h2>🤖 Comportamientos</h2><p class="hint">También en el chat: "tengo otro robot favorito", "cosquillas", "juguemos escondite"…</p><div class="grid ggrid"><button class="b" data-g="hide"><span>🙈</span>Escondite</button><button class="b" data-g="dream"><span>💤</span>Soñador</button><button class="b" data-g="jealous"><span>😒</span>Celoso</button><button class="b" data-g="disobey"><span>🤫</span>Desobediente</button><button class="b" data-g="attention"><span>🥺</span>Quiero atención</button><button class="b" data-g="tickle"><span>🫨</span>Cosquillas</button><button class="b" data-g="loving"><span>❤️</span>Cariñoso</button><button class="b" data-g="bored"><span>🙄</span>Aburrido</button></div></div>
+    <div class="card" style="border-color:#3a6b8f;background:linear-gradient(160deg,#0f2232,#141824 60%)"><h2>🌌 Modos galácticos</h2><p class="hint">Los que se mueven necesitan espacio libre alrededor de R2.</p><div class="grid ggrid"><button class="b" data-g="hyper"><span>🚀</span>Hiperespacio</button><button class="b" data-g="villain"><span>😱</span>Villano oscuro</button><button class="b" data-g="repair"><span>🔧</span>Reparación</button><button class="b" data-g="message"><span>📨</span>Mensaje secreto</button><button class="b" data-g="broken"><span>⚠️</span>Sistema averiado</button><button class="b" data-g="pilot"><span>🛸</span>Piloto espacial</button><button class="b" data-g="force"><span>✨</span>Detector de la Fuerza</button><button class="b" data-g="destruct"><span>💣</span>Autodestrucción falsa</button><button class="b" data-g="rebel"><span>🤪</span>Droide rebelde</button></div></div>
+    <div class="card"><h2>🎲 Juegos en grupo</h2><div class="grid ggrid"><button class="b" data-g="light"><span>🚦</span>Semáforo</button><button class="b" data-g="race"><span>⏱️</span>Carrera contrarreloj</button><button class="b" data-g="code"><span>🔐</span>Código secreto</button><button class="b" data-g="treasure"><span>🗝️</span>Búsqueda del tesoro</button><button class="b" data-g="freeze"><span>🧊</span>Congelados</button><button class="b" data-g="truth"><span>🎯</span>Verdad o reto</button><button class="b" data-g="song"><span>🎵</span>Adivina la canción</button><button class="b" data-g="detective"><span>🕵️</span>Detective</button></div></div>
+    <div class="card" id="jediCard"><h2>🧘 Entrenamiento Jedi</h2><p class="hint">Completa las pruebas para desbloquear nuevos comportamientos. Rango: <b id="jediRank" style="color:var(--txt)"></b></p><div id="jediList"></div></div>
+    <div class="card"><h2>🏆 Logros <span id="achCount" style="float:right;color:var(--mut)"></span></h2><div class="achg" id="achList"></div></div>
+  </section>
   <section class="tab" id="t-modes">
     <div class="card" style="border-color:#3a6b8f;background:linear-gradient(160deg,#0f2232,#141824 60%)">
       <h2>🎖️ Misiones especiales</h2>
@@ -702,7 +719,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.34</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.35</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -1265,7 +1282,7 @@ const DEFAULT_SEQS = {
 };
 let seqs = JSON.parse(localStorage.getItem('r2seqs') || 'null') || DEFAULT_SEQS;
 let curSeq = Object.keys(seqs)[0];
-const saveSeqs = () => localStorage.setItem('r2seqs', JSON.stringify(seqs));
+const saveSeqs = () => { localStorage.setItem('r2seqs', JSON.stringify(seqs)); if (typeof mind !== 'undefined' && Object.keys(seqs).length > Object.keys(DEFAULT_SEQS).length) { const n = Object.keys(seqs).length - Object.keys(DEFAULT_SEQS).length; if ((mind.counts.progSeq || 0) < n) { mind.counts.prog = (mind.counts.prog || 0) + n - (mind.counts.progSeq || 0); mind.counts.progSeq = n; saveMind(); } } };
 const DIRS = { fwd:'adelante', back:'atrás', left:'gira izq.', right:'gira der.' };
 const LEGN = { 0:'parar contoneo', 1:'3 patas', 2:'2 patas', 3:'contoneo' };
 function stepText(s) {
@@ -2500,6 +2517,7 @@ function odoStep() {
     const v = M_PER_S_AT_FULL * odo.spd / 255 * dt * (odo.back ? -1 : 1), a = (odo.yaw + odo.off) * Math.PI / 180;
     const nx = odo.x + Math.sin(a) * v, ny = odo.y + Math.cos(a) * v;
     if (visWorld !== 'ship' || !shipWall(nx * ODO_SCALE, ny * ODO_SCALE)) { odo.x = nx; odo.y = ny; }
+    if (bt.connected) mind.dist = (mind.dist || 0) + Math.abs(v);
     const lt = odo.trail[odo.trail.length - 1];
     if (Math.hypot(lt[0] - odo.x, lt[1] - odo.y) > 0.04) { odo.trail.push([odo.x, odo.y]); if (odo.trail.length > 3000) odo.trail.shift(); }
   }
@@ -2956,7 +2974,7 @@ async function mindOnConnect() {
   setTimeout(moodLights, 6000);
 }
 // --- conducta espontánea ---
-function busy() { return missionTok || secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
+function busy() { return (typeof gTok !== 'undefined' && gTok) || missionTok || secretTok || carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
 async function spontaneous() {
   const mk = moodKey(), n = ownerName();
   const acts = {
@@ -3013,6 +3031,7 @@ function chatReply(raw) {
   const R = (cat, list, anim) => [cat, pickArr(list), anim || null];
   const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
   const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
+  { const gk = typeof gameChat === 'function' && gameChat(t); if (gk) return gk === 'jealous' ? [null, null, null] : ['excited', pickArr(['¡Siii! ¡A jugar! 🎮', '¡Juguemos, ' + n + '!', '¡Bip-bip! Voy.']), 37]; }
   if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
   const hasR = re => re.test(t);
   // risas y emojis
@@ -3088,6 +3107,7 @@ function chatSend(text) {
   text = (text || '').trim(); if (!text) return;
   chatAdd('me', text); mindEvent('chat');
   const [cat, reply, anim] = chatReply(text);
+  if (reply == null) return;
   setTimeout(() => r2Say(cat, reply, (bt.connected || bt.demo) ? anim : null), 500);
 }
 function setOwner(n) { mind.owner = n.trim().slice(0, 20); $('#ownerName').value = mind.owner; saveMind(); mindUI(); diary('Aprendí tu nombre: ' + mind.owner); }
@@ -3377,6 +3397,9 @@ function missionStart(id, label) {
   $('#missionNow').textContent = '🎖️ Misión: ' + label;
   const b = $(`#missionGrid [data-m="${id}"]`); if (b) b.classList.add('on');
   diary('Misión: ' + label);
+  mind.counts.mission = (mind.counts.mission || 0) + 1; mind.games = mind.games || {};
+  if (id === 'guard') { const h = new Date().getHours(); if (h >= 21 || h < 6) mind.games.nightGuard = 1; }
+  saveMind(); if (typeof checkAch === 'function') setTimeout(checkAch, 500);
   return tk;
 }
 const mSpd = () => 255 * +$('#mSpd').value / 100;
@@ -3541,6 +3564,637 @@ $$('#missionGrid button[data-m]').forEach(b => b.onclick = () => MISSIONS[b.data
 $('#missionStop').onclick = () => { missionStop(); stopSecret(); };
 $('#mSpd').oninput = e => $('#mSpdV').textContent = e.target.value + '%';
 $('#missionBase').onclick = () => { odoReset(); toast('📍 Base fijada aquí'); r2Say('positive', 'Base registrada en mis coordenadas.'); };
+
+/* =====================================================================
+   JUEGOS, COMPORTAMIENTOS, MODOS GALÁCTICOS Y LOGROS
+   ===================================================================== */
+mind.games = mind.games || {}; mind.jedi = mind.jedi || []; mind.ach = mind.ach || {};
+let gTok = 0, gHold = null;
+const gAlive = tk => () => gTok === tk;
+const gStat = (k, v = 1, max) => { mind.games[k] = max ? Math.max(mind.games[k] || 0, v) : (mind.games[k] || 0) + v; saveMind(); checkAch(); jediUI(); };
+const GP = () => $('#gPanel');
+function gStop() {
+  gTok = 0; clearInterval(gHold); gHold = null;
+  if (bt.connected || bt.demo) { cmd.stop(); setTimeout(cmd.stop, 150); cmd.dome(0); cmd.soundStop(); cmd.volume(+$('#vol').value); }
+  $('#gCard').style.display = 'none'; GP().innerHTML = '';
+}
+function gStart(title, needR2 = true) {
+  if (needR2 && needConn()) return 0;
+  gStop(); missionStop(true); stopSecret(); stopCarol(); stopPatrol(); stopMovie(); seqStopNow();
+  const tk = Date.now(); gTok = tk;
+  $('#gTitle').textContent = title; $('#gCard').style.display = ''; GP().innerHTML = '';
+  setTimeout(() => $('#gCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  lastUser = Date.now();
+  return tk;
+}
+const gSet = html => { GP().innerHTML = html; return GP(); };
+const gMsg = t => { const m = $('#gMsg'); if (m) m.innerHTML = t; };
+// espera a que toques uno de los botones [data-v] del panel
+function gAsk(tk, sel = '[data-v]') {
+  return new Promise(res => {
+    const h = e => { const b = e.target.closest(sel); if (!b || !GP().contains(b)) return; GP().removeEventListener('click', h); res(b.dataset.v); };
+    GP().addEventListener('click', h);
+    const chk = setInterval(() => { if (gTok !== tk) { clearInterval(chk); GP().removeEventListener('click', h); res(null); } }, 300);
+  });
+}
+const btns = (list, cls = '') => '<div class="grid gbtns ' + cls + '">' + list.map(([v, l]) => `<button class="b" data-v="${v}">${l}</button>`).join('') + '</div>';
+const leds = c => cmd.leds({ ...rgb(...c) });
+// ---------- 1. Simón dice ----------
+const SIMON = [['r', '🔴', [255, 0, 0], 125], ['b', '🔵', [0, 80, 255], 187], ['g', '🟢', [0, 255, 0], 1], ['y', '🟡', [255, 200, 0], 63]];
+async function gSimon() {
+  const tk = gStart('🧠 Simón dice'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Mira y escucha a R2… luego repite los colores.</p>' + btns(SIMON.map(s => [s[0], '<span style="font-size:34px">' + s[1] + '</span>']), 'g2'));
+  r2Say('excited', '¡Juguemos Simón dice! Repite lo que yo haga.', 37); await waitA(2500, alive);
+  const seq = []; let lvl = 0;
+  const flash = async k => { const s = SIMON.find(x => x[0] === k); cmd.leds({ ...rgb(...s[2]), [LED.HOLO]: 255 }); sendFirst(DID.io, 7, [...u16(s[3]), 0]); const b = GP().querySelector(`[data-v="${k}"]`); if (b) b.style.outline = '4px solid #fff'; await waitA(550, alive); cmd.leds({ ...rgb(0, 0, 0), [LED.HOLO]: 0 }); sendFirst(DID.io, 10); if (b) b.style.outline = ''; await waitA(200, alive); };
+  while (alive()) {
+    seq.push(pickArr(SIMON)[0]); lvl = seq.length; gMsg('Nivel <b>' + lvl + '</b> · ¡Mira a R2!');
+    for (const k of seq) { if (!alive()) return; await flash(k); }
+    gMsg('Nivel <b>' + lvl + '</b> · ¡Tu turno! Repite ' + lvl + ' color' + (lvl > 1 ? 'es' : ''));
+    for (let i = 0; i < seq.length; i++) {
+      const v = await gAsk(tk); if (!alive() || v == null) return;
+      flash(v);
+      if (v !== seq[i]) {
+        gStat('simonBest', lvl - 1, true);
+        r2Say('laugh', '¡Ups! Era ' + SIMON.find(x => x[0] === seq[i])[1] + '. Llegaste al nivel ' + (lvl - 1) + '. 😄', 42);
+        gMsg('❌ Fallaste. Llegaste al nivel <b>' + (lvl - 1) + '</b> · Récord: ' + (mind.games.simonBest || 0) + btns([['again', '🔁 Otra vez']]));
+        if (await gAsk(tk) === 'again') return gSimon(); return;
+      }
+    }
+    gStat('simonBest', lvl, true);
+    r2Say('positive', pickArr(['¡Bien!', '¡Correcto!', '¡Eres genial!', '¡Memoria de droide!']), null); await waitA(1200, alive);
+  }
+}
+// ---------- 2. Laberinto ----------
+function makeMaze(n) {
+  const w = Array.from({ length: n }, () => Array.from({ length: n }, () => ({ N: 1, E: 1, S: 1, W: 1, v: 0 })));
+  const st = [[0, 0]]; w[0][0].v = 1; const D = { N: [0, -1, 'S'], E: [1, 0, 'W'], S: [0, 1, 'N'], W: [-1, 0, 'E'] };
+  while (st.length) {
+    const [x, y] = st[st.length - 1], opts = Object.entries(D).filter(([, [dx, dy]]) => w[y + dy] && w[y + dy][x + dx] && !w[y + dy][x + dx].v);
+    if (!opts.length) { st.pop(); continue; }
+    const [d, [dx, dy, o]] = pickArr(opts); w[y][x][d] = 0; w[y + dy][x + dx][o] = 0; w[y + dy][x + dx].v = 1; st.push([x + dx, y + dy]);
+  }
+  return w;
+}
+async function gMaze() {
+  const tk = gStart('🌀 Laberinto', false); if (!tk) return; const alive = gAlive(tk);
+  const n = 6, mz = makeMaze(n); let px = 0, py = 0, steps = 0; const t0 = Date.now();
+  gSet('<p class="hint" id="gMsg">Lleva a R2 🤖 hasta la salida 🏁. Las flechas lo mueven una casilla.</p><canvas id="mzCv" style="width:min(100%,290px);display:block;margin:0 auto;border-radius:12px;background:#071019"></canvas>' +
+    '<div class="sw"><span>Mover a R2 de verdad (lugar despejado)</span><input type="checkbox" id="mzReal"></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(3,1fr);max-width:260px;margin:8px auto 0"><span></span><button class="b" data-v="N">⬆️</button><span></span><button class="b" data-v="W">⬅️</button><span></span><button class="b" data-v="E">➡️</button><span></span><button class="b" data-v="S">⬇️</button><span></span></div>');
+  const cv = $('#mzCv'), g = cv.getContext('2d');
+  const draw = () => { const W = cv.width = cv.clientWidth * 2, c = W / n; cv.height = W; g.fillStyle = '#071019'; g.fillRect(0, 0, W, W); g.strokeStyle = '#5ac8fa'; g.lineWidth = 6; g.lineCap = 'round';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const k = mz[y][x], X = x * c, Y = y * c; g.beginPath(); if (k.N) { g.moveTo(X, Y); g.lineTo(X + c, Y); } if (k.W) { g.moveTo(X, Y); g.lineTo(X, Y + c); } if (k.S) { g.moveTo(X, Y + c); g.lineTo(X + c, Y + c); } if (k.E) { g.moveTo(X + c, Y); g.lineTo(X + c, Y + c); } g.stroke(); }
+    g.font = (c * 0.6) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁', (n - 0.5) * c, (n - 0.5) * c); g.fillText('🤖', (px + 0.5) * c, (py + 0.5) * c); };
+  draw();
+  const baseH = lastHeading, H = { N: 0, E: 90, S: 180, W: 270 }, M = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+  if (bt.connected || bt.demo) r2Say('curious', '¡Sácame de aquí! 🌀', 35);
+  while (alive()) {
+    const d = await gAsk(tk); if (!alive() || !d) return;
+    if (mz[py][px][d]) { if (bt.connected || bt.demo) { r2Say('negative', pickArr(['¡Pared! 🧱', '¡Auch! Por ahí no.', 'Bip… choqué.']), null); cmd.dome(pickArr([-30, 30])); setTimeout(() => cmd.dome(0), 500); } continue; }
+    px += M[d][0]; py += M[d][1]; steps++; draw();
+    if ($('#mzReal').checked && (bt.connected || bt.demo)) { await tripod(alive); await driveFor((baseH + H[d]) % 360, 255 * 0.25, 600, alive); }
+    else if (bt.connected || bt.demo) sendFirst(DID.io, 7, [...u16(187), 0]), setTimeout(() => sendFirst(DID.io, 10), 150);
+    if (px === n - 1 && py === n - 1) {
+      gStat('mazeWins'); const s = Math.round((Date.now() - t0) / 1000);
+      if (bt.connected || bt.demo) { r2Say('excited', '¡Libre! ¡Salimos en ' + steps + ' pasos! 🏁', 54); rainbow(alive, 3000); }
+      gMsg('🏁 ¡Lo lograste en ' + steps + ' pasos y ' + s + ' s!' + btns([['again', '🔁 Otro laberinto']]));
+      if (await gAsk(tk) === 'again') return gMaze(); return;
+    }
+  }
+}
+// ---------- 3. Adivina la emoción ----------
+const EMOS = [
+  ['feliz', '😊 Feliz', 40, 'positive', [0, 255, 0]], ['triste', '😢 Triste', 47, 'sad', [0, 0, 255]], ['enojado', '😠 Enojado', 38, 'negative', [255, 0, 0]],
+  ['asustado', '😱 Asustado', 48, 'scream', [255, 255, 255]], ['sorprendido', '😮 Sorprendido', 50, 'excited', [255, 160, 0]], ['curioso', '🧐 Curioso', 35, 'chatty', [0, 255, 200]],
+  ['nervioso', '😬 Nervioso', 41, 'alarm', [255, 0, 255]], ['aliviado', '😌 Aliviado', 46, 'positive', [120, 200, 255]]];
+async function gEmotion() {
+  const tk = gStart('🎭 Adivina la emoción'); if (!tk) return; const alive = gAlive(tk);
+  let hits = 0;
+  for (let round = 1; round <= 6 && alive(); round++) {
+    const e = pickArr(EMOS), opts = [e, ...EMOS.filter(x => x !== e).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    gSet(`<p class="hint" id="gMsg">Ronda ${round}/6 · Aciertos: ${hits}<br>Mira a R2… ¿cómo se siente?</p>` + btns(opts.map(o => [o[0], o[1]]), 'g2'));
+    mindSuppress = true; cmd.anim(e[2]); cmd.sound(pickArr(R2CAT[e[3]])); mindSuppress = false; leds(e[4]);
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v === e[0]) { hits++; gStat('emoHits'); r2Say('positive', pickArr(['¡Sí! Estaba ' + e[0] + '.', '¡Me conoces muy bien!', '¡Exacto!']), null); }
+    else r2Say('laugh', '¡No! Estaba ' + e[0] + '. 😄', null);
+    await waitA(2200, alive);
+  }
+  if (!alive()) return;
+  gSet(`<p class="hint" id="gMsg">Resultado: <b>${hits}/6</b> ${hits >= 5 ? '🏆 ¡Lees mi mente!' : hits >= 3 ? '👍 ¡Muy bien!' : '¡Sigue practicando!'}</p>` + btns([['again', '🔁 Jugar otra vez']]));
+  if (await gAsk(tk) === 'again') gEmotion();
+}
+// ---------- 4. Batalla de baile ----------
+const MOVES = [['dl', '↖️ Cabeza izq.'], ['dr', '↗️ Cabeza der.'], ['tl', '↩️ Girar izq.'], ['tr', '↪️ Girar der.'], ['lt', '🌈 Luces'], ['sn', '🔊 Bip'], ['an', '🤩 Pose'], ['ps', '⏸️ Pausa']];
+let myChoreos = JSON.parse(localStorage.getItem('r2choreos') || '[]');
+async function doMove(m, alive, baseH) {
+  const b = 600;
+  switch (m) {
+    case 'dl': cmd.dome(-80); break; case 'dr': cmd.dome(80); break;
+    case 'tl': cmd.roll(0, baseH - 40); break; case 'tr': cmd.roll(0, baseH + 40); break;
+    case 'lt': cmd.leds({ ...rgb(...pickArr(RAINBOW)), [LED.HOLO]: 255, [LED.LOGIC]: 255 }); break;
+    case 'sn': mindSuppress = true; cmd.sound(pickArr(R2CAT.excited.concat(R2CAT.positive))); mindSuppress = false; break;
+    case 'an': cmd.anim(pickArr([37, 40, 54])); await waitA(1500, alive); break;
+  }
+  await waitA(b, alive);
+}
+async function playChoreo(list, alive) { const baseH = lastHeading; await tripod(alive); for (const m of list) { if (!alive()) return; await doMove(m, alive, baseH); } cmd.dome(0); cmd.roll(0, baseH); }
+async function gDance() {
+  const tk = gStart('💃 Batalla de baile'); if (!tk) return; const alive = gAlive(tk);
+  let cur = [];
+  const render = () => gSet(`<p class="hint" id="gMsg">Crea tu coreografía (hasta 16 pasos) y luego ¡reta a R2!</p>
+    <div id="chSteps" style="min-height:34px;background:var(--bg);border-radius:10px;padding:6px;font-size:20px;letter-spacing:2px">${cur.map(m => MOVES.find(x => x[0] === m)[1].split(' ')[0]).join(' ') || '<small style="color:var(--mut);font-size:13px">Toca los pasos…</small>'}</div>` +
+    btns(MOVES.map(([v, l]) => ['m:' + v, l]), 'g4') +
+    btns([['undo', '⌫ Borrar'], ['play', '▶️ Probar'], ['save', '💾 Guardar'], ['battle', '⚔️ ¡Batalla!']], 'g4') +
+    (myChoreos.length ? '<label class="l">Mis coreografías</label>' + btns(myChoreos.map((c, i) => ['load:' + i, '💃 ' + c.name]), 'g2') : ''));
+  render();
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v.startsWith('m:')) { if (cur.length < 16) cur.push(v.slice(2)); render(); }
+    else if (v === 'undo') { cur.pop(); render(); }
+    else if (v.startsWith('load:')) { cur = myChoreos[+v.slice(5)].steps.slice(); render(); }
+    else if (v === 'play') { if (cur.length) { gMsg('💃 Bailando tu coreografía…'); await playChoreo(cur, alive); render(); } }
+    else if (v === 'save') { if (!cur.length) continue; const name = 'Baile ' + (myChoreos.length + 1); myChoreos.push({ name, steps: cur.slice() }); localStorage.setItem('r2choreos', JSON.stringify(myChoreos)); gStat('choreos'); mind.counts.prog = (mind.counts.prog || 0) + 1; toast('💾 Guardado: ' + name); render(); }
+    else if (v === 'battle') {
+      if (cur.length < 3) { toast('Crea al menos 3 pasos'); continue; }
+      gMsg('⚔️ ¡Primero baila R2!'); r2Say('excited', '¡Mira mis pasos! 😎', null); await waitA(1500, alive);
+      const r2c = Array.from({ length: cur.length }, () => pickArr(MOVES)[0]);
+      await playChoreo(r2c, alive); if (!alive()) return;
+      gMsg('⚔️ ¡Ahora tu coreografía!'); await waitA(1200, alive); await playChoreo(cur, alive); if (!alive()) return;
+      gStat('dances');
+      gSet('<p class="hint" id="gMsg">¿Quién ganó la batalla?</p>' + btns([['me', '🙋 ¡Mi baile!'], ['r2', '🤖 R2'], ['tie', '🤝 Empate']]));
+      const w = await gAsk(tk); if (!alive()) return;
+      if (w === 'me') r2Say('sad', pickArr(['Snif… está bien, bailas mejor que yo.', '¡Revancha! ¡Exijo revancha!']), 47);
+      else if (w === 'r2') r2Say('excited', pickArr(['¡Sí! ¡Soy el rey de la pista! 👑', '¡Gané! Bip-bip-hurra.']), 54);
+      else r2Say('positive', '¡Empate! Los dos somos geniales.', 40);
+      await waitA(2500, alive); render();
+    }
+  }
+}
+// ---------- 5. Entrenamiento Jedi ----------
+const JEDI = [
+  { id: 'saludo', t: 'Saluda a R2 en la conversación', ok: () => (mind.counts.chat || 0) >= 1, u: 'Saludo Jedi' },
+  { id: 'piloto', t: 'Maneja a R2 3 veces', ok: () => (mind.counts.drive || 0) >= 3, u: 'Meditación' },
+  { id: 'memoria', t: 'Llega al nivel 5 en Simón dice', ok: () => (mind.games.simonBest || 0) >= 5, u: 'Empujón de la Fuerza' },
+  { id: 'empatia', t: 'Adivina 5 emociones', ok: () => (mind.games.emoHits || 0) >= 5, u: 'Sable de luz azul' },
+  { id: 'laberinto', t: 'Saca a R2 del laberinto', ok: () => (mind.games.mazeWins || 0) >= 1, u: 'Sable de luz verde' },
+  { id: 'baile', t: 'Crea y guarda una coreografía', ok: () => (mind.games.choreos || 0) >= 1, u: 'Reverencia del maestro' },
+  { id: 'mision', t: 'Haz 3 misiones especiales', ok: () => (mind.counts.mission || 0) >= 3, u: 'Escudo de la Fuerza' },
+  { id: 'fuerza', t: 'Usa el detector de la Fuerza', ok: () => (mind.games.force || 0) >= 1, u: 'Graduación Jedi' },
+];
+const jediRank = () => { const n = mind.jedi.length; return n >= 8 ? '👑 Maestro Jedi' : n >= 5 ? '⚔️ Caballero Jedi' : n >= 2 ? '🧑‍🎓 Padawan' : '🌱 Iniciado'; };
+function jediCheck() { let nw = false; JEDI.forEach(j => { if (!mind.jedi.includes(j.id) && j.ok()) { mind.jedi.push(j.id); nw = j; } }); if (nw) { saveMind(); toast('🧘 Prueba Jedi superada: ' + nw.t + ' · Desbloqueado: ' + nw.u); } return nw; }
+function jediUI() { const e = $('#jediList'); if (!e) return; jediCheck();
+  $('#jediRank').textContent = jediRank() + ' · ' + mind.jedi.length + '/8';
+  e.innerHTML = JEDI.map(j => { const d = mind.jedi.includes(j.id); return `<div class="jrow ${d ? 'done' : ''}"><span>${d ? '✅' : '⬜'} ${j.t}</span>${d ? `<button class="b" data-jedi="${j.id}">${j.u}</button>` : '<small>🔒 ' + j.u + '</small>'}</div>`; }).join(''); }
+const JEDI_ACT = {
+  saludo: async a => { cmd.anim(33); r2Say('positive', 'Que la Fuerza te acompañe, ' + ownerName() + '. 🙇', null); },
+  piloto: async a => { r2Say('chatty', 'Respira… siente la Fuerza fluir… 🧘', null); for (let i = 0; i < 12 && a(); i++) { const v = Math.round((Math.sin(i / 2) + 1) * 100) + 20; cmd.leds({ ...rgb(0, v >> 1, v), [LED.LOGIC]: v }); await sleep(500); } },
+  memoria: async a => { cmd.dome(-90); await sleep(400); cmd.dome(90); mindSuppress = true; cmd.sound(pickArr(R2CAT.excited)); mindSuppress = false; r2Say('excited', '¡Empujón de la Fuerza! 💨', null); await sleep(800); cmd.dome(0); },
+  empatia: async a => { for (let i = 0; i < 10 && a(); i++) { cmd.leds({ ...rgb(0, 60 + i * 19, 255), [LED.HOLO]: 255 }); await sleep(150); } r2Say('excited', '¡Sable de luz azul encendido! 🔵⚔️', null); },
+  laberinto: async a => { for (let i = 0; i < 10 && a(); i++) { cmd.leds({ ...rgb(0, 60 + i * 19, 0), [LED.HOLO]: 255 }); await sleep(150); } r2Say('excited', '¡Sable de luz verde encendido! 🟢⚔️', null); },
+  baile: async a => { cmd.anim(33); await sleep(1500); cmd.anim(40); r2Say('loving', 'Una reverencia para mi maestro Jedi. 🙇‍♂️', null); },
+  mision: async a => { r2Say('positive', '¡Escudo de la Fuerza activado! 🛡️', null); for (let i = 0; i < 8 && a(); i++) { cmd.leds({ ...rgb(i % 2 ? 255 : 0, 255, 255), [LED.LOGIC]: 255 }); await sleep(250); } },
+  fuerza: async a => { r2Say('excited', '¡Graduación Jedi! ¡Eres un Maestro! 👑', 54); await rainbow(a, 4000); },
+};
+function gJedi() { $('#jediCard').scrollIntoView({ behavior: 'smooth' }); jediUI(); }
+// ---------- 6. Piedra, papel o tijera ----------
+const PPT = { piedra: ['🪨', [255, 0, 0]], papel: ['📄', [255, 255, 255]], tijera: ['✂️', [0, 80, 255]] };
+async function gPPT() {
+  const tk = gStart('✊ Piedra, papel o tijera'); if (!tk) return; const alive = gAlive(tk);
+  let me = 0, r2 = 0;
+  while (alive()) {
+    gSet(`<p class="hint" id="gMsg">Tú <b>${me}</b> – <b>${r2}</b> R2 · Elige:</p>` + btns(Object.entries(PPT).map(([k, [e]]) => [k, '<span style="font-size:30px">' + e + '</span><br>' + k])) +
+      '<p class="hint" style="margin-top:6px">R2 muestra su jugada con luces: 🔴 piedra · ⚪ papel · 🔵 tijera</p>');
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    for (let i = 3; i > 0 && alive(); i--) { gMsg('¡' + ['', 'Tijera', 'Papel', 'Piedra'][i] + '…!'); sendFirst(DID.io, 7, [...u16(125), 0]); cmd.dome(i % 2 ? 30 : -30); await waitA(450, alive); sendFirst(DID.io, 10); }
+    cmd.dome(0);
+    const r = pickArr(Object.keys(PPT)); leds(PPT[r][1]); cmd.holo(255);
+    const win = (v === 'piedra' && r === 'tijera') || (v === 'papel' && r === 'piedra') || (v === 'tijera' && r === 'papel');
+    if (v === r) r2Say('chatty', 'R2 sacó ' + PPT[r][0] + '. ¡Empate!', 36);
+    else if (win) { me++; r2Say('sad', 'R2 sacó ' + PPT[r][0] + '… ¡Me ganaste! 😩', 47); }
+    else { r2++; r2Say('laugh', 'R2 sacó ' + PPT[r][0] + '. ¡Te gané! 😜', 42); }
+    await waitA(2600, alive); cmd.holo(0);
+  }
+}
+// ---------- comportamientos ----------
+async function bHide() {
+  const tk = gStart('🙈 Escondite'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">¡Cierra los ojos y cuenta hasta 10! R2 va a esconderse… (necesita espacio)</p>' + btns([['found', '🔍 ¡Te encontré!']]));
+  r2Say('excited', '¡Cierra los ojos! 🙈 1, 2, 3…', null); await tripod(alive);
+  const h = (lastHeading + Math.random() * 360) % 360; cmd.volume(0);
+  await driveFor(h, 255 * 0.35, 1500 + Math.random() * 1500, alive); cmd.roll(0, (h + 180) % 360);
+  cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0, [LED.HOLO]: 0 }); cmd.volume(140); const t0 = Date.now();
+  gMsg('¡Listo! Ya me escondí… escucha mis pistas. 👂');
+  const p = gAsk(tk); let found = false; p.then(v => { found = v === 'found'; });
+  while (alive() && !found) { await waitA(5000 + Math.random() * 4000, alive); if (found || !alive()) break; sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.hey)), 0]); cmd.logic(255); setTimeout(() => cmd.logic(0), 300); }
+  if (!alive()) return;
+  cmd.volume(+$('#vol').value); cmd.leds(rgb(0, 255, 0));
+  r2Say('laugh', '¡Me encontraste en ' + Math.round((Date.now() - t0) / 1000) + ' segundos! ¡Otra vez! 😄', 42); await waitA(2500, alive); gStop();
+}
+async function bDream() {
+  const tk = gStart('💤 Soñador'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">R2 está dormido y soñando… 🌙</p>');
+  cmd.leds({ ...rgb(0, 0, 30), [LED.LOGIC]: 10, [LED.HOLO]: 0 }); cmd.volume(60);
+  const dreams = ['…zzz… volando entre estrellas…', '…zzz… un planeta de enchufes…', '…zzz… bip… ¿mamá droide?…', '…zzz… bailando en la luna…', '…zzz… ' + ownerName() + '… jugar…', '…zzz… ¡un tornillo de oro!…'];
+  while (alive()) {
+    await waitA(4000 + Math.random() * 7000, alive); if (!alive()) return;
+    const r = Math.random();
+    if (r < 0.4) { cmd.dome(pickArr([-15, 10, 20, -10])); setTimeout(() => alive() && cmd.dome(0), 1200); }
+    else if (r < 0.7) { sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.sad.concat(R2CAT.chatty))), 0]); setTimeout(() => sendFirst(DID.io, 10), 700); }
+    else { cmd.holo(80); setTimeout(() => cmd.holo(0), 600); }
+    if (Math.random() < 0.5) bubble(pickArr(dreams));
+  }
+}
+async function bJealous() {
+  const tk = gStart('😒 Celoso'); if (!tk) return; const alive = gAlive(tk);
+  r2Say('annoyed', pickArr(['¿¡OTRO robot favorito!? 😒', '¿Cómo que otro droide? ¡Yo soy el original!', 'Hmpf. Ve a jugar con ese otro, entonces.']), 39);
+  cmd.dome(160); leds([255, 0, 0]); await waitA(3000, alive);
+  r2Say('negative', pickArr(['¿Él sabe cantar villancicos? ¡No!', '¿Te hace hologramas? ¡Claro que no!', 'Yo tengo tres patas. ¿Cuántas tiene él?']), 16); await waitA(3500, alive);
+  gSet('<p class="hint" id="gMsg">R2 está celoso… ¿lo contentas?</p>' + btns([['sorry', '💙 Tú eres mi favorito'], ['no', '😏 No']]));
+  const v = await gAsk(tk); if (!alive()) return;
+  if (v === 'sorry') { cmd.dome(0); leds([255, 40, 140]); mindEvent('praise'); r2Say('loving', '¿De verdad? ¡Yo sabía! Te quiero, ' + ownerName() + ' 💙', 40); }
+  else { r2Say('sad', 'Snif… me voy a mi rincón.', 47); }
+  await waitA(3000, alive); gStop();
+}
+async function bDisobey() {
+  const tk = gStart('🤫 Desobediente'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Dale una orden a R2…</p>' + btns([['dome', '👀 Mira aquí'], ['lights', '💡 Prende luces'], ['sound', '🔊 Haz un bip'], ['dance', '💃 Baila']], 'g2'));
+  let ignore = 1 + Math.floor(Math.random() * 2);
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (ignore-- > 0) { cmd.dome(pickArr([150, -150])); r2Say('chatty', pickArr(['¿Qué? No te escucho… 🙉', 'La la la… no oigo nada.', 'Hmm, ¿dijiste algo?', 'Estoy ocupado contando tornillos.']), null); await waitA(1500, alive); cmd.dome(0); continue; }
+    r2Say('laugh', '¡Jajaja! Era broma, aquí voy. 😜', 42); await waitA(1500, alive);
+    if (v === 'dome') { cmd.dome(0); cmd.anim(21); } else if (v === 'lights') await rainbow(alive, 2000); else if (v === 'sound') { mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; } else await wiggle(alive, 6, 60);
+    ignore = Math.random() < 0.5 ? 1 : 0;
+  }
+}
+async function bAttention() {
+  const tk = gStart('🥺 Quiero atención'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">R2 quiere que juegues con él…</p>' + btns([['play', '🎮 ¡Juguemos!']]));
+  const p = gAsk(tk); let ok = false; p.then(v => ok = v === 'play');
+  const pleas = ['Psst… ' + ownerName() + '…', '¿Juegas conmigo? 🥺', 'Bip… bip… hazme caso…', 'Estoy aquí abajito…', '¿Me das un ratito?', '¡Porfa, porfa, porfa!'];
+  while (alive() && !ok) { sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.hey.concat(R2CAT.sad))), 0]); bubble(pickArr(pleas)); cmd.dome(pickArr([-20, 20])); cmd.logic(255); await waitA(1200, alive); cmd.logic(60); cmd.dome(0); await waitA(5000 + Math.random() * 4000, alive); }
+  if (!alive()) return;
+  r2Say('excited', '¡Siii! ¡Juguemos! 🎉', 37); mindEvent('pet'); await waitA(2500, alive); gStop();
+}
+async function bTickle() {
+  const tk = gStart('🫨 Cosquillas'); if (!tk) return; const alive = gAlive(tk);
+  r2Say('laugh', '¡Jijiji! ¡No, cosquillas no! 🤣', 42); const baseH = lastHeading;
+  for (let i = 0; i < 12 && alive(); i++) {
+    cmd.dome(i % 2 ? 50 : -50); if (i % 3 === 0) cmd.roll(0, baseH + (i % 2 ? 25 : -25));
+    if (i % 4 === 0) { mindSuppress = true; cmd.sound(pickArr(R2CAT.laugh)); mindSuppress = false; }
+    cmd.leds({ ...rgb(...pickArr(RAINBOW)) }); await waitA(280, alive);
+  }
+  cmd.dome(0); cmd.roll(0, baseH); mindEvent('pet');
+  if (alive()) { r2Say('laugh', '¡Basta, basta! Jajaja… ¡otra vez!', null); await waitA(2000, alive); gStop(); }
+}
+async function bLoving() {
+  const tk = gStart('❤️ Cariñoso'); if (!tk) return; const alive = gAlive(tk);
+  r2Say('loving', 'Ven aquí, ' + ownerName() + '… 💙', null); await tripod(alive);
+  leds([255, 40, 140]); await driveFor(lastHeading, 255 * 0.2, 1400, alive); if (!alive()) return;
+  cmd.anim(33); await waitA(1800, alive); cmd.anim(40);
+  for (let i = 0; i < 6 && alive(); i++) { cmd.leds({ ...rgb(255, i % 2 ? 0 : 80, 140), [LED.HOLO]: i % 2 ? 255 : 0 }); await sleep(300); }
+  mindEvent('pet'); r2Say('loving', pickArr(['Este es mi saludo especial solo para ti. 💙', '¡Abrazo de droide! 🤗', 'Eres mi persona favorita, ' + ownerName() + '.']), null);
+  await waitA(2500, alive); gStop();
+}
+async function bBored() {
+  const tk = gStart('🙄 Aburrido'); if (!tk) return; const alive = gAlive(tk);
+  r2Say('bored', 'Ufff… qué aburrimiento… 🙄', 25); const t0 = Date.now(), baseH = lastHeading;
+  while (alive() && Date.now() - t0 < 25000) {
+    const r = Math.random();
+    if (r < 0.3) cmd.dome(Math.round(-150 + Math.random() * 320));
+    else if (r < 0.5) cmd.roll(0, baseH + Math.round(-60 + Math.random() * 120));
+    else if (r < 0.75) { mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty.concat(R2CAT.negative))); mindSuppress = false; }
+    else leds(pickArr(RAINBOW));
+    if (Math.random() < 0.2) bubble(phrase('bored'));
+    await waitA(1500 + Math.random() * 2500, alive);
+  }
+  if (alive()) { cmd.dome(0); gStop(); }
+}
+// ---------- modos galácticos ----------
+async function sHyper() {
+  const tk = gStart('🚀 Hiperespacio'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Necesita espacio libre delante de R2.</p><div class="mbar" style="height:16px"><i id="hyBar" style="background:#fff;width:0"></i></div>');
+  r2Say('alarm', 'Calculando coordenadas… ¡Prepárate para el salto! 🚀', null); await tripod(alive); cmd.dome(0);
+  const h = lastHeading;
+  for (let i = 0; i <= 20 && alive(); i++) {
+    const v = Math.round(i / 20 * 255); cmd.leds({ ...rgb(v, v, 255), [LED.HOLO]: v, [LED.LOGIC]: 255 });
+    $('#hyBar').style.width = (i * 5) + '%';
+    if (i % 4 === 0) sendFirst(DID.io, 7, [...u16([125, 187, 1, 63, 63, 63][i / 4]), 0]);
+    if (i >= 8) cmd.roll(Math.round(40 + (i - 8) / 12 * 150), h);
+    await waitA(200, alive);
+  }
+  cmd.stop(); sendFirst(DID.io, 10); if (!alive()) return;
+  gMsg('✨ ¡Salto al hiperespacio completado!'); r2Say('excited', '¡Llegamos a otro sistema estelar! ✨', 54); await rainbow(alive, 2000); gStop();
+}
+async function sVillain() {
+  const tk = gStart('😱 Villano oscuro'); if (!tk) return; const alive = gAlive(tk);
+  bubble('😱 ¡Se acerca el Lord oscuro de la capa negra!'); leds([40, 0, 0]); await tripod(alive);
+  mindSuppress = true; cmd.sound(pickArr(R2CAT.scream)); mindSuppress = false; cmd.anim(48); await waitA(1500, alive);
+  const h = lastHeading; await driveFor(h, -255 * 0.3, 1000, alive);
+  for (let i = 0; i < 10 && alive(); i++) { cmd.dome(i % 2 ? 12 : -12); await sleep(120); }
+  r2Say('sad', pickArr(['¡No me hagas daño! 😰', 'Tiemblo de miedo… bip… bip…', '¡Me escondo detrás de ti, ' + ownerName() + '!']), null); await waitA(3000, alive);
+  cmd.dome(0); r2Say('positive', 'Uf… ya se fue. Gracias por protegerme. 😮‍💨', 46); await waitA(2000, alive); gStop();
+}
+async function sRepair() {
+  const tk = gStart('🔧 Reparación'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Reparando la nave…</p><div class="mbar" style="height:16px"><i id="rpBar" style="background:#3fae5a;width:0"></i></div>');
+  const tasks = ['Ajustando el hiperimpulsor…', 'Soldando cables…', 'Calibrando los escudos…', 'Apretando tornillos…', 'Reiniciando la computadora de navegación…', 'Probando motores…'];
+  for (let p = 0; p <= 100 && alive(); p += 5) {
+    $('#rpBar').style.width = p + '%';
+    if (p % 20 === 0) { bubble('🔧 ' + pickArr(tasks)); gMsg('Reparando… ' + p + '%'); }
+    if (p % 10 === 0) { sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.chatty)), 0]); cmd.dome(pickArr([-25, 25, 0])); }
+    cmd.holo(p % 10 ? 0 : 255); cmd.logic(p % 15 ? 255 : 0); await waitA(500, alive);
+  }
+  if (!alive()) return; gMsg('✅ ¡Nave reparada!'); r2Say('excited', '¡Listo! La nave quedó como nueva. 🛠️', 37); await waitA(2500, alive); gStop();
+}
+async function sMessage() {
+  const tk = gStart('📨 Mensaje secreto', false); if (!tk) return; const alive = gAlive(tk);
+  const saved = localStorage.getItem('r2msg');
+  gSet('<p class="hint" id="gMsg">Graba un mensaje de voz (hasta 20 s). R2 lo "proyecta" con su holoproyector y el teléfono lo reproduce.</p>' + btns([['rec', '🎙️ Grabar'], ['play', '▶️ Reproducir']], 'g2'));
+  if (!saved) GP().querySelector('[data-v="play"]').disabled = true;
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v === 'rec') {
+      try {
+        try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+        const st = await navigator.mediaDevices.getUserMedia({ audio: true }), mr = new MediaRecorder(st), chunks = [];
+        mr.ondataavailable = e => chunks.push(e.data); mr.start();
+        gMsg('🔴 Grabando… toca "Detener" cuando termines.' + btns([['stop', '⏹️ Detener']]));
+        await Promise.race([gAsk(tk), new Promise(r => setTimeout(r, 20000))]);
+        mr.stop(); await new Promise(r => mr.onstop = r); st.getTracks().forEach(t => t.stop());
+        try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {}
+        const blob = new Blob(chunks, { type: mr.mimeType || 'audio/mp4' });
+        const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+        try { localStorage.setItem('r2msg', url); } catch (e) { toast('El mensaje es muy largo'); }
+        gSet('<p class="hint" id="gMsg">✅ Mensaje guardado en la memoria de R2.</p>' + btns([['rec', '🎙️ Grabar otro'], ['play', '▶️ Reproducir']], 'g2'));
+      } catch (e) { gMsg('❌ No se pudo grabar: ' + e.message + '. Permite el micrófono a Bluefy.' + btns([['rec', '🎙️ Reintentar']])); }
+    } else if (v === 'play') {
+      const url = localStorage.getItem('r2msg'); if (!url) continue;
+      if (bt.connected || bt.demo) { cmd.dome(0); cmd.leds({ ...rgb(0, 80, 255), [LED.HOLO]: 255 }); mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; }
+      bubble('🔵 Proyectando mensaje secreto…'); holoText('📨 Mensaje secreto'); await waitA(1500, alive);
+      const a = new Audio(url); a.setAttribute('playsinline', ''); try { await a.play(); } catch (e) { toast('No se pudo reproducir'); }
+      await new Promise(r => { a.onended = r; setTimeout(r, 21000); });
+      if (bt.connected || bt.demo) { cmd.holo(0); leds([0, 0, 0]); }
+    }
+  }
+}
+async function sBroken() {
+  const tk = gStart('⚠️ Sistema averiado'); if (!tk) return; const alive = gAlive(tk);
+  r2Say('alarm', '¡ERROR! ¡ERR… OR… bzzzt! ⚠️', 14);
+  for (let i = 0; i < 16 && alive(); i++) { cmd.leds({ ...rgb(Math.random() < 0.5 ? 255 : 0, Math.random() < 0.3 ? 255 : 0, Math.random() < 0.3 ? 255 : 0), [LED.HOLO]: Math.random() < 0.5 ? 255 : 0 }); if (i % 3 === 0) cmd.dome(Math.round(-90 + Math.random() * 180)); if (i % 5 === 0) sendFirst(DID.io, 7, [...u16(pickArr([94, 156, 32])), 0]); await waitA(180 + Math.random() * 200, alive); }
+  sendFirst(DID.io, 10); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0 }); bubble('…sistema apagado…'); await waitA(2500, alive);
+  for (let p = 0; p <= 100 && alive(); p += 25) { bubble('Reiniciando… ' + p + '%'); cmd.logic(p * 2); await waitA(700, alive); }
+  if (!alive()) return; cmd.dome(0); leds([0, 255, 0]); r2Say('excited', '¡Sistemas restaurados! ¡Estoy bien! 😅', 46); await waitA(2500, alive); gStop();
+}
+async function sPilot() {
+  const tk = gStart('🛸 Piloto espacial'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Maniobras de piloto… (lugar despejado)</p>'); r2Say('excited', '¡Piloto a la cabina! Maniobras evasivas. 🛸', null); await tripod(alive);
+  const h = lastHeading, plan = [[0, 0.35, 700], [60, 0.3, 500], [-60, 0.3, 500], [180, 0.35, 700], [120, 0.3, 500], [0, 0, 0]];
+  for (const [d, s, ms] of plan) { if (!alive()) return; cmd.dome(-d / 3); if (ms) { await driveFor((h + d + 360) % 360, 255 * s, ms, alive); } sendFirst(DID.io, 7, [...u16(pickArr(R2CAT.excited)), 0]); leds(pickArr(RAINBOW)); }
+  cmd.roll(0, h); cmd.dome(0); if (alive()) { r2Say('positive', '¡Aterrizaje perfecto, capitán! 🛬', 21); await waitA(2000, alive); gStop(); }
+}
+async function sForce() {
+  const tk = gStart('✨ Detector de la Fuerza'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Escaneando presencia de la Fuerza…</p><div class="mbar" style="height:16px"><i id="fBar" style="background:#5ac8fa;width:0"></i></div>');
+  r2Say('curious', 'Activando sensores de la Fuerza… 🔍', 22); let lvl = 0;
+  for (let i = 0; i < 16 && alive(); i++) {
+    cmd.dome(Math.round(Math.sin(i / 2) * 120)); lvl = Math.min(100, lvl + Math.random() * 12); $('#fBar').style.width = lvl + '%';
+    if (i % 3 === 0) sendFirst(DID.io, 7, [...u16(lvl > 60 ? 1 : 187), 0]); cmd.logic(Math.round(lvl * 2.5)); await waitA(450, alive);
+  }
+  if (!alive()) return; $('#fBar').style.width = '100%'; cmd.dome(0); gStat('force');
+  leds([0, 120, 255]); cmd.holo(255); r2Say('excited', '¡Presencia Jedi detectada! ¡Eres tú, ' + ownerName() + '! ✨', 50); await waitA(3000, alive); gStop();
+}
+async function sSelfDestruct() {
+  const tk = gStart('💣 Autodestrucción (falsa)'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p id="gMsg" style="text-align:center;font-size:56px;font-weight:800;margin:6px 0">10</p>');
+  r2Say('alarm', '⚠️ Secuencia de autodestrucción iniciada…', null); await waitA(1500, alive);
+  for (let i = 10; i > 0 && alive(); i--) {
+    gMsg(String(i)); cmd.leds({ ...rgb(255, 0, 0), [LED.HOLO]: 255, [LED.LOGIC]: 255 }); sendFirst(DID.io, 7, [...u16(i > 3 ? 125 : 63), 0]);
+    if (i <= 5) cmd.dome(i % 2 ? 120 : -120); await waitA(300, alive); cmd.leds({ ...rgb(0, 0, 0), [LED.HOLO]: 0 }); sendFirst(DID.io, 10); await waitA(i > 3 ? 600 : 400, alive);
+  }
+  if (!alive()) return; gMsg('💥'); cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0 }); cmd.dome(0); await waitA(2000, alive);
+  gMsg('😜'); leds([0, 255, 0]); r2Say('laugh', '¡JAJAJA! ¡Era broma! ¿Te asustaste? 😂', 42); await waitA(3000, alive); gStop();
+}
+async function sRebel() {
+  const tk = gStart('🤪 Droide rebelde'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">¡R2 hace lo que quiere! (lugar despejado)</p>'); r2Say('laugh', '¡Nadie me controla! 🤪', 51); await tripod(alive);
+  const t0 = Date.now();
+  while (alive() && Date.now() - t0 < 25000) {
+    const r = Math.random();
+    if (r < 0.25) await driveFor((lastHeading + Math.random() * 360) % 360, 255 * 0.3, 500, alive);
+    else if (r < 0.5) cmd.dome(Math.round(-160 + Math.random() * 340));
+    else if (r < 0.7) { mindSuppress = true; cmd.sound(pickArr(Object.values(R2CAT).flat())); mindSuppress = false; }
+    else if (r < 0.85) cmd.anim(pickArr([7, 12, 14, 38, 42, 49, 54]));
+    else leds(pickArr(RAINBOW));
+    await waitA(700 + Math.random() * 1500, alive);
+  }
+  if (alive()) { cmd.dome(0); r2Say('chatty', 'Ok, ok… ya me porto bien. 😇', null); await waitA(1500, alive); gStop(); }
+}
+// ---------- juegos de grupo ----------
+async function g2Light() {
+  const tk = gStart('🚦 Semáforo'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Tú eres el semáforo. R2 avanza en verde, despacio en amarillo y se detiene en rojo.</p>' + btns([['g', '🟢 Verde'], ['y', '🟡 Amarillo'], ['r', '🔴 Rojo']]));
+  await tripod(alive); const h = lastHeading; let spd = 0;
+  gHold = setInterval(() => { if (alive()) cmd.roll(spd, h); }, 200);
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    spd = v === 'g' ? 255 * 0.35 : v === 'y' ? 255 * 0.15 : 0;
+    leds(v === 'g' ? [0, 255, 0] : v === 'y' ? [255, 200, 0] : [255, 0, 0]);
+    if (v === 'r') { cmd.stop(); if (Math.random() < 0.25) r2Say('laugh', '¡Casi no frené! 😅', null); }
+  }
+}
+async function g2Race() {
+  const tk = gStart('⏱️ Carrera contrarreloj'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">Marca un recorrido (salida → meta). Mantén presionadas las flechas para manejar.</p>' +
+    btns([['20', '20 s'], ['30', '30 s'], ['45', '45 s'], ['60', '60 s']], 'g4'));
+  const secs = +(await gAsk(tk)); if (!alive() || !secs) return;
+  gSet(`<p id="gMsg" style="text-align:center;font-size:44px;font-weight:800;margin:4px 0">${secs}</p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);max-width:270px;margin:0 auto"><span></span><button class="b hold" data-h="f">⬆️</button><span></span><button class="b hold" data-h="l">⬅️</button><button class="b" data-v="done" style="background:#1f5a3c">🏁</button><button class="b hold" data-h="r">➡️</button><span></span><button class="b hold" data-h="b">⬇️</button><span></span></div>`);
+  await tripod(alive);
+  let dir = null; GP().querySelectorAll('.hold').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); dir = b.dataset.h; }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { dir = null; })); });
+  let h = lastHeading;
+  gHold = setInterval(() => { if (!alive()) return; if (dir === 'l') h = (h - 12 + 360) % 360; if (dir === 'r') h = (h + 12) % 360; cmd.roll(dir === 'f' ? 255 * 0.45 : dir === 'b' ? -255 * 0.3 : 0, h); }, 150);
+  for (let i = 3; i > 0 && alive(); i--) { gMsg(String(i)); sendFirst(DID.io, 7, [...u16(125), 0]); await waitA(800, alive); }
+  gMsg('¡YA!'); sendFirst(DID.io, 7, [...u16(1), 0]); leds([0, 255, 0]);
+  const t0 = Date.now(), p = gAsk(tk); let done = false; p.then(v => done = v === 'done');
+  while (alive() && !done) {
+    const left = secs - (Date.now() - t0) / 1000; if (left <= 0) break;
+    gMsg(left.toFixed(1)); if (left < 5 && Math.floor(left * 2) % 2 === 0) leds([255, 0, 0]); else if (left < 5) leds([0, 0, 0]);
+    await sleep(100);
+  }
+  clearInterval(gHold); gHold = null; cmd.stop(); if (!alive()) return;
+  const t = (Date.now() - t0) / 1000;
+  if (done && t <= secs) { const best = mind.games.raceBest; if (!best || t < best) { mind.games.raceBest = +t.toFixed(1); saveMind(); } gMsg('🏆 ' + t.toFixed(1) + ' s'); r2Say('excited', '¡Llegamos a tiempo! ' + t.toFixed(1) + ' segundos. 🏆', 54); }
+  else { gMsg('⏰ ¡Tiempo!'); r2Say('sad', '¡Se acabó el tiempo! Otra vez. 😅', 47); }
+  GP().insertAdjacentHTML('beforeend', btns([['again', '🔁 Otra carrera']])); if (await gAsk(tk) === 'again') g2Race();
+}
+async function g2Code() {
+  const tk = gStart('🔐 Código secreto'); if (!tk) return; const alive = gAlive(tk);
+  const C = SIMON, code = Array.from({ length: 4 }, () => pickArr(C)[0]); let guess = [], tries = 0, hist = '';
+  const render = () => gSet(`<p class="hint" id="gMsg">R2 pensó un código de 4 colores. Tienes 8 intentos.<br>Pistas de R2: 🟢 color y lugar correctos · 🟡 color correcto, lugar equivocado · ⚫ no está.</p>
+    <div style="font-size:13px;line-height:1.8">${hist}</div><div style="font-size:30px;text-align:center;min-height:40px">${guess.map(k => C.find(x => x[0] === k)[1]).join(' ')}</div>` +
+    btns(C.map(s => [s[0], '<span style="font-size:28px">' + s[1] + '</span>']), 'g4') + btns([['del', '⌫'], ['ok', '✅ Probar']], 'g2'));
+  render(); r2Say('curious', 'Adivina mi código secreto… 🔐', 22);
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v === 'del') { guess.pop(); render(); continue; }
+    if (v !== 'ok') { if (guess.length < 4) { guess.push(v); const s = C.find(x => x[0] === v); leds(s[2]); sendFirst(DID.io, 7, [...u16(s[3]), 0]); setTimeout(() => sendFirst(DID.io, 10), 250); } render(); continue; }
+    if (guess.length < 4) { toast('Elige 4 colores'); continue; }
+    tries++; let exact = 0, near = 0; const cr = [], gr = [];
+    guess.forEach((g, i) => { if (g === code[i]) exact++; else { cr.push(code[i]); gr.push(g); } });
+    gr.forEach(g => { const j = cr.indexOf(g); if (j >= 0) { near++; cr.splice(j, 1); } });
+    hist += `${tries}. ${guess.map(k => C.find(x => x[0] === k)[1]).join('')} → ${'🟢'.repeat(exact)}${'🟡'.repeat(near)}${'⚫'.repeat(4 - exact - near)}<br>`;
+    for (let i = 0; i < exact; i++) { leds([0, 255, 0]); sendFirst(DID.io, 7, [...u16(1), 0]); await waitA(300, alive); leds([0, 0, 0]); await waitA(150, alive); }
+    for (let i = 0; i < near; i++) { leds([255, 200, 0]); sendFirst(DID.io, 7, [...u16(187), 0]); await waitA(300, alive); leds([0, 0, 0]); await waitA(150, alive); }
+    sendFirst(DID.io, 10);
+    if (exact === 4) { guess = []; render(); r2Say('excited', '¡Descifraste mi código en ' + tries + ' intentos! 🔓', 54); gMsg('🔓 ¡Código descifrado en ' + tries + ' intentos!'); await rainbow(alive, 2500); GP().insertAdjacentHTML('beforeend', btns([['again', '🔁 Nuevo código']])); if (await gAsk(tk) === 'again') g2Code(); return; }
+    if (tries >= 8) { guess = []; render(); r2Say('laugh', 'Era ' + code.map(k => C.find(x => x[0] === k)[1]).join('') + '. ¡Te gané! 😜', 42); GP().insertAdjacentHTML('beforeend', btns([['again', '🔁 Nuevo código']])); if (await gAsk(tk) === 'again') g2Code(); return; }
+    guess = []; render();
+  }
+}
+const PLACES = {
+  cama: ['Donde sueñas cada noche…', 'Tiene almohada y cobijas.', 'Mira debajo o entre las sábanas.'],
+  sofa: ['Donde se sientan a ver la tele…', 'Tiene cojines blanditos.', 'Busca entre los cojines.'],
+  cocina: ['Donde huele rico…', 'Ahí se prepara la comida.', 'Revisa cerca de la estufa o los cajones.'],
+  zapato: ['Algo que usas en los pies…', 'Viene en pares.', '¡Mira dentro de un zapato!'],
+  mochila: ['La llevas al colegio…', 'Tiene cierres y bolsillos.', 'Revisa los bolsillos de la mochila.'],
+  planta: ['Algo verde que necesita agua…', 'Vive en una maceta.', 'Mira junto a una planta.'],
+  ventana: ['Por ahí entra la luz del sol…', 'Tiene vidrio y cortinas.', 'Busca detrás de una cortina.'],
+  escritorio: ['Donde haces la tarea…', 'Tiene cajones y lápices.', 'Revisa los cajones del escritorio.'],
+  bano: ['Donde te lavas los dientes…', 'Tiene espejo y lavamanos.', 'Mira cerca del lavamanos.'],
+  refri: ['Es frío por dentro…', 'Guarda la comida fresquita.', 'Busca encima o al lado del refrigerador.'],
+};
+async function g2Treasure() {
+  const tk = gStart('🗝️ Búsqueda del tesoro'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p class="hint" id="gMsg">👤 <b>Quien esconde</b>: esconde un objeto y elige dónde (que no mire el buscador).</p>' + btns(Object.keys(PLACES).map(k => [k, k[0].toUpperCase() + k.slice(1)]), 'g2'));
+  const place = await gAsk(tk); if (!alive() || !place) return;
+  let n = 0; const t0 = Date.now();
+  const render = () => gSet('<p class="hint" id="gMsg">🔍 <b>Buscador</b>: pide pistas a R2. Quien escondió puede decir "caliente" o "frío".</p>' + btns([['clue', '💡 Pista de R2'], ['hot', '🔥 Caliente'], ['cold', '❄️ Frío'], ['found', '🎉 ¡Lo encontré!']], 'g2'));
+  render(); r2Say('curious', '¡Tesoro escondido! Yo te doy pistas. 🗝️', 22);
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v === 'clue') { const c = PLACES[place]; r2Say('chatty', n < c.length ? 'Pista ' + (n + 1) + ': ' + c[n] : '¡Ya te di todas mis pistas! 🙈', 35); n++; }
+    else if (v === 'hot') { for (let i = 0; i < 6 && alive(); i++) { leds([255, i % 2 ? 0 : 80, 0]); sendFirst(DID.io, 7, [...u16(63), 0]); await waitA(200, alive); } sendFirst(DID.io, 10); bubble('🔥 ¡Caliente, caliente!'); }
+    else if (v === 'cold') { leds([0, 80, 255]); sendFirst(DID.io, 7, [...u16(32), 0]); await waitA(800, alive); sendFirst(DID.io, 10); bubble('❄️ Frío… frío…'); }
+    else if (v === 'found') { r2Say('excited', '¡Encontraste el tesoro en ' + Math.round((Date.now() - t0) / 1000) + ' segundos! 🎉', 54); await rainbow(alive, 2500); gStop(); return; }
+  }
+}
+async function g2Freeze() {
+  const tk = gStart('🧊 Congelados'); if (!tk) return; const alive = gAlive(tk);
+  gSet('<p id="gMsg" style="text-align:center;font-size:30px;font-weight:800;margin:8px 0">¡A bailar! 💃</p><p class="hint">Bailen mientras R2 baila. Cuando R2 se congela… ¡todos quietos!</p>');
+  for (let round = 0; round < 8 && alive(); round++) {
+    gMsg('💃 ¡A BAILAR!'); const t = 3000 + Math.random() * 6000, t0 = Date.now(); let i = 0;
+    while (alive() && Date.now() - t0 < t) { cmd.dome(i % 2 ? 60 : -60); leds(RAINBOW[i % 6]); if (i % 2 === 0) sendFirst(DID.io, 7, [...u16([125, 187, 1, 63][i % 4]), 0]); i++; await waitA(380, alive); }
+    sendFirst(DID.io, 10); cmd.leds({ ...rgb(0, 200, 255), [LED.HOLO]: 255 }); gMsg('🧊 ¡CONGELADOS!');
+    await waitA(2500 + Math.random() * 3000, alive); cmd.holo(0);
+  }
+  if (alive()) { gMsg('🏁 ¡Fin!'); r2Say('excited', '¡Qué buenos bailarines! 🕺', 54); await waitA(2000, alive); gStop(); }
+}
+const TRUTHS = ['¿Cuál es tu comida favorita?', '¿Qué superpoder te gustaría tener?', '¿Cuál ha sido tu día más feliz?', '¿A qué le tienes miedo?', '¿Qué te gustaría ser de grande?', '¿Cuál es tu película favorita?', '¿Qué es lo más chistoso que te ha pasado?', '¿A qué planeta viajarías?', '¿Quién es tu mejor amigo?', '¿Qué harías si fueras invisible un día?'];
+const DARES = ['Imita a R2 haciendo bip bip durante 10 segundos.', 'Baila como robot 15 segundos.', 'Di tu nombre al revés.', 'Haz 5 saltos de rana.', 'Canta un villancico con voz de droide.', 'Camina como si estuvieras en la luna.', 'Haz tu mejor cara de susto.', 'Da una vuelta y di "¡Que la Fuerza me acompañe!".', 'Habla 20 segundos sin decir "sí" ni "no".', 'Dale un abrazo a alguien cercano.'];
+async function g2TruthDare() {
+  const tk = gStart('🎯 Verdad o reto', false); if (!tk) return; const alive = gAlive(tk);
+  while (alive()) {
+    gSet('<p class="hint" id="gMsg">¿Verdad o reto?</p>' + btns([['v', '🗣️ Verdad'], ['r', '💪 Reto'], ['x', '🎲 Que R2 elija']]));
+    let v = await gAsk(tk); if (!alive() || !v) return; if (v === 'x') v = Math.random() < 0.5 ? 'v' : 'r';
+    const q = v === 'v' ? pickArr(TRUTHS) : pickArr(DARES);
+    if (bt.connected || bt.demo) r2Say('chatty', (v === 'v' ? '🗣️ Verdad: ' : '💪 Reto: ') + q, v === 'v' ? 35 : 37); else bubble(q);
+    gSet(`<p style="font-size:18px;font-weight:700;margin:6px 0">${v === 'v' ? '🗣️' : '💪'} ${q}</p>` + btns([['ok', v === 'v' ? '✅ Respondí' : '✅ ¡Lo hice!'], ['no', '🙈 Paso']], 'g2'));
+    const a = await gAsk(tk); if (!alive() || !a) return;
+    if (bt.connected || bt.demo) { if (a === 'ok') r2Say('excited', pickArr(['¡Bravo! 👏', '¡Eso estuvo genial!', '¡Bip-bip-hurra!', '¡Eres valiente!']), 40); else r2Say('laugh', pickArr(['¡Gallina! 🐔 Jajaja.', '¡Cobarde! Bueno… la próxima.', 'Jijiji, te dio pena.']), 42); }
+    await waitA(2200, alive);
+  }
+}
+let mySongs = JSON.parse(localStorage.getItem('r2songs') || '[]');
+const KEYS = [['C5', 'Do'], ['D5', 'Re'], ['E5', 'Mi'], ['F5', 'Fa'], ['G5', 'Sol'], ['A5', 'La'], ['B5', 'Si'], ['C6', 'Do↑']];
+function beep(f, d = 0.25) { try { const ac = xCtx(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {} }
+async function g2Song() {
+  const tk = gStart('🎵 Adivina la canción', false); if (!tk) return; const alive = gAlive(tk);
+  let notes = [];
+  const render = () => gSet(`<p class="hint" id="gMsg"><b>1.</b> Crea melodías de bips y ponles nombre. <b>2.</b> Toca "Jugar": R2 toca una y los demás adivinan.</p>
+    <div style="min-height:30px;background:var(--bg);border-radius:10px;padding:6px;font-size:13px">${notes.map(n => KEYS.find(k => k[0] === n[0])[1] + (n[1] > 0.5 ? '—' : '')).join(' ') || '<span style="color:var(--mut)">Toca las teclas…</span>'}</div>` +
+    btns(KEYS.map(([k, l]) => ['k:' + k, l]), 'g4') + btns([['long', '➖ Nota larga'], ['del', '⌫ Borrar'], ['try', '▶️ Escuchar'], ['save', '💾 Guardar']], 'g4') +
+    `<input type="text" id="sgName" placeholder="Nombre de la canción" style="margin-top:6px">` +
+    (mySongs.length ? `<label class="l">Mis canciones (${mySongs.length})</label><div style="font-size:13px">${mySongs.map(s => '🎵 ' + s.name).join(' · ')}</div>` : '') +
+    btns([['play', '🎮 ¡Jugar a adivinar!']]));
+  render();
+  const toN = arr => arr.map(([n, b]) => n + ' ' + b).join(' ');
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v.startsWith('k:')) { const k = v.slice(2); notes.push([k, 0.5]); beep(freq(k)); render(); }
+    else if (v === 'long') { if (notes.length) notes[notes.length - 1][1] = 1; render(); }
+    else if (v === 'del') { notes.pop(); render(); }
+    else if (v === 'try') { if (notes.length) { stopCarol(); singCarol({ id: 'mine', t: 'Mi melodía', e: '🎵', bpm: 120, n: toN(notes) }); } }
+    else if (v === 'save') { const nm = ($('#sgName').value || '').trim(); if (notes.length < 3 || !nm) { toast('Escribe un nombre y al menos 3 notas'); continue; } mySongs.push({ name: nm, n: toN(notes) }); localStorage.setItem('r2songs', JSON.stringify(mySongs)); mind.counts.prog = (mind.counts.prog || 0) + 1; saveMind(); notes = []; toast('💾 Canción guardada'); render(); }
+    else if (v === 'play') {
+      const pool = mySongs.map(s => ({ t: s.name, n: s.n, bpm: 120 })).concat(CAROLS.map(c => ({ t: c.t, n: c.n.split(' ').slice(0, 24).join(' '), bpm: c.bpm })));
+      if (pool.length < 4) { toast('Faltan canciones'); continue; }
+      const s = pickArr(pool), opts = [s, ...pool.filter(x => x !== s).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      gSet('<p class="hint" id="gMsg">🎵 Escucha… ¿qué canción es?</p>' + btns(opts.map((o, i) => [String(i), o.t]), 'g2'));
+      stopCarol(); singCarol({ id: 'guess', t: '¿?', e: '❓', bpm: s.bpm, n: s.n });
+      const a = await gAsk(tk); if (!alive() || a == null) return; stopCarol();
+      if (opts[+a] === s) r2Say('excited', '¡Correcto! Era "' + s.t + '". 🎉', 54); else r2Say('laugh', '¡No! Era "' + s.t + '". 😜', 42);
+      await waitA(2500, alive); render();
+    }
+  }
+}
+const CASES = [
+  { t: '🍪 ¿Quién se comió las galletas?', s: ['🐱 El gato', '🧒 El hermanito', '👵 La abuela', '🤖 R2'], a: 1, c: ['Encontré migajas cerca del cuarto de juegos.', 'El culpable no tiene bigotes.', 'El culpable es más bajito que la abuela… y no es un droide.'] },
+  { t: '🧦 ¿Quién escondió el calcetín?', s: ['🐶 El perro', '👨 Papá', '🤖 R2', '🐦 El pájaro'], a: 0, c: ['El calcetín apareció en el jardín.', 'El culpable tiene cuatro patas.', 'Al culpable le encanta mover la cola.'] },
+  { t: '🔦 ¿Quién apagó las luces?', s: ['👩 Mamá', '🤖 R2', '👻 Un fantasma', '🐱 El gato'], a: 1, c: ['Escuché un "bip" justo antes de que se apagaran.', 'El culpable tiene luces propias.', 'El culpable tiene tres patas… ¡ups!'] },
+  { t: '🎁 ¿Quién abrió un regalo antes de Navidad?', s: ['🧒 El primo', '👵 La abuela', '🐶 El perro', '🎅 Papá Noel'], a: 0, c: ['Había papel de regalo en el cuarto de los niños.', 'El culpable no tiene canas.', 'El culpable juega videojuegos todo el día.'] },
+  { t: '🔧 ¿Quién se llevó mi tornillo favorito?', s: ['🐦 El pájaro', '👨 Papá', '🐭 Un ratón', '👧 La vecina'], a: 2, c: ['El tornillo desapareció por un agujerito en la pared.', 'El culpable es muy pequeño.', 'Al culpable le encanta el queso.'] },
+];
+async function g2Detective() {
+  const tk = gStart('🕵️ Detective', false); if (!tk) return; const alive = gAlive(tk);
+  const k = pickArr(CASES); let n = 0;
+  const render = () => gSet(`<p style="font-size:17px;font-weight:700;margin:4px 0">${k.t}</p><p class="hint" id="gMsg">Pide pistas a R2 y acusa al culpable.</p>
+    <div style="font-size:14px;line-height:1.6">${k.c.slice(0, n).map((c, i) => '🔎 ' + (i + 1) + '. ' + c).join('<br>')}</div>` + btns([['clue', '🔎 Pista (' + n + '/3)']]) + '<label class="l">¿Quién fue?</label>' + btns(k.s.map((s, i) => ['a' + i, s]), 'g2'));
+  render(); if (bt.connected || bt.demo) r2Say('curious', 'Detective ' + ownerName() + ', ¡tenemos un caso! 🕵️', 22);
+  while (alive()) {
+    const v = await gAsk(tk); if (!alive() || !v) return;
+    if (v === 'clue') { if (n < 3) { if (bt.connected || bt.demo) r2Say('chatty', k.c[n], 35); n++; render(); } continue; }
+    const ok = +v.slice(1) === k.a;
+    if (bt.connected || bt.demo) r2Say(ok ? 'excited' : 'laugh', ok ? '¡Caso resuelto! Fue ' + k.s[k.a] + '. 🏆' : '¡No! Fue ' + k.s[k.a] + '. 😄', ok ? 54 : 42);
+    gMsg(ok ? '🏆 ¡Caso resuelto con ' + n + ' pista' + (n === 1 ? '' : 's') + '!' : '❌ Era ' + k.s[k.a]);
+    GP().insertAdjacentHTML('beforeend', btns([['again', '🔁 Otro caso']])); if (await gAsk(tk) === 'again') g2Detective(); return;
+  }
+}
+// ---------- logros ----------
+const ACH = [
+  { id: 'mision', e: '🥇', t: 'Mi primera misión', d: 'Haz una misión especial', ok: () => (mind.counts.mission || 0) >= 1 },
+  { id: 'amigos', e: '💙', t: 'Mejores amigos', d: 'Llega a "Mejor amigo" con R2', ok: () => mind.mood.love > 85 },
+  { id: 'baile', e: '🎵', t: 'Maestro del baile', d: 'Baila 10 veces (canciones, batallas o fiestas)', ok: () => ((mind.counts.dance || 0) + (mind.counts.carol || 0) + (mind.games.dances || 0)) >= 10 },
+  { id: 'noche', e: '🌙', t: 'Guardián nocturno', d: 'Haz la misión Guardián de noche', ok: () => !!mind.games.nightGuard },
+  { id: 'explora', e: '🗺️', t: 'Explorador galáctico', d: 'Recorre 50 metros con R2', ok: () => (mind.dist || 0) >= 50 },
+  { id: 'prog', e: '🧠', t: 'Programador de droides', d: 'Crea 3 rutinas, coreografías o canciones', ok: () => (mind.counts.prog || 0) >= 3 },
+  { id: 'jedi', e: '👑', t: 'Maestro Jedi', d: 'Supera las 8 pruebas Jedi', ok: () => mind.jedi.length >= 8 },
+  { id: 'cien', e: '🌟', t: '100 aventuras juntos', d: 'Comparte 100 actividades con R2', ok: () => Object.values(mind.counts).reduce((a, b) => a + b, 0) >= 100 },
+];
+function checkAch() {
+  if (!mind.ach) mind.ach = {}; jediCheck();
+  ACH.forEach(a => { if (!mind.ach[a.id] && a.ok()) { mind.ach[a.id] = Date.now(); saveMind(); toast('🏆 ¡Logro desbloqueado! ' + a.e + ' ' + a.t); if (bt.connected || bt.demo) setTimeout(() => r2Say('excited', '¡Logro desbloqueado: ' + a.t + '! ' + a.e, 54), 800); diary('🏆 Logro: ' + a.t); } });
+  achUI();
+}
+function achUI() { const e = $('#achList'); if (!e) return; const n = ACH.filter(a => mind.ach[a.id]).length; $('#achCount').textContent = n + '/8';
+  e.innerHTML = ACH.map(a => { const d = mind.ach[a.id]; return `<div class="ach ${d ? 'got' : ''}"><div style="font-size:30px">${d ? a.e : '🔒'}</div><b>${a.t}</b><small>${d ? '✅ ' + new Date(d).toLocaleDateString() : a.d}</small></div>`; }).join(''); }
+// ---------- conexiones ----------
+const GAMES = { simon: gSimon, maze: gMaze, emo: gEmotion, dance: gDance, jedi: gJedi, ppt: gPPT,
+  hide: bHide, dream: bDream, jealous: bJealous, disobey: bDisobey, attention: bAttention, tickle: bTickle, loving: bLoving, bored: bBored,
+  hyper: sHyper, villain: sVillain, repair: sRepair, message: sMessage, broken: sBroken, pilot: sPilot, force: sForce, destruct: sSelfDestruct, rebel: sRebel,
+  light: g2Light, race: g2Race, code: g2Code, treasure: g2Treasure, freeze: g2Freeze, truth: g2TruthDare, song: g2Song, detective: g2Detective };
+$$('[data-g]').forEach(b => b.onclick = () => GAMES[b.dataset.g]());
+$('#gStop').onclick = gStop;
+$('#jediList').addEventListener('click', e => { const b = e.target.closest('[data-jedi]'); if (!b || needConn()) return; const tk = Date.now(); gTok = tk; JEDI_ACT[b.dataset.jedi](gAlive(tk)); });
+function gameChat(t) {
+  const map = [[/otro (robot|droide)|robot favorito|prefiero (a )?otro|bb ?8/, 'jealous'], [/cosquilla/, 'tickle'], [/escondite|escondidas/, 'hide'], [/simon/, 'simon'], [/piedra|papel o tijera/, 'ppt'],
+    [/laberinto/, 'maze'], [/hiperespacio/, 'hyper'], [/autodestruc/, 'destruct'], [/detective|misterio/, 'detective'], [/verdad o reto/, 'truth'], [/congelados/, 'freeze'], [/codigo secreto/, 'code'], [/busqueda del tesoro|buscar (el )?tesoro/, 'treasure']];
+  for (const [re, k] of map) if (re.test(t)) { setTimeout(() => { $('nav button[data-tab="t-games"]').click(); GAMES[k](); }, k === 'jealous' ? 200 : 900); return k; }
+  return null;
+}
+setInterval(checkAch, 20000); jediUI(); achUI(); checkAch();
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
@@ -3816,7 +4470,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.34). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.35). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
