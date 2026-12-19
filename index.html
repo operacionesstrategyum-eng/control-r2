@@ -291,6 +291,48 @@ label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8p
 .qrGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.qrCard{background:#fff;color:#000;border-radius:10px;padding:8px;text-align:center}.qrCard svg{width:100%;height:auto}.scBtn{display:flex;gap:6px;align-items:center;margin:4px 0}.scBtn .pri{flex:1}.scBtn small{color:var(--mut)}.scStep{margin:3px 0;align-items:center}.scStep .b{flex:0 0 44px;padding:8px 0}.scStep input{flex:0 0 64px}
 [data-xl].sel{outline:2px solid #f5a142}
 .scanCard{border:1px dashed #ff8a3a;border-radius:12px;padding:10px;margin:10px 0}
+.dnHero{border-color:#1d8cff;background:linear-gradient(160deg,#0d2240,#141824 60%)}
+.dnCard{position:relative;display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px;margin:6px 0}
+.dnCard .on{position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#2ef06a;box-shadow:0 0 8px #2ef06a}
+.dnAv{font-size:34px;position:relative;flex:0 0 auto;width:50px;text-align:center}.dnAv small{position:absolute;right:-4px;bottom:-4px;font-size:20px}
+.dnInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mut)}.dnInfo b{color:var(--txt);font-size:15px}.dnInfo i{font-size:12px}
+.dnH{color:#5ab0ff;font-weight:600;font-size:13px}.dnBadge{font-size:18px}
+.dnCard .pact{display:flex;gap:4px;flex:0 0 auto}.dnCard .pact .b{padding:8px 10px}
+.dnMsg{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:14px;padding:10px;margin:6px 0}
+.dnGifts{display:flex;flex-wrap:wrap;gap:8px}.dnGifts span{font-size:28px;text-align:center;background:var(--panel2);border-radius:12px;padding:6px 8px}.dnGifts small{display:block;font-size:10px;color:var(--mut)}
+.dnMem{background:var(--bg);border-radius:12px;padding:8px;margin:-2px 0 8px}
+.dnChip{display:inline-block;background:var(--panel2);border-radius:10px;padding:2px 8px;margin:2px}.dnChip a{color:var(--bad);margin-left:4px}
+.dnBday{background:linear-gradient(90deg,#ff3c9a33,#ffcc0033);border-radius:12px;padding:8px;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dnCoop,.dnEv,.chBox{background:var(--panel2);border-radius:14px;padding:10px;margin:8px 0}
+.dnBar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:6px 0}.dnBar i{display:block;height:100%;background:linear-gradient(90deg,#2ef06a,#5ab0ff)}
+.dnVids{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin-bottom:8px}.dnVids video{width:100%;height:100%;object-fit:cover}
+#dnVidL{position:absolute;right:8px;bottom:8px;width:30%;height:auto;border-radius:10px;border:2px solid #fff;transform:scaleX(-1)}#dnCallSt{position:absolute;left:8px;top:8px;background:#000a;color:#fff;padding:4px 10px;border-radius:10px;font-size:13px}
+.dnDuel{text-align:center;background:var(--panel2);border-radius:14px;padding:10px;margin-top:8px}
+.dnRk{display:flex;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px}.dnRk span{flex:1;min-width:0}.dnRk small{color:var(--mut)}.dnRk.me{background:#1d3d5c;border-radius:10px}
+.chClock{font-size:48px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0}
+.dmzP{min-height:26px;font-size:18px;word-break:break-all;margin:8px 0;text-align:center}
+.dnLibI{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:14px;padding:8px;margin:6px 0}.dnLibI .pact{display:flex;gap:4px}.dnLibI .pact .b{padding:8px}
+.dnClubB{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:8px;width:100%;text-align:left;background:var(--panel2);color:var(--txt);border:2px solid;border-radius:14px;padding:10px;margin:5px 0}.dnClubB span{grid-row:1/3;font-size:30px}.dnClubB small{color:var(--mut)}.dnClubB.sel{box-shadow:0 0 0 2px #fff4}
+.dnClubH{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px;color:#fff;margin:8px 0}.dnClubH span{font-size:34px}.dnClubH b{flex:1;font-size:17px}
+.dnEvH{display:flex;gap:10px;align-items:center}.dnEvH span{font-size:32px}.dnEvT{font-size:30px;font-weight:800;text-align:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.dnSafe{padding-left:4px;list-style:none;font-size:13.5px;line-height:1.45}.dnSafe li{margin:6px 0}
+.dnPop{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:60;background:var(--panel);border:2px solid #1d8cff;border-radius:18px;padding:12px;box-shadow:0 10px 30px #000a;max-width:520px;margin:auto}
+.dnPopIn{display:flex;gap:10px;align-items:center;font-size:14px}
+.r2Dlg{position:fixed;inset:0;z-index:70;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}.r2DlgIn{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;width:100%;max-width:460px;max-height:85vh;overflow-y:auto}
+.r2DlgIn textarea{width:100%;box-sizing:border-box;margin-top:8px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px}.r2DlgB{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin-top:10px}.r2DlgB .b{font-size:13px}
+.passport{background:linear-gradient(160deg,#18284a,#0c1222);border:2px solid #c9a44a;border-radius:18px;padding:12px;color:#f3e7c7}.passport h3{font-size:13px;margin:14px 0 6px;color:#e8c96a;letter-spacing:1px;text-transform:uppercase}
+.passH{display:flex;gap:12px;align-items:center}.passAv{font-size:46px;background:#0006;border-radius:12px;padding:6px}.passH div{display:flex;flex-direction:column;font-size:12.5px}.passH b{font-size:18px;color:#fff}.passH small{color:#c9a44a;letter-spacing:2px;font-size:10px}
+.passN{text-align:right;font-size:13px}.passN b{font-size:26px;color:#fff}
+.stamps{display:flex;flex-wrap:wrap;gap:8px}.stamp{transform:rotate(var(--r));border:2px dashed var(--c);color:var(--c);border-radius:50%;width:74px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#ffffff08}.stamp span{font-size:24px}.stamp small{font-size:9px;line-height:1.1;padding:0 4px;font-weight:700}
+.stWrap{overflow-x:auto;overflow-y:hidden;border-radius:12px;margin-top:8px;background:#0b1020;-webkit-overflow-scrolling:touch}#stCv{display:block;touch-action:none}
+.stEdit{background:var(--panel2);border-radius:12px;padding:8px;margin-top:8px}.stEdit .row{margin:4px 0}.stEdit input[type=range]{width:100%}
+.osCard{background:#020803;border-color:#1f4a2a}.osScreen{background:#010401;color:#39ff7a;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;border-radius:12px;padding:10px;height:320px;overflow-y:auto;border:1px solid #154a22;box-shadow:inset 0 0 30px #0f3a18}
+.osScreen.dev{color:#ffb03a;border-color:#5a3a10}.osScreen.sec{text-shadow:0 0 6px currentColor}.osL{white-space:pre-wrap;word-break:break-word;line-height:1.35}.osL.dim{opacity:.6}.osL.ok{color:#7dff9f}.osL.warn{color:#ffcc4d}.osL.err{color:#ff6b6b}.osL.cmd{color:#fff}.osPr{color:#39ff7a}
+.osIn{display:flex;gap:6px;align-items:center;margin-top:4px}.osIn span{white-space:nowrap}.osIn input{flex:1;background:transparent;border:0;color:inherit;font:inherit;outline:none;padding:4px 0}
+.osBar{display:inline-block;width:200px;height:10px;border:1px solid currentColor;border-radius:3px;overflow:hidden}.osBar i{display:block;height:100%;width:0;background:currentColor;animation:osB .8s ease-out forwards}@keyframes osB{to{width:100%}}
+.osLog{font-family:ui-monospace,monospace;font-size:11.5px;max-height:200px;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px}.osLog small{color:var(--mut)}
+.osP{background:var(--panel2);border-radius:10px;padding:6px 8px;margin:4px 0}
+.rcDays{gap:4px;margin-top:6px}.rcD{flex:1;text-align:center}.rcD input{display:none}.rcD span{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 0;font-weight:700;color:var(--mut)}.rcD input:checked+span{background:var(--blue);color:var(--onblue)}
 </style>
 <script>
 window.__errs = [];
@@ -314,6 +356,7 @@ window.addEventListener('error', function (e) {
   <button class="act" data-tab="t-drive" data-sec="manejar">🕹️ Manejar</button>
   <button data-tab="t-path" data-sec="manejar">🗺️ Rutas</button>
   <button data-tab="t-seq" data-sec="manejar">📜 Rutinas</button>
+  <button data-tab="t-studio" data-sec="manejar">🎬 Studio</button>
   <button data-tab="t-games" data-sec="jugar">🎮 Juegos</button>
   <button data-tab="t-fun" data-sec="jugar">🌀 Modos</button>
   <button data-tab="t-art" data-sec="jugar">🎨 Artista</button>
@@ -325,11 +368,14 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-mind" data-sec="amigo">🤖 Amigo</button>
   <button data-tab="t-voice" data-sec="amigo">🎙️ Voz</button>
   <button data-tab="t-net" data-sec="amigo">👥 Red</button>
+  <button data-tab="t-dnet" data-sec="amigo">🌐 DroidNet</button>
   <button data-tab="t-alive" data-sec="amigo">✨ R2 Alive</button>
   <button data-tab="t-wild" data-sec="amigo">🐾 Salvaje</button>
   <button data-tab="t-modes" data-sec="mas">🎖️ Modos</button>
   <button data-tab="t-fx" data-sec="mas">💡 Luces</button>
   <button data-tab="t-eng" data-sec="mas">🛠️ Ingeniería</button>
+  <button data-tab="t-os" data-sec="mas">🖥️ Astromech OS</button>
+  <button data-tab="t-tools" data-sec="mas">🧰 Extras</button>
 </nav>
 
 <main>
@@ -1297,6 +1343,187 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 
+  <section class="tab" id="t-dnet">
+    <div class="card dnHero">
+      <h2>🌐 DroidNet <small style="float:right;color:var(--mut);text-transform:none;letter-spacing:0" id="dnState"></small></h2>
+      <div id="dnMe"></div>
+      <div id="dnOff"><p class="hint">DroidNet es la red social internacional de droides: perfiles de droide, amigos, mensajes que se vuelven acciones, videollamadas, competencias, clubes y eventos mundiales. Funciona con la <b>Red Galáctica</b>: entra con tu cuenta en 👥 Red y vuelve aquí.</p><button class="b pri" id="dnGoNet" style="width:100%">Ir a 👥 Red</button></div>
+      <details id="dnSetupD"><summary class="b" style="list-style:none;text-align:center">⚙️ Perfil del droide y privacidad</summary>
+        <div style="margin-top:10px">
+          <label class="hint">Nombre de usuario del droide (sin espacios)</label>
+          <div class="row"><span style="flex:0">@</span><input id="dnHandle" maxlength="15" placeholder="R2Explorer" autocapitalize="off" autocomplete="off" style="flex:5"></div>
+          <label class="hint">País (solo se muestra la bandera y el país, nunca la ciudad ni la ubicación)</label>
+          <select id="dnCountry" style="width:100%"></select>
+          <label class="hint">🎂 Cumpleaños del droide (opcional: si lo dejas vacío, se celebra el aniversario en DroidNet)</label>
+          <input type="date" id="dnBorn" style="width:100%">
+          <label class="hint">Lema del droide</label>
+          <select id="dnMotto" style="width:100%"></select>
+          <label class="sw" style="margin-top:8px"><span>🔒 Perfil privado (solo tus amigos ven tus datos y si estás en línea)</span><input type="checkbox" id="dnPriv"></label>
+          <label class="sw"><span>✋ Preguntarme antes de que R2 haga cualquier acción que llegue por la red</span><input type="checkbox" id="dnAsk" checked></label>
+          <label class="sw"><span>🔔 Avisarme cuando un amigo se conecte</span><input type="checkbox" id="dnNotif" checked></label>
+          <button class="b pri" id="dnSave" style="width:100%;margin-top:8px">💾 Guardar perfil del droide</button>
+        </div>
+      </details>
+    </div>
+    <div class="nseg" id="dnTabs" style="margin-bottom:10px">
+      <button class="act" data-dv="inbox">📬 Buzón <b id="dnInN"></b></button><button data-dv="friends">💙 Amigos</button><button data-dv="call">📞 Llamadas</button><button data-dv="comp">🏆 Mundial</button><button data-dv="lib">📚 Creadores</button><button data-dv="clubs">🌌 Clubes</button><button data-dv="events">🌍 Eventos</button><button data-dv="pass">🛂 Pasaporte</button><button data-dv="safe">🛡️ Seguridad</button>
+    </div>
+    <div class="dnV card" id="dnV-inbox">
+      <h2>📬 Buzón de mensajes</h2>
+      <p class="hint">Los mensajes de tus amigos se convierten en acciones de R2, pero <b>solo cuando tú aceptas</b>. Nadie puede mover tu robot sin tu permiso.</p>
+      <div id="dnInbox"></div>
+      <h3 style="margin:14px 0 6px">🎁 Regalos recibidos</h3><div id="dnGifts" class="dnGifts"></div>
+    </div>
+    <div class="dnV card" id="dnV-friends" style="display:none">
+      <h2>💙 Amigos robots</h2>
+      <div class="row"><input id="dnFind" placeholder="Buscar droide por @usuario" autocapitalize="off" style="flex:3"><button class="b pri" id="dnFindB">🔍</button></div>
+      <div id="dnFound"></div>
+      <div id="dnReqIn"></div><div id="dnReqOut"></div>
+      <div id="dnBdays"></div>
+      <div id="dnFriends"></div>
+      <h3 style="margin:14px 0 6px">🤝 Misiones cooperativas</h3><div id="dnCoop"></div>
+    </div>
+    <div class="dnV card" id="dnV-call" style="display:none">
+      <h2>📞 Videollamada entre droides</h2>
+      <p class="hint">Solo puedes llamar a tus amigos. Durante la llamada pueden conversar con bips, saludarse y bailar a la vez, imitarse y retarse. Cada acción que llega pide tu permiso (o actívalo para toda la llamada).</p>
+      <div id="dnCallList"></div>
+      <div id="dnCall" style="display:none">
+        <div class="dnVids"><video id="dnVidR" playsinline autoplay></video><video id="dnVidL" playsinline autoplay muted></video><b id="dnCallSt"></b></div>
+        <label class="sw"><span>✅ Permitir que <span id="dnCallWho"></span> active acciones de mi R2 durante esta llamada</span><input type="checkbox" id="dnCallAllow"></label>
+        <div class="grid" id="dnCallActs"></div>
+        <div id="dnCallAsk"></div>
+        <div id="dnDuel" class="dnDuel" style="display:none"></div>
+        <div class="row" style="margin-top:8px"><button class="b" id="dnMute">🎙️ Silenciar</button><button class="b" id="dnCam">📷 Cámara</button><button class="b danger" id="dnHang">📴 Colgar</button></div>
+      </div>
+    </div>
+    <div class="dnV card" id="dnV-comp" style="display:none">
+      <h2>🏆 Competencias mundiales <small id="dnWk" style="color:var(--mut)"></small></h2>
+      <p class="hint">Cada semana hay nuevos retos. Tu mejor marca se sube al ranking mundial.</p>
+      <div class="grid g2" id="dnChList"></div>
+      <div id="dnChPlay" style="display:none"></div>
+      <div class="nseg" id="dnRkF" style="margin:12px 0 6px"><button class="act" data-rf="world">🌍 Mundo</button><button data-rf="cc">🏳️ Mi país</button><button data-rf="club">🌌 Mis clubes</button><button data-rf="friends">💙 Amigos</button></div>
+      <div id="dnRank"></div>
+    </div>
+    <div class="dnV card" id="dnV-lib" style="display:none">
+      <h2>📚 Biblioteca de creadores</h2>
+      <p class="hint">Comparte y descarga coreografías, rutinas, personalidades, luces, misiones, programas, juegos y sonidos. Todo se guarda como datos (nunca código), así que es seguro.</p>
+      <div class="nseg" id="dnLibT"></div>
+      <div class="row" style="margin:8px 0"><select id="dnLibSort" style="flex:1"><option value="new">🆕 Nuevos</option><option value="top">❤️ Más queridos</option><option value="dl">⬇️ Más descargados</option></select></div>
+      <div id="dnLib"></div>
+      <details style="margin-top:10px"><summary class="b" style="list-style:none;text-align:center">⬆️ Publicar una creación</summary>
+        <div style="margin-top:8px">
+          <select id="dnPubSrc" style="width:100%"></select>
+          <input id="dnPubName" maxlength="30" placeholder="Nombre (máx. 30)" style="margin-top:6px">
+          <select id="dnPubDesc" style="width:100%;margin-top:6px"></select>
+          <button class="b pri" id="dnPubGo" style="width:100%;margin-top:6px">⬆️ Publicar</button>
+        </div>
+      </details>
+    </div>
+    <div class="dnV card" id="dnV-clubs" style="display:none">
+      <h2>🌌 Clubes galácticos</h2>
+      <p class="hint">Únete hasta a 3 clubes. Cada club tiene su reto semanal, publicaciones, conversación y competencia.</p>
+      <div id="dnClubList"></div>
+      <div id="dnClub" style="display:none"></div>
+    </div>
+    <div class="dnV card" id="dnV-events" style="display:none">
+      <h2>🌍 Eventos sincronizados</h2>
+      <p class="hint">Muchos robots de todo el mundo hacen la misma coreografía al mismo segundo. Únete antes de que empiece y deja la app abierta con R2 conectado.</p>
+      <div id="dnEvents"></div>
+    </div>
+    <div class="dnV card" id="dnV-pass" style="display:none">
+      <h2>🛂 Pasaporte galáctico</h2>
+      <div id="dnPass"></div>
+    </div>
+    <div class="dnV card" id="dnV-safe" style="display:none">
+      <h2>🛡️ Seguridad y privacidad</h2>
+      <ul class="dnSafe">
+        <li>🔒 <b>Perfil privado</b> opcional: los desconocidos no ven tus datos ni cuándo estás en línea.</li>
+        <li>🤝 <b>Solicitudes de amistad</b>: nadie es tu amigo sin que tú aceptes.</li>
+        <li>✋ <b>Tú decides</b>: ninguna acción de la red mueve a R2 sin tu permiso. Los desconocidos nunca pueden controlar tu robot.</li>
+        <li>📍 <b>Sin ubicaciones</b>: solo se comparte el país que eliges, nunca ciudad, GPS ni dirección.</li>
+        <li>💬 <b>Mensajes seguros</b>: se usan frases y acciones predefinidas, sin texto libre entre desconocidos.</li>
+        <li>🚫 <b>Bloqueo</b> y ⚠️ <b>reportes</b>: lo bloqueado deja de verte y escribirte. Lo reportado 3 veces se oculta y lo revisa el dueño de la app.</li>
+        <li>🗑️ <b>Tus datos</b>: puedes borrar tu perfil de DroidNet cuando quieras.</li>
+      </ul>
+      <h3 style="margin:12px 0 6px">🚫 Bloqueados</h3><div id="dnBlocks"></div>
+      <button class="b danger" id="dnWipe" style="width:100%;margin-top:12px">🗑️ Borrar mi perfil de DroidNet</button>
+    </div>
+    <div id="dnPop" class="dnPop" style="display:none"></div>
+  </section>
+  <section class="tab" id="t-studio">
+    <div class="card">
+      <h2>🎬 R2 Animation Studio</h2>
+      <p class="hint">Crea animaciones por capas: movimiento, cabeza, luces y sonidos en una línea de tiempo. Toca una pista vacía para mover el cursor; ➕ agrega un bloque en el cursor; arrastra un bloque para moverlo y su borde derecho para alargarlo.</p>
+      <div class="row"><select id="stList" style="flex:3"></select><button class="b" id="stNew">🆕</button><button class="b" id="stDup">📄</button><button class="b danger" id="stDel">🗑️</button></div>
+      <div class="row" style="margin-top:6px"><input id="stName" maxlength="24" placeholder="Nombre" style="flex:3"><label style="flex:2" class="hint">Duración <input type="number" id="stDur" min="2" max="60" step="1" style="width:60px"> s</label></div>
+      <div class="stWrap" id="stWrap"><canvas id="stCv" height="232"></canvas></div>
+      <div class="row" style="margin-top:6px"><button class="b" data-sadd="mov">➕ 🛞 Mov.</button><button class="b" data-sadd="head">➕ 🔄 Cabeza</button><button class="b" data-sadd="led">➕ 💡 Luz</button><button class="b" data-sadd="snd">➕ 🔊 Sonido</button></div>
+      <div class="row" style="margin-top:6px"><button class="b" id="stZoomO">🔍➖</button><button class="b" id="stZoomI">🔍➕</button><button class="b pri" id="stPlay" style="flex:2">▶️ Reproducir en R2</button><button class="b" id="stPrev" style="flex:2">🖥️ Solo vista previa</button></div>
+      <div id="stEdit" class="stEdit"></div>
+      <canvas id="stSim" width="600" height="300" style="width:100%;border-radius:12px;margin-top:8px;background:#0b1020"></canvas>
+      <div class="row" style="margin-top:6px"><button class="b" id="stTpl">✨ Plantillas</button><button class="b" id="stExp">📤 Exportar</button><button class="b" id="stImp">📥 Importar</button></div>
+      <div id="stTplBox" style="display:none" class="grid g2"></div>
+    </div>
+  </section>
+  <section class="tab" id="t-os">
+    <div class="card osCard">
+      <h2>🖥️ ASTROMECH OS <small id="osVer" style="float:right;color:var(--mut);text-transform:none"></small></h2>
+      <div id="osScreen" class="osScreen"><div id="osOut"></div><div class="osIn"><span id="osPrompt">r2@astromech:~$</span><input id="osCmd" autocapitalize="off" autocomplete="off" spellcheck="false"></div></div>
+      <div class="row" style="margin-top:6px"><button class="b" data-osq="help">❓ help</button><button class="b" data-osq="status">📊 status</button><button class="b" data-osq="ps">⚙️ ps</button><button class="b" data-osq="log">🧾 log</button><button class="b" data-osq="clear">🧹 clear</button></div>
+    </div>
+    <div class="card"><h2>⚙️ Procesos</h2><div id="osProcs"></div></div>
+    <div class="card"><h2>🧾 Registro de errores <button class="b" id="osErrClr" style="float:right;padding:4px 8px;font-size:11px">Limpiar</button></h2><div id="osErr" class="osLog"></div></div>
+    <div class="card"><h2>🗂️ Perfiles de configuración</h2>
+      <p class="hint">Guarda todos los interruptores y ajustes de la app con un nombre (por ejemplo "Casa", "Fiesta", "Modo tranquilo") y cámbialos de un toque.</p>
+      <div class="row"><input id="osCfgN" maxlength="16" placeholder="Nombre del perfil" style="flex:3"><button class="b pri" id="osCfgSave">💾</button></div>
+      <div id="osCfgs"></div>
+    </div>
+    <div class="card"><h2>🧪 Modo simulación</h2><p class="hint">Usa la app sin robot: los comandos se muestran en el registro y en la vista 3D.</p><button class="b" id="osSim" style="width:100%">🧪 Activar simulación</button></div>
+    <div class="card" id="osDev" style="display:none"><h2>👨‍💻 Modo desarrollador</h2>
+      <p class="hint">Monitor de paquetes Bluetooth. Comando <code>raw DID CID bytes</code> en la consola para enviar paquetes a mano.</p>
+      <div id="osPk" class="osLog"></div>
+    </div>
+  </section>
+  <section class="tab" id="t-tools">
+    <div class="card"><h2>⌨️ Control con teclado</h2>
+      <p class="hint">En una computadora (Chrome o Edge con Bluetooth): flechas o WASD para conducir, Q/E cabeza, espacio detiene, 1-5 sonidos, L luces, H saluda, P reproduce la última animación del Studio, +/- velocidad.</p>
+      <label class="sw"><span>Activar control con teclado</span><input type="checkbox" id="kbOn"></label><div id="kbHud" class="hint"></div>
+    </div>
+    <div class="card"><h2>📅 Rutinas de calendario</h2>
+      <p class="hint">R2 hace algo a una hora fija (con la app abierta). También puedes exportarlas a tu calendario como recordatorio.</p>
+      <div class="row"><input type="time" id="rcT" value="08:00"><select id="rcAct" style="flex:2"></select></div>
+      <div class="row rcDays" id="rcDays"></div>
+      <button class="b pri" id="rcAdd" style="width:100%;margin-top:6px">➕ Agregar rutina</button>
+      <div id="rcList"></div>
+    </div>
+    <div class="card"><h2>🔗 Acciones por enlace (Siri, NFC, pantalla de inicio)</h2>
+      <p class="hint">Cada acción tiene un enlace. Al abrirlo en Bluefy, la app ejecuta la acción en cuanto R2 se conecte. Úsalo en un atajo de Siri ("Abrir URL"), en una etiqueta NFC o como favorito.</p>
+      <select id="lnkAct" style="width:100%"></select>
+      <div class="row" style="margin-top:6px"><button class="b" id="lnkCopy">📋 Copiar enlace</button><button class="b" id="lnkQR">🔳 Código QR</button><button class="b" id="lnkNfc">📶 Grabar NFC</button></div>
+      <div id="lnkOut" class="hint" style="word-break:break-all"></div>
+    </div>
+    <div class="card"><h2>💾 Exportar / importar programas</h2>
+      <p class="hint">Guarda en un archivo tus atajos, animaciones del Studio, rutinas, ADN y perfiles de configuración. Nunca incluye contraseñas ni claves.</p>
+      <div class="row"><button class="b pri" id="exAll">📤 Exportar todo</button><button class="b" id="exShare">📨 Compartir</button><button class="b" id="exImp">📥 Importar</button></div>
+      <input type="file" id="exFile" accept=".json,application/json" style="display:none">
+    </div>
+    <div class="card"><h2>🔋 Ahorro inteligente de batería</h2>
+      <p class="hint">Con poca batería R2 baja la velocidad y el brillo, pausa los modos autónomos y te avisa antes de apagarse.</p>
+      <label class="sw"><span>Activar ahorro automático</span><input type="checkbox" id="ecoOn" checked></label><div id="ecoSt" class="hint"></div>
+    </div>
+    <div class="card"><h2>🧊 Vista 3D interactiva</h2>
+      <p class="hint">Arrastra para girar. Muestra en vivo la cabeza, las luces y la postura de R2.</p>
+      <canvas id="v3Cv" width="600" height="420" style="width:100%;border-radius:14px;background:radial-gradient(circle at 50% 40%,#1b2540,#05070f);touch-action:none"></canvas>
+      <div class="row" style="margin-top:6px"><button class="b" id="v3Auto">🔄 Giro automático</button><button class="b" id="v3Reset">🎯 Centrar</button></div>
+    </div>
+    <div class="card"><h2>📷 Cámara que sigue a R2</h2>
+      <p class="hint">Pon el teléfono (o una computadora) fijo mirando el piso. Toca a R2 en el video para aprender su color y la app lo seguirá. Con "Ir aquí" tocas un punto y R2 intenta llegar solo.</p>
+      <div class="row"><button class="b pri" id="trGo">📷 Iniciar cámara</button><button class="b" id="trMode">🎯 Ir aquí: no</button></div>
+      <div style="position:relative;margin-top:8px"><video id="trVid" playsinline muted style="width:100%;border-radius:12px;display:none"></video><canvas id="trCv" style="position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none"></canvas></div>
+      <div id="trSt" class="hint"></div>
+    </div>
+    <div class="card"><h2>📱 Widgets</h2><p class="hint">Los widgets de pantalla de inicio de iPhone solo los pueden crear apps instaladas desde la App Store; una página web no puede. Lo más parecido: agrega a la pantalla de inicio de Bluefy un enlace de acción de arriba, por ejemplo "R2 saluda".</p></div>
+  </section>
   <section class="tab" id="t-modes">
     <div class="card">
       <h2>🤫 Códigos secretos</h2>
@@ -1379,10 +1606,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.53</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.54</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.53</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.54</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -9002,6 +9229,1230 @@ $('#scanGo').onclick = scanStart;
 $('#scanSave').onclick = scanSave;
 $('#scanDrop').onclick = () => { SCAN.res = null; $('#scanRes').style.display = 'none'; $('#scanTip').textContent = 'Escaneo descartado.'; };
 $('#scanDel').onclick = () => { const n = OBST.filter(o => o.k === 'video').length; for (let i = OBST.length - 1; i >= 0; i--) if (OBST[i].k === 'video') OBST.splice(i, 1); saveObst(); toast('🧹 ' + n + ' obstáculos del video borrados'); };
+/* =====================================================================
+   R2 ANIMATION STUDIO: línea de tiempo con capas (movimiento, cabeza,
+   luces, sonidos), vista previa, plantillas, exportar / importar
+   ===================================================================== */
+// ---------- diálogo genérico (texto / opciones) ----------
+function r2Dialog(title, opts = {}) {
+  return new Promise(res => {
+    let d = $('#r2Dlg'); if (!d) { d = document.createElement('div'); d.id = 'r2Dlg'; d.className = 'r2Dlg'; document.body.appendChild(d); }
+    const btns = (opts.choices || []).map((c, i) => `<button class="b" data-dlg="${i}">${c}</button>`).join('');
+    d.innerHTML = `<div class="r2DlgIn"><b>${title}</b>${opts.text != null ? `<textarea id="r2DlgT" rows="${opts.rows || 4}">${esc(opts.text)}</textarea>` : ''}<div class="r2DlgB">${btns}</div><div class="row" style="margin-top:8px">${opts.text != null ? '<button class="b pri" data-dlg="ok">Aceptar</button>' : ''}<button class="b" data-dlg="x">Cancelar</button></div></div>`;
+    d.style.display = 'flex';
+    d.onclick = e => { const b = e.target.closest('[data-dlg]'); if (!b && e.target !== d) return; const v = b ? b.dataset.dlg : 'x'; d.style.display = 'none';
+      if (v === 'x') res(null); else if (v === 'ok') res($('#r2DlgT').value); else res(+v); };
+  });
+}
+function saveFile(name, text, type = 'application/json') {
+  try { const b = new Blob([text], { type }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return true; } catch (e) { return false; }
+}
+async function shareText(title, text) {
+  if (navigator.share) { try { await navigator.share({ title, text }); return true; } catch (e) { if (e.name === 'AbortError') return true; } }
+  try { await navigator.clipboard.writeText(text); toast('📋 Copiado al portapapeles'); return true; } catch (e) { await r2Dialog('Copia este texto', { text }); return true; }
+}
+
+const ST_TR = { mov: ['🛞', 'Movimiento', '#3d8bfd'], head: ['🔄', 'Cabeza', '#a66bff'], led: ['💡', 'Luces', '#f5c542'], snd: ['🔊', 'Sonido', '#2ecc71'] };
+const ST_MOV = { fwd: ['⬆️', 'Avanzar'], back: ['⬇️', 'Retroceder'], left: ['↩️', 'Girar izq.'], right: ['↪️', 'Girar der.'], spin: ['🌀', 'Trompo'], wig: ['〰️', 'Contoneo'], legs2: ['🦵', 'Dos patas'], legs3: ['🦿', 'Tres patas'] };
+const ST_FX = { solid: 'Fijo', blink: 'Parpadeo', pulse: 'Pulso', rainbow: 'Arcoíris', off: 'Apagar' };
+const ST_SND = { hey: '👋 Saludo', excited: '🤩 Emoción', positive: '😄 Feliz', chatty: '💬 Charla', laugh: '😂 Risa', sad: '😢 Triste', negative: '😤 Enojo', alarm: '🚨 Alarma', scream: '😱 Grito', annoyed: '🙄 Fastidio' };
+const ST_TPL = {
+  'Saludo': { d: 5, c: [{ k: 'head', s: 0, e: 1, a: -70 }, { k: 'head', s: 1, e: 1, a: 70 }, { k: 'head', s: 2, e: 1, a: 0 }, { k: 'snd', s: 0.2, e: 1, c: 'hey' }, { k: 'led', s: 0, e: 3, c: '#2f8cff', fx: 'pulse', h: true }, { k: 'snd', s: 3, e: 1, c: 'positive' }, { k: 'led', s: 3, e: 2, c: '#2ef06a', fx: 'solid', l: true }] },
+  'Fiesta': { d: 10, c: [{ k: 'led', s: 0, e: 10, c: '#ff00ff', fx: 'rainbow', h: true, l: true }, { k: 'mov', s: 0, e: 4, a: 'wig', v: 80 }, { k: 'head', s: 0, e: 4, a: 60, sw: true }, { k: 'snd', s: 0, e: 1, c: 'excited' }, { k: 'mov', s: 4.5, e: 2, a: 'spin', v: 100 }, { k: 'snd', s: 4.5, e: 1, c: 'laugh' }, { k: 'head', s: 7, e: 3, a: 80, sw: true }, { k: 'snd', s: 8, e: 1, c: 'excited' }] },
+  'Alarma rebelde': { d: 6, c: [{ k: 'led', s: 0, e: 6, c: '#ff1e1e', fx: 'blink', h: true }, { k: 'snd', s: 0, e: 1, c: 'alarm' }, { k: 'head', s: 0, e: 6, a: 90, sw: true }, { k: 'snd', s: 2.5, e: 1, c: 'alarm' }, { k: 'mov', s: 4, e: 1.5, a: 'back', v: 60 }] },
+  'Romántico': { d: 6, c: [{ k: 'led', s: 0, e: 6, c: '#ff3c9a', fx: 'pulse', h: true }, { k: 'snd', s: 0.3, e: 1, c: 'positive' }, { k: 'head', s: 0, e: 3, a: 25, sw: true }, { k: 'mov', s: 3, e: 2, a: 'left', v: 360 }, { k: 'snd', s: 3.5, e: 1, c: 'chatty' }] },
+  'Robot asustado': { d: 5, c: [{ k: 'snd', s: 0, e: 1, c: 'scream' }, { k: 'mov', s: 0, e: 1.2, a: 'back', v: 120 }, { k: 'led', s: 0, e: 5, c: '#ffffff', fx: 'blink' }, { k: 'head', s: 1.2, e: 3, a: 120, sw: true }, { k: 'snd', s: 3, e: 1, c: 'sad' }] },
+  'Baile galáctico': { d: 12, c: [{ k: 'led', s: 0, e: 3, c: '#3a8bff', fx: 'pulse', h: true }, { k: 'snd', s: 0, e: 1, c: 'hey' }, { k: 'head', s: 0, e: 3, a: 70, sw: true }, { k: 'mov', s: 3, e: 3, a: 'wig', v: 80 }, { k: 'led', s: 3, e: 3, c: '#ffcc00', fx: 'blink', l: true }, { k: 'snd', s: 3, e: 1, c: 'excited' }, { k: 'mov', s: 6.5, e: 2, a: 'spin', v: 100 }, { k: 'led', s: 6, e: 6, c: '#ff00ff', fx: 'rainbow', h: true, l: true }, { k: 'head', s: 9, e: 3, a: 90, sw: true }, { k: 'snd', s: 9, e: 1, c: 'laugh' }, { k: 'snd', s: 11, e: 1, c: 'positive' }] },
+};
+const stCopy = o => JSON.parse(JSON.stringify(o));
+function stValid(o) {
+  if (!o || typeof o !== 'object' || !Array.isArray(o.c)) return null;
+  const num = (v, a, b, def) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : def; };
+  const d = num(o.d, 2, 60, 10);
+  const c = o.c.slice(0, 120).map(x => {
+    if (!x || !ST_TR[x.k]) return null; const s = num(x.s, 0, d - 0.1, 0), r = { k: x.k, s, e: num(x.e, 0.1, d - s, 1) };
+    if (x.k === 'mov') { r.a = ST_MOV[x.a] ? x.a : 'fwd'; r.v = num(x.v, 10, ['left', 'right', 'spin'].includes(r.a) ? 360 : 255, 80); }
+    if (x.k === 'head') { r.a = num(x.a, -160, 180, 0); r.sw = !!x.sw; }
+    if (x.k === 'led') { r.c = /^#[0-9a-f]{6}$/i.test(x.c) ? x.c : '#3a8bff'; r.fx = ST_FX[x.fx] ? x.fx : 'solid'; r.h = !!x.h; r.l = !!x.l; }
+    if (x.k === 'snd') r.c = ST_SND[x.c] ? x.c : 'chatty';
+    return r;
+  }).filter(Boolean);
+  const n = String(o.n || 'Animación').replace(/[<>]/g, '').slice(0, 24);
+  return { n: clean(n) ? n : 'Animación', d, c };
+}
+const STU = Object.assign({ list: [], cur: 0 }, JSON.parse(localStorage.getItem('r2anims') || '{}'));
+STU.list = (STU.list || []).map(stValid).filter(Boolean);
+if (!STU.list.length) STU.list = [Object.assign({ n: 'Mi saludo' }, stCopy(ST_TPL['Saludo'])), Object.assign({ n: 'Fiesta' }, stCopy(ST_TPL['Fiesta']))];
+let stPxs = 60, stSel = -1, stPh = 0, stTok = 0;
+const stSave = () => { try { localStorage.setItem('r2anims', JSON.stringify({ list: STU.list, cur: STU.cur })); } catch (e) {} };
+const stCur = () => STU.list[STU.cur] || STU.list[0];
+const hex2rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function stLabel(c) {
+  if (c.k === 'mov') return ST_MOV[c.a][0] + ' ' + ST_MOV[c.a][1];
+  if (c.k === 'head') return (c.sw ? '↔️ ' : '🔄 ') + Math.round(c.a) + '°';
+  if (c.k === 'led') return (c.fx === 'rainbow' ? '🌈' : '●') + ' ' + ST_FX[c.fx];
+  return ST_SND[c.c] || c.c;
+}
+// ---------- motor de reproducción (robot y/o simulación) ----------
+function stStop() { stTok = 0; }
+async function stPlay(an, opts = {}) {
+  an = stValid(an); if (!an) return false;
+  const real = !opts.sim; if (real && needConn()) return false;
+  if (stTok && !opts.force) { stStop(); cmd.stop(); return false; }
+  if (real && busy() && !opts.keep) $('#stopAll').click();
+  const tk = Date.now() + Math.random(); stTok = tk; const al = () => stTok === tk;
+  const moving = an.c.some(c => c.k === 'mov' && ['fwd', 'back', 'left', 'right', 'spin'].includes(c.a));
+  if (real && moving && stance !== 1) { cmd.legs(1); await waitA(1500, al); }
+  if (opts.at) { while (al() && opts.at - Date.now() > 0) await sleep(Math.min(40, opts.at - Date.now())); }
+  if (!al()) return false;
+  const clips = an.c.slice().sort((a, b) => a.s - b.s), st = new Uint8Array(clips.length);
+  const h0 = real ? lastHeading : 0; let h = h0, x = 0, y = 0, dome = 0, col = '#3a8bff', lastSend = 0, holo = 0, logic = 0; const trail = [[0, 0]];
+  const t0 = performance.now(); let tPrev = 0, ledKey = '';
+  const led = (r, g, b, hv, lv) => { const k = r + ',' + g + ',' + b + ',' + hv + ',' + lv; if (k === ledKey) return; ledKey = k; col = `rgb(${r},${g},${b})`; holo = hv; logic = lv; if (real) cmd.leds({ ...rgb(r, g, b), [LED.HOLO]: hv, [LED.LOGIC]: lv }); };
+  try {
+    while (al()) {
+      const t = (performance.now() - t0) / 1000, dt = t - tPrev; tPrev = t; if (t > an.d) break;
+      let spd = 0, turnTo = null;
+      clips.forEach((c, i) => {
+        const p = t - c.s; if (p < 0) return;
+        const on = p <= c.e;
+        if (!st[i]) { st[i] = 1;
+          if (c.k === 'snd' && real) { mindSuppress = true; cmd.sound(pickArr(R2CAT[c.c] || R2CAT.chatty)); mindSuppress = false; }
+          if (c.k === 'head' && !c.sw) { dome = c.a; if (real) cmd.dome(c.a); }
+          if (c.k === 'mov') { c._h = h; if (real) { if (c.a === 'wig') cmd.legs(3); if (c.a === 'legs2') cmd.legs(2); if (c.a === 'legs3') cmd.legs(1); } }
+        }
+        if (on) {
+          const q = Math.min(1, p / c.e);
+          if (c.k === 'mov') {
+            if (c.a === 'fwd') spd = c.v; else if (c.a === 'back') spd = -c.v;
+            else if (c.a === 'left' || c.a === 'right') turnTo = c._h + (c.a === 'right' ? 1 : -1) * c.v * q;
+            else if (c.a === 'spin') turnTo = c._h + 360 * Math.max(1, Math.round(c.v / 100)) * q;
+          }
+          if (c.k === 'head' && c.sw) { dome = Math.round(c.a * Math.sin(p * Math.PI * 2 / 1.2)); if (real && performance.now() - lastSend > 180) cmd.dome(dome); }
+          if (c.k === 'led') {
+            const [r, g, b] = hex2rgb(c.c), hv = c.h ? 255 : 0, lv = c.l ? 255 : 0, ph = Math.floor(p * 4);
+            if (c.fx === 'solid') led(r, g, b, hv, lv);
+            else if (c.fx === 'off') led(0, 0, 0, 0, 0);
+            else if (c.fx === 'blink') ph % 2 ? led(0, 0, 0, 0, 0) : led(r, g, b, hv, lv);
+            else if (c.fx === 'pulse') { const k = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(p * Math.PI * 2)), kq = Math.round(k * 4) / 4; led(Math.round(r * kq), Math.round(g * kq), Math.round(b * kq), hv, lv); }
+            else if (c.fx === 'rainbow') { const R = RAINBOW[ph % 6]; led(R[0], R[1], R[2], ph % 2 ? hv : 0, ph % 2 ? 0 : lv); }
+          }
+        } else if (st[i] === 1) { st[i] = 2;
+          if (c.k === 'mov') { if (c.a === 'left' || c.a === 'right' || c.a === 'spin') h = (((c._h + (c.a === 'right' ? c.v : c.a === 'left' ? -c.v : 0)) % 360) + 360) % 360; if (c.a === 'wig' && real) cmd.legs(0); }
+          if (c.k === 'head' && c.sw) { dome = 0; if (real) cmd.dome(0); }
+        }
+      });
+      const hh = turnTo != null ? turnTo : h;
+      x += Math.sin(hh * Math.PI / 180) * M_PER_S_AT_FULL * spd / 255 * dt; y += Math.cos(hh * Math.PI / 180) * M_PER_S_AT_FULL * spd / 255 * dt;
+      if (Math.abs(spd) > 0) { const L = trail[trail.length - 1]; if (Math.hypot(L[0] - x, L[1] - y) > 0.02) trail.push([x, y]); }
+      if (real && performance.now() - lastSend > 180) { lastSend = performance.now(); cmd.roll(spd, hh); }
+      if (opts.draw !== false) { stPh = t; stDrawSim(x, y, hh, dome, col, holo, logic, trail, t); if (opts.ui !== false) stDraw(); }
+      await sleep(50);
+    }
+  } finally {
+    if (real) { cmd.roll(0, h); }
+    if (stTok === tk) stTok = 0; if (opts.ui !== false) { stPh = 0; stDraw(); } stBtns();
+  }
+  if (real && typeof dnCoopAdd === 'function') dnCoopAdd('trucos', 1);
+  return true;
+}
+// ---------- dibujo ----------
+function stDrawSim(x, y, h, dome, col, holo, logic, trail, t) {
+  const c = $('#stSim'); if (!c || !c.offsetParent) return; const g = c.getContext('2d'), W = c.width, H = c.height, S = 120;
+  let cx = 0, cy = 0; trail.forEach(([a, b]) => { cx += a; cy += b; }); cx /= trail.length; cy /= trail.length;
+  const X = v => W / 2 + (v - cx) * S, Y = v => H / 2 - (v - cy) * S;
+  g.fillStyle = '#0b1020'; g.fillRect(0, 0, W, H); g.strokeStyle = '#18233d'; g.lineWidth = 1;
+  for (let i = -6; i <= 6; i++) { g.beginPath(); g.moveTo(X(cx + i * 0.25), 0); g.lineTo(X(cx + i * 0.25), H); g.stroke(); g.beginPath(); g.moveTo(0, Y(cy + i * 0.25)); g.lineTo(W, Y(cy + i * 0.25)); g.stroke(); }
+  g.strokeStyle = '#f5a142'; g.lineWidth = 3; g.beginPath(); trail.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.lineTo(X(x), Y(y)); g.stroke();
+  const px = X(x), py = Y(y), a = h * Math.PI / 180, da = (h + dome) * Math.PI / 180;
+  g.shadowColor = col; g.shadowBlur = 25; g.fillStyle = '#dfe6f3'; g.beginPath(); g.arc(px, py, 22, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = col; g.beginPath(); g.arc(px, py, 13, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.sin(a) * 34, py - Math.cos(a) * 34); g.stroke();
+  g.fillStyle = holo ? '#9fe8ff' : '#223'; g.beginPath(); g.arc(px + Math.sin(da) * 15, py - Math.cos(da) * 15, 6, 0, 7); g.fill();
+  if (logic) { g.fillStyle = '#ff5b5b'; g.fillRect(px - 4, py + 4, 8, 4); }
+  g.font = '18px sans-serif'; g.fillStyle = '#ccd'; g.fillText('🖥️ Vista previa · ' + t.toFixed(1) + ' s', 12, 26);
+}
+function stDraw() {
+  const an = stCur(), cv = $('#stCv'), wrap = $('#stWrap'); if (!cv || !an) return;
+  const dpr = window.devicePixelRatio || 1, cssW = Math.max(wrap.clientWidth || 300, an.d * stPxs + 30), H = 232;
+  if (cv._w !== cssW || cv._d !== dpr) { cv._w = cssW; cv._d = dpr; cv.style.width = cssW + 'px'; cv.style.height = H + 'px'; cv.width = cssW * dpr; cv.height = H * dpr; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cssW, H);
+  g.fillStyle = '#0b1020'; g.fillRect(0, 0, cssW, H);
+  g.fillStyle = '#9aa7c2'; g.font = '11px sans-serif'; g.strokeStyle = '#1e2a44';
+  const step = stPxs >= 50 ? 1 : stPxs >= 25 ? 2 : 5;
+  for (let s = 0; s <= an.d; s += step) { const X = 10 + s * stPxs; g.beginPath(); g.moveTo(X, 18); g.lineTo(X, H); g.stroke(); g.fillText(s + 's', X + 2, 12); }
+  Object.keys(ST_TR).forEach((k, r) => { const y = 24 + r * 52; g.fillStyle = r % 2 ? '#0e1528' : '#111a30'; g.fillRect(10, y, an.d * stPxs, 50); g.globalAlpha = 0.35; g.font = '22px sans-serif'; g.fillText(ST_TR[k][0], 14, y + 33); g.globalAlpha = 1; });
+  an.c.forEach((c, i) => {
+    const r = Object.keys(ST_TR).indexOf(c.k), y = 26 + r * 52, X = 10 + c.s * stPxs, W = Math.max(8, c.e * stPxs);
+    g.fillStyle = c.k === 'led' ? c.c : ST_TR[c.k][2]; g.globalAlpha = 0.9; g.beginPath(); g.roundRect ? g.roundRect(X, y, W, 46, 8) : g.rect(X, y, W, 46); g.fill(); g.globalAlpha = 1;
+    if (i === stSel) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); g.lineWidth = 1; g.fillStyle = '#fff'; g.fillRect(X + W - 6, y + 12, 4, 22); }
+    g.save(); g.beginPath(); g.rect(X, y, W, 46); g.clip(); g.fillStyle = c.k === 'led' && (hex2rgb(c.c).reduce((a, b) => a + b) > 450) ? '#111' : '#fff'; g.font = '12px sans-serif'; g.fillText(stLabel(c), X + 5, y + 27); g.restore();
+  });
+  const P = 10 + stPh * stPxs; g.strokeStyle = '#ff4b4b'; g.lineWidth = 2; g.beginPath(); g.moveTo(P, 14); g.lineTo(P, H); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#ff4b4b'; g.beginPath(); g.moveTo(P - 6, 14); g.lineTo(P + 6, 14); g.lineTo(P, 22); g.fill();
+  if (stTok && P > wrap.scrollLeft + wrap.clientWidth - 30) wrap.scrollLeft = P - 60;
+}
+function stBtns() { const b = $('#stPlay'); if (b) b.textContent = stTok ? '⏹️ Detener' : '▶️ Reproducir en R2'; }
+function stUI() {
+  const an = stCur(); if (!an) return;
+  $('#stList').innerHTML = STU.list.map((a, i) => `<option value="${i}"${i === STU.cur ? ' selected' : ''}>🎬 ${esc(a.n)} (${a.d}s)</option>`).join('');
+  $('#stName').value = an.n; $('#stDur').value = an.d; stEditUI(); stDraw();
+}
+function stEditUI() {
+  const an = stCur(), c = an.c[stSel], el = $('#stEdit'); if (!c) { el.innerHTML = '<p class="hint" style="margin:8px 0">Toca un bloque para editarlo.</p>'; return; }
+  const opt = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${Array.isArray(l) ? l.join(' ') : l}</option>`).join('');
+  let f = `<div class="row"><b style="flex:0 0 auto">${ST_TR[c.k][0]} ${ST_TR[c.k][1]}</b><label class="hint">Inicio <input type="number" data-sf="s" step="0.1" min="0" value="${c.s.toFixed(1)}" style="width:64px"></label><label class="hint">Dura <input type="number" data-sf="e" step="0.1" min="0.1" value="${c.e.toFixed(1)}" style="width:64px"></label></div>`;
+  if (c.k === 'mov') f += `<div class="row"><select data-sf="a">${opt(ST_MOV, c.a)}</select><label class="hint">${c.a === 'left' || c.a === 'right' ? 'Grados' : c.a === 'spin' ? 'Vueltas ×100' : 'Velocidad'} <input type="range" data-sf="v" min="10" max="${c.a === 'left' || c.a === 'right' ? 360 : 200}" value="${c.v}"> <b>${c.v}</b></label></div>`;
+  if (c.k === 'head') f += `<div class="row"><label class="hint">Ángulo <input type="range" data-sf="a" min="-160" max="180" value="${c.a}"> <b>${c.a}°</b></label><label class="sw"><span>↔️ Vaivén</span><input type="checkbox" data-sf="sw"${c.sw ? ' checked' : ''}></label></div>`;
+  if (c.k === 'led') f += `<div class="row"><input type="color" data-sf="c" value="${c.c}" style="height:40px"><select data-sf="fx">${opt(ST_FX, c.fx)}</select></div><div class="row"><label class="sw"><span>🔵 Holoproyector</span><input type="checkbox" data-sf="h"${c.h ? ' checked' : ''}></label><label class="sw"><span>🔴 Luz lógica</span><input type="checkbox" data-sf="l"${c.l ? ' checked' : ''}></label></div>`;
+  if (c.k === 'snd') f += `<select data-sf="c" style="width:100%">${opt(ST_SND, c.c)}</select>`;
+  f += `<div class="row" style="margin-top:6px"><button class="b" id="stCTest">▶️ Probar bloque</button><button class="b" id="stCDup">📄 Duplicar</button><button class="b danger" id="stCDel">🗑️ Borrar</button></div>`;
+  el.innerHTML = f;
+}
+$('#stEdit').addEventListener('input', e => {
+  const k = e.target.dataset.sf, an = stCur(), c = an.c[stSel]; if (!k || !c) return;
+  let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (['s', 'e', 'v'].includes(k) || (k === 'a' && c.k === 'head')) v = +v;
+  c[k] = v; Object.assign(c, stValid({ d: an.d, c: [c] }).c[0]); stSave(); stDraw();
+  if (e.type === 'input' && e.target.type === 'range') { const b = e.target.parentNode.querySelector('b'); if (b) b.textContent = v + (c.k === 'head' ? '°' : ''); }
+  if (e.target.tagName === 'SELECT') stEditUI();
+});
+$('#stEdit').addEventListener('change', e => { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') { stEditUI(); stDraw(); } });
+$('#stEdit').addEventListener('click', e => {
+  const an = stCur(), c = an.c[stSel]; if (!c) return;
+  if (e.target.id === 'stCDel') { an.c.splice(stSel, 1); stSel = -1; stSave(); stEditUI(); stDraw(); }
+  if (e.target.id === 'stCDup') { const n = stCopy(c); n.s = Math.min(an.d - 0.1, c.s + c.e); n.e = Math.min(n.e, an.d - n.s); an.c.push(n); stSel = an.c.length - 1; stSave(); stEditUI(); stDraw(); }
+  if (e.target.id === 'stCTest') { const t = stCopy(c); t.s = 0; stPlay({ n: 'Prueba', d: Math.max(2, t.e + 0.5), c: [t] }, { ui: false }); }
+});
+// arrastrar / tocar la línea de tiempo
+{
+  const cv = $('#stCv'), wrap = $('#stWrap'); let drag = null;
+  const hit = (x, y) => { const an = stCur(); for (let i = an.c.length - 1; i >= 0; i--) { const c = an.c[i], r = Object.keys(ST_TR).indexOf(c.k), Y = 26 + r * 52, X = 10 + c.s * stPxs, W = Math.max(8, c.e * stPxs); if (x >= X - 4 && x <= X + W + 8 && y >= Y && y <= Y + 46) return { i, edge: x > X + W - 14 }; } return null; };
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = hit(x, y), an = stCur();
+    drag = { x0: e.clientX, sl: wrap.scrollLeft, moved: false, h, s0: h ? an.c[h.i].s : 0, e0: h ? an.c[h.i].e : 0, x, y };
+    if (h) { stSel = h.i; stEditUI(); stDraw(); }
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 4) drag.moved = true; if (!drag.moved) return;
+    const an = stCur();
+    if (drag.h) { const c = an.c[drag.h.i], ds = Math.round(dx / stPxs * 10) / 10;
+      if (drag.h.edge) c.e = Math.max(0.1, Math.min(an.d - c.s, drag.e0 + ds)); else c.s = Math.max(0, Math.min(an.d - c.e, drag.s0 + ds));
+      stDraw();
+    } else wrap.scrollLeft = drag.sl - dx;
+  });
+  cv.addEventListener('pointerup', () => {
+    if (!drag) return; const an = stCur();
+    if (drag.h && drag.moved) { stSave(); stEditUI(); }
+    if (!drag.moved && !drag.h) { stPh = Math.max(0, Math.min(an.d, Math.round((drag.x - 10) / stPxs * 10) / 10)); stSel = -1; stEditUI(); stDraw(); }
+    drag = null;
+  });
+  cv.addEventListener('pointercancel', () => { drag = null; });
+}
+$$('[data-sadd]').forEach(b => b.onclick = () => {
+  const k = b.dataset.sadd, an = stCur(), s = Math.min(an.d - 0.5, stPh), base = { k, s, e: k === 'snd' ? 1 : k === 'mov' ? 1.5 : 2 };
+  const c = Object.assign(base, { mov: { a: 'fwd', v: 80 }, head: { a: 60, sw: false }, led: { c: '#3a8bff', fx: 'solid', h: false, l: false }, snd: { c: 'excited' } }[k]);
+  const ov = an.c.filter(x => x.k === k && x.s < c.s + c.e && x.s + x.e > c.s); if (ov.length) { const end = Math.max(...ov.map(x => x.s + x.e)); if (end < an.d - 0.3) c.s = Math.round(end * 10) / 10; }
+  c.e = Math.min(c.e, an.d - c.s); an.c.push(c); stSel = an.c.length - 1; stPh = Math.min(an.d, s + c.e); stSave(); stEditUI(); stDraw();
+});
+$('#stList').onchange = e => { STU.cur = +e.target.value; stSel = -1; stPh = 0; stSave(); stUI(); };
+$('#stName').onchange = e => { const v = e.target.value.trim().slice(0, 24); if (v && !clean(v)) { toast('Ese nombre no está permitido'); e.target.value = stCur().n; return; } stCur().n = v || 'Animación'; stSave(); stUI(); };
+$('#stDur').onchange = e => { const an = stCur(); an.d = Math.max(2, Math.min(60, Math.round(+e.target.value || 10))); Object.assign(an, stValid(an)); stSave(); stUI(); };
+$('#stNew').onclick = () => { STU.list.push({ n: 'Nueva animación', d: 10, c: [] }); STU.cur = STU.list.length - 1; stSel = -1; stPh = 0; stSave(); stUI(); };
+$('#stDup').onclick = () => { const a = stCopy(stCur()); a.n = (a.n + ' (copia)').slice(0, 24); STU.list.push(a); STU.cur = STU.list.length - 1; stSave(); stUI(); };
+$('#stDel').onclick = async () => { if (STU.list.length < 2) return toast('Debe quedar al menos una animación'); if ((await r2Dialog('¿Borrar "' + esc(stCur().n) + '"?', { choices: ['🗑️ Sí, borrar'] })) !== 0) return; STU.list.splice(STU.cur, 1); STU.cur = 0; stSel = -1; stSave(); stUI(); };
+$('#stZoomI').onclick = () => { stPxs = Math.min(200, stPxs * 1.4); stDraw(); };
+$('#stZoomO').onclick = () => { stPxs = Math.max(15, stPxs / 1.4); stDraw(); };
+$('#stPlay').onclick = () => { if (stTok) { stStop(); cmd.stop(); stBtns(); return; } stPlay(stCur()); stBtns(); };
+$('#stPrev').onclick = () => { if (stTok) { stStop(); return; } stPlay(stCur(), { sim: true }); };
+$('#stTpl').onclick = () => { const b = $('#stTplBox'); b.style.display = b.style.display === 'none' ? '' : 'none'; b.innerHTML = Object.keys(ST_TPL).map(k => `<button class="b" data-stt="${esc(k)}">✨ ${esc(k)}</button>`).join(''); };
+$('#stTplBox').onclick = e => { const b = e.target.closest('[data-stt]'); if (!b) return; STU.list.push(Object.assign({ n: b.dataset.stt }, stCopy(ST_TPL[b.dataset.stt]))); STU.cur = STU.list.length - 1; stSel = -1; stSave(); stUI(); $('#stTplBox').style.display = 'none'; toast('✨ Plantilla agregada: ' + b.dataset.stt); };
+$('#stExp').onclick = () => { const a = stCur(), t = JSON.stringify({ r2anim: 1, ...a }); if (!saveFile('r2-animacion-' + a.n.replace(/\W+/g, '_') + '.json', t)) shareText('Animación de R2', t); else toast('📤 Archivo descargado'); };
+$('#stImp').onclick = async () => { const t = await r2Dialog('Pega aquí la animación (texto JSON)', { text: '', rows: 6 }); if (!t) return; try { const a = stValid(JSON.parse(t)); if (!a) throw 0; STU.list.push(a); STU.cur = STU.list.length - 1; stSave(); stUI(); toast('📥 Animación importada'); } catch (e) { toast('No es una animación válida'); } };
+window.addEventListener('resize', () => { if ($('#t-studio').classList.contains('act')) stDraw(); });
+$$('nav button[data-tab="t-studio"]').forEach(b => b.addEventListener('click', () => setTimeout(stUI, 30)));
+stUI();
+
+/* =====================================================================
+   DROIDNET: red social internacional de droides (sobre la Red Galáctica)
+   perfiles de droide, solicitudes, bloqueo, reportes, mensajes que se
+   vuelven acciones (con permiso del dueño), videollamadas, competencias,
+   biblioteca de creadores, clubes, eventos sincronizados y pasaporte
+   ===================================================================== */
+const DN = Object.assign({ handle: '', cc: '', motto: 0, priv: false, ask: true, notif: true, born: '', clubs: [], mem: {}, gifts: [], inbox: [], greet: {}, liked: {}, best: {}, coopDone: {}, bdYear: 0 }, JSON.parse(localStorage.getItem('r2dn') || '{}'));
+const dnSave = () => { try { localStorage.setItem('r2dn', JSON.stringify(DN)); } catch (e) {} };
+if (!DN.since) { DN.since = today(); dnSave(); }
+// cumpleaños: el que elija el dueño, o el aniversario del droide en DroidNet (desde el año siguiente)
+const dnBorn = () => DN.born || (DN.since && DN.since.slice(0, 4) < today().slice(0, 4) ? DN.since.slice(5) : '');
+const PASS = Object.assign({ cc: {}, ev: [], comp: [], coop: 0, calls: 0 }, JSON.parse(localStorage.getItem('r2pass') || '{}'));
+const passSave = () => { try { localStorage.setItem('r2pass', JSON.stringify(PASS)); } catch (e) {} };
+const COUNTRIES = [['CO', 'Colombia'], ['MX', 'México'], ['AR', 'Argentina'], ['CL', 'Chile'], ['PE', 'Perú'], ['EC', 'Ecuador'], ['VE', 'Venezuela'], ['BO', 'Bolivia'], ['PY', 'Paraguay'], ['UY', 'Uruguay'], ['PA', 'Panamá'], ['CR', 'Costa Rica'], ['GT', 'Guatemala'], ['HN', 'Honduras'], ['SV', 'El Salvador'], ['NI', 'Nicaragua'], ['DO', 'Rep. Dominicana'], ['CU', 'Cuba'], ['PR', 'Puerto Rico'], ['ES', 'España'], ['US', 'Estados Unidos'], ['CA', 'Canadá'], ['BR', 'Brasil'], ['GB', 'Reino Unido'], ['FR', 'Francia'], ['DE', 'Alemania'], ['IT', 'Italia'], ['PT', 'Portugal'], ['NL', 'Países Bajos'], ['CH', 'Suiza'], ['SE', 'Suecia'], ['JP', 'Japón'], ['KR', 'Corea del Sur'], ['CN', 'China'], ['IN', 'India'], ['AU', 'Australia'], ['NZ', 'Nueva Zelanda'], ['ZA', 'Sudáfrica'], ['XX', 'Planeta secreto']];
+const flag = cc => cc && cc !== 'XX' && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map(c => 127397 + c.charCodeAt(0))) : '🪐';
+const ccName = cc => (COUNTRIES.find(c => c[0] === cc) || [0, 'la galaxia'])[1];
+const MOTTOS = ['¡Bip bup, a la aventura!', 'Explorador de la galaxia', 'Bailarín profesional', 'Ingeniero de droides', 'Piloto rebelde', 'Amigo de todos los droides', 'Coleccionista de tornillos', 'Que la Fuerza me acompañe', 'Rápido como el hiperespacio', 'Pequeño pero valiente', 'Experto en travesuras', 'Guardián de la base'];
+const DNK = { hola: ['👋', 'Hola', 'gira la cabeza y saluda'], amor: ['❤️', 'Te quiero', 'hace sonidos cariñosos'], felic: ['🎉', 'Felicitaciones', 'hace un baile'], broma: ['😜', 'Broma', 'hace sonidos graciosos'], regalo: ['🎁', 'Regalo', 'animación sorpresa'], invit: ['🚀', 'Invitación', 'señal de misión'], cumple: ['🎂', 'Feliz cumpleaños', 'celebra tu cumpleaños'], imita: ['🪞', 'Imítame', 'repite unos movimientos'],
+  risa: ['😂', 'Risa', 'se ríe'], baile: ['💃', 'Baile', 'baila'], susto: ['😱', 'Susto', 'se asusta'], reto: ['⚔️', 'Reto', 'te reta'] };
+const GIFTS = { tornillo: ['🔩', 'Tornillo dorado'], estrella: ['🌟', 'Estrella fugaz'], cristal: ['💎', 'Cristal kyber'], pila: ['🔋', 'Pila infinita'], flor: ['🌸', 'Flor de Naboo'], medalla: ['🏅', 'Medalla rebelde'], helado: ['🍧', 'Helado de refrigerante'], planeta: ['🪐', 'Mini planeta'] };
+const IMIT_K = ['dl', 'dr', 'dc', 'tl', 'tr', 'red', 'blue', 'green', 'happy', 'sad', 'dance'];
+const REPORT_R = ['😠 Contenido inapropiado', '😢 Acoso o molestias', '📢 Spam', '🎭 Se hace pasar por otro', '❓ Otro motivo'];
+const dnOn = () => !!(fbx && fbUser && prof);
+let dnTok = 0, dnClk = 0, dnClkAt = 0, dnLastPriv = null, dnView = 'inbox';
+const serverNow = () => Date.now() + dnClk;
+const dnMe = () => fbUser && fbUser.uid;
+const FVst = () => fbx.FV.serverTimestamp();
+function memo(id, h) { const m = DN.mem[id] = DN.mem[id] || { h: h || '', first: today(), s: 0, r: 0, g: 0, c: 0, co: 0, last: '' }; if (h) m.h = h; return m; }
+function dnStats() { return { lv: levelOf(advCount()), fr: Object.keys(friends || {}).length, mis: (mind.counts.mission || 0) + (typeof ALIVE !== 'undefined' ? ALIVE.missions || 0 : 0), stamps: passStamps().total }; }
+function stampCC(cc) { if (cc && cc !== 'XX' && /^[A-Z]{2}$/.test(cc) && !PASS.cc[cc]) { PASS.cc[cc] = today(); passSave(); if (dnOn()) toast('🛂 Nuevo sello en tu pasaporte: ' + flag(cc) + ' ' + ccName(cc)); } }
+// ---------- perfil público / privado ----------
+pubProfile = function () {
+  const base = { handle: DN.handle || '', droid: prof.droid, droidName: prof.droidName, av: prof.av, col: prof.col || 0, priv: !!DN.priv };
+  if (DN.priv) return base;                       // sin lastSeen: no aparece en las listas públicas
+  const d = myCardData(), st = dnStats();
+  return Object.assign(base, { pilot: d.pilot, side: d.side, planet: d.planet, code: d.code, adv: d.adv, ach: d.ach, lv: d.lv, plv: d.plv || 0, acc: d.acc || '', frame: d.frame || '', cc: DN.cc || '', motto: DN.motto || 0, fr: st.fr, mis: st.mis, stamps: st.stamps, clubs: DN.clubs.slice(0, 3), born: dnBorn(), lastSeen: FVst() });
+};
+const fullCard = () => { const p = DN.priv; DN.priv = false; const o = pubProfile(); DN.priv = p; o.priv = p; o.lastSeen = FVst(); return o; };
+netPushProfile = async function () {
+  if (!fbx || !fbUser || !prof) return; const ref = fbx.db.collection('profiles').doc(fbUser.uid);
+  try {
+    if (DN.priv !== dnLastPriv) { await ref.set(pubProfile()); dnLastPriv = DN.priv; } else await ref.set(pubProfile(), { merge: true });
+    const t0 = Date.now(), cr = ref.collection('card').doc('full'); await cr.set(fullCard());
+    if (Date.now() - dnClkAt > 600000) { const s = await cr.get(), ls = s.get('lastSeen'); if (ls && ls.toMillis) { dnClk = ls.toMillis() - (t0 + Date.now()) / 2; dnClkAt = Date.now(); } }
+  } catch (e) { log('Red: ' + e.message); }
+};
+function dnCard(p, extra = '', opts = {}) {
+  const md = MODELS[p.droid] || MODELS.r2d2, hidden = p.priv && !opts.friend && p.id !== dnMe();
+  return `<div class="dnCard">${opts.on ? '<i class="on"></i>' : ''}<div class="dnAv">${md.emo}<small>${p.av || ''}</small></div><div class="dnInfo"><b>${esc(p.droidName || md.name)} <span class="dnH">@${esc(p.handle || '?')}</span></b>` +
+    (hidden ? '<span>🔒 Perfil privado</span>' : `<span>${flag(p.cc)} ${esc(ccName(p.cc))}</span><span>💙 ${p.fr || 0} amigos · 🎖️ ${p.mis || 0} misiones · ⭐ nivel ${p.lv || 1}</span><i>“${esc(MOTTOS[p.motto || 0] || MOTTOS[0])}”</i>`) + `</div>${extra}</div>`;
+}
+function dnMeUI() {
+  const on = dnOn(); $('#dnOff').style.display = on ? 'none' : ''; $('#dnState').textContent = on ? '🟢 en línea' : (fbCfg() ? '⚪ sin sesión' : '⚪ red sin activar');
+  $('#dnMe').innerHTML = prof ? dnCard(Object.assign({ id: dnMe() }, myCardData(), dnStats(), { handle: DN.handle, cc: DN.cc, motto: DN.motto, priv: DN.priv }), DN.priv ? '<small class="dnBadge">🔒</small>' : '') : '<p class="hint">Primero crea tu tarjeta de piloto en 👥 Red.</p>';
+  $('#dnInN').textContent = DN.inbox.length ? '(' + DN.inbox.length + ')' : '';
+  if (!DN.handle && prof && !$('#dnSetupD').open) $('#dnSetupD').open = true;
+}
+$('#dnCountry').innerHTML = '<option value="">— Elige tu país —</option>' + COUNTRIES.map(([c, n]) => `<option value="${c}">${flag(c)} ${n}</option>`).join('');
+$('#dnMotto').innerHTML = MOTTOS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+const dnFormLoad = () => { $('#dnBorn').value = DN.born ? '2000-' + DN.born : ''; $('#dnHandle').value = DN.handle; $('#dnCountry').value = DN.cc; $('#dnMotto').value = DN.motto || 0; $('#dnPriv').checked = DN.priv; $('#dnAsk').checked = DN.ask; $('#dnNotif').checked = DN.notif; };
+dnFormLoad();
+async function dnClaim(h) {
+  const db = fbx.db, me = dnMe(), hl = h.toLowerCase(), r = db.collection('handles').doc(hl);
+  await db.runTransaction(async tx => { const s = await tx.get(r); if (s.exists && s.data().uid !== me) throw new Error('taken'); if (!s.exists) tx.set(r, { uid: me, h }); });
+  if (DN.handle && DN.handle.toLowerCase() !== hl) db.collection('handles').doc(DN.handle.toLowerCase()).delete().catch(() => {});
+}
+$('#dnSave').onclick = async () => {
+  const h = $('#dnHandle').value.trim().replace(/^@/, ''), cc = $('#dnCountry').value;
+  if (!/^[A-Za-z0-9_]{3,15}$/.test(h)) return toast('El @usuario debe tener de 3 a 15 letras, números o _');
+  if (!clean(h)) return toast('Ese @usuario no está permitido');
+  if (!cc) return toast('Elige tu país (solo se muestra la bandera)');
+  if (dnOn() && h !== DN.handle) { try { await dnClaim(h); } catch (e) { return toast(e.message === 'taken' ? '😕 Ese @usuario ya lo tiene otro droide' : 'No se pudo guardar: ' + e.message); } }
+  Object.assign(DN, { born: ($('#dnBorn').value || '').slice(5), handle: h, cc, motto: +$('#dnMotto').value, priv: $('#dnPriv').checked, ask: $('#dnAsk').checked, notif: $('#dnNotif').checked }); dnSave();
+  stampCC(cc); netPushProfile(); dnMeUI(); $('#dnSetupD').open = false; toast('💾 Perfil del droide guardado');
+};
+$('#dnGoNet').onclick = () => $('nav button[data-tab="t-net"]').click();
+// ---------- arranque y escuchas ----------
+const dnW = { cards: {}, unsub: {}, online: {}, reqIn: [], reqOut: [], blocks: {}, coop: [], calls: null, loaded: {} };
+{ const ns0 = netStart; netStart = function () { ns0(); dnStart(); }; const nx0 = netStop; netStop = function () { nx0(); dnStopW(); dnMeUI(); }; }
+function dnStopW() { Object.values(dnW.unsub).forEach(u => { try { u(); } catch (e) {} }); dnW.unsub = {}; dnW.cards = {}; dnW.online = {}; dnW.loaded = {}; }
+function dnStart() {
+  const db = fbx.db, me = dnMe(); dnLastPriv = null;
+  if (DN.handle) dnClaim(DN.handle).catch(e => { if (e.message === 'taken') { toast('Tu @' + DN.handle + ' ya lo usa otro droide. Elige otro en DroidNet.'); DN.handle = ''; dnSave(); dnFormLoad(); } });
+  unsub.push(db.collection('freqs').where('to', '==', me).onSnapshot(s => { dnW.reqIn = s.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(r => !dnW.blocks[r.from]); s.docChanges().forEach(ch => { if (ch.type === 'added' && dnW.loaded.req) { const r = ch.doc.data(); toast('🤝 @' + (r.h || '?') + ' quiere ser tu amigo'); } }); dnW.loaded.req = 1; dnRender(); }, e => log('DroidNet: ' + e.message)));
+  unsub.push(db.collection('freqs').where('from', '==', me).onSnapshot(s => { dnW.reqOut = s.docs.map(d => Object.assign({ id: d.id }, d.data())); dnRender(); }));
+  unsub.push(db.collection('profiles').doc(me).collection('blocks').onSnapshot(s => { dnW.blocks = {}; s.docs.forEach(d => dnW.blocks[d.id] = d.data()); dnRender(); }));
+  unsub.push(db.collection('calls').where('to', '==', me).where('st', '==', 'ring').onSnapshot(s => s.docChanges().forEach(ch => { if (ch.type === 'added') callIncoming(ch.doc); }), e => log('Llamadas: ' + e.message)));
+  unsub.push(db.collection('coop').where('m', 'array-contains', me).onSnapshot(s => { dnW.coop = s.docs.map(d => Object.assign({ id: d.id }, d.data())); coopCheck(); dnRender(); }));
+  dnMeUI(); dnRender(); evTick();
+}
+// tarjetas completas de amigos: presencia, cumpleaños, país
+{ const dn0 = drawNet; drawNet = function () { dn0(); dnFriendsSync(); }; }
+function dnFriendsSync() {
+  if (!dnOn()) return; const db = fbx.db, ids = Object.keys(friends);
+  Object.keys(dnW.unsub).forEach(id => { if (!friends[id]) { dnW.unsub[id](); delete dnW.unsub[id]; delete dnW.cards[id]; } });
+  ids.forEach(id => {
+    if (dnW.unsub[id]) return;
+    dnW.unsub[id] = db.collection('profiles').doc(id).collection('card').doc('full').onSnapshot(s => {
+      const c = s.data(); if (!c) return; dnW.cards[id] = Object.assign({ id }, c); stampCC(c.cc);
+      const on = isOnline(c), was = dnW.online[id]; dnW.online[id] = on;
+      if (was === false && on) dnFriendOnline(id, c);
+      dnRender();
+    }, () => {});
+  });
+}
+async function dnFriendOnline(id, c) {
+  if (!DN.notif) return; toast('🟢 ' + (MODELS[c.droid] || MODELS.r2d2).emo + ' @' + c.handle + ' se conectó');
+  if (!(bt.connected || bt.demo) || busy()) return;
+  const g = DN.greet[id];
+  if (g && g.startsWith('an:')) { const a = STU.list.find(x => x.n === g.slice(3)); if (a) return stPlay(a, { keep: true }); }
+  if (g === 'baile') { await wiggle(() => true, 4, 50); return; }
+  r2Say('hey', '¡Llegó mi amigo @' + c.handle + '! 🟢', null);
+}
+// ---------- mensajes que se vuelven acciones ----------
+sendBip = function (to, kind) { return dnSend(to, kind); };
+async function dnSend(to, kind, extra = {}) {
+  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); if (!DN.handle) { dnGo('friends'); $('#dnSetupD').open = true; return toast('Primero elige tu @usuario de droide'); }
+  const k = 'dnm_' + to, last = +(sessionStorage.getItem(k) || 0); if (Date.now() - last < 6000) return toast('Espera un momento antes de mandar otro mensaje');
+  sessionStorage.setItem(k, Date.now());
+  try {
+    await fbx.db.collection('bips').add(Object.assign({ from: dnMe(), fromName: prof.droidName.slice(0, 22), fromH: DN.handle, fromAv: prof.av, fromDroid: prof.droid, to, kind, ts: FVst() }, extra));
+    const m = memo(to, (dnW.cards[to] || friends[to] || {}).handle || (friends[to] || {}).h); m.s++; m.last = today(); dnSave();
+    toast('📡 ' + DNK[kind][0] + ' ' + DNK[kind][1] + ' enviado'); dayInc('bipOut'); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); dnCoopAdd('mensajes', 1);
+  } catch (e) { toast('No se pudo enviar: ' + (e.code === 'permission-denied' ? 'solo puedes escribir a tus amigos' : e.message)); }
+}
+gotBip = function (b) {
+  if (!b || dnW.blocks[b.from] || !DNK[b.kind]) return;
+  const it = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), from: b.from, h: b.fromH || b.fromName || 'amigo', n: b.fromName || '', av: b.fromAv || '', droid: b.fromDroid || 'r2d2', kind: b.kind, gift: GIFTS[b.gift] ? b.gift : '', seq: Array.isArray(b.seq) ? b.seq.filter(k => IMIT_K.includes(k)).slice(0, 8) : [], coop: typeof b.coop === 'string' ? b.coop.slice(0, 40) : '', t: Date.now() };
+  const m = memo(b.from, it.h); m.r++; m.last = today();
+  if (it.kind === 'regalo' && it.gift) { DN.gifts.unshift({ g: it.gift, h: it.h, t: Date.now() }); DN.gifts = DN.gifts.slice(0, 60); m.g++; }
+  mindEvent('chat');
+  if (!DN.ask && friends[b.from] && (bt.connected || bt.demo) && !busy()) { dnSave(); dnPlay(it); toast(DNK[it.kind][0] + ' @' + it.h + ': ' + DNK[it.kind][1]); return; }
+  DN.inbox.unshift(it); DN.inbox = DN.inbox.slice(0, 40); dnSave(); dnMeUI(); dnRender();
+  if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(R2CAT.hey)); mindSuppress = false; }
+  dnPopMsg(it);
+};
+function dnPopMsg(it) {
+  const p = $('#dnPop'); if (p.parentNode !== document.body) document.body.appendChild(p);
+  p.innerHTML = `<div class="dnPopIn"><div style="font-size:30px">${DNK[it.kind][0]}</div><div style="flex:1"><b>@${esc(it.h)}</b> te envió <b>${DNK[it.kind][1]}</b>${it.gift ? ' ' + GIFTS[it.gift][0] : ''}<br><small>R2 ${DNK[it.kind][2]}. ¿Lo dejas?</small></div></div><div class="row" style="margin-top:8px"><button class="b pri" data-pp="ok">✅ Sí, que lo haga</button><button class="b" data-pp="later">⏳ Después</button></div>`;
+  p.style.display = ''; clearTimeout(p._t); p._t = setTimeout(() => p.style.display = 'none', 15000);
+  p.onclick = e => { const b = e.target.closest('[data-pp]'); if (!b) return; p.style.display = 'none'; if (b.dataset.pp === 'ok') dnAcceptMsg(it.id); };
+}
+function dnAcceptMsg(id) { const i = DN.inbox.findIndex(x => x.id === id); if (i < 0) return; const it = DN.inbox[i]; if (!(bt.connected || bt.demo)) return toast('Conecta a R2 para que haga la acción'); DN.inbox.splice(i, 1); dnSave(); dnMeUI(); dnRender(); dnPlay(it); }
+async function dnPlay(it) {
+  if (needConn()) return false; if (busy()) $('#stopAll').click();
+  const tk = Date.now(); dnTok = tk; const al = () => dnTok === tk, n = '@' + it.h;
+  try {
+    switch (it.kind) {
+      case 'hola': cmd.dome(-70); xsnd('hey'); await waitA(650, al); cmd.dome(70); await waitA(650, al); cmd.dome(0); cmd.leds(rgb(0, 120, 255)); r2Say('hey', '¡' + n + ' nos saluda! 👋', null); await waitA(900, al); break;
+      case 'amor': for (let i = 0; i < 4 && al(); i++) { cmd.leds({ ...rgb(255, 30, 130), [LED.HOLO]: 255 }); await waitA(350, al); cmd.leds({ ...rgb(90, 0, 40), [LED.HOLO]: 0 }); await waitA(300, al); } r2Say('loving', n + ' dice que nos quiere. ❤️ ¡Yo también!', null); await waitA(800, al); break;
+      case 'felic': case 'baile': r2Say('excited', '¡' + n + ' nos felicita! ¡A bailar! 🎉', null); { const a = STU.list.find(x => x.n === 'Fiesta') || ST_TPL['Fiesta']; dnTok = 0; await stPlay(Object.assign({ n: 'Fiesta' }, a), { force: true, keep: true }); } break;
+      case 'broma': case 'risa': for (const c of ['laugh', 'chatty', 'laugh', 'scream', 'laugh']) { if (!al()) break; xsnd(c); cmd.dome(Math.random() < 0.5 ? -40 : 40); await waitA(700, al); } cmd.dome(0); r2Say('laugh', 'Jajaja, ' + n + ' es un bromista. 😜', null); break;
+      case 'regalo': rgbOff(); await waitA(800, al); xsnd('chatty'); await waitA(600, al); await rainbow(al, 1800); const g = GIFTS[it.gift] || GIFTS.estrella; r2Say('excited', '¡Sorpresa! ' + n + ' nos regaló ' + g[0] + ' ' + g[1] + '. 🎁', null); break;
+      case 'invit': for (let i = 0; i < 6 && al(); i++) { cmd.leds({ ...rgb(i % 2 ? 255 : 0, 0, i % 2 ? 0 : 255), [LED.HOLO]: i % 2 ? 255 : 0, [LED.LOGIC]: i % 2 ? 0 : 255 }); if (i % 2 === 0) xsnd('alarm'); await waitA(400, al); } cmd.leds(rgb(0, 120, 255)); r2Say('excited', '🚀 ¡Señal de misión de ' + n + '! ' + (it.coop ? 'Nos invitó a una misión cooperativa. Mírala en DroidNet → Amigos.' : '¡Vamos a la aventura!'), null); break;
+      case 'cumple': xsnd('excited'); await rainbow(al, 2500); r2Say('excited', '🎂 ¡' + n + ' nos desea feliz cumpleaños! 🎉', null); break;
+      case 'imita': if (it.seq.length) { dnTok = 0; r2Say('curious', 'Imitando a ' + n + '… 🪞', null); await scRun({ n: 'Imitación', e: '🪞', steps: it.seq.map(k => [k, SC_STEPS[k][3]]) }); } break;
+      case 'susto': r2Say('scream', '¡AAAH! ' + n + ' me asustó. 😱', null); cmd.dome(120); await waitA(500, al); cmd.dome(0); break;
+      case 'reto': r2Say('excited', '⚔️ ¡' + n + ' te reta! Mira las competencias en DroidNet → Mundial.', null); break;
+    }
+    dnCoopAdd('trucos', 1); return true;
+  } finally { if (dnTok === tk) dnTok = 0; }
+}
+// ---------- compositor de mensajes ----------
+async function dnCompose(to) {
+  const f = dnW.cards[to] || friends[to] || {}; const h = f.handle || f.h || 'amigo', ks = ['hola', 'amor', 'felic', 'broma', 'regalo', 'invit', 'cumple', 'imita'];
+  const i = await r2Dialog('📡 Mensaje para @' + esc(h) + '<br><small class="hint">Su droide lo hará cuando su dueño acepte.</small>', { choices: ks.map(k => `<span style="font-size:24px">${DNK[k][0]}</span><br><small>${DNK[k][1]}</small>`) });
+  if (i == null) return; const kind = ks[i];
+  if (kind === 'regalo') { const gk = Object.keys(GIFTS), j = await r2Dialog('🎁 Elige el regalo', { choices: gk.map(g => `<span style="font-size:24px">${GIFTS[g][0]}</span><br><small>${GIFTS[g][1]}</small>`) }); if (j == null) return; return dnSend(to, 'regalo', { gift: gk[j] }); }
+  if (kind === 'imita') { const seq = []; while (seq.length < 6) { const j = await r2Dialog('🪞 Movimiento ' + (seq.length + 1) + ' de 6<br><small>' + (seq.map(k => SC_STEPS[k][0]).join(' ') || '—') + '</small>', { choices: IMIT_K.map(k => SC_STEPS[k][0] + ' ' + SC_STEPS[k][1]).concat(seq.length ? ['📤 Enviar'] : []) }); if (j == null) return; if (j === IMIT_K.length) break; seq.push(IMIT_K[j]); } return dnSend(to, 'imita', { seq }); }
+  return dnSend(to, kind);
+}
+// ---------- amistades, bloqueo y reportes ----------
+async function dnRequest(uid, p) {
+  if (!dnOn()) return; if (!DN.handle) { $('#dnSetupD').open = true; dnGo('friends'); return toast('Primero elige tu @usuario de droide'); }
+  if (uid === dnMe()) return; if (friends[uid]) return toast('Ya son amigos 💙'); if (dnW.blocks[uid]) return toast('Desbloquéalo primero en 🛡️ Seguridad');
+  const back = dnW.reqIn.find(r => r.from === uid); if (back) return dnAccept(back);
+  try { await fbx.db.collection('freqs').doc(dnMe() + '_' + uid).set({ from: dnMe(), to: uid, h: DN.handle, n: prof.droidName.slice(0, 18), av: prof.av, droid: prof.droid, cc: DN.priv ? '' : (DN.cc || ''), th: String((p && p.handle) || '').slice(0, 15), ts: FVst() }); toast('🤝 Solicitud enviada a @' + ((p && p.handle) || '?')); }
+  catch (e) { toast('No se pudo enviar la solicitud'); log('freqs: ' + e.message); }
+}
+async function dnAccept(r) {
+  const db = fbx.db, me = dnMe(), b = db.batch();
+  b.set(db.collection('profiles').doc(me).collection('friends').doc(r.from), { since: FVst(), h: r.h || '', n: r.n || '', av: r.av || '', droid: r.droid || 'r2d2' });
+  b.set(db.collection('profiles').doc(r.from).collection('friends').doc(me), { since: FVst(), h: DN.handle, n: prof.droidName.slice(0, 18), av: prof.av, droid: prof.droid });
+  try { await b.commit(); await db.collection('freqs').doc(r.from + '_' + me).delete(); const m = memo(r.from, r.h); m.first = today(); dnSave(); stampCC(r.cc);
+    toast('💙 ¡Ahora eres amigo de @' + r.h + '!'); if (bt.connected || bt.demo) r2Say('excited', '¡Un nuevo amigo robot: @' + r.h + '! 🤝', null); netPushProfile();
+  } catch (e) { toast('No se pudo aceptar: ' + e.message); }
+}
+const dnReject = r => fbx.db.collection('freqs').doc(r.id).delete().catch(() => {});
+async function dnUnfriend(id) { const db = fbx.db, me = dnMe(); await Promise.all([db.collection('profiles').doc(me).collection('friends').doc(id).delete(), db.collection('profiles').doc(id).collection('friends').doc(me).delete()].map(p => p.catch(() => {}))); }
+async function dnBlock(id, h) {
+  if ((await r2Dialog('🚫 ¿Bloquear a @' + esc(h || '?') + '?<br><small class="hint">Dejará de ser tu amigo y no podrá escribirte ni enviarte solicitudes.</small>', { choices: ['🚫 Sí, bloquear'] })) !== 0) return;
+  const db = fbx.db, me = dnMe();
+  await db.collection('profiles').doc(me).collection('blocks').doc(id).set({ h: h || '', ts: FVst() }).catch(() => {});
+  await dnUnfriend(id); db.collection('freqs').doc(id + '_' + me).delete().catch(() => {}); db.collection('freqs').doc(me + '_' + id).delete().catch(() => {});
+  DN.inbox = DN.inbox.filter(x => x.from !== id); dnSave(); dnMeUI(); toast('🚫 Bloqueado');
+}
+const dnUnblock = id => fbx.db.collection('profiles').doc(dnMe()).collection('blocks').doc(id).delete().catch(() => {});
+async function dnReport(target, what, ref) {
+  const i = await r2Dialog('⚠️ ¿Por qué lo reportas?', { choices: REPORT_R }); if (i == null) return false;
+  try { await fbx.db.collection('reports').add({ from: dnMe(), target: target || '', what, ref: ref || '', reason: i, ts: FVst() }); toast('⚠️ Reporte enviado. Gracias por cuidar DroidNet.'); return true; } catch (e) { toast('No se pudo reportar'); return false; }
+}
+// ---------- vistas ----------
+function dnGo(v) { dnView = v; $$('#dnTabs [data-dv]').forEach(x => x.classList.toggle('act', x.dataset.dv === v)); $$('.dnV').forEach(x => x.style.display = x.id === 'dnV-' + v ? '' : 'none'); dnRender(true); }
+$$('#dnTabs [data-dv]').forEach(b => b.onclick = () => dnGo(b.dataset.dv));
+let dnRT = 0;
+function dnRender(now) {
+  if (!now) { clearTimeout(dnRT); dnRT = setTimeout(() => dnRender(true), 120); return; }
+  if (!$('#t-dnet').classList.contains('act')) return; dnMeUI();
+  const v = dnView; try { ({ inbox: inboxUI, friends: friendsUI, call: callListUI, comp: compUI, lib: libUI, clubs: clubsUI, events: dnEvUI, pass: passUI, safe: safeUI })[v](); } catch (e) { log('DroidNet UI: ' + e.message); }
+}
+$$('nav button[data-tab="t-dnet"]').forEach(b => b.addEventListener('click', () => setTimeout(() => dnRender(true), 30)));
+const needNet = el => { if (dnOn()) return false; $(el).innerHTML = '<p class="hint" style="text-align:center">🔌 Entra a la Red Galáctica (👥 Red) para usar esta sección.</p>'; return true; };
+function inboxUI() {
+  $('#dnInbox').innerHTML = DN.inbox.map(it => `<div class="dnMsg"><div style="font-size:28px">${DNK[it.kind][0]}</div><div style="flex:1"><b>@${esc(it.h)}</b> · ${DNK[it.kind][1]}${it.gift ? ' ' + GIFTS[it.gift][0] : ''}<br><small class="hint">R2 ${DNK[it.kind][2]} · ${new Date(it.t).toLocaleString()}</small><div class="row" style="margin-top:6px"><button class="b pri" data-ia="${it.id}">✅ Aceptar</button><button class="b" data-ix="${it.id}">🗑️</button><button class="b" data-ib="${it.id}">🚫</button><button class="b" data-ir="${it.id}">⚠️</button></div></div></div>`).join('') || '<p class="hint" style="text-align:center">📭 No tienes mensajes pendientes.</p>';
+  $('#dnGifts').innerHTML = DN.gifts.map(g => `<span title="De @${esc(g.h)}">${(GIFTS[g.g] || GIFTS.estrella)[0]}<small>@${esc(g.h)}</small></span>`).join('') || '<p class="hint">Aún no te han regalado nada.</p>';
+}
+$('#dnInbox').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.ia || b.dataset.ix || b.dataset.ib || b.dataset.ir, it = DN.inbox.find(x => x.id === id); if (!it) return;
+  if (b.dataset.ia) dnAcceptMsg(id);
+  if (b.dataset.ix) { DN.inbox = DN.inbox.filter(x => x.id !== id); dnSave(); dnRender(); }
+  if (b.dataset.ib && dnOn()) dnBlock(it.from, it.h);
+  if (b.dataset.ir && dnOn()) dnReport(it.from, 'mensaje', it.kind).then(ok => { if (ok) { DN.inbox = DN.inbox.filter(x => x.id !== id); dnSave(); dnRender(); } });
+};
+function friendsUI() {
+  if (needNet('#dnFriends')) { ['#dnReqIn', '#dnReqOut', '#dnBdays', '#dnCoop', '#dnFound'].forEach(s => $(s).innerHTML = ''); return; }
+  $('#dnReqIn').innerHTML = dnW.reqIn.length ? '<h3 style="margin:10px 0 4px">🤝 Solicitudes recibidas</h3>' + dnW.reqIn.map(r => dnCard({ handle: r.h, droidName: r.n, av: r.av, droid: r.droid, cc: r.cc, priv: !r.cc }, `<div class="pact"><button class="b pri" data-ra="${r.id}">✅</button><button class="b" data-rr="${r.id}">✖</button><button class="b" data-rb="${r.id}">🚫</button></div>`, { friend: true })).join('') : '';
+  $('#dnReqOut').innerHTML = dnW.reqOut.length ? '<p class="hint">⏳ Esperando respuesta de: ' + dnW.reqOut.map(r => `<span class="dnChip">@${esc(r.th || (dnW.cards[r.to] || {}).handle || '?')} <a data-rc="${r.id}">✖</a></span>`).join(' ') + '</p>' : '';
+  const td = today().slice(5), bd = Object.values(dnW.cards).filter(c => c.born === td);
+  $('#dnBdays').innerHTML = bd.map(c => `<div class="dnBday">🎂 ¡Hoy es el cumpleaños de <b>@${esc(c.handle)}</b>! <button class="b pri" data-bd="${c.id}">Enviar 🎂</button></div>`).join('');
+  const ids = Object.keys(friends).filter(id => !dnW.blocks[id]).sort((a, b) => (dnW.online[b] ? 1 : 0) - (dnW.online[a] ? 1 : 0));
+  $('#dnFriends').innerHTML = (ids.length ? '<h3 style="margin:10px 0 4px">💙 Mis amigos (' + ids.length + ')</h3>' : '') + ids.map(id => {
+    const c = dnW.cards[id] || { handle: friends[id].h, droidName: friends[id].n, av: friends[id].av, droid: friends[id].droid }, m = DN.mem[id] || {};
+    return dnCard(Object.assign({ id }, c), `<div class="pact"><button class="b" data-fm="${id}">📡</button><button class="b" data-fc="${id}">📞</button><button class="b" data-fx="${id}">⋯</button></div>`, { friend: true, on: dnW.online[id] }) +
+      `<div class="dnMem" id="dnMem-${id}" style="display:none"><small>🧠 Recuerdos: amigos desde ${m.first || '—'} · 📤 ${m.s || 0} enviados · 📥 ${m.r || 0} recibidos · 🎁 ${m.g || 0} regalos · 📞 ${m.c || 0} llamadas · 🤝 ${m.co || 0} misiones${m.last ? ' · último: ' + m.last : ''}</small><div class="row" style="margin-top:6px"><button class="b" data-fg="${id}">⭐ Saludo especial${DN.greet[id] ? ' ✔' : ''}</button><button class="b" data-fco="${id}">🤝 Misión</button></div><div class="row" style="margin-top:6px"><button class="b" data-fu="${id}">💔 Quitar</button><button class="b" data-fb="${id}">🚫 Bloquear</button><button class="b" data-fr="${id}">⚠️ Reportar</button></div></div>`;
+  }).join('') || '<p class="hint" style="text-align:center">Aún no tienes amigos robots. Búscalos por @usuario o desde 👥 Red.</p>';
+  coopUI();
+}
+$('#dnV-friends').addEventListener('click', async e => {
+  const b = e.target.closest('[data-ra],[data-rr],[data-rb],[data-rc],[data-bd],[data-fm],[data-fc],[data-fx],[data-fg],[data-fco],[data-fu],[data-fb],[data-fr],[data-addf]'); if (!b || !dnOn()) return; const d = b.dataset;
+  const req = id => dnW.reqIn.find(r => r.id === id);
+  if (d.ra) dnAccept(req(d.ra)); if (d.rr) dnReject(req(d.rr)); if (d.rb) { const r = req(d.rb); dnBlock(r.from, r.h); }
+  if (d.rc) fbx.db.collection('freqs').doc(d.rc).delete().catch(() => {});
+  if (d.bd) dnSend(d.bd, 'cumple'); if (d.fm) dnCompose(d.fm); if (d.fc) callStart(d.fc);
+  if (d.fx) { const el = $('#dnMem-' + d.fx); el.style.display = el.style.display === 'none' ? '' : 'none'; }
+  if (d.fg) { const opts = ['🔕 Ninguno', '🔊 Bip de saludo', '💃 Bailecito'].concat(STU.list.map(a => '🎬 ' + esc(a.n))); const i = await r2Dialog('⭐ ¿Qué hace R2 cuando este amigo se conecta?', { choices: opts }); if (i == null) return; DN.greet[d.fg] = i === 0 ? '' : i === 1 ? 'bip' : i === 2 ? 'baile' : 'an:' + STU.list[i - 3].n; dnSave(); dnRender(); }
+  if (d.fco) coopNew(d.fco);
+  if (d.fu) { if ((await r2Dialog('💔 ¿Quitar a este amigo?', { choices: ['Sí, quitar'] })) === 0) dnUnfriend(d.fu); }
+  if (d.fb) dnBlock(d.fb, (dnW.cards[d.fb] || {}).handle || friends[d.fb].h);
+  if (d.fr) dnReport(d.fr, 'perfil');
+  if (d.addf) dnRequest(d.addf, { handle: d.h });
+});
+$('#dnFindB').onclick = async () => {
+  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); const h = $('#dnFind').value.trim().replace(/^@/, '').toLowerCase(); if (!/^[a-z0-9_]{3,15}$/.test(h)) return toast('Escribe un @usuario válido');
+  try { const s = await fbx.db.collection('handles').doc(h).get(); if (!s.exists) { $('#dnFound').innerHTML = '<p class="hint">No encontré a @' + esc(h) + '.</p>'; return; }
+    const uid = s.data().uid, p = await fbx.db.collection('profiles').doc(uid).get(), d = Object.assign({ id: uid, handle: s.data().h }, p.data() || {});
+    $('#dnFound').innerHTML = dnCard(d, uid === dnMe() ? '<small>Tú</small>' : friends[uid] ? '<small>💙 Amigo</small>' : `<div class="pact"><button class="b pri" data-addf="${uid}" data-h="${esc(d.handle)}">➕ Solicitar</button></div>`);
+  } catch (e) { toast('No se pudo buscar'); }
+};
+// la lista de 👥 Red ahora manda solicitudes de amistad (no agrega directo) y abre el nuevo compositor
+$('#nList').addEventListener('click', e => { const a = e.target.closest('[data-add]'), t = e.target.closest('[data-bipto]'); if (a) { e.stopImmediatePropagation(); dnRequest(a.dataset.add, netList.find(p => p.id === a.dataset.add)); } if (t) { e.stopImmediatePropagation(); dnCompose(t.dataset.bipto); } }, true);
+function safeUI() {
+  const b = Object.entries(dnW.blocks); $('#dnBlocks').innerHTML = !dnOn() ? '<p class="hint">Entra a la red para ver tus bloqueados.</p>' : b.map(([id, x]) => `<div class="row"><span style="flex:3">🚫 @${esc(x.h || id.slice(0, 6))}</span><button class="b" data-ub="${id}">Desbloquear</button></div>`).join('') || '<p class="hint">No has bloqueado a nadie.</p>';
+}
+$('#dnBlocks').onclick = e => { const b = e.target.closest('[data-ub]'); if (b) dnUnblock(b.dataset.ub); };
+$('#dnWipe').onclick = async () => {
+  if (!dnOn()) return toast('Entra a la red primero');
+  if ((await r2Dialog('🗑️ ¿Borrar tu perfil de DroidNet?<br><small class="hint">Se borran tu perfil público, tu @usuario y tus amistades. Tus cosas en el teléfono se quedan.</small>', { choices: ['🗑️ Sí, borrar todo'] })) !== 0) return;
+  const db = fbx.db, me = dnMe();
+  for (const id of Object.keys(friends)) await dnUnfriend(id);
+  await Promise.all([db.collection('profiles').doc(me).collection('card').doc('full').delete(), DN.handle ? db.collection('handles').doc(DN.handle.toLowerCase()).delete() : null, db.collection('profiles').doc(me).delete()].filter(Boolean).map(p => p.catch(() => {})));
+  DN.handle = ''; DN.inbox = []; dnSave(); dnFormLoad(); toast('🗑️ Perfil de DroidNet borrado'); fbx.auth.signOut();
+};
+// ---------- misiones cooperativas ----------
+const COOP_G = { trucos: ['🎭', 'Hagan 10 trucos entre los dos (animaciones, bailes, mensajes aceptados)', 10], mensajes: ['📡', 'Envíen 12 mensajes por DroidNet', 12], minutos: ['⏱️', 'Jueguen 20 minutos con sus robots conectados', 20] };
+const coopPend = {};
+async function coopNew(fid) {
+  const ks = Object.keys(COOP_G), i = await r2Dialog('🤝 Elige la misión cooperativa', { choices: ks.map(k => COOP_G[k][0] + ' ' + COOP_G[k][1]) }); if (i == null) return; const g = ks[i], f = dnW.cards[fid] || {};
+  try { const r = await fbx.db.collection('coop').add({ a: dnMe(), b: fid, ah: DN.handle, bh: f.handle || (friends[fid] || {}).h || '', g, need: COOP_G[g][2], pa: 0, pb: 0, st: 'on', m: [dnMe(), fid], ts: FVst() }); dnSend(fid, 'invit', { coop: r.id }); toast('🤝 Misión creada'); }
+  catch (e) { toast('No se pudo crear: ' + e.message); }
+}
+function dnCoopAdd(g, n) { if (!dnOn()) return; dnW.coop.filter(c => c.st === 'on' && c.g === g).forEach(c => { coopPend[c.id] = (coopPend[c.id] || 0) + n; }); }
+setInterval(() => {
+  if (dnOn() && (bt.connected || bt.demo) && !document.hidden) dnCoopAdd('minutos', 1);
+  if (!dnOn()) return; Object.entries(coopPend).forEach(([id, n]) => { const c = dnW.coop.find(x => x.id === id); delete coopPend[id]; if (!c || c.st !== 'on') return; fbx.db.collection('coop').doc(id).update({ [c.a === dnMe() ? 'pa' : 'pb']: fbx.FV.increment(n) }).catch(() => {}); });
+}, 60000);
+function coopCheck() {
+  dnW.coop.forEach(c => {
+    if ((c.pa || 0) + (c.pb || 0) >= c.need && c.st === 'on') fbx.db.collection('coop').doc(c.id).update({ st: 'done' }).catch(() => {});
+    if (((c.pa || 0) + (c.pb || 0) >= c.need || c.st === 'done') && !DN.coopDone[c.id]) { DN.coopDone[c.id] = 1; PASS.coop++; passSave(); const o = c.a === dnMe() ? c.b : c.a; memo(o).co++; dnSave(); toast('🤝 ¡Misión cooperativa cumplida con @' + (c.a === dnMe() ? c.bh : c.ah) + '!'); if (bt.connected || bt.demo) { r2Say('excited', '¡Misión cooperativa completada! 🤝🏆', null); rainbow(() => true, 2000); } }
+  });
+}
+function coopUI() {
+  $('#dnCoop').innerHTML = dnW.coop.slice().sort((a, b) => (a.st === 'on' ? 0 : 1) - (b.st === 'on' ? 0 : 1)).slice(0, 8).map(c => { const tot = (c.pa || 0) + (c.pb || 0), p = Math.min(100, Math.round(tot / c.need * 100)), o = c.a === dnMe() ? c.bh : c.ah, G = COOP_G[c.g] || COOP_G.trucos;
+    return `<div class="dnCoop"><b>${G[0]} con @${esc(o)}</b> ${c.st === 'done' || p >= 100 ? '✅' : ''}<br><small class="hint">${G[1]}</small><div class="dnBar"><i style="width:${p}%"></i></div><small>Tú: ${c.a === dnMe() ? c.pa || 0 : c.pb || 0} · @${esc(o)}: ${c.a === dnMe() ? c.pb || 0 : c.pa || 0} · ${tot}/${c.need}</small></div>`; }).join('') || '<p class="hint">Abre ⋯ en un amigo y toca 🤝 Misión para empezar una.</p>';
+}
+// ---------- videollamadas (WebRTC, solo amigos) ----------
+const RTC_CFG = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+const CALL = { pc: null, id: null, peer: '', ph: '', dc: null, stream: null, unsub: [], pend: [], allow: false, mirror: false, ring: null, duel: null };
+function callListUI() {
+  if (CALL.pc || CALL.id) { $('#dnCallList').innerHTML = ''; return; } if (needNet('#dnCallList')) return;
+  const ids = Object.keys(friends).filter(id => !dnW.blocks[id]);
+  $('#dnCallList').innerHTML = ids.map(id => { const c = dnW.cards[id] || { handle: friends[id].h, droidName: friends[id].n, droid: friends[id].droid, av: friends[id].av }; return dnCard(Object.assign({ id }, c), `<div class="pact"><button class="b pri" data-cl="${id}">📞</button></div>`, { friend: true, on: dnW.online[id] }); }).join('') || '<p class="hint" style="text-align:center">Primero agrega amigos.</p>';
+}
+$('#dnCallList').onclick = e => { const b = e.target.closest('[data-cl]'); if (b) callStart(b.dataset.cl); };
+async function callMedia() {
+  const tries = [{ video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } }, audio: true }, { video: false, audio: true }, { video: { facingMode: 'user' }, audio: false }];
+  for (const c of tries) { try { CALL.stream = await navigator.mediaDevices.getUserMedia(c); break; } catch (e) {} }
+  if (!CALL.stream) CALL.stream = new MediaStream();
+  $('#dnVidL').srcObject = CALL.stream;
+}
+function callPC(ref, side) {
+  const pc = new RTCPeerConnection(RTC_CFG); CALL.pc = pc;
+  CALL.stream.getTracks().forEach(t => pc.addTrack(t, CALL.stream));
+  pc.ontrack = e => { $('#dnVidR').srcObject = e.streams[0]; };
+  pc.onicecandidate = e => { if (e.candidate) ref.collection('ice').add({ side, by: dnMe(), c: e.candidate.toJSON() }).catch(() => {}); };
+  pc.onconnectionstatechange = () => { const s = pc.connectionState; $('#dnCallSt').textContent = { connecting: '⏳ Conectando…', connected: '🟢 Conectados', disconnected: '🟠 Conexión inestable…', failed: '🔴 No se pudo conectar', closed: '' }[s] || '';
+    if (s === 'connected') { clearTimeout(CALL.ring); if (bt.connected || bt.demo) r2Say('excited', '¡Estamos en videollamada con @' + CALL.ph + '! 📞', null); }
+    if (s === 'failed') { toast('No se pudo conectar: las redes de los dos no permiten una conexión directa. Prueben con otra red Wi-Fi.'); setTimeout(() => callEnd(true), 2500); } };
+  pc.ondatachannel = e => { CALL.dc = e.channel; dcWire(); };
+  return pc;
+}
+const addIce = c => { if (CALL.pc && CALL.pc.remoteDescription) CALL.pc.addIceCandidate(c).catch(() => {}); else CALL.pend.push(c); };
+const flushIce = () => { CALL.pend.splice(0).forEach(c => CALL.pc.addIceCandidate(c).catch(() => {})); };
+function callShow(peer) {
+  CALL.peer = peer; const c = dnW.cards[peer] || friends[peer] || {}; CALL.ph = c.handle || c.h || 'amigo'; CALL.allow = false; CALL.mirror = false;
+  dnGo('call'); $('nav button[data-tab="t-dnet"]').click(); dnGo('call');
+  $('#dnCall').style.display = ''; $('#dnCallWho').textContent = '@' + CALL.ph; $('#dnCallAllow').checked = false; $('#dnCallList').innerHTML = ''; $('#dnCallAsk').innerHTML = ''; $('#dnDuel').style.display = 'none'; callActsUI();
+}
+async function callStart(fid) {
+  if (!dnOn()) return; if (CALL.pc) return toast('Ya estás en una llamada'); if (!window.RTCPeerConnection) return toast('Este navegador no permite videollamadas');
+  const ref = fbx.db.collection('calls').doc(); CALL.id = ref.id; callShow(fid); $('#dnCallSt').textContent = '📞 Llamando a @' + CALL.ph + '…';
+  await callMedia(); const pc = callPC(ref, 'a'); CALL.dc = pc.createDataChannel('r2'); dcWire();
+  const off = await pc.createOffer(); await pc.setLocalDescription(off);
+  try { await ref.set({ from: dnMe(), to: fid, fh: DN.handle, fn: prof.droidName.slice(0, 18), fav: prof.av, offer: { type: off.type, sdp: off.sdp }, st: 'ring', ts: FVst() }); }
+  catch (e) { toast('No se pudo llamar: ' + (e.code === 'permission-denied' ? 'solo puedes llamar a tus amigos' : e.message)); return callEnd(false); }
+  CALL.unsub.push(ref.onSnapshot(s => { const d = s.data(); if (!d || !CALL.pc) return; if (d.answer && !pc.currentRemoteDescription) pc.setRemoteDescription(d.answer).then(flushIce).catch(() => {}); if (d.st === 'no') { toast('@' + CALL.ph + ' no puede contestar ahora'); callEnd(false); } if (d.st === 'end') { toast('📴 Llamada terminada'); callEnd(false); } }));
+  CALL.unsub.push(ref.collection('ice').where('side', '==', 'b').onSnapshot(s => s.docChanges().forEach(ch => { if (ch.type === 'added') addIce(ch.doc.data().c); })));
+  CALL.ring = setTimeout(() => { if (CALL.pc && CALL.pc.connectionState !== 'connected') { toast('Sin respuesta'); callEnd(true); } }, 45000);
+  const m = memo(fid); m.c++; dnSave();
+}
+function callIncoming(doc) {
+  const d = doc.data(); if (!d || dnW.blocks[d.from] || !friends[d.from]) return; if (d.ts && d.ts.toMillis && serverNow() - d.ts.toMillis() > 60000) return;
+  if (CALL.pc) { doc.ref.update({ st: 'no' }).catch(() => {}); return; }
+  const p = $('#dnPop'); if (p.parentNode !== document.body) document.body.appendChild(p);
+  p.innerHTML = `<div class="dnPopIn"><div style="font-size:30px">📞</div><div style="flex:1"><b>@${esc(d.fh)}</b> te está llamando<br><small>${esc(d.fav || '')} ${esc(d.fn || '')}</small></div></div><div class="row" style="margin-top:8px"><button class="b pri" data-cp="ok">🟢 Contestar</button><button class="b danger" data-cp="no">🔴 Rechazar</button></div>`;
+  p.style.display = ''; clearTimeout(p._t); p._t = setTimeout(() => { p.style.display = 'none'; }, 40000);
+  if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(R2CAT.alarm)); mindSuppress = false; }
+  p.onclick = e => { const b = e.target.closest('[data-cp]'); if (!b) return; p.style.display = 'none'; if (b.dataset.cp === 'ok') callAnswer(doc); else doc.ref.update({ st: 'no' }).catch(() => {}); };
+}
+async function callAnswer(doc) {
+  const d = doc.data(), ref = doc.ref; CALL.id = doc.id; callShow(d.from); $('#dnCallSt').textContent = '⏳ Conectando…';
+  await callMedia(); const pc = callPC(ref, 'b');
+  await pc.setRemoteDescription(d.offer); flushIce(); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+  await ref.update({ answer: { type: ans.type, sdp: ans.sdp }, st: 'ok' }).catch(e => toast(e.message));
+  CALL.unsub.push(ref.collection('ice').where('side', '==', 'a').onSnapshot(s => s.docChanges().forEach(ch => { if (ch.type === 'added') addIce(ch.doc.data().c); })));
+  CALL.unsub.push(ref.onSnapshot(s => { const x = s.data(); if (x && x.st === 'end') { toast('📴 Llamada terminada'); callEnd(false); } }));
+  const m = memo(d.from, d.fh); m.c++; dnSave();
+}
+function callEnd(notify) {
+  if (!CALL.id && !CALL.pc) return; const id = CALL.id;
+  if (notify && id && fbx) fbx.db.collection('calls').doc(id).update({ st: 'end' }).catch(() => {});
+  CALL.unsub.forEach(u => { try { u(); } catch (e) {} }); CALL.unsub = []; clearTimeout(CALL.ring);
+  try { CALL.dc && CALL.dc.close(); } catch (e) {} try { CALL.pc && CALL.pc.close(); } catch (e) {}
+  if (CALL.stream) CALL.stream.getTracks().forEach(t => t.stop());
+  Object.assign(CALL, { pc: null, id: null, dc: null, stream: null, pend: [], duel: null }); PASS.calls++; passSave();
+  $('#dnVidR').srcObject = null; $('#dnVidL').srcObject = null; $('#dnCall').style.display = 'none'; dnRender();
+}
+$('#dnHang').onclick = () => callEnd(true);
+$('#dnMute').onclick = () => { const t = CALL.stream && CALL.stream.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $('#dnMute').textContent = t.enabled ? '🎙️ Silenciar' : '🔇 Activar mic'; };
+$('#dnCam').onclick = () => { const t = CALL.stream && CALL.stream.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; $('#dnCam').textContent = t.enabled ? '📷 Cámara' : '🚫 Cámara'; };
+$('#dnCallAllow').onchange = e => { CALL.allow = e.target.checked; };
+const CALL_ACTS = { bip: ['💬', 'Bip-bup'], hola: ['👋', 'Saludo a la vez'], felic: ['💃', 'Bailar juntos'], mirror: ['🪞', 'Imítame'], duel: ['⚔️', 'Reto de reflejos'], broma: ['😂', 'Risa'] };
+function callActsUI() { $('#dnCallActs').innerHTML = Object.entries(CALL_ACTS).map(([k, [e, t]]) => `<button class="b${k === 'mirror' && CALL.mirror ? ' pri' : ''}" data-ca="${k}"><span style="font-size:22px">${e}</span><br><small>${t}</small></button>`).join('') + (CALL.mirror ? IMIT_K.map(k => `<button class="b" data-cm="${k}">${SC_STEPS[k][0]}<br><small>${SC_STEPS[k][1]}</small></button>`).join('') : ''); }
+const dcSend = o => { try { if (CALL.dc && CALL.dc.readyState === 'open') { CALL.dc.send(JSON.stringify(o)); return true; } } catch (e) {} toast('La llamada aún no está conectada'); return false; };
+async function callDo(o) {   // ejecutar en MI robot
+  if (!(bt.connected || bt.demo)) return;
+  const wait = async () => { if (o.at) { const ms = o.at - serverNow(); if (ms > 0) await sleep(Math.min(ms, 8000)); } };
+  if (o.t === 'bip') { mindSuppress = true; cmd.sound(+o.id); mindSuppress = false; }
+  if (o.t === 'sync') { await wait(); dnPlay({ kind: o.k, h: CALL.ph, seq: [] }); }
+  if (o.t === 'step' && IMIT_K.includes(o.k)) scRun({ n: 'Imitación', e: '🪞', steps: [[o.k, SC_STEPS[o.k][3]]] });
+}
+$('#dnCallActs').onclick = e => {
+  const b = e.target.closest('[data-ca],[data-cm]'); if (!b) return; const k = b.dataset.ca;
+  if (b.dataset.cm) { const o = { t: 'step', k: b.dataset.cm }; callDo(o); dcSend(o); return; }
+  if (k === 'mirror') { CALL.mirror = !CALL.mirror; callActsUI(); dcSend({ t: 'note', m: CALL.mirror ? '🪞 @' + DN.handle + ' activó Imítame: su droide hará lo que tú hagas… y el tuyo lo imitará.' : '🪞 Imítame terminó' }); return; }
+  if (k === 'duel') return duelStart();
+  if (k === 'bip') { const id = pickArr(R2CAT.chatty), o = { t: 'bip', id }; callDo(o); dcSend(o); return; }
+  const o = { t: 'sync', k, at: serverNow() + 2500 }; if (dcSend(o)) { callDo(o); toast('⏱️ En 2 segundos… ¡a la vez!'); }
+};
+function dcWire() {
+  const dc = CALL.dc; if (!dc) return;
+  dc.onmessage = e => { let o; try { o = JSON.parse(e.data); } catch (x) { return; } if (!o || typeof o.t !== 'string') return;
+    if (o.t === 'note') return toast(String(o.m || '').slice(0, 140));
+    if (o.t === 'duel') return duelGo(o.at, false);
+    if (o.t === 'duelR') return duelRes(+o.ms, true);
+    const lbl = o.t === 'bip' ? '💬 Bip-bup' : o.t === 'sync' ? ((DNK[o.k] || ['', ''])[0] + ' ' + (CALL_ACTS[o.k] || DNK[o.k] || ['', 'acción'])[1]) : o.t === 'step' ? '🪞 ' + ((SC_STEPS[o.k] || ['', ''])[1]) : '';
+    if (!lbl) return;
+    if (CALL.allow) return callDo(o);
+    $('#dnCallAsk').innerHTML = `<div class="dnMsg"><div style="flex:1">@${esc(CALL.ph)} quiere: <b>${lbl}</b></div><button class="b pri" id="dnCaOk">✅</button><button class="b" id="dnCaNo">✖</button></div>`;
+    $('#dnCaOk').onclick = () => { $('#dnCallAsk').innerHTML = ''; callDo(o); }; $('#dnCaNo').onclick = () => { $('#dnCallAsk').innerHTML = ''; };
+  };
+  dc.onopen = () => { $('#dnCallSt').textContent = '🟢 Conectados'; };
+}
+function duelStart() { const at = serverNow() + 3000 + Math.round(Math.random() * 3000); if (dcSend({ t: 'duel', at })) duelGo(at, true); }
+function duelGo(at, mine) {
+  CALL.duel = { at, me: null, them: null }; const el = $('#dnDuel'); el.style.display = ''; el.innerHTML = '<b>⚔️ Reto de reflejos</b><p>Prepárate… toca cuando diga <b>¡YA!</b></p><button class="b" id="dnDuelB" style="width:100%;height:90px;font-size:28px">⏳</button>';
+  const b = $('#dnDuelB'); let shown = false;
+  const tick = () => { if (!CALL.duel) return; const ms = at - serverNow(); if (ms <= 0 && !shown) { shown = true; b.textContent = '¡YA! 👆'; b.classList.add('pri'); if (bt.connected || bt.demo) { cmd.leds(rgb(0, 255, 0)); xsnd('excited'); } } if (!shown) requestAnimationFrame(tick); };
+  if (bt.connected || bt.demo) cmd.leds(rgb(255, 0, 0)); tick();
+  b.onclick = () => { if (!CALL.duel || CALL.duel.me != null) return; const ms = Math.round(serverNow() - at); if (ms < 0) { CALL.duel.me = 9999; b.textContent = '😅 ¡Muy pronto!'; } else { CALL.duel.me = ms; b.textContent = ms + ' ms'; } dcSend({ t: 'duelR', ms: CALL.duel.me }); duelRes(); };
+}
+function duelRes(ms, them) {
+  const D = CALL.duel; if (!D) return; if (them) D.them = ms; if (D.me == null || D.them == null) return;
+  const win = D.me < D.them, tie = D.me === D.them; $('#dnDuel').innerHTML = `<b>⚔️ Resultado</b><p>Tú: ${D.me >= 9999 ? 'salida en falso' : D.me + ' ms'} · @${esc(CALL.ph)}: ${D.them >= 9999 ? 'salida en falso' : D.them + ' ms'}</p><h3>${tie ? '🤝 ¡Empate!' : win ? '🏆 ¡Ganaste!' : '😅 Ganó @' + esc(CALL.ph)}</h3>`;
+  if (bt.connected || bt.demo) { if (win) { r2Say('excited', '¡Ganamos el reto! 🏆', null); rainbow(() => true, 1500); } else if (!tie) r2Say('sad', 'Uy… la próxima ganamos.', null); }
+  CALL.duel = null;
+}
+// ---------- competencias mundiales ----------
+const wkKey = (ms) => { const d = new Date(ms || serverNow()), t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + 'W' + String(Math.ceil(((t - y0) / 864e5 + 1) / 7)).padStart(2, '0'); };
+const hashS = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rngOf = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const CHAL = { prec: ['🎯', 'Precisión semanal', 'Detén a R2 justo en el segundo exacto', 'ms'], refl: ['⚡', 'Carrera de reflejos', '5 rondas: toca apenas se pongan verdes las luces', 'ms'], maze: ['🧩', 'Laberinto de programación', 'Programa la ruta y llega a la meta', 's'], coreo: ['💃', 'Mejor coreografía', 'La coreografía con más ❤️ esta semana', '❤️'], pers: ['🧠', 'Personalidad más creativa', 'La personalidad con más ❤️ esta semana', '❤️'] };
+let dnCh = 'prec', dnRf = 'world', dnScores = [], dnScoresAt = 0;
+function compUI() {
+  $('#dnWk').textContent = 'Semana ' + wkKey();
+  $('#dnChList').innerHTML = Object.entries(CHAL).map(([k, [e, t, d]]) => `<button class="b${k === dnCh ? ' pri' : ''}" data-ch="${k}"><span style="font-size:22px">${e}</span><br><b>${t}</b><br><small>${d}</small>${DN.best[wkKey() + '_' + k] != null ? '<br><small>🏅 Tu marca: ' + DN.best[wkKey() + '_' + k] + ' ' + CHAL[k][3] + '</small>' : ''}</button>`).join('');
+  rankLoad();
+}
+$('#dnChList').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; dnCh = b.dataset.ch; compUI(); chOpen(dnCh); };
+$$('#dnRkF [data-rf]').forEach(b => b.onclick = () => { dnRf = b.dataset.rf; $$('#dnRkF [data-rf]').forEach(x => x.classList.toggle('act', x === b)); rankDraw(); });
+async function rankLoad(force) {
+  if (!dnOn()) { $('#dnRank').innerHTML = '<p class="hint">🔌 Entra a la Red Galáctica para ver el ranking mundial. Puedes practicar sin conexión.</p>'; return; }
+  if (dnCh === 'coreo' || dnCh === 'pers') { await libLoad(); return rankDraw(); }
+  if (force || Date.now() - dnScoresAt > 8000) { try { const s = await fbx.db.collection('scores').where('wk', '==', wkKey()).limit(500).get(); dnScores = s.docs.map(d => d.data()); dnScoresAt = Date.now(); } catch (e) { log('scores: ' + e.message); } }
+  rankDraw();
+}
+function rankFilter(L) { const me = dnMe(); return L.filter(x => !dnW.blocks[x.uid]).filter(x => dnRf === 'world' || (dnRf === 'cc' && x.cc && x.cc === DN.cc) || (dnRf === 'club' && (x.clubs || []).some(c => DN.clubs.includes(c))) || (dnRf === 'friends' && (friends[x.uid] || x.uid === me))); }
+function rankDraw(clubOnly) {
+  const el = $('#dnRank'); if (!el || !dnOn()) return; const me = dnMe(); let L;
+  if (dnCh === 'coreo' || dnCh === 'pers') { const t = dnCh === 'coreo' ? 'coreo' : 'pers'; L = rankFilter(libItems.filter(x => x.type === t && x.wk === wkKey() && (x.rep || 0) < 3).map(x => Object.assign({}, x, { v: x.likes || 0 }))).sort((a, b) => b.v - a.v);
+    el.innerHTML = L.slice(0, 20).map((x, i) => `<div class="dnRk${x.uid === me ? ' me' : ''}"><b>${['🥇', '🥈', '🥉'][i] || '#' + (i + 1)}</b><span>${esc(x.name)}<small> · @${esc(x.h)} ${flag(x.cc)}</small></span><b>❤️ ${x.v}</b></div>`).join('') || '<p class="hint">Aún no hay participantes esta semana. ¡Publica la tuya en 📚 Creadores!</p>'; return; }
+  L = rankFilter(dnScores.filter(x => x.ch === dnCh)).sort((a, b) => a.v - b.v);
+  const myI = L.findIndex(x => x.uid === me);
+  el.innerHTML = L.slice(0, 20).map((x, i) => `<div class="dnRk${x.uid === me ? ' me' : ''}"><b>${['🥇', '🥈', '🥉'][i] || '#' + (i + 1)}</b><span>${(MODELS[x.droid] || MODELS.r2d2).emo} ${esc(x.n)} <small>@${esc(x.h)} ${flag(x.cc)}</small></span><b>${x.v} ${CHAL[x.ch][3]}</b></div>`).join('') + (myI >= 20 ? `<p class="hint">Tu puesto: #${myI + 1}</p>` : '') || '<p class="hint">Nadie ha jugado todavía esta semana. ¡Sé el primero!</p>';
+}
+async function scorePost(ch, v) {
+  const k = wkKey() + '_' + ch; v = Math.max(0, Math.min(600000, Math.round(v)));
+  if (!PASS.comp.some(c => c.wk === wkKey() && c.ch === ch)) { PASS.comp.push({ wk: wkKey(), ch, v }); PASS.comp = PASS.comp.slice(-200); passSave(); }
+  if (DN.best[k] != null && DN.best[k] <= v) { toast('Tu mejor marca sigue siendo ' + DN.best[k] + ' ' + CHAL[ch][3]); return; }
+  DN.best[k] = v; dnSave(); toast('🏅 ¡Nueva mejor marca: ' + v + ' ' + CHAL[ch][3] + '!');
+  if (!dnOn()) return; if (!DN.handle) return toast('Elige tu @usuario para entrar al ranking');
+  try { await fbx.db.collection('scores').doc(wkKey() + '_' + ch + '_' + dnMe()).set({ uid: dnMe(), h: DN.handle, n: prof.droidName.slice(0, 18), droid: prof.droid, cc: DN.priv ? '' : DN.cc, clubs: DN.clubs.slice(0, 3), wk: wkKey(), ch, v, ts: FVst() }); rankLoad(true); }
+  catch (e) { toast('No se pudo subir la marca'); log('scores: ' + e.message); }
+}
+let chTok = 0;
+function chOpen(ch) {
+  const el = $('#dnChPlay'); chTok = 0; el.style.display = '';
+  if (ch === 'coreo' || ch === 'pers') { el.innerHTML = `<p class="hint">${CHAL[ch][2]}. Publica la tuya en 📚 Creadores (tipo ${ch === 'coreo' ? '💃 Coreografía' : '🧠 Personalidad'}) y pide a tus amigos que le den ❤️.</p><button class="b pri" id="chToLib" style="width:100%">📚 Ir a Creadores</button>`; $('#chToLib').onclick = () => dnGo('lib'); return; }
+  if (ch === 'prec') { const T = 2 + Math.floor(rngOf(hashS(wkKey() + 'prec'))() * 30) / 10;
+    el.innerHTML = `<div class="chBox"><p>Objetivo de esta semana: <b style="font-size:22px">${T.toFixed(1)} s</b></p><p class="hint">R2 girará despacio. El reloj se esconde al segundo 1: toca DETENER cuando creas que pasaron ${T.toFixed(1)} s.</p><div id="chClock" class="chClock">0.0</div><button class="b pri" id="chGo" style="width:100%;height:70px;font-size:22px">▶️ Empezar</button></div>`;
+    $('#chGo').onclick = async () => { const b = $('#chGo');
+      if (chTok) { const el2 = (performance.now() - chTok) / 1000; chTok = 0; if (bt.connected || bt.demo) cmd.roll(0, lastHeading); const err = Math.round(Math.abs(el2 - T) * 1000); $('#chClock').textContent = el2.toFixed(2) + ' s'; b.textContent = '🔁 Otra vez'; b.classList.add('pri'); toast(err < 100 ? '🎯 ¡Increíble! Error: ' + err + ' ms' : 'Error: ' + err + ' ms'); if (bt.connected || bt.demo) r2Say(err < 150 ? 'excited' : 'chatty', err < 150 ? '¡Precisión de droide!' : 'Casi…', null); scorePost('prec', err); return; }
+      for (const n of ['3', '2', '1']) { $('#chClock').textContent = n; await sleep(700); } const t0 = performance.now(); chTok = t0; b.textContent = '⏹️ DETENER'; b.classList.remove('pri'); let h = lastHeading;
+      while (chTok === t0) { const s = (performance.now() - t0) / 1000; $('#chClock').textContent = s < 1 ? s.toFixed(1) : '🙈'; if (bt.connected || bt.demo) { h = (h + 6) % 360; cmd.roll(0, h); } if (s > 15) { chTok = 0; b.textContent = '🔁 Otra vez'; break; } await sleep(80); } }; return; }
+  if (ch === 'refl') {
+    el.innerHTML = `<div class="chBox"><p class="hint">5 rondas. Cuando las luces (y el botón) se pongan en <b style="color:#3f3">verde</b>, toca lo más rápido que puedas. Tocar antes suma 1 segundo de castigo.</p><button class="b" id="chR" style="width:100%;height:110px;font-size:24px">▶️ Empezar</button><div id="chRL" class="hint"></div></div>`;
+    $('#chR').onclick = async () => { if (chTok) return; const tk = Date.now(); chTok = tk; const res = [], b = $('#chR');
+      for (let r = 0; r < 5 && chTok === tk; r++) { b.textContent = '🔴 Espera… (' + (r + 1) + '/5)'; b.style.background = '#a11'; if (bt.connected || bt.demo) cmd.leds(rgb(255, 0, 0));
+        let early = false; b.onpointerdown = () => { early = true; }; await sleep(1500 + Math.random() * 2500); if (chTok !== tk) return;
+        if (early) { res.push(1000); $('#chRL').textContent = res.map(x => x + ' ms').join(' · '); continue; }
+        b.style.background = '#1a3'; b.textContent = '🟢 ¡YA!'; if (bt.connected || bt.demo) { cmd.leds(rgb(0, 255, 0)); xsnd('hey'); } const t0 = performance.now();
+        const ms = await new Promise(res2 => { b.onpointerdown = () => res2(Math.round(performance.now() - t0)); setTimeout(() => res2(1500), 1500); }); res.push(ms); $('#chRL').textContent = res.map(x => x + ' ms').join(' · '); await sleep(500); }
+      b.onpointerdown = null; b.style.background = ''; chTok = 0; if (res.length < 5) return; const avg = Math.round(res.reduce((a, c) => a + c, 0) / 5); b.textContent = '⚡ Promedio: ' + avg + ' ms · 🔁'; scorePost('refl', avg); if (bt.connected || bt.demo) r2Say(avg < 350 ? 'excited' : 'chatty', avg < 350 ? '¡Reflejos de Jedi!' : '¡Buen intento!', null); };
+    return; }
+  if (ch === 'maze') return mazeOpen(el, hashS(wkKey() + 'maze'), true);
+}
+function mazeGen(seed, n = 6) {
+  const R = rngOf(seed), W = Array.from({ length: n * n }, () => [1, 1, 1, 1]), seen = new Uint8Array(n * n), st = [0]; seen[0] = 1;   // muros: arriba, derecha, abajo, izquierda
+  const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  while (st.length) { const c = st[st.length - 1], x = c % n, y = (c / n) | 0, opts = [0, 1, 2, 3].filter(d => { const X = x + D[d][0], Y = y + D[d][1]; return X >= 0 && Y >= 0 && X < n && Y < n && !seen[Y * n + X]; });
+    if (!opts.length) { st.pop(); continue; } const d = opts[Math.floor(R() * opts.length)], X = x + D[d][0], Y = y + D[d][1], k = Y * n + X; W[c][d] = 0; W[k][(d + 2) % 4] = 0; seen[k] = 1; st.push(k); }
+  return { n, W, D };
+}
+function mazeOpen(el, seed, ranked) {
+  const M = mazeGen(seed); let prog = [], pos = 0, t0 = 0, pen = 0, run = false;
+  el.innerHTML = `<div class="chBox"><canvas id="dmzCv" width="360" height="360" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:12px;background:#0b1020"></canvas><div id="dmzP" class="dmzP">Toca las flechas para programar la ruta de 🟦 a 🏁</div><div class="row"><button class="b" data-mz="0">⬆️</button><button class="b" data-mz="3">⬅️</button><button class="b" data-mz="2">⬇️</button><button class="b" data-mz="1">➡️</button><button class="b" data-mz="u">↩️</button></div><div class="row" style="margin-top:6px"><button class="b pri" data-mz="go">▶️ Ejecutar programa</button><label class="sw" style="flex:2"><span>🤖 R2 también</span><input type="checkbox" id="dmzReal"></label></div></div>`;
+  const cv = $('#dmzCv'), g = cv.getContext('2d'), S = 360 / M.n;
+  const draw = (p, msg) => { g.fillStyle = '#0b1020'; g.fillRect(0, 0, 360, 360); g.fillStyle = '#1d6'; g.font = (S * 0.6) + 'px sans-serif'; g.fillText('🏁', (M.n - 1) * S + S * 0.18, (M.n - 1) * S + S * 0.72);
+    g.strokeStyle = '#7fa8ff'; g.lineWidth = 3; M.W.forEach((w, c) => { const x = (c % M.n) * S, y = ((c / M.n) | 0) * S; g.beginPath(); if (w[0]) { g.moveTo(x, y); g.lineTo(x + S, y); } if (w[1]) { g.moveTo(x + S, y); g.lineTo(x + S, y + S); } if (w[2]) { g.moveTo(x, y + S); g.lineTo(x + S, y + S); } if (w[3]) { g.moveTo(x, y); g.lineTo(x, y + S); } g.stroke(); });
+    const x = (p % M.n) * S, y = ((p / M.n) | 0) * S; g.fillStyle = '#3d8bfd'; g.beginPath(); g.arc(x + S / 2, y + S / 2, S * 0.3, 0, 7); g.fill(); if (msg) { g.fillStyle = '#fff'; g.font = '20px sans-serif'; g.fillText(msg, 10, 26); } };
+  const pUI = () => { $('#dmzP').textContent = prog.length ? prog.map(d => ['⬆️', '➡️', '⬇️', '⬅️'][d]).join('') : 'Toca las flechas para programar la ruta de 🟦 a 🏁'; };
+  draw(0);
+  el.querySelector('.row').parentNode.onclick = async e => {
+    const b = e.target.closest('[data-mz]'); if (!b || run) return; const v = b.dataset.mz; if (!t0) t0 = performance.now();
+    if (v === 'u') { prog.pop(); return pUI(); }
+    if (v !== 'go') { if (prog.length < 60) prog.push(+v); return pUI(); }
+    run = true; pos = 0; const real = $('#dmzReal').checked && (bt.connected || bt.demo); let ok = true, h = lastHeading; const h0 = lastHeading;
+    if (real) await tripod(() => run);
+    for (const d of prog) { const x = pos % M.n, y = (pos / M.n) | 0; if (M.W[pos][d]) { ok = false; draw(pos, '💥 ¡Choque!'); if (bt.connected || bt.demo) xsnd('negative'); break; }
+      pos = (y + M.D[d][1]) * M.n + x + M.D[d][0]; draw(pos); if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; }
+      if (real) { const nh = (h0 + d * 90) % 360; await turnTo(nh, () => run); await driveFor(nh, 60, 0.25 / (M_PER_S_AT_FULL * 60 / 255) * 1000, () => run); h = nh; } else await sleep(280); }
+    if (real) cmd.roll(0, h);
+    run = false;
+    if (ok && pos === M.n * M.n - 1) { const s = Math.round((performance.now() - t0) / 1000) + pen; draw(pos, '🏁 ¡Llegaste! ' + s + ' s'); if (bt.connected || bt.demo) r2Say('excited', '¡Salimos del laberinto! 🧩', null); if (ranked) scorePost('maze', s); else toast('🏁 ¡Lo lograste en ' + s + ' s!'); t0 = 0; pen = 0; prog = []; }
+    else { if (ok) draw(pos, '🤔 No llegaste a la meta'); pen += 10; toast('+10 s de castigo. Corrige el programa.'); setTimeout(() => draw(0), 1200); }
+  };
+}
+// ---------- biblioteca de creadores ----------
+const LIBT = { coreo: ['💃', 'Coreografías'], rutina: ['📜', 'Rutinas'], pers: ['🧠', 'Personalidades'], luces: ['💡', 'Luces'], mision: ['🎖️', 'Misiones'], prog: ['🧩', 'Programas'], juego: ['🎲', 'Juegos'], sonido: ['🔊', 'Sonidos'] };
+const LIB_DESC = ['😄 Muy divertido', '🐣 Para principiantes', '😈 Difícil', '🎉 Para fiestas', '😌 Relajante', '🚀 Épico', '😂 Gracioso', '👶 Para niños', '🎵 Con mucho ritmo', '🧠 Para pensar'];
+let libItems = [], libAt = 0, libT = '';
+$('#dnLibT').innerHTML = '<button class="act" data-lt="">✨ Todo</button>' + Object.entries(LIBT).map(([k, [e, n]]) => `<button data-lt="${k}">${e} ${n}</button>`).join('');
+$('#dnLibT').onclick = e => { const b = e.target.closest('[data-lt]'); if (!b) return; libT = b.dataset.lt; $$('#dnLibT [data-lt]').forEach(x => x.classList.toggle('act', x === b)); libDraw(); };
+$('#dnLibSort').onchange = () => libDraw();
+$('#dnPubDesc').innerHTML = LIB_DESC.map((d, i) => `<option value="${i}">${d}</option>`).join('');
+async function libLoad(force) { if (!dnOn()) return; if (!force && Date.now() - libAt < 20000) return; try { const s = await fbx.db.collection('library').orderBy('ts', 'desc').limit(80).get(); libItems = s.docs.map(d => Object.assign({ id: d.id }, d.data())); libAt = Date.now(); } catch (e) { log('library: ' + e.message); } }
+function libUI() {
+  $('#dnPubSrc').innerHTML = STU.list.map((a, i) => { const ks = new Set(a.c.map(c => c.k)), t = ks.size === 1 && ks.has('led') ? 'luces' : ks.size === 1 && ks.has('snd') ? 'sonido' : 'coreo'; return `<option value="an:${i}:${t}">${LIBT[t][0]} Studio: ${esc(a.n)}</option>`; }).join('') +
+    SC.list.map((s, i) => { const t = s.steps.some(([k]) => ['fwd', 'back', 'tl', 'tr'].includes(k)) ? 'prog' : 'rutina'; return `<option value="sc:${i}:${t}">${LIBT[t][0]} Atajo: ${esc(s.n)}</option><option value="sc:${i}:mision">🎖️ Misión: ${esc(s.n)}</option>`; }).join('') +
+    '<option value="dna:0:pers">🧠 Personalidad actual de R2 (ADN)</option><option value="mz:0:juego">🎲 Laberinto sorpresa (juego)</option>';
+  if (needNet('#dnLib')) return; libLoad().then(libDraw); libDraw();
+}
+function libDraw() {
+  const el = $('#dnLib'); if (!el || !dnOn()) return; const me = dnMe(), so = $('#dnLibSort').value;
+  let L = libItems.filter(x => (!libT || x.type === libT) && (x.rep || 0) < 3 && !dnW.blocks[x.uid] && LIBT[x.type]);
+  if (so === 'top') L.sort((a, b) => (b.likes || 0) - (a.likes || 0)); if (so === 'dl') L.sort((a, b) => (b.dl || 0) - (a.dl || 0));
+  el.innerHTML = L.slice(0, 40).map(x => `<div class="dnLibI"><div style="font-size:26px">${LIBT[x.type][0]}</div><div style="flex:1"><b>${esc(x.name)}</b><br><small class="hint">@${esc(x.h)} ${flag(x.cc)} · ${LIB_DESC[x.desc] || ''} · ❤️ ${x.likes || 0} · ⬇️ ${x.dl || 0}</small></div><div class="pact"><button class="b" data-ll="${x.id}">${DN.liked[x.id] ? '💖' : '🤍'}</button><button class="b pri" data-ld="${x.id}">⬇️</button>${x.uid === me ? `<button class="b" data-lx="${x.id}">🗑️</button>` : `<button class="b" data-lr="${x.id}">⚠️</button>`}</div></div>`).join('') || '<p class="hint" style="text-align:center">Todavía no hay creaciones aquí. ¡Publica la primera!</p>';
+}
+$('#dnLib').onclick = async e => {
+  const b = e.target.closest('[data-ll],[data-ld],[data-lx],[data-lr]'); if (!b || !dnOn()) return; const id = b.dataset.ll || b.dataset.ld || b.dataset.lx || b.dataset.lr, it = libItems.find(x => x.id === id); if (!it) return; const ref = fbx.db.collection('library').doc(id);
+  if (b.dataset.ll) { if (DN.liked[id]) return toast('Ya le diste ❤️'); DN.liked[id] = 1; dnSave(); it.likes = (it.likes || 0) + 1; libDraw(); ref.update({ likes: fbx.FV.increment(1) }).catch(() => {}); }
+  if (b.dataset.ld) { if (libImport(it)) { it.dl = (it.dl || 0) + 1; libDraw(); ref.update({ dl: fbx.FV.increment(1) }).catch(() => {}); } }
+  if (b.dataset.lx) { if ((await r2Dialog('¿Borrar tu creación "' + esc(it.name) + '"?', { choices: ['🗑️ Borrar'] })) === 0) { await ref.delete().catch(() => {}); libItems = libItems.filter(x => x.id !== id); libDraw(); } }
+  if (b.dataset.lr) { if (await dnReport(it.uid, 'creación', id)) { ref.update({ rep: fbx.FV.increment(1) }).catch(() => {}); it.rep = (it.rep || 0) + 1; libDraw(); } }
+};
+function libImport(it) {
+  let o; try { o = JSON.parse(it.data); } catch (e) { toast('Creación dañada'); return false; }
+  const clampSteps = st => (Array.isArray(st) ? st : []).slice(0, 40).filter(s => Array.isArray(s) && SC_STEPS[s[0]]).map(([k, v]) => [k, Math.max(0, Math.min(k === 'wait' ? 10 : k === 'fwd' || k === 'back' ? 150 : 360, +v || SC_STEPS[k][3]))]);
+  if (['coreo', 'luces', 'sonido'].includes(it.type)) { const a = stValid(Object.assign({}, o, { n: it.name })); if (!a) return toast('Animación no válida'), false; STU.list.push(a); stSave(); toast('⬇️ "' + a.n + '" agregada al 🎬 Studio'); return true; }
+  if (['rutina', 'prog', 'mision'].includes(it.type)) { const steps = clampSteps(o.steps); if (!steps.length) return false; const n = String(it.name).slice(0, 20); SC.list.push({ n, e: it.type === 'mision' ? '🎖️' : LIBT[it.type][0], w: '', steps }); scSave(); if (typeof scUI === 'function') scUI(); toast('⬇️ "' + n + '" agregado a tus atajos (🛸 Especiales)'); return true; }
+  if (it.type === 'pers') { const t = o.dna || {}; r2Dialog('🧠 ¿Aplicar la personalidad "' + esc(it.name) + '" a R2?<br><small class="hint">' + Object.keys(DNA_K).map(k => DNA_K[k][0] + ' ' + Math.max(0, Math.min(100, +t[k] || 0))).join(' · ') + '</small>', { choices: ['🧬 Aplicar'] }).then(i => { if (i !== 0) return; Object.keys(DNA_K).forEach(k => { if (isFinite(+t[k])) DNA[k] = Math.max(0, Math.min(100, Math.round(+t[k]))); }); localStorage.setItem('r2dna', JSON.stringify(DNA)); if (typeof dnaUI === 'function') dnaUI(); toast('🧬 Personalidad aplicada'); }); return true; }
+  if (it.type === 'juego') { const seed = (+o.seed >>> 0) || 1; dnGo('comp'); const el = $('#dnChPlay'); el.style.display = ''; mazeOpen(el, seed, false); toast('🎲 Laberinto de @' + it.h); return true; }
+  return false;
+}
+$('#dnPubGo').onclick = async () => {
+  if (!dnOn()) return toast('Entra a la Red Galáctica primero'); if (!DN.handle) { $('#dnSetupD').open = true; return toast('Primero elige tu @usuario'); }
+  const [src, i, type] = $('#dnPubSrc').value.split(':'), name = $('#dnPubName').value.trim().replace(/[<>]/g, '').slice(0, 30);
+  if (name.length < 3) return toast('Ponle un nombre (mínimo 3 letras)'); if (!clean(name)) return toast('Ese nombre no está permitido');
+  const last = +(localStorage.getItem('r2pubLast') || 0); if (Date.now() - last < 60000) return toast('Espera un minuto antes de publicar otra creación');
+  let data;
+  if (src === 'an') { const a = STU.list[+i]; data = { d: a.d, c: a.c }; }
+  if (src === 'sc') data = { steps: SC.list[+i].steps };
+  if (src === 'dna') data = { dna: Object.fromEntries(Object.keys(DNA_K).map(k => [k, DNA[k]])) };
+  if (src === 'mz') data = { seed: (Math.random() * 4294967295) >>> 0 };
+  const s = JSON.stringify(data); if (s.length > 12000) return toast('Es demasiado grande para publicar');
+  try { await fbx.db.collection('library').add({ uid: dnMe(), h: DN.handle, cc: DN.priv ? '' : DN.cc, type, name, desc: +$('#dnPubDesc').value, data: s, likes: 0, dl: 0, rep: 0, wk: wkKey(), ts: FVst() }); localStorage.setItem('r2pubLast', Date.now()); $('#dnPubName').value = ''; toast('⬆️ ¡Publicado en la biblioteca!'); await libLoad(true); libDraw(); }
+  catch (e) { toast('No se pudo publicar: ' + e.message); }
+};
+// ---------- clubes galácticos ----------
+const CLUBS = { explo: ['🌌', 'Exploradores galácticos', 'maze', '#3d5afe'], ing: ['🛠️', 'Ingenieros de droides', 'maze', '#ff9100'], pil: ['🏆', 'Pilotos profesionales', 'refl', '#e53935'], ia: ['🧠', 'Laboratorio de IA', 'pers', '#00bfa5'], bail: ['🎵', 'Droides bailarines', 'coreo', '#d500f9'], astro: ['🚀', 'Astromecánicos rebeldes', 'prec', '#ffab00'] };
+const CLUB_PH = ['¡Hola, club! 👋', '¿Quién juega el reto de esta semana?', '¡Superé mi marca! 🏅', '¡Qué buena creación! 🤩', '¡Bienvenidos, nuevos miembros! 🎉', '¿Alguien quiere una misión cooperativa? 🤝', '¡Mi droide está practicando! 💪', '¡Nos vemos en el evento global! 🌍', '¡Bip bup, club! 🤖', '¡Gracias por los ❤️! 💙', '¡Que la Fuerza acompañe al club! ✨', '¡Vamos por el primer lugar! 🏆', 'Acabo de publicar algo nuevo 📚', '¡Mi droide bailó genial! 💃', '¡Buenas noches, club! 🌙', '¡Buenos días, club! ☀️'];
+let clubOpen = '', clubPosts = [], clubUnsub = null;
+const clubChal = cid => { const w = +wkKey().slice(-2), base = CLUBS[cid][2], alt = ['prec', 'refl', 'maze'][w % 3]; return w % 2 ? base : alt; };
+function clubsUI() {
+  $('#dnClubList').innerHTML = Object.entries(CLUBS).map(([k, [e, n, , c]]) => { const mem = DN.clubs.includes(k), nOn = netList.filter(p => (p.clubs || []).includes(k)).length; return `<button class="dnClubB${clubOpen === k ? ' sel' : ''}" data-club="${k}" style="border-color:${c}"><span>${e}</span><b>${n}</b><small>${mem ? '✅ Miembro' : 'Unirme'}${nOn ? ' · ' + nOn + ' activos' : ''}</small></button>`; }).join('');
+  if (clubOpen) clubDraw();
+}
+$('#dnClubList').onclick = e => { const b = e.target.closest('[data-club]'); if (!b) return; clubOpen = clubOpen === b.dataset.club ? '' : b.dataset.club; if (clubUnsub) { clubUnsub(); clubUnsub = null; } clubPosts = [];
+  if (clubOpen && dnOn()) clubUnsub = fbx.db.collection('clubs').doc(clubOpen).collection('posts').orderBy('ts', 'desc').limit(40).onSnapshot(s => { clubPosts = s.docs.map(d => Object.assign({ id: d.id }, d.data())); clubDraw(); }, er => log('club: ' + er.message));
+  $('#dnClub').style.display = clubOpen ? '' : 'none'; clubsUI(); };
+function clubDraw() {
+  const k = clubOpen; if (!k) return; const [e, n, , col] = CLUBS[k], mem = DN.clubs.includes(k), ch = clubChal(k), me = dnMe();
+  $('#dnClub').innerHTML = `<div class="dnClubH" style="background:linear-gradient(135deg,${col},#0b1020)"><span>${e}</span><b>${n}</b><button class="b" id="clJoin">${mem ? '🚪 Salir' : '➕ Unirme'}</button></div>
+    <div class="dnCoop"><b>🏆 Reto semanal del club: ${CHAL[ch][0]} ${CHAL[ch][1]}</b><br><small class="hint">${CHAL[ch][2]}. Las marcas de los miembros cuentan para la competencia del club.</small><div class="row" style="margin-top:6px"><button class="b pri" id="clPlay">▶️ Jugar</button><button class="b" id="clRank">📊 Ranking del club</button></div></div>
+    <h3 style="margin:10px 0 4px">💬 Conversación del club</h3><div class="cantina" id="clFeed">${!dnOn() ? '<p class="hint">Entra a la red para ver el club.</p>' : clubPosts.filter(p => (p.rep || 0) < 3 && !dnW.blocks[p.uid]).slice().reverse().map(p => `<div class="cmsg ${p.uid === me ? 'me' : ''}"><span class="cav">${(MODELS[p.droid] || MODELS.r2d2).emo}</span><div><small>@${esc(p.h)} ${flag(p.cc)}${p.uid !== me ? ` <a data-cpr="${p.id}">⚠️</a>` : ''}</small>${p.lib ? '📚 Compartió: <b>' + esc(p.lib) + '</b>' : p.sc ? '🏅 Marca en ' + esc((CHAL[p.sc] || ['', ''])[1]) + ': <b>' + (+p.v) + ' ' + (CHAL[p.sc] || ['', '', '', ''])[3] + '</b>' : esc(CLUB_PH[p.m] || '¡Bip!')}</div></div>`).join('') || '<p class="hint">Nadie ha escrito todavía. ¡Saluda!</p>'}</div>
+    ${mem && dnOn() ? `<div class="nphr" id="clPh">${CLUB_PH.map((c, i) => `<button class="b" data-cph="${i}">${c}</button>`).join('')}<button class="b" data-cph="score">🏅 Compartir mi marca</button></div>` : '<p class="hint">Únete al club para escribir.</p>'}`;
+  const f = $('#clFeed'); if (f) f.scrollTop = f.scrollHeight;
+}
+$('#dnClub').onclick = async e => {
+  const k = clubOpen; if (!k) return; const t = e.target;
+  if (t.id === 'clJoin') { if (DN.clubs.includes(k)) DN.clubs = DN.clubs.filter(x => x !== k); else { if (DN.clubs.length >= 3) return toast('Máximo 3 clubes. Sal de uno primero.'); DN.clubs.push(k); toast('🎉 ¡Bienvenido a ' + CLUBS[k][1] + '!'); } dnSave(); netPushProfile(); clubsUI(); }
+  if (t.id === 'clPlay') { dnCh = clubChal(k); dnGo('comp'); chOpen(dnCh); }
+  if (t.id === 'clRank') { dnCh = clubChal(k); dnRf = 'club'; dnGo('comp'); $$('#dnRkF [data-rf]').forEach(x => x.classList.toggle('act', x.dataset.rf === 'club')); }
+  const ph = t.closest('[data-cph]'); if (ph && dnOn()) {
+    const last = +(sessionStorage.getItem('clubLast') || 0); if (Date.now() - last < 5000) return toast('Espera un poquito');
+    sessionStorage.setItem('clubLast', Date.now()); const base = { uid: dnMe(), h: DN.handle || 'droide', droid: prof.droid, cc: DN.priv ? '' : DN.cc, rep: 0, ts: FVst() };
+    if (ph.dataset.cph === 'score') { const bs = Object.entries(DN.best).filter(([kk]) => kk.startsWith(wkKey() + '_')); if (!bs.length) return toast('Primero juega un reto de esta semana'); const [kk, v] = bs[0]; base.sc = kk.split('_')[1]; base.v = v; }
+    else base.m = +ph.dataset.cph;
+    fbx.db.collection('clubs').doc(k).collection('posts').add(base).catch(er => toast('No se pudo enviar: ' + er.message));
+  }
+  const rp = t.closest('[data-cpr]'); if (rp) { const p = clubPosts.find(x => x.id === rp.dataset.cpr); if (p && await dnReport(p.uid, 'post', k + '/' + p.id)) fbx.db.collection('clubs').doc(k).collection('posts').doc(p.id).update({ rep: fbx.FV.increment(1) }).catch(() => {}); }
+};
+// ---------- eventos globales sincronizados ----------
+const EVENTS = { rel: ['⚡', 'Saludo relámpago', 'Cada 15 minutos, un saludo de 5 segundos con todos los robots conectados.', 'Saludo', 20], dia: ['🌍', 'Baile galáctico diario', 'Todos los días a las 23:00 UTC (6 pm en Colombia).', 'Baile galáctico', 60], sab: ['🎉', 'Fiesta galáctica del sábado', 'Los sábados a las 20:00 UTC (3 pm en Colombia).', 'Fiesta', 90] };
+function evNext(type, now = serverNow()) {
+  if (type === 'rel') { const q = 15 * 60000; return Math.ceil((now - 20000) / q) * q; }
+  const d = new Date(now); if (type === 'dia') { let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 23); if (t < now - EVENTS.dia[4] * 1000) t += 864e5; return t; }
+  let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 20) + ((6 - d.getUTCDay() + 7) % 7) * 864e5; if (t < now - EVENTS.sab[4] * 1000) t += 7 * 864e5; return t;
+}
+const EV = { joined: {}, att: {}, unsub: {}, ran: {} };
+const evAnim = type => { const n = EVENTS[type][3], a = ST_TPL[n]; return Object.assign({ n }, a); };
+function dnEvUI() {
+  const now = serverNow();
+  $('#dnEvents').innerHTML = Object.entries(EVENTS).map(([k, [e, n, d]]) => { const t = evNext(k), key = k + '_' + t, ms = t - now, att = EV.att[key] || [], ccs = [...new Set(att.map(a => a.cc).filter(Boolean))];
+    return `<div class="dnEv"><div class="dnEvH"><span>${e}</span><div><b>${n}</b><br><small class="hint">${d}</small></div></div><div class="dnEvT" data-evt="${t}">${ms > 0 ? evFmt(ms) : '🔴 ¡En curso!'}</div><small>${new Date(t).toLocaleString()} (tu hora)</small><br><small>🤖 ${att.length} inscritos ${ccs.slice(0, 12).map(flag).join('')}</small><div class="row" style="margin-top:6px"><button class="b${EV.joined[key] ? '' : ' pri'}" data-evj="${k}">${EV.joined[key] ? '✅ Inscrito (toca para salir)' : '🙋 Unirme'}</button><button class="b" data-evp="${k}">👀 Ensayar</button></div></div>`; }).join('');
+  Object.keys(EVENTS).forEach(k => evWatch(k));
+}
+const evFmt = ms => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + x + 's'; };
+function evWatch(k) {
+  if (!dnOn()) return; const key = k + '_' + evNext(k); if (EV.unsub[key]) return;
+  Object.keys(EV.unsub).filter(x => x.startsWith(k + '_') && x !== key).forEach(x => { EV.unsub[x](); delete EV.unsub[x]; });
+  EV.unsub[key] = fbx.db.collection('events').doc(key).collection('att').limit(300).onSnapshot(s => { EV.att[key] = s.docs.map(d => d.data()); if (dnView === 'events') dnEvUI(); }, () => {});
+}
+$('#dnEvents').onclick = async e => {
+  const j = e.target.closest('[data-evj]'), p = e.target.closest('[data-evp]');
+  if (p) stPlay(evAnim(p.dataset.evp), { sim: !(bt.connected || bt.demo) });
+  if (j) { const k = j.dataset.evj, key = k + '_' + evNext(k);
+    if (EV.joined[key]) { delete EV.joined[key]; if (dnOn()) fbx.db.collection('events').doc(key).collection('att').doc(dnMe()).delete().catch(() => {}); dnEvUI(); return; }
+    EV.joined[key] = 1; toast('🙋 ¡Inscrito! Deja la app abierta con R2 conectado.');
+    if (dnOn()) fbx.db.collection('events').doc(key).collection('att').doc(dnMe()).set({ h: DN.handle || 'droide', cc: DN.priv ? '' : DN.cc, droid: prof.droid, ts: FVst() }).catch(er => log('evento: ' + er.message));
+    dnEvUI(); }
+};
+function evTick() {
+  const now = serverNow();
+  Object.keys(EV.joined).forEach(key => { const [k, t] = key.split('_'), T = +t;
+    if (!EV.ran[key] && now >= T - 4000 && now < T + 3000) { EV.ran[key] = 1; const a = evAnim(k);
+      if (bt.connected || bt.demo) { toast('🌍 ¡Empieza ' + EVENTS[k][1] + '!'); stPlay(a, { at: T - dnClk, keep: true, force: true }); }
+      setTimeout(() => { const att = EV.att[key] || [], ccs = [...new Set(att.map(x => x.cc).filter(Boolean))]; PASS.ev.push({ k: key, t: T, n: att.length, c: ccs.length }); PASS.ev = PASS.ev.slice(-100); passSave(); delete EV.joined[key];
+        if (bt.connected || bt.demo) r2Say('excited', '¡Bailamos con ' + Math.max(1, att.length) + ' robots' + (ccs.length > 1 ? ' de ' + ccs.length + ' países' : '') + '! 🌍', null); toast('🛂 Sello de evento agregado a tu pasaporte'); }, (a.d + 1) * 1000 + Math.max(0, T - now));
+    }
+    if (now > T + 30000 && !EV.ran[key]) delete EV.joined[key];
+  });
+  if (dnView === 'events' && $('#t-dnet').classList.contains('act')) $$('[data-evt]').forEach(x => { const ms = +x.dataset.evt - now; x.textContent = ms > 0 ? evFmt(ms) : '🔴 ¡En curso!'; if (ms < -60000) dnEvUI(); });
+}
+setInterval(evTick, 500);
+// ---------- pasaporte galáctico ----------
+function passStamps() { const cc = Object.keys(PASS.cc).length, ev = PASS.ev.length, comp = PASS.comp.length, mis = (mind.counts.mission || 0), ach = achCount(), coop = PASS.coop || 0; return { cc, ev, comp, mis, ach, coop, total: cc + ev + comp + Math.min(mis, 50) + ach + coop }; }
+function passUI() {
+  const s = passStamps(), md = MODELS[(prof || {}).droid] || MODELS.r2d2, st = (e, t, c) => `<div class="stamp" style="--r:${(hashS(t) % 30) - 15}deg;--c:${c}"><span>${e}</span><small>${t}</small></div>`;
+  $('#dnPass').innerHTML = `<div class="passport"><div class="passH"><div class="passAv">${md.emo}</div><div><small>PASAPORTE GALÁCTICO · DROIDNET</small><b>${esc((prof || {}).droidName || md.name)}</b><span>@${esc(DN.handle || '—')} · ${flag(DN.cc)} ${esc(ccName(DN.cc))}</span><span>N° ${esc((prof || {}).code || '—')}${dnBorn() ? ' · 🎂 ' + dnBorn() : ''}</span></div></div>
+    <div class="passN"><b>${s.total}</b> sellos</div>
+    <h3>🌎 Amistades internacionales (${s.cc})</h3><div class="stamps">${Object.entries(PASS.cc).map(([c, d]) => st(flag(c), ccName(c), '#3d8bfd')).join('') || '<p class="hint">Haz amigos de otros países para ganar sellos.</p>'}</div>
+    <h3>🌍 Eventos (${s.ev})</h3><div class="stamps">${PASS.ev.slice(-12).reverse().map(e => st(EVENTS[e.k.split('_')[0]] ? EVENTS[e.k.split('_')[0]][0] : '🌍', new Date(e.t).toLocaleDateString() + ' · ' + e.n + '🤖', '#00bfa5')).join('') || '<p class="hint">Únete a un evento sincronizado.</p>'}</div>
+    <h3>🏆 Competencias (${s.comp})</h3><div class="stamps">${PASS.comp.slice(-12).reverse().map(c => st((CHAL[c.ch] || ['🏆'])[0], c.wk, '#e53935')).join('') || '<p class="hint">Juega un reto mundial.</p>'}</div>
+    <h3>🎖️ Misiones y logros</h3><div class="stamps">${st('🎖️', s.mis + ' misiones', '#ffab00')}${st('🏆', s.ach + ' logros', '#d500f9')}${st('🤝', s.coop + ' cooperativas', '#ff9100')}${st('📞', (PASS.calls || 0) + ' llamadas', '#3d5afe')}${st('🎁', DN.gifts.length + ' regalos', '#ff3c9a')}</div></div>`;
+}
+// ---------- cumpleaños propio ----------
+setTimeout(() => { const y = new Date().getFullYear(); if (dnBorn() && dnBorn() === today().slice(5) && DN.bdYear !== y && localStorage.getItem('r2profile')) { const t = setInterval(() => { if (!(bt.connected || bt.demo) || busy()) return; clearInterval(t); DN.bdYear = y; dnSave(); r2Say('excited', '🎂 ¡Hoy es mi cumpleaños de droide! ¡Gracias por estar conmigo! 🎉', null); rainbow(() => true, 3000); }, 5000); } }, 4000);
+// ---------- integración con detener todo, ocupado y la red ----------
+{ const b0 = busy; busy = () => b0() || dnTok || stTok || chTok; }
+{ const s0 = $('#stopAll').onclick; $('#stopAll').onclick = e => { dnTok = 0; stTok = 0; chTok = 0; s0(e); stBtns(); }; }
+{ const nu0 = netUI; netUI = function () { nu0(); dnMeUI(); }; }
+dnMeUI();
+
+/* =====================================================================
+   ASTROMECH OS: arranque, consola, procesos, errores, modo desarrollador,
+   código secreto, perfiles de configuración y simulación
+   ===================================================================== */
+const OS = { dev: localStorage.getItem('r2osdev') === '1', secret: localStorage.getItem('r2ossec') === '1', booted: false, hist: [], hi: 0, err: JSON.parse(localStorage.getItem('r2oserr') || '[]'), logs: [], pk: [], pkN: {}, cfgs: JSON.parse(localStorage.getItem('r2oscfg') || '{}') };
+const OS_VER = 'ASTROMECH OS v1.54';
+const osSaveErr = () => { try { localStorage.setItem('r2oserr', JSON.stringify(OS.err.slice(-80))); } catch (e) {} };
+function osErr(m) { OS.err.push([Date.now(), String(m).slice(0, 300)]); if (OS.err.length > 80) OS.err.splice(0, OS.err.length - 80); osSaveErr(); if ($('#t-os').classList.contains('act')) osErrUI(); }
+window.addEventListener('error', e => osErr('JS: ' + (e.message || e.type) + (e.lineno ? ' (línea ' + e.lineno + ')' : '')));
+window.addEventListener('unhandledrejection', e => osErr('Promesa: ' + ((e.reason && e.reason.message) || e.reason)));
+{ const l0 = log; log = function (m) { OS.logs.push([Date.now(), String(m)]); if (OS.logs.length > 300) OS.logs.splice(0, 100); if (/error|❌|no se pudo|fall[óo]|denied|failed/i.test(String(m))) osErr(m); return l0(m); }; }
+{ const s0 = send; send = function (did, cid, data = [], key = null) { if (OS.dev) { OS.pkN[did] = (OS.pkN[did] || 0) + 1; OS.pk.push([Date.now(), did, cid, Array.from(data || []).map(b => (b & 255).toString(16).padStart(2, '0')).join(' ')]); if (OS.pk.length > 60) OS.pk.splice(0, 20); osPkUI(); } return s0(did, cid, data, key); }; }
+const osEsc = s => esc(String(s));
+function osOut(html, cls) { const o = $('#osOut'); if (!o) return; const d = document.createElement('div'); d.className = 'osL ' + (cls || ''); d.innerHTML = html; o.appendChild(d); while (o.children.length > 300) o.firstChild.remove(); $('#osScreen').scrollTop = 1e9; }
+async function osBoot() {
+  if (OS.booted) return; OS.booted = true; $('#osOut').innerHTML = ''; $('#osVer').textContent = OS_VER;
+  const lines = [['R2 BIOS 54.0 · Industrial Automaton · Astromecánico serie R', 'dim'], ['Memoria de droide: 64 KB de recuerdos ' + (mind.mem ? '· ' + (mind.mem.length || 0) + ' entradas' : ''), 'dim'],
+    ['Comprobando giroscopio…… ' + (bt.connected ? 'OK' : bt.demo ? 'SIMULADO' : 'SIN ENLACE'), bt.connected || bt.demo ? 'ok' : 'warn'], ['Comprobando batería……… ' + (bt.connected || bt.demo ? lastBatt + ' %' : '—'), lastBatt < 20 ? 'warn' : 'ok'],
+    ['Cargando módulos: chat · mascota · salvaje · alive · studio · droidnet · especiales', ''], ['Montando /personalidad (ADN ' + Object.keys(DNA_K).map(k => DNA_K[k][0] + DNA[k]).join(' ') + ')', 'dim'],
+    ['Enlace galáctico……… ' + (fbUser ? 'EN LÍNEA @' + (DN.handle || '?') : fbCfg() ? 'SIN SESIÓN' : 'DESACTIVADO'), fbUser ? 'ok' : 'warn'], [OS.dev ? '⚠ MODO DESARROLLADOR ACTIVO' : 'Modo usuario', OS.dev ? 'warn' : 'dim']];
+  for (const [t, c] of lines) { osOut(osEsc(t), c); await sleep(140 + Math.random() * 160); }
+  osOut('<span class="osBar"><i></i></span>', ''); await sleep(900);
+  osOut('<b>' + OS_VER + '</b> listo. Escribe <b>help</b> para ver los comandos.', 'ok');
+  if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(R2CAT.positive)); mindSuppress = false; }
+}
+const OS_HELP = [['help', 'esta ayuda'], ['status', 'estado del droide'], ['ps / kill N', 'procesos activos / detener uno'], ['log [n] / err', 'registro / errores'], ['drive f|b|l|r [s]', 'mover (adelante, atrás, izq., der.)'], ['stop', 'detener todo'], ['head G', 'girar cabeza a G grados'], ['led COLOR', 'rojo, azul, verde, #ff00aa, off, rainbow'], ['sound CAT', Object.keys(ST_SND).join(', ')], ['play NOMBRE', 'animación del Studio'], ['run NOMBRE', 'atajo'], ['say TEXTO', 'R2 habla'], ['bat', 'batería'], ['net', 'estado de la red'], ['sim on|off', 'modo simulación'], ['profile save|load|list N', 'perfiles de configuración'], ['access CÓDIGO', 'código secreto'], ['dev on|off', 'modo desarrollador'], ['raw DID CID bytes', 'paquete crudo (desarrollador)'], ['whoami · date · ver · joke · reboot · clear', '']];
+const COLORS_N = { rojo: [255, 0, 0], azul: [0, 90, 255], verde: [0, 255, 60], amarillo: [255, 210, 0], morado: [160, 0, 255], rosa: [255, 40, 150], blanco: [255, 255, 255], naranja: [255, 110, 0], cian: [0, 230, 255] };
+const PROCS = [
+  ['alive', '✨ R2 Alive', () => typeof ALIVE !== 'undefined' && ALIVE.on, () => aliveStop()], ['wild', '🐾 Modo salvaje', () => !!wildTok, () => wildStop(true)],
+  ['studio', '🎬 Studio', () => !!stTok, () => { stStop(); cmd.stop(); }], ['seq', '📜 Rutina', () => !!seqRun, () => seqStopNow()], ['patrol', '🛡️ Patrulla', () => !!patrolTok, () => stopPatrol()],
+  ['path', '🗺️ Ruta', () => !!pathTok, () => stopPath()], ['follow', '🚶 Sígueme', () => !!folTimer, () => stopFollow()], ['movie', '🍿 Película', () => !!movieTimer, () => stopMovie()],
+  ['xl', '🛸 Modo especial', () => !!xlTok, () => $('#xlStop').click()], ['sc', '⚡ Atajo', () => !!scTok, () => { scTok = 0; cmd.stop(); }], ['dn', '🌐 Acción DroidNet', () => !!dnTok, () => { dnTok = 0; }],
+  ['call', '📞 Videollamada', () => !!CALL.id, () => callEnd(true)], ['net', '📡 Enlace galáctico', () => !!fbUser, () => fbx && fbx.auth.signOut()], ['scan', '📹 Escaneo de cuarto', () => SCAN.on, () => scanStopCam()],
+  ['kb', '⌨️ Control con teclado', () => KB.on, () => kbSet(false)], ['track', '📷 Rastreador de cámara', () => TR.on, () => trStop()], ['rc', '📅 Rutinas de calendario', () => RC.list.length > 0, null], ['eco', '🔋 Ahorro de batería', () => ECO.level > 0, null],
+];
+const osProcs = () => PROCS.map((p, i) => [i + 1, p]).filter(([, p]) => { try { return p[2](); } catch (e) { return false; } });
+function osProcUI() { $('#osProcs').innerHTML = osProcs().map(([n, p]) => `<div class="row osP"><span style="flex:3"><code>${String(n).padStart(2, '0')}</code> ${p[1]}</span>${p[3] ? `<button class="b danger" data-kill="${n}">⏹️</button>` : '<small>vigilando</small>'}</div>`).join('') || '<p class="hint">No hay procesos activos. R2 está tranquilo.</p>'; }
+$('#osProcs').onclick = e => { const b = e.target.closest('[data-kill]'); if (b) { osKill(+b.dataset.kill); } };
+function osKill(n) { const p = PROCS[n - 1]; if (!p || !p[3]) return osOut('kill: proceso ' + n + ' no existe o no se puede detener', 'err'); try { p[3](); osOut('Proceso ' + n + ' (' + p[1] + ') detenido', 'ok'); } catch (e) { osOut('kill: ' + osEsc(e.message), 'err'); } osProcUI(); }
+function osErrUI() { $('#osErr').innerHTML = OS.err.slice().reverse().map(([t, m]) => `<div><small>${new Date(t).toLocaleTimeString()}</small> ${osEsc(m)}</div>`).join('') || '<p class="hint">Sin errores. ✨</p>'; }
+$('#osErrClr').onclick = () => { OS.err = []; osSaveErr(); osErrUI(); };
+function osPkUI() { const el = $('#osPk'); if (!el || !el.offsetParent) return; el.innerHTML = '<div><small>Paquetes por dispositivo: ' + Object.entries(OS.pkN).map(([d, n]) => 'DID ' + d + '=' + n).join(' · ') + '</small></div>' + OS.pk.slice(-25).reverse().map(([t, d, c, h]) => `<div><small>${new Date(t).toLocaleTimeString()}</small> <b>${d}:${c}</b> ${h}</div>`).join(''); }
+function osDevUI() { $('#osDev').style.display = OS.dev ? '' : 'none'; $('#osPrompt').textContent = OS.dev ? 'root@astromech:~#' : 'r2@astromech:~$'; $('#osScreen').classList.toggle('dev', OS.dev); $('#osScreen').classList.toggle('sec', OS.secret); }
+// ---------- perfiles de configuración ----------
+const cfgEls = () => $$('section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net) input[type=checkbox][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net) input[type=range][id], section.tab:not(#t-os):not(#t-dnet):not(#t-studio):not(#t-net):not(#t-tools) select[id]').filter(e => !['dmzReal', 'trVid'].includes(e.id));
+function cfgSnap() { const o = {}; cfgEls().forEach(e => { o[e.id] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
+function cfgApply(o) { let n = 0; Object.entries(o || {}).forEach(([id, v]) => { const e = document.getElementById(id); if (!e || !cfgEls().includes(e)) return; if (e.type === 'checkbox') { if (e.checked === !!v) return; e.checked = !!v; } else { if (e.value === String(v)) return; e.value = String(v); } e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); n++; }); return n; }
+const cfgSave = () => localStorage.setItem('r2oscfg', JSON.stringify(OS.cfgs));
+function cfgUI() { $('#osCfgs').innerHTML = Object.keys(OS.cfgs).map(n => `<div class="row osP"><span style="flex:3">🗂️ ${esc(n)} <small class="hint">${Object.keys(OS.cfgs[n]).length} ajustes</small></span><button class="b pri" data-cfl="${esc(n)}">Cargar</button><button class="b" data-cfx="${esc(n)}">🗑️</button></div>`).join('') || '<p class="hint">Aún no tienes perfiles.</p>'; }
+function cfgSaveAs(n) { n = String(n || '').trim().slice(0, 16); if (!n) return toast('Ponle nombre al perfil'); OS.cfgs[n] = cfgSnap(); cfgSave(); cfgUI(); toast('🗂️ Perfil "' + n + '" guardado'); return true; }
+function cfgLoad(n) { if (!OS.cfgs[n]) return false; const k = cfgApply(OS.cfgs[n]); toast('🗂️ Perfil "' + n + '" cargado (' + k + ' cambios)'); return true; }
+$('#osCfgSave').onclick = () => { if (cfgSaveAs($('#osCfgN').value)) $('#osCfgN').value = ''; };
+$('#osCfgs').onclick = e => { const l = e.target.closest('[data-cfl]'), x = e.target.closest('[data-cfx]'); if (l) cfgLoad(l.dataset.cfl); if (x) { delete OS.cfgs[x.dataset.cfx]; cfgSave(); cfgUI(); } };
+$('#osSim').onclick = () => { if (bt.connected) return toast('Ya estás conectado al robot real'); if (bt.demo) { disconnect(); toast('🧪 Simulación desactivada'); } else $('#demoBtn').click(); osSimUI(); };
+const osSimUI = () => { $('#osSim').textContent = bt.demo ? '🧪 Desactivar simulación' : '🧪 Activar simulación'; };
+// ---------- consola ----------
+async function osRun(line) {
+  line = line.trim(); if (!line) return; OS.hist.push(line); OS.hi = OS.hist.length; osOut('<span class="osPr">' + osEsc($('#osPrompt').textContent) + '</span> ' + osEsc(line), 'cmd');
+  const [c0, ...a] = line.split(/\s+/), c = c0.toLowerCase(), arg = a.join(' '), conn = () => { if (bt.connected || bt.demo) return true; osOut('Sin enlace con el droide. Conecta a R2 o escribe: sim on', 'err'); return false; };
+  try {
+    switch (c) {
+      case 'help': case 'ayuda': OS_HELP.forEach(([k, d]) => osOut('<b>' + osEsc(k) + '</b> ' + (d ? '— ' + osEsc(d) : ''))); break;
+      case 'status': case 'estado': osOut('Enlace: ' + (bt.connected ? '🟢 robot real' : bt.demo ? '🧪 simulación' : '🔴 sin conexión') + ' · Modelo: ' + osEsc(MD().name)); osOut('Batería: ' + lastBatt + ' % · Postura: ' + (stance === 1 ? 'tres patas' : 'dos patas') + ' · Rumbo: ' + Math.round(lastHeading) + '° · Cabeza: ' + Math.round(odo.dome || 0) + '°'); osOut('Odometría: x=' + odo.x.toFixed(2) + ' m, y=' + odo.y.toFixed(2) + ' m · Ánimo: ' + osEsc(typeof mood === 'function' ? mood() : (mind.mood || '—'))); osOut('Procesos: ' + osProcs().length + ' · Errores: ' + OS.err.length + ' · Red: ' + (fbUser ? '@' + osEsc(DN.handle || '?') : 'desconectada')); break;
+      case 'ps': { const L = osProcs(); if (!L.length) osOut('Sin procesos activos'); L.forEach(([n, p]) => osOut('<code>' + String(n).padStart(2, '0') + '</code> ' + p[1])); osProcUI(); break; }
+      case 'kill': { const n = +a[0] || (PROCS.findIndex(p => p[0] === a[0]) + 1); osKill(n); break; }
+      case 'log': OS.logs.slice(-(+a[0] || 15)).forEach(([t, m]) => osOut('<small>' + new Date(t).toLocaleTimeString() + '</small> ' + osEsc(m), 'dim')); break;
+      case 'err': case 'errores': if (!OS.err.length) osOut('Sin errores ✨', 'ok'); OS.err.slice(-15).forEach(([t, m]) => osOut('<small>' + new Date(t).toLocaleTimeString() + '</small> ' + osEsc(m), 'err')); break;
+      case 'drive': case 'mover': { if (!conn()) break; const m = (a[0] || 'f').toLowerCase(), sec = Math.max(0.2, Math.min(5, +a[1] || 1)), al = () => true; await tripod(al);
+        if (['f', 'fwd', 'adelante', 'a'].includes(m)) await driveFor(lastHeading, 70, sec * 1000, al); else if (['b', 'back', 'atras', 'atrás'].includes(m)) await driveFor(lastHeading, -70, sec * 1000, al);
+        else if (['l', 'left', 'izq', 'i'].includes(m)) await turnTo((lastHeading + 270) % 360, al); else if (['r', 'right', 'der', 'd'].includes(m)) await turnTo((lastHeading + 90) % 360, al); else { osOut('Uso: drive f|b|l|r [segundos]', 'err'); break; }
+        cmd.roll(0, lastHeading); osOut('Movimiento ' + osEsc(m) + ' completado', 'ok'); break; }
+      case 'stop': $('#stopAll').click(); osOut('Todo detenido', 'ok'); break;
+      case 'head': case 'cabeza': if (!conn()) break; cmd.dome(Math.max(-160, Math.min(180, +a[0] || 0))); osOut('Cabeza → ' + (+a[0] || 0) + '°', 'ok'); break;
+      case 'led': case 'luz': { if (!conn()) break; const v = (a[0] || '').toLowerCase(); if (v === 'off') rgbOff(); else if (v === 'rainbow' || v === 'arcoiris') rainbow(() => true, 3000); else if (/^#?[0-9a-f]{6}$/.test(v)) cmd.leds(rgb(...hex2rgb('#' + v.replace('#', '')))); else if (COLORS_N[v]) cmd.leds(rgb(...COLORS_N[v])); else { osOut('Colores: ' + Object.keys(COLORS_N).join(', ') + ', #rrggbb, off, rainbow', 'err'); break; } osOut('Luces: ' + osEsc(v), 'ok'); break; }
+      case 'sound': case 'sonido': if (!conn()) break; if (!R2CAT[a[0]]) { osOut('Categorías: ' + Object.keys(R2CAT).join(', '), 'err'); break; } xsnd(a[0]); osOut('♪ ' + osEsc(a[0]), 'ok'); break;
+      case 'play': { const an = STU.list.find(x => x.n.toLowerCase() === arg.toLowerCase()) || STU.list.find(x => x.n.toLowerCase().includes(arg.toLowerCase())); if (!an) { osOut('Animaciones: ' + STU.list.map(x => osEsc(x.n)).join(', '), 'err'); break; } if (!conn()) break; osOut('▶ ' + osEsc(an.n), 'ok'); stPlay(an); break; }
+      case 'run': { const s = SC.list.find(x => x.n.toLowerCase() === arg.toLowerCase()) || SC.list.find(x => x.n.toLowerCase().includes(arg.toLowerCase())); if (!s) { osOut('Atajos: ' + SC.list.map(x => osEsc(x.n)).join(', '), 'err'); break; } if (!conn()) break; osOut('⚡ ' + osEsc(s.n), 'ok'); scRun(s); break; }
+      case 'say': case 'di': r2Say('chatty', arg.slice(0, 140) || '¡Bip bup!', null); osOut('💬 ' + osEsc(arg || '¡Bip bup!'), 'ok'); break;
+      case 'bat': case 'bateria': if (bt.connected) cmd.battery(); osOut('Batería: ' + lastBatt + ' %' + (ECO.level ? ' · ahorro nivel ' + ECO.level : ''), lastBatt < 20 ? 'warn' : 'ok'); break;
+      case 'net': case 'red': osOut('Firebase: ' + (fbCfg() ? 'configurado' : 'sin configurar') + ' · Sesión: ' + (fbUser ? 'sí' : 'no') + ' · @' + osEsc(DN.handle || '—') + ' · Amigos: ' + Object.keys(friends).length + ' · Buzón: ' + DN.inbox.length); break;
+      case 'sim': if (a[0] === 'off') { if (bt.demo) disconnect(); osOut('Simulación desactivada', 'ok'); } else { if (!bt.connected && !bt.demo) $('#demoBtn').click(); osOut('🧪 Simulación activa: los comandos van al registro y a la vista 3D', 'ok'); } osSimUI(); break;
+      case 'profile': case 'perfil': if (a[0] === 'save') cfgSaveAs(a.slice(1).join(' ')) && osOut('Guardado', 'ok'); else if (a[0] === 'load') { const ok = cfgLoad(a.slice(1).join(' ')); osOut(ok ? 'Cargado' : 'No existe ese perfil', ok ? 'ok' : 'err'); } else osOut('Perfiles: ' + (Object.keys(OS.cfgs).map(osEsc).join(', ') || '(ninguno)') + ' — usa: profile save|load NOMBRE'); break;
+      case 'access': case 'acceso': if (a[0] === '1138') { OS.secret = true; localStorage.setItem('r2ossec', '1'); osOut('🔓 ACCESO CONCEDIDO. Bienvenido, ingeniero. Ya puedes usar: dev on', 'ok'); if (bt.connected || bt.demo) { r2Say('excited', '¡Código correcto! Acceso de ingeniero concedido. 🔓', null); rainbow(() => true, 1500); } osDevUI(); } else { osOut('⛔ ACCESO DENEGADO', 'err'); if (bt.connected || bt.demo) xsnd('negative'); } break;
+      case 'dev': if (!OS.secret) { osOut('⛔ Necesitas el código de acceso de ingeniero (pista: el número de la celda de un famoso prisionero de ciencia ficción, THX-…)', 'err'); break; } OS.dev = a[0] !== 'off'; localStorage.setItem('r2osdev', OS.dev ? '1' : '0'); osOut('Modo desarrollador ' + (OS.dev ? 'ACTIVADO ⚠' : 'desactivado'), OS.dev ? 'warn' : 'ok'); osDevUI(); osPkUI(); break;
+      case 'raw': { if (!OS.dev) { osOut('⛔ Solo en modo desarrollador', 'err'); break; } if (!conn()) break; const did = parseInt(a[0]), cid = parseInt(a[1]), bytes = a.slice(2).map(x => parseInt(x, 16)).filter(x => x >= 0 && x < 256); if (!(did >= 0 && did < 256 && cid >= 0 && cid < 256)) { osOut('Uso: raw DID CID [bytes en hex], ej.: raw 26 7 0b b8 00', 'err'); break; } send(did, cid, bytes); osOut('→ paquete ' + did + ':' + cid + ' [' + bytes.map(b => b.toString(16).padStart(2, '0')).join(' ') + ']', 'warn'); break; }
+      case 'whoami': osOut((prof ? osEsc(prof.pilot) + ', piloto de ' + osEsc(prof.droidName) : 'Piloto anónimo') + (DN.handle ? ' · @' + osEsc(DN.handle) : '') + (OS.dev ? ' · root' : '')); break;
+      case 'date': case 'fecha': osOut(new Date().toLocaleString() + ' · semana galáctica ' + wkKey()); break;
+      case 'ver': case 'version': osOut(OS_VER + ' · Control R2 · firmware del robot: ' + osEsc((typeof fwVer !== 'undefined' && fwVer) || 'desconocido')); break;
+      case 'joke': case 'chiste': osOut(osEsc(pickArr(JOKES))); break;
+      case 'sudo': osOut('Buen intento… pero en esta nave el capitán eres tú. 😏', 'warn'); break;
+      case 'reboot': OS.booted = false; osBoot(); break;
+      case 'clear': case 'cls': $('#osOut').innerHTML = ''; break;
+      case 'matrix': for (let i = 0; i < 8; i++) { osOut(Array.from({ length: 40 }, () => String.fromCharCode(0x30A0 + Math.random() * 96)).join(''), 'ok'); await sleep(90); } break;
+      default: osOut('Comando desconocido: ' + osEsc(c) + '. Escribe help.', 'err'); if (bt.connected || bt.demo) xsnd('annoyed');
+    }
+  } catch (e) { osOut('Error: ' + osEsc(e.message), 'err'); osErr('Consola: ' + e.message); }
+  osProcUI();
+}
+$('#osCmd').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; osRun(v); }
+  if (e.key === 'ArrowUp') { OS.hi = Math.max(0, OS.hi - 1); e.target.value = OS.hist[OS.hi] || ''; e.preventDefault(); }
+  if (e.key === 'ArrowDown') { OS.hi = Math.min(OS.hist.length, OS.hi + 1); e.target.value = OS.hist[OS.hi] || ''; e.preventDefault(); }
+});
+$$('[data-osq]').forEach(b => b.onclick = () => osRun(b.dataset.osq));
+$('#osScreen').onclick = e => { if (e.target.id === 'osScreen' || e.target.id === 'osOut') $('#osCmd').focus(); };
+$$('nav button[data-tab="t-os"]').forEach(b => b.addEventListener('click', () => setTimeout(() => { osBoot(); osProcUI(); osErrUI(); cfgUI(); osDevUI(); osSimUI(); osPkUI(); }, 30)));
+setInterval(() => { if ($('#t-os').classList.contains('act')) osProcUI(); }, 3000);
+osDevUI();
+
+/* =====================================================================
+   EXTRAS: teclado, rutinas de calendario, acciones por enlace / NFC,
+   exportar todo, ahorro de batería, vista 3D, cámara que sigue a R2
+   ===================================================================== */
+// ---------- acciones reutilizables ----------
+const R2ACT = {
+  hola: ['👋 R2 saluda', async () => { cmd.dome(-70); xsnd('hey'); await sleep(600); cmd.dome(70); await sleep(600); cmd.dome(0); }],
+  baile: ['💃 Bailar', () => stPlay(Object.assign({ n: 'Fiesta' }, ST_TPL['Fiesta']))],
+  galactico: ['🌍 Baile galáctico', () => stPlay(Object.assign({ n: 'Baile galáctico' }, ST_TPL['Baile galáctico']))],
+  alarma: ['🚨 Alarma (despertador)', () => stPlay(Object.assign({ n: 'Alarma rebelde' }, ST_TPL['Alarma rebelde']))],
+  luces: ['🌈 Show de luces', () => rainbow(() => true, 4000)],
+  feliz: ['😄 Sonido feliz', () => xsnd('positive')],
+  charla: ['💬 Charlar un rato', () => r2Say('chatty', null, null)],
+  buenas: ['🌙 Buenas noches', () => { r2Say('sad', '¡Buenas noches! A dormir… 🌙', null); cmd.leds({ ...rgb(0, 0, 60), [LED.HOLO]: 0, [LED.LOGIC]: 0 }); }],
+  dias: ['☀️ Buenos días', () => { r2Say('excited', '¡Buenos días! ¡A brillar! ☀️', null); rainbow(() => true, 2000); }],
+};
+function actList() { return Object.entries(R2ACT).map(([k, [l]]) => [k, l]).concat(STU.list.map(a => ['an:' + a.n, '🎬 ' + a.n]), SC.list.map(s => ['sc:' + s.n, s.e + ' ' + s.n])); }
+function actLabel(k) { const f = actList().find(x => x[0] === k); return f ? f[1] : k; }
+function runAct(k) {
+  if (!(bt.connected || bt.demo)) return false;
+  if (R2ACT[k]) { R2ACT[k][1](); return true; }
+  if (k.startsWith('an:')) { const a = STU.list.find(x => x.n === k.slice(3)); if (a) { stPlay(a); return true; } }
+  if (k.startsWith('sc:')) { const s = SC.list.find(x => x.n === k.slice(3)); if (s) { scRun(s); return true; } }
+  return false;
+}
+const actOpts = sel => actList().map(([k, l]) => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
+// ---------- control con teclado ----------
+const KB = { on: false, keys: new Set(), sp: 110, t: null, dome: 0 };
+function kbSet(on) { KB.on = on; $('#kbOn').checked = on; localStorage.setItem('r2kb', on ? '1' : '0'); if (!on) { clearInterval(KB.t); KB.t = null; KB.keys.clear(); } kbHud(); }
+function kbHud() { $('#kbHud').textContent = KB.on ? '⌨️ Activo · velocidad ' + Math.round(KB.sp / 2.55) + ' %' + (KB.keys.size ? ' · ' + [...KB.keys].join(' ') : '') : ''; }
+const KBMAP = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+function kbTick() {
+  const k = KB.keys; if (!k.size) { clearInterval(KB.t); KB.t = null; cmd.roll(0, lastHeading); kbHud(); return; }
+  if (k.has('left')) lastHeading = (lastHeading + 352) % 360; if (k.has('right')) lastHeading = (lastHeading + 8) % 360;
+  cmd.roll(k.has('up') ? KB.sp : k.has('down') ? -KB.sp * 0.7 : 0, lastHeading); kbHud();
+}
+document.addEventListener('keydown', e => {
+  if (!KB.on || e.metaKey || e.ctrlKey || e.altKey) return; const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type !== 'checkbox') return;
+  const key = e.key.toLowerCase(), mv = KBMAP[key];
+  if (mv || key === ' ') e.preventDefault();
+  if (!(bt.connected || bt.demo)) { if (mv || /^[qe lhp1-5]$/.test(key)) toast('Conecta a R2 (o modo demo) para usar el teclado'); return; }
+  if (mv) { if (!KB.keys.has(mv)) { if (!KB.keys.size && stance !== 1 && $('#autoTri') && $('#autoTri').checked) cmd.legs(1); KB.keys.add(mv); if (!KB.t) { kbTick(); KB.t = setInterval(kbTick, 100); } } return; }
+  if (e.repeat) return;
+  if (key === ' ') { KB.keys.clear(); $('#stopAll').click(); }
+  else if (key === 'q' || key === 'e') { KB.dome = Math.max(-150, Math.min(150, (odo.dome || 0) + (key === 'q' ? -30 : 30))); cmd.dome(KB.dome); }
+  else if (key >= '1' && key <= '5') xsnd(['hey', 'excited', 'laugh', 'sad', 'alarm'][+key - 1]);
+  else if (key === 'l') rainbow(() => true, 2500);
+  else if (key === 'h') R2ACT.hola[1]();
+  else if (key === 'p') stPlay(stCur());
+  else if (key === '+' || key === '=') KB.sp = Math.min(255, KB.sp + 25);
+  else if (key === '-') KB.sp = Math.max(30, KB.sp - 25);
+  kbHud();
+});
+document.addEventListener('keyup', e => { if (!KB.on) return; const mv = KBMAP[e.key.toLowerCase()]; if (mv) KB.keys.delete(mv); });
+window.addEventListener('blur', () => { if (KB.keys.size) { KB.keys.clear(); cmd.roll(0, lastHeading); } });
+$('#kbOn').onchange = e => kbSet(e.target.checked);
+if (localStorage.getItem('r2kb') === '1') kbSet(true);
+// ---------- rutinas de calendario ----------
+const RC = { list: JSON.parse(localStorage.getItem('r2rc') || '[]'), last: {} };
+const DAYS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+const rcSave = () => localStorage.setItem('r2rc', JSON.stringify(RC.list));
+$('#rcDays').innerHTML = DAYS.map((d, i) => `<label class="rcD"><input type="checkbox" data-rcd="${i}" checked><span>${d}</span></label>`).join('');
+function rcUI() {
+  $('#rcAct').innerHTML = actOpts($('#rcAct').value || 'dias');
+  $('#rcList').innerHTML = RC.list.map((r, i) => `<div class="row osP"><span style="flex:3">⏰ <b>${r.t}</b> · ${esc(actLabel(r.a))}<br><small class="hint">${r.d.length === 7 ? 'Todos los días' : r.d.map(x => DAYS[x]).join(' ')}</small></span><label class="sw" style="flex:0"><input type="checkbox" data-rco="${i}"${r.on !== false ? ' checked' : ''}></label><button class="b" data-rci="${i}">📅</button><button class="b" data-rcx="${i}">🗑️</button></div>`).join('') || '<p class="hint">Sin rutinas todavía. Ejemplo: 07:00 → ☀️ Buenos días.</p>';
+}
+$('#rcAdd').onclick = () => { const d = $$('[data-rcd]').filter(x => x.checked).map(x => +x.dataset.rcd); if (!d.length) return toast('Elige al menos un día'); RC.list.push({ t: $('#rcT').value || '08:00', a: $('#rcAct').value, d, on: true }); rcSave(); rcUI(); toast('📅 Rutina agregada (funciona con la app abierta)'); };
+$('#rcList').onclick = e => { const x = e.target.closest('[data-rcx]'), ic = e.target.closest('[data-rci]'); if (x) { RC.list.splice(+x.dataset.rcx, 1); rcSave(); rcUI(); } if (ic) rcIcs(RC.list[+ic.dataset.rci]); };
+$('#rcList').onchange = e => { const o = e.target.dataset.rco; if (o != null) { RC.list[+o].on = e.target.checked; rcSave(); } };
+function rcIcs(r) {
+  const BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], d = new Date(), pad = n => String(n).padStart(2, '0'), [hh, mm] = r.t.split(':');
+  const dt = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(hh) + pad(mm) + '00', url = actUrl(r.a);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Control R2//ES', 'BEGIN:VEVENT', 'UID:r2-' + Date.now() + '@control-r2', 'DTSTAMP:' + dt, 'DTSTART:' + dt, 'DURATION:PT5M', 'RRULE:FREQ=WEEKLY;BYDAY=' + r.d.map(x => BY[x]).join(','), 'SUMMARY:🤖 R2: ' + actLabel(r.a).replace(/[,;]/g, ' '), 'DESCRIPTION:Abre en Bluefy: ' + url, 'URL:' + url, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:R2', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  if (!saveFile('rutina-r2.ics', ics, 'text/calendar')) shareText('Rutina de R2', ics); else toast('📅 Archivo de calendario descargado');
+}
+setInterval(() => {
+  const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), day = d.getDay(), key = today() + hm;
+  RC.list.forEach((r, i) => { if (r.on === false || r.t !== hm || !r.d.includes(day) || RC.last[i] === key) return; RC.last[i] = key;
+    if ((bt.connected || bt.demo) && !busy()) { toast('⏰ Rutina: ' + actLabel(r.a)); runAct(r.a); } else toast('⏰ Rutina "' + actLabel(r.a) + '": conecta a R2 para hacerla'); });
+}, 15000);
+// ---------- acciones por enlace (Siri, NFC, favoritos) ----------
+const actUrl = k => location.origin + location.pathname + '?r2=' + encodeURIComponent(k);
+function lnkUI() { $('#lnkAct').innerHTML = actOpts($('#lnkAct').value || 'hola'); $('#lnkOut').textContent = actUrl($('#lnkAct').value); }
+$('#lnkAct').onchange = lnkUI;
+$('#lnkCopy').onclick = async () => { const u = actUrl($('#lnkAct').value); try { await navigator.clipboard.writeText(u); toast('📋 Enlace copiado'); } catch (e) { r2Dialog('Copia este enlace', { text: u, rows: 3 }); } };
+$('#lnkQR').onclick = async () => { try { if (typeof qrcode === 'undefined') await loadScript('vendor/qr/qrcode.js'); const q = qrcode(0, 'M'); q.addData(actUrl($('#lnkAct').value)); q.make(); $('#lnkOut').innerHTML = '<div class="qrCard" style="max-width:220px;margin:8px auto">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '<b>' + esc(actLabel($('#lnkAct').value)) + '</b></div>'; } catch (e) { toast('No se pudo crear el QR'); } };
+$('#lnkNfc').onclick = async () => {
+  const u = actUrl($('#lnkAct').value);
+  if ('NDEFReader' in window) { try { toast('📶 Acerca la etiqueta NFC al teléfono…'); await new NDEFReader().write({ records: [{ recordType: 'url', data: u }] }); toast('✅ Etiqueta NFC grabada'); } catch (e) { toast('No se pudo grabar: ' + e.message); } }
+  else r2Dialog('📶 NFC en iPhone<br><small class="hint">Safari y Bluefy no pueden grabar etiquetas NFC. Usa la app <b>Atajos</b> → Automatización → NFC → acción "Abrir URL" con este enlace. Ojo: iPhone puede abrirlo en Safari, que no tiene Bluetooth; si pasa, ábrelo en Bluefy. En Android con Chrome sí se puede grabar desde aquí.</small>', { text: u, rows: 3 });
+};
+const LNK = { act: '' };
+{ const q = new URLSearchParams(location.search).get('r2') || (location.hash.match(/r2=([^&]+)/) || [])[1]; if (q) { LNK.act = decodeURIComponent(q); try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(() => { if (LNK.act) toast('🔗 Acción pendiente: ' + actLabel(LNK.act) + ' — conecta a R2'); }, 1500); } }
+setInterval(() => { if (LNK.act && (bt.connected || bt.demo) && !busy()) { const k = LNK.act; LNK.act = ''; setTimeout(() => { if (runAct(k)) toast('🔗 ' + actLabel(k)); }, 2500); } }, 1000);
+// ---------- exportar / importar todo ----------
+function exAllData() { return { r2export: 1, v: '1.54', date: new Date().toISOString(), shortcuts: SC.list, anims: STU.list, routines: RC.list, dna: Object.fromEntries(Object.keys(DNA_K).map(k => [k, DNA[k]])), cfgs: OS.cfgs, greet: DN.greet }; }
+$('#exAll').onclick = () => { const t = JSON.stringify(exAllData(), null, 1); if (saveFile('r2-programas-' + today() + '.json', t)) toast('📤 Archivo descargado'); else shareText('Programas de R2', t); };
+$('#exShare').onclick = () => shareText('Programas de R2', JSON.stringify(exAllData()));
+$('#exImp').onclick = async () => { const i = await r2Dialog('📥 Importar', { choices: ['📁 Desde un archivo', '📋 Pegar texto'] }); if (i === 0) $('#exFile').click(); if (i === 1) { const t = await r2Dialog('Pega el texto exportado', { text: '', rows: 6 }); if (t) exImport(t); } };
+$('#exFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => exImport(r.result); r.readAsText(f); e.target.value = ''; };
+function exImport(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { return toast('El archivo no es válido'); } if (!o || (o.r2export !== 1 && !o.r2anim)) return toast('No es una copia de Control R2');
+  if (o.r2anim) { const a = stValid(o); if (a) { STU.list.push(a); stSave(); stUI(); toast('📥 Animación importada'); } return; }
+  let n = 0; const clampSteps = st => (Array.isArray(st) ? st : []).slice(0, 40).filter(s => Array.isArray(s) && SC_STEPS[s[0]]).map(([k, v]) => [k, Math.max(0, Math.min(k === 'wait' ? 10 : k === 'fwd' || k === 'back' ? 150 : 360, +v || SC_STEPS[k][3]))]);
+  (o.shortcuts || []).slice(0, 50).forEach(s => { const steps = clampSteps(s && s.steps); if (!steps.length) return; const nm = String(s.n || 'Atajo').slice(0, 20); if (SC.list.some(x => x.n === nm)) return; SC.list.push({ n: nm, e: String(s.e || '⭐').slice(0, 4), w: normW(String(s.w || '')).slice(0, 30), steps }); n++; });
+  (o.anims || []).slice(0, 50).forEach(x => { const a = stValid(x); if (a && !STU.list.some(y => y.n === a.n)) { STU.list.push(a); n++; } });
+  (o.routines || []).slice(0, 30).forEach(r => { if (r && /^\d\d:\d\d$/.test(r.t) && typeof r.a === 'string' && Array.isArray(r.d)) { RC.list.push({ t: r.t, a: r.a.slice(0, 40), d: r.d.filter(x => x >= 0 && x <= 6), on: r.on !== false }); n++; } });
+  if (o.dna && typeof o.dna === 'object') { Object.keys(DNA_K).forEach(k => { if (isFinite(+o.dna[k])) DNA[k] = Math.max(0, Math.min(100, Math.round(+o.dna[k]))); }); localStorage.setItem('r2dna', JSON.stringify(DNA)); if (typeof dnaUI === 'function') dnaUI(); n++; }
+  if (o.cfgs && typeof o.cfgs === 'object') Object.entries(o.cfgs).slice(0, 20).forEach(([k, v]) => { if (v && typeof v === 'object') { OS.cfgs[String(k).slice(0, 16)] = Object.fromEntries(Object.entries(v).filter(([, x]) => ['string', 'number', 'boolean'].includes(typeof x)).slice(0, 200)); n++; } });
+  scSave(); stSave(); rcSave(); cfgSave(); if (typeof scUI === 'function') scUI(); stUI(); rcUI(); cfgUI(); toast('📥 Importado: ' + n + ' elementos');
+}
+// ---------- estado de luces (para la vista 3D) ----------
+const LEDST = { f: [0, 90, 255], b: [0, 90, 255], holo: 0, logic: 0, set(m) { const g = (i, d) => i in m ? m[i] : d; this.f = [g(LED.FR, this.f[0]), g(LED.FG, this.f[1]), g(LED.FB, this.f[2])]; this.b = [g(LED.BR, this.b[0]), g(LED.BG, this.b[1]), g(LED.BB, this.b[2])]; this.holo = g(LED.HOLO, this.holo); this.logic = g(LED.LOGIC, this.logic); } };
+// ---------- ahorro inteligente de batería ----------
+const ECO = { level: 0, warned: 0 };
+{ const r0 = cmd.roll; cmd.roll = (s, d) => r0(ECO.level ? Math.round(s * 0.6) : s, d); const l0 = cmd.leds; cmd.leds = map => { LEDST.set(map); if (!ECO.level) return l0(map); const m = {}; Object.entries(map).forEach(([k, v]) => m[k] = Math.round(v * (+k === LED.HOLO || +k === LED.LOGIC ? 0.5 : 0.35))); return l0(m); }; }
+function ecoCheck() {
+  const on = $('#ecoOn').checked, b = lastBatt, prev = ECO.level;
+  ECO.level = !on || !bt.connected ? 0 : b < 10 ? 2 : b < 25 ? 1 : 0;
+  if (ECO.level > prev) {
+    if (typeof ALIVE !== 'undefined' && ALIVE.on) aliveStop(); if (wildTok) wildStop(true);
+    if (ECO.level === 2) { r2Say('sad', '🔋 Batería crítica (' + b + ' %). Ponme a cargar pronto, por favor…', null); toast('🔋 Batería crítica: R2 va en modo mínimo'); }
+    else { toast('🔋 Batería baja (' + b + ' %): ahorro activado (menos velocidad y brillo)'); r2Say('sad', 'Tengo poca batería… voy a ahorrar energía.', null); }
+  }
+  if (ECO.level < prev && prev) toast('🔋 Batería recuperada: ahorro desactivado');
+  $('#ecoSt').textContent = !on ? 'Desactivado' : !bt.connected ? (bt.demo ? 'En simulación no se ahorra batería' : 'Conecta a R2 para vigilar la batería') : ['🟢 Normal (' + b + ' %)', '🟠 Ahorro: velocidad 60 %, brillo bajo, modos autónomos en pausa (' + b + ' %)', '🔴 Crítico: conecta el cargador (' + b + ' %)'][ECO.level];
+}
+setInterval(ecoCheck, 20000); $('#ecoOn').onchange = ecoCheck;
+// ---------- vista 3D interactiva (render por software) ----------
+const V3 = { yaw: 2.6, pitch: 0.25, auto: false, raf: 0, mesh: null };
+function v3Mesh() {
+  const T = []; const tri = (a, b, c, col, part) => T.push([a, b, c, col, part || 'body']);
+  const quad = (a, b, c, d, col, part) => { tri(a, b, c, col, part); tri(a, c, d, col, part); };
+  const box = (x0, y0, z0, x1, y1, z1, col, part) => { const p = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]].forEach(f => quad(p[f[0]], p[f[1]], p[f[2]], p[f[3]], col, part)); };
+  const N = 18, R = 10;
+  for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, P = (a, y) => [Math.sin(a) * R, y, Math.cos(a) * R];
+    const front = Math.cos((a0 + a1) / 2) > 0.55; quad(P(a0, 4), P(a1, 4), P(a1, 30), P(a0, 30), i % 3 === 0 ? '#2f63c9' : '#e8edf5');
+    if (front) { quad(P(a0, 18), P(a1, 18), P(a1, 22), P(a0, 22), '#2f63c9'); }
+    tri([0, 4, 0], P(a1, 4), P(a0, 4), '#9aa5b8'); }
+  const LAT = 5; for (let j = 0; j < LAT; j++) for (let i = 0; i < N; i++) { const t0 = j / LAT * Math.PI / 2, t1 = (j + 1) / LAT * Math.PI / 2, a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, S = (t, a) => [Math.sin(a) * Math.cos(t) * R, 30 + Math.sin(t) * R, Math.cos(a) * Math.cos(t) * R];
+    const col = j === 1 && i % 3 === 1 ? '#2f63c9' : j === 2 && (i % 6 === 0) ? '#2f63c9' : '#c9d1de'; quad(S(t0, a0), S(t0, a1), S(t1, a1), S(t1, a0), j === 1 && (i === 0 || i === N - 1) ? 'EYE' : col, 'dome'); }
+  box(-1.4, 35.5, 9.2, 1.4, 37.5, 10.6, 'HOLO', 'dome'); box(-3, 33, 8.6, 3, 34.6, 10.2, 'LOGIC', 'dome');
+  [-1, 1].forEach(s => { box(s * 10.5, 2, -3, s * 14.5, 29, 3, '#e8edf5', 'leg'); box(s * 10, -2, -6, s * 15, 2, 6, '#c9d1de', 'leg'); box(s * 14.5, 20, -2, s * 15.5, 28, 2, '#2f63c9', 'leg'); });
+  box(-2.5, -2, -12, 2.5, 6, -6, '#c9d1de', 'mid');
+  return T;
+}
+function v3Draw() {
+  const cv = $('#v3Cv'); if (!cv || !cv.offsetParent) { V3.raf = 0; return; } V3.raf = requestAnimationFrame(v3Draw); if (V3.auto) V3.yaw += 0.01;
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H); if (!V3.mesh) V3.mesh = v3Mesh();
+  const dome = -(odo.dome || 0) * Math.PI / 180, cy = Math.cos(V3.yaw), sy = Math.sin(V3.yaw), cp = Math.cos(V3.pitch), sp = Math.sin(V3.pitch), tri3 = stance === 1;
+  const lean = tri3 ? 0 : -0.12, cl = Math.cos(lean), sl = Math.sin(lean);
+  const xf = (p, part) => { let [x, y, z] = p; if (part === 'dome') { const c = Math.cos(dome), s = Math.sin(dome); [x, z] = [x * c + z * s, -x * s + z * c]; }
+    if (part !== 'leg') { const y2 = y - 2; [y, z] = [y2 * cl - z * sl + 2, y2 * sl + z * cl]; }
+    y -= 18; let X = x * cy + z * sy, Z = -x * sy + z * cy; let Y = y * cp - Z * sp; Z = y * sp + Z * cp; const f = 520 / (Z + 95); return [W / 2 + X * f * 1.12, H / 2 + 10 - Y * f * 1.12, Z]; };
+  const L = [0.4, 0.7, 0.6], css = a => `rgb(${a[0]},${a[1]},${a[2]})`;
+  const fr = LEDST.f, out = [];
+  V3.mesh.forEach(([a, b, c, col, part]) => { if (part === 'mid' && !tri3) return; const A = xf(a, part), B = xf(b, part), C = xf(c, part);
+        const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], nl = Math.hypot(...n) || 1;
+    const sh = 0.45 + 0.55 * Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nl);
+    let base = col === 'EYE' ? (fr[0] + fr[1] + fr[2] > 30 ? fr : [20, 20, 30]) : col === 'HOLO' ? (LEDST.holo > 20 ? [170, 235, 255] : [40, 50, 60]) : col === 'LOGIC' ? (LEDST.logic > 20 ? [255, 80, 80] : [60, 30, 30]) : hex2rgb(col);
+    const glow = col === 'EYE' || (col === 'HOLO' && LEDST.holo > 20) || (col === 'LOGIC' && LEDST.logic > 20);
+    out.push([(A[2] + B[2] + C[2]) / 3, A, B, C, glow ? base : base.map(v => Math.round(v * sh)), glow]); });
+  out.sort((p, q) => q[0] - p[0]);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(W / 2, H * 0.9, 150, 26, 0, 0, 7); g.fill();
+  out.forEach(([, A, B, C, col, glow]) => { g.fillStyle = css(col); g.strokeStyle = css(col); g.shadowBlur = glow ? 18 : 0; g.shadowColor = css(col); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill(); g.stroke(); });
+  g.shadowBlur = 0; g.fillStyle = '#9aa7c2'; g.font = '16px sans-serif'; g.fillText((bt.connected ? '🟢 En vivo' : bt.demo ? '🧪 Simulación' : '⚪ Sin conexión') + ' · cabeza ' + Math.round(odo.dome || 0) + '° · ' + (tri3 ? 'tres patas' : 'dos patas'), 12, 24);
+}
+{ const cv = $('#v3Cv'); let d = null; cv.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY, V3.yaw, V3.pitch]; V3.auto = false; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', e => { if (!d) return; V3.yaw = d[2] + (e.clientX - d[0]) * 0.01; V3.pitch = Math.max(-0.3, Math.min(1.2, d[3] + (e.clientY - d[1]) * 0.01)); }); cv.addEventListener('pointerup', () => d = null); cv.addEventListener('pointercancel', () => d = null); }
+$('#v3Auto').onclick = () => { V3.auto = !V3.auto; }; $('#v3Reset').onclick = () => { V3.yaw = 2.6; V3.pitch = 0.25; };
+// ---------- cámara que sigue a R2 ----------
+const TR = { on: false, stream: null, col: null, pos: null, trail: [], mode: false, tgt: null, go: 0, cal: null, small: null, raf: 0 };
+async function trStart() {
+  try { TR.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 } }, audio: false }); } catch (e) { return toast('No pude abrir la cámara: ' + e.message); }
+  const v = $('#trVid'); v.srcObject = TR.stream; v.style.display = ''; await v.play().catch(() => {}); TR.on = true; TR.small = document.createElement('canvas'); $('#trGo').textContent = '⏹️ Detener cámara';
+  $('#trSt').textContent = '👆 Toca a R2 en el video para que la app aprenda su color. Tip: pon sus luces en un color fuerte (verde o rosa).'; trLoop();
+}
+function trStop() { TR.on = false; TR.go = 0; cancelAnimationFrame(TR.raf); if (TR.stream) TR.stream.getTracks().forEach(t => t.stop()); TR.stream = null; $('#trVid').style.display = 'none'; $('#trGo').textContent = '📷 Iniciar cámara'; const c = $('#trCv'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+function trLoop() {
+  if (!TR.on) return; TR.raf = requestAnimationFrame(trLoop); const v = $('#trVid'); if (!v.videoWidth) return;
+  const w = 120, h = Math.round(w * v.videoHeight / v.videoWidth), s = TR.small; if (s.width !== w) { s.width = w; s.height = h; } const g = s.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, w, h);
+  const cv = $('#trCv'), r = v.getBoundingClientRect(); if (cv.width !== Math.round(r.width)) { cv.width = Math.round(r.width); cv.height = Math.round(r.height); } const o = cv.getContext('2d'); o.clearRect(0, 0, cv.width, cv.height);
+  if (TR.col) { const d = g.getImageData(0, 0, w, h).data; let sx = 0, sy = 0, n = 0; const [R, G, B] = TR.col;
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) { const dr = d[i] - R, dg = d[i + 1] - G, db = d[i + 2] - B; if (dr * dr + dg * dg + db * db < 2600) { sx += p % w; sy += (p / w) | 0; n++; } }
+    if (n > 6) { TR.pos = [sx / n / w, sy / n / h]; TR.trail.push(TR.pos); if (TR.trail.length > 80) TR.trail.shift(); } else TR.pos = null; }
+  o.strokeStyle = '#f5a142'; o.lineWidth = 3; o.beginPath(); TR.trail.forEach(([x, y], i) => i ? o.lineTo(x * cv.width, y * cv.height) : o.moveTo(x * cv.width, y * cv.height)); o.stroke();
+  if (TR.pos) { const [x, y] = TR.pos; o.strokeStyle = '#2ef06a'; o.lineWidth = 3; o.strokeRect(x * cv.width - 22, y * cv.height - 22, 44, 44); }
+  if (TR.tgt) { o.fillStyle = '#ff4b4b'; o.font = '26px sans-serif'; o.fillText('🎯', TR.tgt[0] * cv.width - 13, TR.tgt[1] * cv.height + 9); }
+  o.fillStyle = '#fff'; o.font = '14px sans-serif'; o.fillText(TR.col ? (TR.pos ? '🟢 R2 a la vista' : '🔍 Buscando a R2…') : '👆 Toca a R2', 8, 18);
+}
+$('#trGo').onclick = () => TR.on ? trStop() : trStart();
+$('#trMode').onclick = () => { TR.mode = !TR.mode; $('#trMode').textContent = '🎯 Ir aquí: ' + (TR.mode ? 'sí' : 'no'); if (!TR.mode) { TR.go = 0; TR.tgt = null; cmd.roll(0, lastHeading); } };
+$('#trCv').addEventListener('pointerdown', e => {
+  if (!TR.on) return; const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (!TR.mode || !TR.col) { const s = TR.small, g = s.getContext('2d'), px = Math.round(x * s.width), py = Math.round(y * s.height), d = g.getImageData(Math.max(0, px - 2), Math.max(0, py - 2), 5, 5).data; let R = 0, G = 0, B = 0; for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; } const n = d.length / 4; TR.col = [R / n, G / n, B / n].map(Math.round); TR.trail = []; $('#trSt').textContent = '✅ Color aprendido. Ahora activa "Ir aquí" y toca un punto del piso.'; return; }
+  TR.tgt = [x, y]; trGoTo();
+});
+async function trGoTo() {
+  if (needConn()) return; const tk = Date.now(); TR.go = tk; const al = () => TR.go === tk && TR.on;
+  const wait = async ms => { const e = Date.now() + ms; while (Date.now() < e && al()) await sleep(50); };
+  if (!TR.pos) { $('#trSt').textContent = '🔍 No veo a R2. Ponlo a la vista de la cámara.'; return; }
+  await tripod(al);
+  if (!TR.cal) { $('#trSt').textContent = '🧭 Calibrando: R2 avanza un poquito…'; const p0 = TR.pos.slice(), h0 = lastHeading; await driveFor(h0, 55, 900, al); cmd.roll(0, h0); await wait(500); if (!TR.pos) return ($('#trSt').textContent = 'Perdí a R2 al calibrar.'); const dx = TR.pos[0] - p0[0], dy = TR.pos[1] - p0[1]; if (Math.hypot(dx, dy) < 0.02) return ($('#trSt').textContent = 'R2 casi no se movió en la imagen. Aleja más la cámara o pon a R2 en el piso.'); TR.cal = { h0, a0: Math.atan2(dx, -dy) * 180 / Math.PI }; }
+  const t0 = Date.now(); let lost = 0;
+  while (al() && Date.now() - t0 < 25000) {
+    if (!TR.pos) { if (++lost > 15) { $('#trSt').textContent = '😕 Perdí a R2 de vista.'; break; } cmd.roll(0, lastHeading); await wait(100); continue; } lost = 0;
+    const dx = TR.tgt[0] - TR.pos[0], dy = TR.tgt[1] - TR.pos[1], dist = Math.hypot(dx, dy);
+    if (dist < 0.045) { $('#trSt').textContent = '🎯 ¡Llegó!'; xsnd('excited'); break; }
+    const a = Math.atan2(dx, -dy) * 180 / Math.PI, hd = (TR.cal.h0 + (a - TR.cal.a0) + 720) % 360; cmd.roll(dist > 0.15 ? 60 : 38, hd); $('#trSt').textContent = '🚀 Yendo… faltan ' + Math.round(dist * 100) + ' % de la imagen'; await wait(250);
+  }
+  cmd.roll(0, lastHeading); if (TR.go === tk) TR.go = 0;
+}
+// ---------- abrir la pestaña Extras ----------
+$$('nav button[data-tab="t-tools"]').forEach(b => b.addEventListener('click', () => setTimeout(() => { rcUI(); lnkUI(); ecoCheck(); kbHud(); if (!V3.raf) v3Draw(); }, 30)));
+{ const s0 = $('#stopAll').onclick; $('#stopAll').onclick = e => { TR.go = 0; KB.keys.clear(); s0(e); }; }
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -9274,7 +10725,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.53). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.54). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');

@@ -1,27 +1,118 @@
 rules_version = '2';
+// Reglas de seguridad de Control R2 · Red Galáctica + DroidNet (v1.54)
+// Cópialas completas en Firebase → Firestore Database → Reglas → Publicar.
 service cloud.firestore {
   match /databases/{db}/documents {
     function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
     function str(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+    function ostr(v, n) { return v is string && v.size() <= n; }
+    function d() { return request.resource.data; }
+    function isFriendOf(owner, who) { return exists(/databases/$(db)/documents/profiles/$(owner)/friends/$(who)); }
+    function blockedBy(owner, who) { return exists(/databases/$(db)/documents/profiles/$(owner)/blocks/$(who)); }
+    function onlyInc(f) { return d()[f] == resource.data[f] || d()[f] == resource.data[f] + 1; }
+
+    // Perfil público del droide (si es privado solo lleva nombre, @usuario y avatar)
     match /profiles/{uid} {
       allow read: if signed();
-      allow create, update: if signed() && request.auth.uid == uid
-        && str(request.resource.data.pilot, 22) && str(request.resource.data.droidName, 18)
-        && request.resource.data.keys().hasOnly(['pilot','av','col','droid','droidName','side','planet','code','adv','ach','lv','plv','acc','frame','lastSeen']);
-      allow delete: if signed() && request.auth.uid == uid;
-      match /friends/{fid} { allow read, write: if signed() && request.auth.uid == uid; }
+      allow create, update: if signed() && me() == uid
+        && str(d().droidName, 18) && ostr(d().get('handle', ''), 15) && d().priv is bool
+        && d().keys().hasOnly(['pilot','av','col','droid','droidName','side','planet','code','adv','ach','lv','plv','acc','frame','lastSeen',
+                               'handle','priv','cc','motto','fr','mis','stamps','clubs','born']);
+      allow delete: if signed() && me() == uid;
+      // Tarjeta completa: solo el dueño y sus amigos (presencia, país, cumpleaños)
+      match /card/{doc} {
+        allow read: if signed() && (me() == uid || isFriendOf(uid, me()));
+        allow write: if signed() && me() == uid;
+      }
+      // Amigos: el dueño administra su lista; quien acepta una solicitud se agrega a la lista de quien la envió
+      match /friends/{fid} {
+        allow read: if signed() && me() == uid;
+        allow create, update: if signed() && (me() == uid
+          || (me() == fid && exists(/databases/$(db)/documents/freqs/$(uid + '_' + fid))));
+        allow delete: if signed() && (me() == uid || me() == fid);
+      }
+      match /blocks/{bid} { allow read, write: if signed() && me() == uid; }
     }
+    // @usuarios únicos
+    match /handles/{h} {
+      allow read: if signed();
+      allow create: if signed() && d().uid == me() && h.matches('^[a-z0-9_]{3,15}$') && d().keys().hasOnly(['uid','h']);
+      allow update: if false;
+      allow delete: if signed() && resource.data.uid == me();
+    }
+    // Solicitudes de amistad (nunca a quien te bloqueó)
+    match /freqs/{id} {
+      allow create: if signed() && d().from == me() && id == me() + '_' + d().to && d().to != me()
+        && !blockedBy(d().to, me()) && str(d().h, 15) && ostr(d().n, 18)
+        && d().keys().hasOnly(['from','to','h','n','av','droid','cc','th','ts']);
+      allow read, delete: if signed() && (resource.data.from == me() || resource.data.to == me());
+    }
+    // Mensajes que se vuelven acciones: solo entre amigos y con acciones predefinidas
     match /bips/{id} {
-      allow create: if signed() && request.resource.data.from == request.auth.uid
-        && request.resource.data.kind in ['hola','risa','baile','susto','amor','reto']
-        && str(request.resource.data.fromName, 22) && request.resource.data.to is string;
-      allow read, delete: if signed() && resource.data.to == request.auth.uid;
+      allow create: if signed() && d().from == me() && isFriendOf(d().to, me())
+        && d().kind in ['hola','amor','felic','broma','regalo','invit','cumple','imita','risa','baile','susto','reto']
+        && str(d().fromName, 22) && d().to is string
+        && d().keys().hasOnly(['from','fromName','fromH','fromAv','fromDroid','to','kind','gift','seq','coop','ts'])
+        && (!('seq' in d()) || (d().seq is list && d().seq.size() <= 8));
+      allow read, delete: if signed() && resource.data.to == me();
     }
+    // Cantina (frases fijas)
     match /cantina/{id} {
       allow read: if signed();
-      allow create: if signed() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.m is int && request.resource.data.m >= 0 && request.resource.data.m < 40
-        && str(request.resource.data.name, 22);
+      allow create: if signed() && d().uid == me() && d().m is int && d().m >= 0 && d().m < 40 && str(d().name, 22);
+    }
+    // Videollamadas: solo entre amigos
+    match /calls/{cid} {
+      allow create: if signed() && d().from == me() && isFriendOf(d().to, me()) && d().st == 'ring';
+      allow read, update, delete: if signed() && (resource.data.from == me() || resource.data.to == me());
+      match /ice/{x} {
+        allow read, create: if signed() && (get(/databases/$(db)/documents/calls/$(cid)).data.from == me()
+                                         || get(/databases/$(db)/documents/calls/$(cid)).data.to == me());
+      }
+    }
+    // Competencias semanales: una marca por persona, reto y semana
+    match /scores/{id} {
+      allow read: if signed();
+      allow create, update: if signed() && d().uid == me() && id == d().wk + '_' + d().ch + '_' + me()
+        && d().ch in ['prec','refl','maze'] && d().v is number && d().v >= 0 && d().v <= 600000 && str(d().h, 15);
+    }
+    // Biblioteca de creadores: solo datos (JSON), nunca código
+    match /library/{id} {
+      allow read: if signed();
+      allow create: if signed() && d().uid == me() && str(d().name, 30) && str(d().data, 12000)
+        && d().type in ['coreo','rutina','pers','luces','mision','prog','juego','sonido']
+        && d().likes == 0 && d().dl == 0 && d().rep == 0
+        && d().keys().hasOnly(['uid','h','cc','type','name','desc','data','likes','dl','rep','wk','ts']);
+      allow update: if signed() && d().diff(resource.data).affectedKeys().hasOnly(['likes','dl','rep'])
+        && onlyInc('likes') && onlyInc('dl') && onlyInc('rep');
+      allow delete: if signed() && resource.data.uid == me();
+    }
+    // Clubes: frases fijas, marcas y creaciones compartidas
+    match /clubs/{club}/posts/{id} {
+      allow read: if signed();
+      allow create: if signed() && club in ['explo','ing','pil','ia','bail','astro'] && d().uid == me() && d().rep == 0
+        && (!('m' in d()) || (d().m is int && d().m >= 0 && d().m < 16))
+        && d().keys().hasOnly(['uid','h','droid','cc','m','sc','v','lib','rep','ts']);
+      allow update: if signed() && d().diff(resource.data).affectedKeys().hasOnly(['rep']) && onlyInc('rep');
+      allow delete: if signed() && resource.data.uid == me();
+    }
+    // Eventos sincronizados: inscripción
+    match /events/{ev}/att/{uid} {
+      allow read: if signed();
+      allow write: if signed() && me() == uid;
+    }
+    // Misiones cooperativas: cada quien suma a su propio contador
+    match /coop/{id} {
+      allow create: if signed() && d().a == me() && isFriendOf(d().b, me()) && d().pa == 0 && d().pb == 0 && d().m == [d().a, d().b];
+      allow read: if signed() && me() in resource.data.m;
+      allow update: if signed() && me() in resource.data.m
+        && d().diff(resource.data).affectedKeys().hasOnly(me() == resource.data.a ? ['pa','st'] : ['pb','st']);
+      allow delete: if signed() && me() in resource.data.m;
+    }
+    // Reportes: se escriben, solo el dueño de la app los lee desde la consola de Firebase
+    match /reports/{id} {
+      allow create: if signed() && d().from == me() && d().reason is int;
     }
   }
 }
