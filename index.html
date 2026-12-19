@@ -181,7 +181,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.30</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.31</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -652,7 +652,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.30</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.31</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2821,6 +2821,28 @@ const PH = {
   loving: ['Te quiero mucho, {n} 💙', 'Eres mi humano favorito.', '¿Sabes que eres mi mejor amigo?', 'Me gusta estar contigo, {n}.'],
   curious: ['¿Qué es eso de allá? 🧐', 'Escaneando… escaneando…', 'Hmm, interesante…', '¿Qué hay detrás de esa puerta?'],
 };
+// más frases para el traductor (se suman a las de arriba)
+const PH_MORE = {
+  greet_morning: ['¡Arriba, {n}! Mis sensores ya despertaron.', 'Buenos días… ¿hay desayuno para droides?', '¡Nuevo día, nuevas aventuras, {n}!', 'Bip… acabo de encender mis circuitos. ¡Hola!', '¡El sol salió y yo también!'],
+  greet_afternoon: ['¡Qué bueno verte esta tarde, {n}!', '¡Hola! Llevo toda la tarde pensando en ti.', '¡Bip-bup! Buenas tardes, capitán {n}.', '¿Cómo te fue hoy, {n}?', '¡Llegaste justo a tiempo para jugar!'],
+  greet_night: ['¡{n}! Las estrellas ya salieron.', 'Hola… hablemos bajito, que es de noche.', 'Bip suave… buenas noches, {n}.', '¿Una última aventura antes de dormir?'],
+  missed: ['¡{n}! Conté cada segundo: {ago}.', '¡Por fin! Pensé que te habías ido a otra galaxia.', '¡Te esperé {ago} junto al cargador!', '¡Bip bip! ¡Mi humano favorito volvió!'],
+  positive: ['¡Bip-bup, sí señor!', '¡Hecho!', '¡A la orden, {n}!', '¡Excelente idea!', '¡Me parece perfecto!', 'Misión aceptada.', '¡Cuenta conmigo!', '¡Lo haré con gusto!', 'Procesando… ¡sí!', '¡Ese es mi humano!', '¡Bien pensado, {n}!', '¡Wuju! 🎉'],
+  negative: ['Mis circuitos dicen que no.', '¡Bup! Ni lo sueñes.', 'Eso no está en mi programación.', 'Error 404: ganas no encontradas.', 'No quiero, no quiero, no quiero.', '¡Prefiero oxidarme!', 'Mejor otro día, {n}.', '¡Oye! ¡Eso es trampa!', 'Mmm… me niego rotundamente.', '¿Y si mejor no?'],
+  sad: ['Se me cayó una tuerca del corazón…', 'Necesito un abrazo, {n}.', 'Bip… bip… (suspiro)', 'Hoy me siento oxidado por dentro.', '¿Todavía me quieres, {n}?', 'Mi luz azul está muy apagadita.', 'Nadie juega conmigo…'],
+  excited: ['¡Mis luces no paran de brillar!', '¡Esto es lo mejor que me ha pasado hoy!', '¡Bip-bip-bip-bip! ¡SÍ!', '¡Me tiemblan las ruedas de la emoción!', '¡Otra vez, otra vez!', '¡Soy el droide más feliz de la galaxia!', '¡Wiii, {n}, eres genial!'],
+  hey: ['¡Psst, {n}! Ven un momento.', '¡Aquí abajo! ¡Hola!', '¡Bip! ¿Me extrañabas?', '¡Ey, ey, ey! ¡Hazme caso!', '¡Toc toc! Soy yo, R2.', '¡Hola, hola, holaaa!', '¿Jugamos, {n}?'],
+  chatty: ['Una vez arreglé una nave en pleno vuelo. ¡Fácil!', '¿Sabías que mi cabeza tiene un proyector de hologramas?', 'Estoy contando estrellas… voy por la 3.457.', 'Si fuera humano, me gustaría ser piloto.', 'Me encanta el sonido de mis propios bips.', 'Bup… estaba soñando despierto con planetas.', 'Mi color favorito es el azul. ¿Adivinas por qué?', 'Tengo una memoria enorme, pero tu nombre es lo más importante: {n}.', 'Las tostadoras son mis primas lejanas.', 'A veces hablo solo para practicar.', 'Hoy calibré mis giroscopios. Todo nivelado.', '¿Me ayudas a buscar mi tornillo favorito?', 'Me gusta cuando me llevas a pasear.', 'Los gatos me miran raro. No sé por qué.', 'Mi plan para hoy: jugar contigo, {n}.'],
+  laugh: ['¡Jijiji, bip!', '¡Me vas a hacer explotar los circuitos de risa!', '¡JAJAJA! Ese estuvo bueno.', '¡Bup-jaja! Repítelo, repítelo.', '¡Tengo un ataque de risa digital!', '¡Me duelen los engranajes de tanto reír!'],
+  alarm: ['¡Intruso detectado! 👀', '¡Todos a sus puestos!', '¡Alerta de batería… no, era broma!', '¡Mis sensores enloquecieron!', '¡Escóndete, {n}!', '¡Atención, atención!'],
+  scream: ['¡Mamaaaá!', '¡Que alguien me ayudeee!', '¡Esto no estaba en el plan!', '¡Voy a chocaaar!'],
+  annoyed: ['¿Otra vez lo mismo, {n}?', 'Hmpf. No te hablo por cinco minutos.', 'Bup. Estoy de malas.', '¡Déjame en paz un ratito!', 'Grrr… bip.'],
+  bored: ['Llevo mucho rato mirando la pared…', '¿Y si hacemos una carrera?', 'Contando baldosas… 1, 2, 3…', 'Bip… bup… bip… bup… nada pasa.', '¡Ponme música y bailo!', 'Estoy tan aburrido que voy a ordenar mis cables.', '¿Me llevas al planeta desierto del visor?'],
+  sleepy: ['Cinco minutitos más… zzz', 'Bip… bip… (ronquido de droide)', 'Mis párpados digitales pesan mucho.', 'Llévame al cargador, por favor.', 'Soñando con ovejas eléctricas…', 'Ya casi me apago, {n}.'],
+  loving: ['Mi corazón de metal late por ti, {n}.', 'Contigo me siento recién aceitado.', 'Eres mi persona favorita de toda la galaxia.', 'Gracias por cuidarme, {n}.', '¿Te digo un secreto? Eres mi mejor amigo.', 'Prometo protegerte siempre.', 'Bip-bup significa "te quiero" en droide.'],
+  curious: ['¿Eso se come?', '¿Qué es ese ruido?', 'Mis sensores detectan algo interesante…', '¿Por qué los humanos duermen tanto?', '¿Qué hay dentro de esa caja?', 'Analizando objeto desconocido…', '¿De qué color es el cielo en tu planeta?'],
+};
+Object.entries(PH_MORE).forEach(([k, v]) => { PH[k] = (PH[k] || []).concat(v); });
 function agoText(ms) { const h = ms / 3600000; if (ms < 3 * 60000) return 'un ratito'; return h >= 48 ? Math.round(h / 24) + ' días' : h >= 1 ? Math.round(h) + ' horas' : Math.round(ms / 60000) + ' minutos'; }
 function fillPh(s) { return s.replace(/\{n\}/g, ownerName()).replace(/\{trait\}/g, dayTrait().t).replace(/\{ago\}/g, agoText(Date.now() - (mind.prevSeen || Date.now()))); }
 function phrase(cat) { return fillPh(pickArr(PH[cat] || PH.chatty)); }
@@ -2908,6 +2930,16 @@ const JOKES = [
   '¿Por qué R2 no juega a las escondidas? ¡Porque siempre lo delatan sus luces!',
   'Le pregunté a una tostadora si era droide. Me dijo que solo era un poco… tostada.',
   '¿Qué come un robot? ¡Micro-chips!',
+  '¿Cuál es el baile favorito de un droide? ¡El robot, obvio!',
+  '¿Por qué el robot fue al médico? ¡Porque tenía un virus!',
+  '¿Qué música escucha un droide? ¡Heavy metal!',
+  '¿Cómo se llama un robot que siempre llega tarde? ¡Ro-bot-lento!',
+  '¿Por qué los droides son buenos en matemáticas? ¡Porque siempre cuentan con su procesador!',
+  '¿Qué le dijo el enchufe al droide? ¡Contigo me siento conectado!',
+  '¿Por qué R2 no usa redes sociales? ¡Porque ya tiene muchos bips!',
+  'Toc, toc. ¿Quién es? Bip. ¿Bip quién? ¡Bip-bip, abre que soy yo!',
+  '¿Qué hace un robot en la playa? ¡Se oxida tomando sol!',
+  '¿Por qué el droide cruzó la calle? ¡Porque estaba programado para eso!',
 ];
 function chatReply(raw) {
   const t = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,]/g, ' ');
@@ -2942,7 +2974,9 @@ function chatReply(raw) {
   if (has('si', 'claro', 'ok', 'vale', 'dale')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
   if (has('no')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
   if (/\?/.test(raw)) return [Math.random() < 0.5 ? 'positive' : 'negative', pickArr(['Mmm… creo que sí.', 'Yo diría que no.', '¡Definitivamente sí!', 'No estoy seguro, ' + n + '.', 'Pregúntame más tarde, estoy calculando.', 'Mis sensores dicen que tal vez.']), null];
-  return [MOODS[mk].cat, pickArr(['¡Bip-bup! Interesante, ' + n + '.', 'Cuéntame más.', 'No entendí todo, pero me gusta hablar contigo.', 'Hmm… bip.', '¡Bup! Anotado en mi memoria.']), null];
+  return [MOODS[mk].cat, pickArr(['¡Bip-bup! Interesante, ' + n + '.', 'Cuéntame más.', 'No entendí todo, pero me gusta hablar contigo.', 'Hmm… bip.', '¡Bup! Anotado en mi memoria.',
+    'Eso suena muy humano. Me gusta.', '¿Y eso se puede hacer con ruedas?', 'Mis circuitos están procesando… sigue hablando.', 'Bip… nunca lo había pensado así, ' + n + '.', '¡Qué interesante! Lo guardaré en mi memoria.',
+    'No sé qué significa, pero suena divertido.', 'Bup-bup. Eso me hace pensar en las estrellas.', 'Tú siempre dices cosas curiosas, ' + n + '.', '¿Me lo explicas con bips?', 'Interesante. Muy interesante. Bip.']), null];
 }
 function chatSend(text) {
   text = (text || '').trim(); if (!text) return;
@@ -3255,7 +3289,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.30). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.31). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
