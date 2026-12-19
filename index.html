@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.25</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.26</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -484,6 +484,8 @@ window.addEventListener('error', function (e) {
         <button class="b danger" id="tuneStop">■ Cancelar</button>
         <button class="b" id="tuneClear">🗑 Borrar afinación</button>
       </div>
+      <button class="b" id="micTest" style="width:100%;margin-top:8px">🎤 Probar micrófono</button>
+      <div style="height:10px;background:#222;border-radius:5px;margin-top:6px;overflow:hidden"><div id="micBar" style="height:100%;width:0;background:#3fae5a;transition:width .08s"></div></div>
       <p class="hint" id="tuneMsg" style="text-align:center;margin-top:8px"></p>
       <div id="tuneKeys" style="display:flex;gap:3px;justify-content:center;margin-top:6px"></div>
     </div>
@@ -558,7 +560,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.25</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.26</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2177,7 +2179,7 @@ function tuneUI() {
   if (!tuneTok) $('#tuneMsg').textContent = r2Lib.length ? `✅ R2 afinado: ${r2Lib.length} sonidos con nota, ${pcs.size} de 12 notas. "R2 solito" ya los usa.` : 'Todavía no está afinado: "R2 solito" usa sus 5 tonos de prueba.';
 }
 function detectPitch(buf, sr) {           // McLeod (NSDF): devuelve [frecuencia, claridad]
-  const n = buf.length, minLag = Math.floor(sr / 4200), maxLag = Math.min(n >> 1, Math.ceil(sr / 250));
+  const n = buf.length, minLag = Math.max(2, Math.floor(sr / 6500)), maxLag = Math.min(n >> 1, Math.ceil(sr / 250));
   let best = 0, bestLag = 0; const nsdf = new Float32Array(maxLag + 2);
   for (let lag = minLag; lag <= maxLag + 1; lag++) {
     let ac = 0, m = 0;
@@ -2224,7 +2226,8 @@ async function runTune(deep) {
     const extra = []; for (let id = 1737; id <= 2900; id += 2) if (!ids.includes(id)) extra.push(id);
     ids = ids.concat(extra);
   }
-  const lib = [];
+  const lib = []; let maxE = 0;
+  log('Afinar: micrófono OK, ' + sr + ' Hz, ruido ' + noise.toFixed(4) + ', umbral ' + thr.toFixed(4));
   for (let k = 0; k < ids.length && alive(); k++) {
     const id = ids[k];
     $('#tuneMsg').textContent = `🎼 Escuchando sonido ${k + 1} de ${ids.length}… (${lib.length} notas encontradas)`;
@@ -2234,15 +2237,16 @@ async function runTune(deep) {
       await sleep(18);
       const tm = (performance.now() - t0) / 1000, e = rms();
       if (e < thr) { frames.push([tm, 0, 0]); continue; }
-      const [f, cl] = detectPitch(buf, sr); frames.push([tm, cl > 0.8 ? f : 0, cl]);
+      maxE = Math.max(maxE, e);
+      const [f, cl] = detectPitch(buf, sr); frames.push([tm, cl > 0.7 ? f : 0, cl]);
     }
     sendFirst(DID.io, 10); await sleep(140);
     // primer tramo estable (misma nota ±40 cents durante ≥ 3 lecturas)
     for (let a = 0; a < frames.length; a++) {
       if (!frames[a][1]) continue;
       let bI = a; const m0 = midiOf(frames[a][1]);
-      while (bI + 1 < frames.length && frames[bI + 1][1] && Math.abs(midiOf(frames[bI + 1][1]) - m0) < 0.4) bI++;
-      if (bI - a >= 2) {
+      while (bI + 1 < frames.length && frames[bI + 1][1] && Math.abs(midiOf(frames[bI + 1][1]) - m0) < 0.6) bI++;
+      if (bI - a >= 1) {
         const fs = frames.slice(a, bI + 1).map(x => x[1]).sort((x, y) => x - y);
         lib.push({ id, f: Math.round(fs[fs.length >> 1]), lat: +frames[a][0].toFixed(3), dur: +(frames[bI][0] - frames[a][0]).toFixed(3) });
         break;
@@ -2254,10 +2258,39 @@ async function runTune(deep) {
   stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (_) {}
   try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (_) {}
   if (!alive()) { $('#tuneMsg').textContent = 'Afinación cancelada.'; return; }
-  tuneTok = 0; r2Lib = lib; localStorage.setItem('r2pitch', JSON.stringify(lib));
-  log('Afinación: ' + lib.length + ' sonidos con nota');
+  tuneTok = 0;
+  log('Afinación: ' + lib.length + ' sonidos con nota, nivel máximo ' + maxE.toFixed(4));
+  if (!lib.length) {
+    $('#tuneMsg').textContent = maxE < thr * 1.5
+      ? `❌ El micrófono casi no oyó a R2 (nivel ${(maxE * 1000).toFixed(0)}, ruido ${(noise * 1000).toFixed(0)}). Acerca más el iPhone a R2, sube su volumen y busca un lugar más silencioso.`
+      : `❌ Oí a R2 (nivel ${(maxE * 1000).toFixed(0)}) pero ningún sonido tenía una nota clara. Prueba la afinación profunda.`;
+    return;
+  }
+  r2Lib = lib; localStorage.setItem('r2pitch', JSON.stringify(lib));
   tuneUI(); cmd.sound(pick(SOUND_GROUPS.happy));
 }
+let micTestTok = 0;
+$('#micTest').onclick = async () => {
+  if (micTestTok) { micTestTok = 0; return; }
+  stopCarol(); if (carolEl) { carolEl.pause(); carolEl.removeAttribute('src'); carolEl.load(); }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { $('#tuneMsg').textContent = '❌ Micrófono: ' + e.name + ' — ' + e.message; return; }
+  const tok = Date.now(); micTestTok = tok; $('#micTest').textContent = '■ Dejar de probar';
+  const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+  const an = ac.createAnalyser(); an.fftSize = 2048; ac.createMediaStreamSource(stream).connect(an);
+  const buf = new Float32Array(2048), t0 = Date.now();
+  while (micTestTok === tok && Date.now() - t0 < 30000) {
+    an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v * v; e = Math.sqrt(e / buf.length);
+    $('#micBar').style.width = Math.min(100, e * 400) + '%';
+    const [f, cl] = detectPitch(buf, ac.sampleRate);
+    $('#tuneMsg').textContent = '🎤 Nivel ' + (e * 1000).toFixed(0) + (cl > 0.7 && e > 0.005 ? ' · nota ' + NOTE_NAMES[((Math.round(midiOf(f)) % 12) + 12) % 12] + ' (' + Math.round(f) + ' Hz)' : '') + ' — haz sonar a R2 o silba';
+    await sleep(80);
+  }
+  micTestTok = 0; stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (_) {}
+  $('#micBar').style.width = '0'; $('#micTest').textContent = '🎤 Probar micrófono'; tuneUI();
+};
 $('#tuneQuick').onclick = () => runTune(false);
 $('#tuneDeep').onclick = () => runTune(true);
 $('#tuneStop').onclick = () => { tuneTok = 0; cmd.soundStop(); };
@@ -2552,7 +2585,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.25). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.26). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
