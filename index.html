@@ -42,6 +42,7 @@ section.tab{display:none} section.tab.act{display:block}
 .b.pri{background:var(--blue);border-color:var(--blue);color:#06202c}
 .b.danger{background:#5a1b25;border-color:#8a2a38}
 .b.on{background:#1f5a3c;border-color:var(--ok)}
+#visWorlds .b.act{background:var(--blue);border-color:var(--blue);color:#06202c}
 .b:disabled{opacity:.4}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row > *{flex:1}
@@ -161,7 +162,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.27</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.28</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -180,6 +181,22 @@ window.addEventListener('error', function (e) {
         <div><div class="k">SEÑAL</div><div class="v"><div class="sig" id="stSig"><i style="height:7px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:22px"></i></div></div></div>
         <div><div class="k">BATERÍA</div><div class="v"><div class="bbar"><i id="stBattFill"></i></div><span id="stBatt">--</span></div></div>
         <div><div class="k">CALIBRAR</div><div class="v"><button class="linkbtn" id="calib"><span style="font-size:20px">🧭</span>FIJAR FRENTE</button></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:10px">
+      <div class="cardrow" style="margin-bottom:8px">
+        <h2 style="margin:0">📺 VISOR DE R2</h2>
+        <div class="seg"><button class="act" id="visEyes">👁 Ojos</button><button id="visMap">🗺 Mapa</button></div>
+        <button class="linkbtn" id="visHide" style="font-size:12px">Ocultar</button>
+      </div>
+      <div id="visBox">
+        <canvas id="visCv" style="width:100%;display:block;border-radius:12px;background:#000"></canvas>
+        <div class="grid" id="visWorlds" style="margin-top:8px;grid-template-columns:repeat(3,1fr)">
+          <button class="b" data-w="desert">🏜 Desierto</button><button class="b" data-w="ship">🚀 Nave</button><button class="b" data-w="ice">❄️ Hielo</button>
+          <button class="b" data-w="forest">🌲 Bosque</button><button class="b" data-w="space">🌌 Espacio</button><button class="b" data-w="holo">🔷 Holo</button>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="b" id="visReset">📍 Reiniciar posición</button></div>
+        <p class="hint" style="margin:6px 0 0">R2 no tiene cámara: el visor <b>calcula</b> dónde está según cómo lo manejas y lo dibuja en un mundo imaginario. Gira la cabeza de R2 y la vista gira con él. Usa 🧭 Fijar frente antes de empezar.</p>
       </div>
     </div>
     <div class="card cardrow">
@@ -560,7 +577,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.27</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.28</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -767,8 +784,9 @@ const cmd = {
     speed = Math.round(Math.max(0, Math.min(255, speed)));
     deg = Math.round(((deg % 360) + 360) % 360);
     send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
+    odoCmd(speed, deg, false);
   },
-  resetYaw: () => { send(DID.drive, 6); lastHeading = 0; },
+  resetYaw: () => { send(DID.drive, 6); lastHeading = 0; if (typeof odoYawReset === 'function') odoYawReset(); },
   sleep:  () => send(DID.power, 1),
   battery:() => { send(DID.power, 3); send(DID.power, 23); },
   // Avanzar/retroceder manteniendo el equilibrio (igual que la app oficial):
@@ -776,6 +794,7 @@ const cmd = {
   roll(speed, deg) {
     speed = Math.round(Math.max(-255, Math.min(255, speed)));
     deg = Math.round(((deg % 360) + 360) % 360);
+    odoCmd(speed, deg, speed < 0);
     if (speed < 0) send(DID.drive, 7, [-speed, ...u16((deg + 180) % 360), 1], 'drive');
     else send(DID.drive, 7, [speed, ...u16(deg), 0], 'drive');
   },
@@ -804,7 +823,7 @@ const cmd = {
   },
   dome(angle) {
     angle = Math.max(-160, Math.min(180, angle));
-    send(DID.anim, 15, f32(angle), 'dome');
+    send(DID.anim, 15, f32(angle), 'dome'); if (typeof odo !== 'undefined') odo.dome = angle;
     $('#dome').value = angle; $('#domeV').textContent = Math.round(angle) + '°'; if (typeof domeThumbUI === 'function') domeThumbUI(angle);
   },
   anim(id) { send(DID.anim, 5, u16(id)); },
@@ -2327,6 +2346,259 @@ function planTuned(notes) {
   log('R2 afinado: transposición ' + bestT + ', error medio ' + (bestC / notes.length).toFixed(2) + ' semitonos');
   return plan;
 }
+/* =====================================================================
+   VISOR DE R2: vista en primera persona y mapa, a partir de la posición
+   estimada (R2 no tiene cámara: se calcula con los comandos de manejo).
+   ===================================================================== */
+const ODO_SCALE = 6;                       // 1 m real = 6 m "a escala R2" en el mundo virtual
+const odo = { x: 0, y: 0, yaw: 0, tgt: 0, spd: 0, back: false, dome: 0, off: 0, trail: [[0, 0]], last: performance.now() };
+function odoCmd(speed, deg, back) { odo.spd = Math.abs(speed); odo.tgt = deg; odo.back = !!back; }
+function odoReset() { odo.x = odo.y = 0; odo.trail = [[0, 0]]; }
+function odoYawReset() { odo.off = (odo.off + odo.yaw) % 360; odo.yaw = 0; odo.tgt = 0; }
+const angDiff = (a, b) => ((b - a + 540) % 360) - 180;
+function odoStep() {
+  const now = performance.now(), dt = Math.min(0.1, (now - odo.last) / 1000); odo.last = now;
+  if (!bt.connected && !bt.demo) odo.spd = 0;
+  const d = angDiff(odo.yaw, odo.tgt), turn = Math.sign(d) * Math.min(Math.abs(d), 200 * dt);
+  odo.yaw = (odo.yaw + turn + 360) % 360;
+  if (odo.spd > 0 && Math.abs(d) < 60) {
+    const v = M_PER_S_AT_FULL * odo.spd / 255 * dt * (odo.back ? -1 : 1), a = (odo.yaw + odo.off) * Math.PI / 180;
+    const nx = odo.x + Math.sin(a) * v, ny = odo.y + Math.cos(a) * v;
+    if (visWorld !== 'ship' || !shipWall(nx * ODO_SCALE, ny * ODO_SCALE)) { odo.x = nx; odo.y = ny; }
+    const lt = odo.trail[odo.trail.length - 1];
+    if (Math.hypot(lt[0] - odo.x, lt[1] - odo.y) > 0.04) { odo.trail.push([odo.x, odo.y]); if (odo.trail.length > 3000) odo.trail.shift(); }
+  }
+}
+// ---- mundos ----
+const WORLDS = {
+  holo:   { name: 'Holocuadrícula', sky: ['#020812', '#06203a'], ground: ['#03101c', '#062a44'], tint: '#3cf' },
+  desert: { name: 'Planeta desierto', sky: ['#7fb2e0', '#f6cf8e'], ground: ['#e7b878', '#b98549'], tint: '#ffb347', suns: [[100, 14, '#fff6c8', 26], [114, 10, '#ffd98a', 18]], hills: '#c99358' },
+  ice:    { name: 'Planeta helado', sky: ['#9fbfe0', '#e6f0fa'], ground: ['#f4f8fc', '#c9d9ea'], tint: '#1d5c9a', hills: '#dfe9f4' },
+  forest: { name: 'Luna boscosa', sky: ['#7fa9c9', '#cfe0d0'], ground: ['#3d5a2a', '#253a18'], tint: '#8f8', hills: '#2e4a2a' },
+  ship:   { name: 'Pasillo de nave', sky: ['#1a1d24', '#2b3038'], ground: ['#2b2f36', '#14161a'], tint: '#f44' },
+  space:  { name: 'Espacio', sky: ['#000', '#050510'], ground: null, tint: '#fff' },
+};
+let visWorld = localStorage.getItem('r2world') || 'desert', visMode = 'eyes', visOn = true;
+// pasillo de nave: '#' pared, '.' libre (celda = 4 m virtuales); R2 empieza en el centro
+const SHIP = [
+  '###################',
+  '#.......#.........#',
+  '#.##.##.#.#######.#',
+  '#.#...#...#.....#.#',
+  '#.#.#.#####.###.#.#',
+  '#...#.......#...#.#',
+  '###.#####.###.###.#',
+  '#.......#.#.......#',
+  '#.#####.#.#.#####.#',
+  '#.#.........#.....#',
+  '#.#.###.#.###.###.#',
+  '#...#...#...#.#...#',
+  '#####.#####.#.#.###',
+  '#.....#.....#...#.#',
+  '#.###.#.###.###.#.#',
+  '#.#.....#.......#.#',
+  '#.#.#########.#.#.#',
+  '#...........#.....#',
+  '###################'];
+const CELL = 4, SHIP_C = 9;               // centro (9,9) libre
+const shipWall = (vx, vy) => { const cx = Math.floor(vx / CELL + SHIP_C + 0.5), cy = Math.floor(-vy / CELL + SHIP_C + 0.5); return !SHIP[cy] || SHIP[cy][cx] !== '.'; };
+function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+// ---- dibujo ----
+const vcv = $('#visCv'), vg = vcv.getContext('2d');
+function visSize() {
+  const w = vcv.clientWidth || 320, h = Math.round(w * 0.62), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (vcv.width !== Math.round(w * dpr)) { vcv.width = Math.round(w * dpr); vcv.height = Math.round(h * dpr); vcv.style.height = h + 'px'; }
+}
+function drawEyes() {
+  const W = vcv.width, H = vcv.height, Wd = WORLDS[visWorld], g = vg;
+  const yawDeg = odo.yaw + odo.off + odo.dome, yaw = yawDeg * Math.PI / 180;
+  const sn = Math.sin(yaw), cs = Math.cos(yaw), F = W * 0.8, hor = H * 0.5, camH = 1.0;
+  const px = odo.x * ODO_SCALE, py = odo.y * ODO_SCALE;
+  // cielo
+  let gr = g.createLinearGradient(0, 0, 0, hor); gr.addColorStop(0, Wd.sky[0]); gr.addColorStop(1, Wd.sky[1]);
+  g.fillStyle = gr; g.fillRect(0, 0, W, visWorld === 'space' ? H : hor + 1);
+  const azX = az => W / 2 + angDiff(yawDeg, az) / 60 * (W / 2);   // 120° de campo visual
+  if (visWorld === 'space' || visWorld === 'holo') {           // estrellas
+    g.fillStyle = '#fff';
+    for (let i = 0; i < 160; i++) { const az = hash(i, 1) * 360, el = hash(i, 2); const x = azX(az); if (x < -5 || x > W + 5) continue; g.globalAlpha = 0.3 + hash(i, 3) * 0.7; g.fillRect(x, el * (visWorld === 'space' ? H : hor * 0.9), 2, 2); }
+    g.globalAlpha = 1;
+  }
+  if (Wd.suns) for (const [az, el, col, r] of Wd.suns) { const x = azX(az); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 30; g.beginPath(); g.arc(x, hor - el / 40 * hor, r * W / 700, 0, 7); g.fill(); g.shadowBlur = 0; }
+  if (visWorld === 'space') {                                  // planeta y nave lejana
+    const x = azX(40); gr = g.createRadialGradient(x - 20, H * 0.4, 5, x, H * 0.45, W * 0.18); gr.addColorStop(0, '#9cf'); gr.addColorStop(1, '#124');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, H * 0.45, W * 0.16, 0, 7); g.fill();
+    const x2 = azX(200); g.fillStyle = '#889'; g.beginPath(); g.moveTo(x2 - W * 0.12, H * 0.33); g.lineTo(x2 + W * 0.08, H * 0.28); g.lineTo(x2 + W * 0.08, H * 0.38); g.closePath(); g.fill();
+    return;
+  }
+  if (Wd.hills) {                                              // montañas / dunas a lo lejos
+    g.fillStyle = Wd.hills; g.beginPath(); g.moveTo(0, hor);
+    for (let x = 0; x <= W; x += 6) { const az = yawDeg + (x - W / 2) / (W / 2) * 60; const h = (Math.sin(az * 0.05) + Math.sin(az * 0.13 + 1) * 0.6 + Math.sin(az * 0.31) * 0.25 + 1.9) * H * 0.035; g.lineTo(x, hor - h); }
+    g.lineTo(W, hor); g.fill();
+  }
+  if (visWorld === 'ship') { drawShip(W, H, px, py, yaw, F, hor); return; }
+  // suelo
+  gr = g.createLinearGradient(0, hor, 0, H); gr.addColorStop(0, Wd.ground[1]); gr.addColorStop(1, Wd.ground[0]);
+  g.fillStyle = gr; g.fillRect(0, hor, W, H - hor);
+  const proj = (wx, wy, wz) => { const dx = wx - px, dy = wy - py, z = dx * sn + dy * cs, lx = dx * cs - dy * sn; return z < 0.3 ? null : [W / 2 + lx / z * F, hor - (wz - camH) / z * F, z]; };
+  // líneas del suelo (cuadrícula holo o huellas de textura)
+  if (visWorld === 'holo') {
+    g.strokeStyle = 'rgba(60,200,255,.55)'; g.lineWidth = 1.5;
+    const R = 40, step = 4, bx = Math.round(px / step) * step, by = Math.round(py / step) * step;
+    for (let k = -R; k <= R; k += step) {
+      for (const [a, b] of [[[bx + k, by - R], [bx + k, by + R]], [[bx - R, by + k], [bx + R, by + k]]]) {
+        // recortar contra el plano cercano
+        const za = (a[0] - px) * sn + (a[1] - py) * cs, zb = (b[0] - px) * sn + (b[1] - py) * cs;
+        if (za < 0.3 && zb < 0.3) continue;
+        let A = a, B = b;
+        if (za < 0.3) { const t = (0.3 - za) / (zb - za); A = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+        if (zb < 0.3) { const t = (0.3 - zb) / (za - zb); B = [b[0] + (a[0] - b[0]) * t, b[1] + (a[1] - b[1]) * t]; }
+        const p1 = proj(A[0], A[1], 0), p2 = proj(B[0], B[1], 0); if (!p1 || !p2) continue;
+        g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke();
+      }
+    }
+  } else {
+    g.fillStyle = 'rgba(0,0,0,.12)';
+    const step = 3, bx = Math.floor(px / step), by = Math.floor(py / step);
+    for (let i = -10; i <= 10; i++) for (let j = -10; j <= 10; j++) {
+      const cx = bx + i, cy = by + j, p = proj((cx + hash(cx, cy)) * step, (cy + hash(cy, cx)) * step, 0); if (!p) continue;
+      const s = Math.max(1, 6 / p[2] * W / 400); g.fillRect(p[0], p[1], s * 2, s);
+    }
+  }
+  // objetos del mundo (infinito, generado por celdas)
+  const objs = [], C = 10, bx = Math.floor(px / C), by = Math.floor(py / C);
+  for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) {
+    const cx = bx + i, cy = by + j, r = hash(cx * 7 + 3, cy * 13 + 1); if (r > 0.42) continue;
+    const ox = (cx + hash(cx, cy * 3)) * C, oy = (cy + hash(cx * 5, cy)) * C;
+    const p = proj(ox, oy, 0); if (!p || p[2] > 75 || p[0] < -W || p[0] > 2 * W) continue;
+    objs.push([p, r, cx, cy]);
+  }
+  objs.sort((a, b) => b[0][2] - a[0][2]);
+  for (const [p, r] of objs) drawObj(g, p, r, F, hor, camH, W);
+  // niebla a lo lejos
+  gr = g.createLinearGradient(0, hor - 4, 0, hor + H * 0.12); gr.addColorStop(0, Wd.sky[1]); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalAlpha = visWorld === 'holo' ? 0.5 : 0.7; g.fillStyle = gr; g.fillRect(0, hor - 4, W, H * 0.12); g.globalAlpha = 1;
+}
+function drawObj(g, p, r, F, hor, camH, W) {
+  const [sx, sy, z] = p, u = F / z;          // u = píxeles por metro a esa distancia
+  const k = r / 0.42;
+  g.save();
+  if (visWorld === 'desert') {
+    if (k < 0.55) {                                  // roca
+      g.fillStyle = '#9a6a3c'; g.beginPath(); g.ellipse(sx, sy - u * 0.6, u * (1 + k), u * 0.8, 0, Math.PI, 0); g.fill();
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(sx + u * 0.3, sy - u * 0.5, u * 0.7, u * 0.5, 0, Math.PI, 0); g.fill();
+    } else if (k < 0.85) {                           // torre de humedad (columna con anillos)
+      g.fillStyle = '#b9b3a8'; g.fillRect(sx - u * 0.25, sy - u * 4, u * 0.5, u * 4);
+      g.fillStyle = '#8d877c'; for (let i = 1; i <= 3; i++) g.fillRect(sx - u * 0.55, sy - u * (i * 1.1), u * 1.1, u * 0.18);
+      g.fillRect(sx - u * 0.1, sy - u * 4.8, u * 0.2, u * 0.8);
+    } else {                                         // casa-cúpula
+      g.fillStyle = '#e8d2a8'; g.beginPath(); g.ellipse(sx, sy, u * 3, u * 2.4, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#3a2a1a'; g.beginPath(); g.ellipse(sx, sy, u * 0.7, u * 1.2, 0, Math.PI, 0); g.fill();
+    }
+  } else if (visWorld === 'ice') {
+    if (k < 0.6) { g.fillStyle = '#bcd6f0'; g.beginPath(); g.moveTo(sx - u, sy); g.lineTo(sx, sy - u * (2 + k * 3)); g.lineTo(sx + u * 0.8, sy); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(sx, sy - u * (2 + k * 3)); g.lineTo(sx + u * 0.8, sy); g.lineTo(sx + u * 0.2, sy); g.fill(); }
+    else { g.fillStyle = '#e9f2fb'; g.beginPath(); g.ellipse(sx, sy, u * 2.5, u * 1.3, 0, Math.PI, 0); g.fill(); }
+  } else if (visWorld === 'forest') {               // árboles gigantes
+    g.fillStyle = '#5a3d24'; g.fillRect(sx - u * 0.6, sy - u * 12, u * 1.2, u * 12);
+    g.fillStyle = '#2f5a2a'; g.beginPath(); g.arc(sx, sy - u * 12, u * (2 + k * 2), 0, 7); g.fill();
+    g.fillStyle = '#3e7236'; g.beginPath(); g.arc(sx - u, sy - u * 11, u * 1.5, 0, 7); g.fill();
+  } else {                                          // holo: pilares de luz
+    g.strokeStyle = 'rgba(80,220,255,.9)'; g.lineWidth = Math.max(1, u * 0.06); g.shadowColor = '#3cf'; g.shadowBlur = 8;
+    const h = u * (1.5 + k * 3), w = u * 0.8; g.strokeRect(sx - w / 2, sy - h, w, h);
+    g.beginPath(); g.moveTo(sx - w / 2, sy - h); g.lineTo(sx, sy - h - w * 0.4); g.lineTo(sx + w / 2, sy - h); g.stroke();
+  }
+  g.restore();
+}
+function drawShip(W, H, px, py, yaw, F, hor) {
+  const g = vg;
+  let gr = g.createLinearGradient(0, hor, 0, H); gr.addColorStop(0, '#202329'); gr.addColorStop(1, '#3a3f48'); g.fillStyle = gr; g.fillRect(0, hor, W, H - hor);
+  g.fillStyle = '#16181c'; g.fillRect(0, 0, W, hor);
+  const cols = Math.min(240, W >> 1), cw = W / cols;
+  const ox = px / CELL + SHIP_C + 0.5, oy = -py / CELL + SHIP_C + 0.5;     // en celdas (y hacia abajo)
+  for (let c = 0; c < cols; c++) {
+    const ang = yaw + Math.atan(((c + 0.5) / cols - 0.5) * 2 * (W / 2) / F);
+    const dx = Math.sin(ang), dy = -Math.cos(ang);
+    let mx = Math.floor(ox), my = Math.floor(oy);
+    const ddx = Math.abs(1 / (dx || 1e-9)), ddy = Math.abs(1 / (dy || 1e-9));
+    let sx = dx < 0 ? (ox - mx) * ddx : (mx + 1 - ox) * ddx, sy = dy < 0 ? (oy - my) * ddy : (my + 1 - oy) * ddy, side = 0, hit = false;
+    for (let s = 0; s < 64 && !hit; s++) {
+      if (sx < sy) { sx += ddx; mx += dx < 0 ? -1 : 1; side = 0; } else { sy += ddy; my += dy < 0 ? -1 : 1; side = 1; }
+      if (!SHIP[my] || SHIP[my][mx] !== '.') hit = true;
+    }
+    const dist = (side === 0 ? sx - ddx : sy - ddy) * CELL * Math.cos(ang - yaw);
+    const hw = 3.2 / Math.max(0.2, dist) * F, top = hor - (3.2 - 1.0) / Math.max(0.2, dist) * F;
+    const wallX = side === 0 ? oy + (sx - ddx) * dy : ox + (sy - ddy) * dx, fr = wallX - Math.floor(wallX);
+    const shade = Math.max(0.15, 1 - dist / 40) * (side ? 0.8 : 1);
+    const base = (fr < 0.06 || fr > 0.94) ? 70 : (fr > 0.45 && fr < 0.55) ? 120 : 165;
+    g.fillStyle = `rgb(${base * shade | 0},${base * shade | 0},${(base + 12) * shade | 0})`;
+    g.fillRect(c * cw, top, cw + 1, hw * 0 + (hor - top) + 1.0 / Math.max(0.2, dist) * F);
+    if (fr > 0.2 && fr < 0.3) { g.fillStyle = `rgba(255,60,60,${shade})`; g.fillRect(c * cw, hor - 0.2 / dist * F, cw + 1, 0.12 / dist * F); }
+    if (fr > 0.7 && fr < 0.8) { g.fillStyle = `rgba(120,200,255,${shade})`; g.fillRect(c * cw, top + 0.15 / dist * F, cw + 1, 0.1 / dist * F); }
+  }
+}
+function drawHUD() {
+  const W = vcv.width, H = vcv.height, g = vg, col = WORLDS[visWorld].tint, s = W / 400;
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,.10)'; for (let y = 0; y < H; y += 3 * s) g.fillRect(0, y, W, s);        // líneas de pantalla
+  gr = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.5 * s; g.globalAlpha = 0.85;
+  const cx = W / 2, cy = H / 2, L = 14 * s;
+  g.beginPath(); g.arc(cx, cy, 18 * s, 0, 7); g.moveTo(cx - 30 * s, cy); g.lineTo(cx - 10 * s, cy); g.moveTo(cx + 10 * s, cy); g.lineTo(cx + 30 * s, cy); g.moveTo(cx, cy - 30 * s); g.lineTo(cx, cy - 10 * s); g.moveTo(cx, cy + 10 * s); g.lineTo(cx, cy + 30 * s); g.stroke();
+  for (const [x, y, dx, dy] of [[8, 8, 1, 1], [W - 8 * s, 8, -1, 1], [8, H - 8 * s, 1, -1], [W - 8 * s, H - 8 * s, -1, -1]]) { g.beginPath(); g.moveTo(x, y + dy * L); g.lineTo(x, y); g.lineTo(x + dx * L, y); g.stroke(); }
+  // brújula
+  const yawDeg = (odo.yaw + odo.off + odo.dome + 360) % 360;
+  g.font = `bold ${10 * s}px monospace`; g.textAlign = 'center';
+  for (let a = 0; a < 360; a += 15) {
+    const d = angDiff(yawDeg, a); if (Math.abs(d) > 60) continue;
+    const x = cx + d / 60 * W * 0.35;
+    g.fillRect(x, 16 * s, s, a % 45 ? 4 * s : 8 * s);
+    if (a % 90 === 0) g.fillText(['N', 'E', 'S', 'O'][a / 90], x, 34 * s);
+  }
+  g.textAlign = 'left'; g.font = `${9 * s}px monospace`;
+  g.fillText('VISOR R2 · ' + WORLDS[visWorld].name.toUpperCase(), 14 * s, H - 30 * s);
+  g.fillText(`X ${odo.x.toFixed(2)} m  Y ${odo.y.toFixed(2)} m  ${odo.spd ? (M_PER_S_AT_FULL * odo.spd / 255).toFixed(2) + ' m/s' : 'DETENIDO'}`, 14 * s, H - 18 * s);
+  g.textAlign = 'right';
+  g.fillText('CABEZA ' + Math.round(odo.dome) + '°', W - 14 * s, H - 18 * s);
+  g.fillText(bt.connected || bt.demo ? '● ENLACE' : '○ SIN ENLACE', W - 14 * s, H - 30 * s);
+  g.restore();
+}
+function drawMap() {
+  const W = vcv.width, H = vcv.height, g = vg, col = WORLDS[visWorld].tint, s = W / 400;
+  g.fillStyle = '#060b14'; g.fillRect(0, 0, W, H);
+  let ext = 1; for (const [x, y] of odo.trail) ext = Math.max(ext, Math.abs(x - odo.x) + 0.5, Math.abs(y - odo.y) + 0.5);
+  const sc = Math.min(W, H) * 0.45 / Math.min(ext, 8), cx = W / 2, cy = H / 2;
+  const tp = (x, y) => [cx + (x - odo.x) * sc, cy - (y - odo.y) * sc];
+  g.strokeStyle = 'rgba(80,140,200,.18)'; g.lineWidth = 1;
+  const step = sc > 120 ? 0.25 : sc > 40 ? 0.5 : 1;
+  for (let x = Math.floor((odo.x - W / sc) / step) * step; x < odo.x + W / sc; x += step) { const [a] = tp(x, 0); g.beginPath(); g.moveTo(a, 0); g.lineTo(a, H); g.stroke(); }
+  for (let y = Math.floor((odo.y - H / sc) / step) * step; y < odo.y + H / sc; y += step) { const [, b] = tp(0, y); g.beginPath(); g.moveTo(0, b); g.lineTo(W, b); g.stroke(); }
+  if (visWorld === 'ship') {
+    g.fillStyle = 'rgba(200,60,60,.35)';
+    SHIP.forEach((row, ry) => [...row].forEach((ch, rx) => { if (ch !== '.') { const x0 = (rx - SHIP_C - 0.5) * CELL / ODO_SCALE, y0 = -(ry - SHIP_C - 0.5) * CELL / ODO_SCALE, [a, b] = tp(x0, y0); g.fillRect(a, b, CELL / ODO_SCALE * sc + 1, CELL / ODO_SCALE * sc + 1); } }));
+  }
+  g.strokeStyle = col; g.lineWidth = 2.5 * s; g.beginPath();
+  odo.trail.forEach(([x, y], i) => { const [a, b] = tp(x, y); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.lineTo(cx, cy); g.stroke();
+  const [sx0, sy0] = tp(0, 0); g.fillStyle = '#3fae5a'; g.beginPath(); g.arc(sx0, sy0, 5 * s, 0, 7); g.fill();
+  const a = (odo.yaw + odo.off) * Math.PI / 180; g.save(); g.translate(cx, cy); g.rotate(a);
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -12 * s); g.lineTo(8 * s, 9 * s); g.lineTo(-8 * s, 9 * s); g.closePath(); g.fill(); g.restore();
+  g.fillStyle = col; g.font = `${9 * s}px monospace`; g.textAlign = 'left';
+  g.fillText(`MAPA · recorrido ${odo.trail.length > 1 ? odo.trail.reduce((d, p, i, A) => i ? d + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1]) : 0, 0).toFixed(1) : '0.0'} m · cuadro ${step} m`, 10 * s, H - 10 * s);
+}
+let gr;
+function visLoop() {
+  odoStep();
+  if (visOn && $('#t-drive').classList.contains('act')) {
+    visSize();
+    if (visMode === 'map') drawMap(); else { drawEyes(); drawHUD(); }
+  }
+  requestAnimationFrame(visLoop);
+}
+$$('#visWorlds button').forEach(b => { b.classList.toggle('act', b.dataset.w === visWorld); b.onclick = () => { visWorld = b.dataset.w; localStorage.setItem('r2world', visWorld); $$('#visWorlds button').forEach(x => x.classList.toggle('act', x === b)); if (visWorld === 'ship' && shipWall(odo.x * ODO_SCALE, odo.y * ODO_SCALE)) odoReset(); }; });
+$('#visEyes').onclick = () => { visMode = 'eyes'; $('#visEyes').classList.add('act'); $('#visMap').classList.remove('act'); };
+$('#visMap').onclick = () => { visMode = 'map'; $('#visMap').classList.add('act'); $('#visEyes').classList.remove('act'); };
+$('#visReset').onclick = () => { odoReset(); toast('Posición reiniciada'); };
+$('#visHide').onclick = () => { visOn = !visOn; $('#visBox').style.display = visOn ? '' : 'none'; $('#visHide').textContent = visOn ? 'Ocultar' : 'Mostrar'; };
+requestAnimationFrame(visLoop);
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -2601,7 +2873,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.27). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.28). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
