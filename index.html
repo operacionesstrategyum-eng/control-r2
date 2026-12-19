@@ -93,6 +93,14 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
 #joy:after{top:50%;left:10%;right:10%;height:1px}
 #knob{width:84px;height:84px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 24px #5ac8fa99!important;
   position:absolute;left:73px;top:73px;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:2}
+#visFull{position:fixed;inset:0;z-index:900;background:#000;display:none;touch-action:none}
+#visFull.on{display:block}
+#visFull canvas{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important}
+#visFull .fbtn{position:absolute;z-index:2;background:rgba(10,20,30,.55);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;font-size:15px;font-weight:700;padding:10px 12px;backdrop-filter:blur(4px)}
+#visFull .fbtn:active{transform:scale(.95)}
+#visFull #joy{width:170px;height:170px;opacity:.8;background:radial-gradient(circle,rgba(27,52,70,.55) 0%,rgba(18,26,40,.45) 70%)}
+#visFull #knob{left:41px;top:41px}
+#fJoySlot{position:absolute;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:2}
 .big-stop{width:100%;padding:16px!important;font-size:17px!important;margin-top:8px}
 .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
 #log{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#9fb2e6;background:#070b18;border-radius:10px;padding:8px;height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
@@ -162,7 +170,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.28</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.29</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -195,7 +203,7 @@ window.addEventListener('error', function (e) {
           <button class="b" data-w="desert">🏜 Desierto</button><button class="b" data-w="ship">🚀 Nave</button><button class="b" data-w="ice">❄️ Hielo</button>
           <button class="b" data-w="forest">🌲 Bosque</button><button class="b" data-w="space">🌌 Espacio</button><button class="b" data-w="holo">🔷 Holo</button>
         </div>
-        <div class="row" style="margin-top:8px"><button class="b" id="visReset">📍 Reiniciar posición</button></div>
+        <div class="row" style="margin-top:8px"><button class="b pri" id="visFullBtn">⛶ Pantalla completa</button><button class="b" id="visReset">📍 Reiniciar posición</button></div>
         <p class="hint" style="margin:6px 0 0">R2 no tiene cámara: el visor <b>calcula</b> dónde está según cómo lo manejas y lo dibuja en un mundo imaginario. Gira la cabeza de R2 y la vista gira con él. Usa 🧭 Fijar frente antes de empezar.</p>
       </div>
     </div>
@@ -469,6 +477,18 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 
+  <!-- ===== VISOR A PANTALLA COMPLETA ===== -->
+  <div id="visFull">
+    <button class="fbtn" id="fExit" style="left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))">✕ Salir</button>
+    <button class="fbtn" id="fWorld" style="left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top))">🌍 Mundo</button>
+    <button class="fbtn" id="fMode" style="right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))">🗺 Mapa</button>
+    <button class="fbtn" id="fDomeL" style="left:calc(12px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));width:64px">⟲ 🔵</button>
+    <button class="fbtn" id="fDomeR" style="left:calc(84px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));width:64px">🔵 ⟳</button>
+    <button class="fbtn" id="fSnd" style="left:calc(12px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:64px">🔊</button>
+    <button class="fbtn" id="fStop" style="left:calc(84px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:64px;background:rgba(140,30,40,.7)">■</button>
+    <div id="fJoySlot"></div>
+  </div>
+
   <!-- ===== NAVIDAD ===== -->
   <section class="tab" id="t-xmas">
     <div class="card" style="border-color:#2f6b3a;background:linear-gradient(160deg,#1a2a1e,#141824 60%,#2a1418)">
@@ -577,7 +597,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.28</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.29</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2406,8 +2426,10 @@ function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >
 // ---- dibujo ----
 const vcv = $('#visCv'), vg = vcv.getContext('2d');
 function visSize() {
-  const w = vcv.clientWidth || 320, h = Math.round(w * 0.62), dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (vcv.width !== Math.round(w * dpr)) { vcv.width = Math.round(w * dpr); vcv.height = Math.round(h * dpr); vcv.style.height = h + 'px'; }
+  const full = $('#visFull').classList.contains('on');
+  const w = full ? window.innerWidth : (vcv.clientWidth || 320), h = full ? window.innerHeight : Math.round(w * 0.62), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (vcv.width !== Math.round(w * dpr)) { vcv.width = Math.round(w * dpr); vcv.height = Math.round(h * dpr); if (!full) vcv.style.height = h + 'px'; }
+  else if (vcv.height !== Math.round(h * dpr)) vcv.height = Math.round(h * dpr);
 }
 function drawEyes() {
   const W = vcv.width, H = vcv.height, Wd = WORLDS[visWorld], g = vg;
@@ -2553,6 +2575,12 @@ function drawHUD() {
     g.fillRect(x, 16 * s, s, a % 45 ? 4 * s : 8 * s);
     if (a % 90 === 0) g.fillText(['N', 'E', 'S', 'O'][a / 90], x, 34 * s);
   }
+  if ($('#visFull').classList.contains('on')) {          // pantalla completa: textos al centro, sin tapar botones
+    const fs = Math.min(9 * s, H / 34); g.font = `${fs}px monospace`; g.textAlign = 'center';
+    g.fillText('VISOR R2 · ' + WORLDS[visWorld].name.toUpperCase() + '  ·  CABEZA ' + Math.round(odo.dome) + '°  ·  ' + (bt.connected || bt.demo ? '● ENLACE' : '○ SIN ENLACE'), cx, H - fs * 2.6);
+    g.fillText(`X ${odo.x.toFixed(2)} m  Y ${odo.y.toFixed(2)} m  ${odo.spd ? (M_PER_S_AT_FULL * odo.spd / 255).toFixed(2) + ' m/s' : 'DETENIDO'}`, cx, H - fs * 1.2);
+    g.restore(); return;
+  }
   g.textAlign = 'left'; g.font = `${9 * s}px monospace`;
   g.fillText('VISOR R2 · ' + WORLDS[visWorld].name.toUpperCase(), 14 * s, H - 30 * s);
   g.fillText(`X ${odo.x.toFixed(2)} m  Y ${odo.y.toFixed(2)} m  ${odo.spd ? (M_PER_S_AT_FULL * odo.spd / 255).toFixed(2) + ' m/s' : 'DETENIDO'}`, 14 * s, H - 18 * s);
@@ -2586,7 +2614,7 @@ function drawMap() {
 let gr;
 function visLoop() {
   odoStep();
-  if (visOn && $('#t-drive').classList.contains('act')) {
+  if ((visOn && $('#t-drive').classList.contains('act')) || $('#visFull').classList.contains('on')) {
     visSize();
     if (visMode === 'map') drawMap(); else { drawEyes(); drawHUD(); }
   }
@@ -2598,6 +2626,38 @@ $('#visMap').onclick = () => { visMode = 'map'; $('#visMap').classList.add('act'
 $('#visReset').onclick = () => { odoReset(); toast('Posición reiniciada'); };
 $('#visHide').onclick = () => { visOn = !visOn; $('#visBox').style.display = visOn ? '' : 'none'; $('#visHide').textContent = visOn ? 'Ocultar' : 'Mostrar'; };
 requestAnimationFrame(visLoop);
+// ---- pantalla completa: el visor ocupa todo y el joystick queda encima ----
+const joyHome = $('#joy').parentNode, cvHome = vcv.parentNode, cvNext = vcv.nextSibling;
+function visFull(on) {
+  const F = $('#visFull');
+  if (on) {
+    F.insertBefore(vcv, F.firstChild); $('#fJoySlot').appendChild($('#joy'));
+    F.classList.add('on'); document.body.style.overflow = 'hidden';
+    try { const rf = F.requestFullscreen || F.webkitRequestFullscreen; if (rf) { const pr = rf.call(F); if (pr && pr.catch) pr.catch(() => {}); } } catch (e) {}
+    try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+    vcv.width = 0;                      // forzar redimensionar
+    $('#fMode').textContent = visMode === 'map' ? '👁 Ojos' : '🗺 Mapa';
+    toast('Gira el iPhone de lado para verlo más grande');
+  } else {
+    if (driveTimer) endDrive();
+    cvHome.insertBefore(vcv, cvNext); joyHome.appendChild($('#joy'));
+    F.classList.remove('on'); document.body.style.overflow = '';
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+    vcv.width = 0; vcv.style.height = '';
+  }
+}
+$('#visFullBtn').onclick = () => { if (!visOn) $('#visHide').click(); visFull(true); };
+$('#fExit').onclick = () => visFull(false);
+$('#fWorld').onclick = () => {
+  const ks = Object.keys(WORLDS), nx = ks[(ks.indexOf(visWorld) + 1) % ks.length];
+  $(`#visWorlds [data-w="${nx}"]`).click(); toast(WORLDS[nx].name);
+};
+$('#fMode').onclick = () => { (visMode === 'map' ? $('#visEyes') : $('#visMap')).click(); $('#fMode').textContent = visMode === 'map' ? '👁 Ojos' : '🗺 Mapa'; };
+$('#fDomeL').onclick = () => { if (!needConn()) cmd.dome(Math.max(-160, odo.dome - 30)); };
+$('#fDomeR').onclick = () => { if (!needConn()) cmd.dome(Math.min(180, odo.dome + 30)); };
+$('#fSnd').onclick = () => { if (!needConn()) cmd.sound(pick(SOUND_GROUPS.happy)); };
+$('#fStop').onclick = () => { $('#stopAll').click(); };
+window.addEventListener('resize', () => { if ($('#visFull').classList.contains('on')) vcv.width = 0; });
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
@@ -2873,7 +2933,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.28). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.29). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
