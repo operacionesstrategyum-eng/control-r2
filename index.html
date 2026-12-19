@@ -275,7 +275,7 @@ input[type=password]{width:100%;background:var(--bg);color:var(--txt);border:1px
 .instGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.instGrid label{display:flex;gap:6px;align-items:flex-start;background:var(--panel2);border-radius:10px;padding:8px;font-size:12.5px;line-height:1.25}.instGrid small{color:var(--mut)}
 .detMeters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;margin:8px 0}.detMeters .mbar{display:inline-block;width:calc(100% - 24px);vertical-align:middle;margin:0}
 .detRadar{width:100%;height:140px;border-radius:12px;background:#04110c}
-.gesBox{position:relative;margin:8px 0}.gesBox canvas{width:100%;border-radius:12px;background:#000;transform:scaleX(-1);display:block}
+.gesBox{position:relative;margin:8px 0}.gesBox canvas{width:100%;border-radius:12px;background:#000;display:block}.gesBox.front canvas{transform:scaleX(-1)}
 .gesTag{position:absolute;left:8px;top:8px;background:#000a;color:#fff;border-radius:10px;padding:4px 10px;font-size:15px;font-weight:700}
 .mapCv,.pupCv{width:100%;height:300px;border-radius:12px;background:#060b14;touch-action:none;margin-bottom:8px;display:block}
 .dpad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:6px 0 10px}.dpad .b{padding:10px 0;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1083,10 +1083,10 @@ window.addEventListener('error', function (e) {
     </div>
     <div class="card">
       <h2>✋ Control mental (gestos)</h2>
-      <p class="hint">Usa la cámara frontal: ✋ palma abierta = detenerse · ☝️ dedo arriba = girar la cabeza · ✊ puño = quedarse inmóvil · 🤙 dibuja un círculo con el dedo = dar una vuelta · 👏 aplauso = celebrar · 👍 = feliz · ✌️ = bailar.</p>
+      <p class="hint">Usa la cámara de atrás del teléfono: apúntala hacia tu mano. ✋ palma abierta = detenerse · ☝️ dedo arriba = girar la cabeza · ✊ puño = quedarse inmóvil · 🤙 dibuja un círculo con el dedo = dar una vuelta · 👏 aplauso = celebrar · 👍 = feliz · ✌️ = bailar.</p>
       <div class="grid g2"><button class="b pri" data-ges="gestos">✋ Gestos</button><button class="b" data-ges="director">🎼 Director de orquesta</button></div>
       <div class="gesBox" id="gesBox" style="display:none"><canvas id="gesCv"></canvas><div class="gesTag" id="gesTag">…</div></div>
-      <div class="row"><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="gesFlip"> ↔️ Invertir cabeza</label><button class="b danger" id="gesStop" style="display:none">⏹️ Apagar cámara</button></div>
+      <div class="row"><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="gesFlip"> ↔️ Invertir cabeza</label><label class="pill" style="flex:0 0 auto"><input type="checkbox" id="gesFront"> 🤳 Cámara frontal</label><button class="b danger" id="gesStop" style="display:none">⏹️ Apagar cámara</button></div>
       <p class="hint" id="gesState">La primera vez descarga el reconocedor de manos (unos 22 MB).</p>
     </div>
     <div class="card">
@@ -1243,10 +1243,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.48</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.49</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.48</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.49</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -7597,12 +7597,14 @@ async function gesLoad() {
   GES.rec = await mp.GestureRecognizer.createFromOptions(fs, { baseOptions: { modelAssetPath: base + 'gesture_recognizer.task', delegate: 'CPU' }, runningMode: 'VIDEO', numHands: 2 });
   return GES.rec;
 }
+(function () { const f = document.getElementById('gesFront'); if (!f) return; f.checked = localStorage.getItem('r2gesfront') === '1'; f.addEventListener('change', () => { localStorage.setItem('r2gesfront', f.checked ? '1' : '0'); if (GES.mode) { const m = GES.mode; gesStop(); gesStart(m); } }); })();
 async function gesStart(mode) {
   if (GES.mode === mode) return gesStop(); if (GES.mode) gesStop();
   GES.mode = mode; $$('[data-ges]').forEach(b => b.classList.toggle('sel', b.dataset.ges === mode));
   $('#gesBox').style.display = ''; $('#gesStop').style.display = ''; $('#gesTag').textContent = '📷 Abriendo cámara…';
   try {
-    GES.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false });
+    const front = $('#gesFront').checked; $('#gesBox').classList.toggle('front', front);
+    GES.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: front ? 'user' : 'environment' }, width: 320, height: 240 }, audio: false });
     GES.vid = document.createElement('video'); GES.vid.playsInline = true; GES.vid.muted = true; GES.vid.setAttribute('playsinline', ''); GES.vid.srcObject = GES.stream; await GES.vid.play();
   } catch (e) { $('#gesState').textContent = '📷 No se pudo abrir la cámara: ' + e.message; gesStop(); return; }
   GES.simple = false;
@@ -8045,7 +8047,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.48). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.49). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
