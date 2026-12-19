@@ -188,7 +188,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.35</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.36</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -339,6 +339,7 @@ window.addEventListener('error', function (e) {
       <input type="text" id="ownerName" placeholder="Por ejemplo: Daniela" maxlength="20">
       <p class="hint" id="metTxt" style="margin-top:8px"></p>
       <div class="sw"><span>🌐 Traducir todos sus sonidos</span><input type="checkbox" id="trOn" checked></div>
+      <div class="sw"><span>🎬 Personalidad de película (valiente, pícaro y terco)</span><input type="checkbox" id="movieOn" checked></div>
       <div class="sw"><span>👋 Saludos y cosas espontáneas</span><input type="checkbox" id="spOn" checked></div>
       <label class="l">¿Cada cuánto habla solo?</label>
       <select id="spFreq"><option value="1" selected>Poco</option><option value="2">Normal</option><option value="3">Mucho</option></select>
@@ -719,7 +720,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.35</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.36</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -2831,7 +2832,13 @@ const TRAITS = [
   { id: 'valiente',   t: 'valiente',    e: '🦾', happy: 68, freq: 1.0,  say: '¡Hoy no le tengo miedo a nada!' },
   { id: 'parlanchin', t: 'parlanchín',  e: '💬', happy: 66, freq: 0.6,  say: 'Hoy tengo muchas cosas que contarte.' },
 ];
-function dayTrait() { let h = 0; for (const ch of today()) h = (h * 31 + ch.charCodeAt(0)) | 0; return TRAITS[Math.abs(h) % TRAITS.length]; }
+const TRAITS_MOVIE = [
+  { id: 'atrevido', t: 'atrevido',  e: '😏', happy: 70, freq: 0.9, say: 'Hoy me siento atrevido. Cuidado, que tengo un plan.' },
+  { id: 'heroico',  t: 'heroico',   e: '🦸', happy: 72, freq: 1.0, say: 'Hoy toca salvar la galaxia. Otra vez.' },
+  { id: 'terco',    t: 'terco',     e: '😤', happy: 55, freq: 1.1, say: 'Hoy hago las cosas a mi manera. Bip.' },
+  { id: 'leal',     t: 'leal',      e: '🛡️', happy: 70, freq: 0.9, say: 'Hoy y siempre: yo te cuido, pase lo que pase.' },
+];
+function dayTrait() { let h = 0; for (const ch of today()) h = (h * 31 + ch.charCodeAt(0)) | 0; const L = (typeof mind !== 'undefined' && mind.movie !== false) ? TRAITS.concat(TRAITS_MOVIE) : TRAITS; return L[Math.abs(h) % L.length]; }
 // --- estado de ánimo ---
 const MOODS = {
   sleepy:  { t: 'Somnoliento', e: '😴', c: [0, 0, 60],    cat: 'sad' },
@@ -2851,7 +2858,7 @@ function moodKey() {
   if (m.bored > 70) return 'bored';
   if (m.happy > 82 && m.bored < 35) return 'excited';
   if (m.love > 65 && m.happy > 60) return 'loving';
-  if (tr.id === 'grunon' && m.happy < 60) return 'grumpy';
+  if ((tr.id === 'grunon' || tr.id === 'terco') && m.happy < 60) return 'grumpy';
   if (tr.id === 'curioso' || m.bored > 45) return 'curious';
   return 'happy';
 }
@@ -2922,9 +2929,78 @@ const PH_MORE = {
   curious: ['¿Eso se come?', '¿Qué es ese ruido?', 'Mis sensores detectan algo interesante…', '¿Por qué los humanos duermen tanto?', '¿Qué hay dentro de esa caja?', 'Analizando objeto desconocido…', '¿De qué color es el cielo en tu planeta?'],
 };
 Object.entries(PH_MORE).forEach(([k, v]) => { PH[k] = (PH[k] || []).concat(v); });
+// ===== Personalidad de película: atrevido, valiente, terco, leal y un poco grosero en idioma droide =====
+const movieOn = () => mind.movie !== false;
+const SWEARS = ['¡Bip-#@%&-bup!', '¡Bzzt-$#@!-bip!', '¡&%$#-bup-bup!', '¡Biiip-@#%&!', '¡Brrr-#$%&-bip-bip!'];
+const swear = () => pickArr(SWEARS) + ' 🙊';
+const PH_MOVIE = {
+  positive: ['Obvio. ¿Alguna vez te he fallado?', 'Fácil. Lo he hecho con naves en llamas.', 'Bip. Considéralo hecho… otra vez yo salvando el día.', 'Claro que sí. Para algo soy el droide más listo de la galaxia.', '¡Bup! Como siempre, yo tenía razón.', 'Hecho. Y sin que nadie me diera las gracias, como de costumbre.'],
+  negative: ['Ni lo sueñes. ' + '¡Bip-#@%&!', 'Bip-bup. Eso es una pésima idea y lo sabes.', '¿Yo? ¿Hacer eso? Mis circuitos se ríen.', 'Negativo. Tengo cosas más heroicas que hacer.', 'Hmpf. Te dije que no, y cuando digo no…'],
+  annoyed: ['¡Bip-#@%&-bup! Perdón, se me escapó en droide. 🙊', '¿Me estás tomando el pelo? Yo no tengo pelo.', 'Grrr. Siempre me toca a mí arreglarlo todo.', 'Bup. No me mires así, yo no fui… bueno, un poquito.', 'Tengo paciencia infinita… era broma, ya se acabó.'],
+  excited: ['¡Wiiiu! ¡Esto es como volar entre asteroides!', '¡Bip-bip-biiiip! ¡Acción, por fin!', '¡A toda velocidad! ¡Que nadie me detenga!', '¡Esto merece una medalla! Para mí, claro.'],
+  hey: ['¡Psst! {n}, tengo un plan. Es arriesgado. Me encanta.', '¡Oye! ¿Vamos a vivir una aventura o qué?', 'Bip. Estoy listo para la misión, {n}.', '¡Ey! Tu droide favorito reportándose.'],
+  chatty: ['Una vez crucé un pantano gigante. Casi me come un monstruo. Casi.', 'Tengo un periscopio, una sonda, un encendedor y una sierra… y todavía me subestiman.', 'Conocí un droide dorado que se quejaba de todo. Lo extraño… un poquito.', 'He reparado naves en pleno combate. Esto de jugar contigo es descanso.', 'Llevé un mensaje secreto por media galaxia. Nadie lo sabe hacer mejor que yo.', 'Dicen que soy pequeño. También dicen que he salvado la galaxia varias veces.', 'Bip. Me han disparado, me han desarmado y me han tirado al barro. Sigo aquí.', 'Un buen droide nunca revela sus secretos… pero yo tengo muchísimos.', 'Abrí puertas que nadie podía abrir. Solo hay que hablar su idioma.', 'Mi mejor truco: aparecer justo cuando todos creen que todo está perdido.'],
+  laugh: ['¡Bip-jajaja! Eso fue casi tan gracioso como el droide dorado cayéndose.', '¡Jajaja! Me río en binario: 01101010.', '¡Bup-jaja! Ese chiste merece un rayo tractor.'],
+  alarm: ['¡Alerta! Yo me encargo, tú quédate detrás de mí.', '¡Peligro! Por suerte, el peligro es mi especialidad.', '¡Intrusos! Activando modo héroe.'],
+  sad: ['Bip… no lloro, es que se me metió arena en el sensor.', 'Snif. Hasta los héroes necesitan un abrazo.', 'Me siento como cuando me dejan solo en un planeta desierto.'],
+  bored: ['Bip… he cruzado galaxias y ahora estoy mirando una pared.', 'Si no pasa nada pronto, voy a inventar una aventura yo solito.', '¿Ningún imperio que derrotar hoy? Qué aburrido.', 'Bup… ni una nave que arreglar. Qué triste vida de droide.'],
+  curious: ['Escaneando… detecto algo sospechoso. Muy sospechoso.', 'Mis sensores dicen que algo se esconde por ahí. Iré a ver… con cuidado.', 'Hmm. Esa puerta parece fácil de abrir. Déjamela a mí.'],
+  loving: ['Pase lo que pase, yo nunca abandono a mi equipo, {n}.', 'Tú y yo, {n}. El mejor equipo de la galaxia.', 'Te seguiría hasta el planeta más helado. Bueno… con calefacción.', 'Un droide leal no olvida a su humano. Nunca.'],
+  greet_morning: ['¡Buenos días, {n}! Sistemas listos para la aventura.', 'Bip. Ya revisé el perímetro mientras dormías. Todo en orden.'],
+  greet_afternoon: ['¡{n}! Justo a tiempo. Tengo un plan… es arriesgado.', 'Bip-bup. Llegas tarde a la misión, pero te perdono.'],
+  greet_night: ['¿Misión nocturna, {n}? Me encantan.', 'Bip suave. De noche los droides valientes vigilan.'],
+  missed: ['¡{n}! Pasaron {ago}. Pensé que el Imperio te había atrapado.', '¡Volviste! Ya estaba preparando una misión de rescate.'],
+};
+const MOVIE_SELF = ['Soy pequeño, valiente, un poco terco… y el droide más leal que conocerás.', 'Mi personalidad: 40% valentía, 30% picardía, 20% terquedad y 10% grosería en idioma droide. 🙊', 'Soy el que siempre tiene un plan cuando todos entran en pánico.', 'Dicen que soy un droide con mal genio. Yo digo que tengo carácter.'];
+function movieChat(t, raw, has, R, n) {
+  if (!movieOn()) return null;
+  if (has('tonto', 'feo', 'malo', 'inutil', 'chatarra', 'lata', 'basura', 'cubo de basura', 'te odio', 'oxidado', 'bote')) {
+    mindEvent('scold'); movieAct('insulted');
+    return R('annoyed', [swear() + ' ¿Chatarra yo? He salvado más naves que tú.', swear() + ' Mejor no te traduzco lo que dije.', '¡Bip-bup-BZZT! Eso no te lo perdono hasta mañana… o hasta que juguemos.', swear() + ' Te voy a apagar las luces mientras duermes. Es broma… ¿o no?'], 39);
+  }
+  if (has('eres el mejor', 'bien hecho', 'heroe', 'valiente', 'inteligente', 'genio', 'crack', 'eres genial', 'buen trabajo', 'lo hiciste')) {
+    mindEvent('praise'); movieAct('proud');
+    return R('excited', ['Obvio. Pero gracias por notarlo. 😎', 'Lo sé, lo sé. Soy increíble. Bip.', 'Por fin alguien reconoce mi talento.', 'Bip-bup. Deberían darme una medalla. Otra vez.'], 40);
+  }
+  if (has('miedo', 'peligro', 'monstruo', 'oscuro', 'socorro', 'auxilio', 'ayuda', 'me persigue', 'fantasma', 'asustad')) {
+    movieAct('brave');
+    return R('alarm', ['Tranquilo, ' + n + '. Ponte detrás de mí. Yo me encargo.', 'Bip. Escaneando… nada que un droide valiente no pueda vencer.', '¿Miedo? Yo he enfrentado cosas mucho peores. Te protejo.', 'Activando modo héroe. Nadie se mete con mi humano.'], 22);
+  }
+  if (has('imposible', 'no se puede', 'no puedes', 'no vas a poder')) return R('annoyed', ['¿Imposible? Eso dijeron la última vez… y lo hice igual.', 'Bip. "Imposible" no está en mi diccionario.', 'Mírame y aprende. 😏'], 51);
+  if (has('obedece', 'haz lo que te digo', 'te ordeno', 'quieto', 'portate bien', 'hazme caso')) {
+    if (has('por favor', 'porfa', 'plis')) return R('positive', ['Bueno… ya que lo pides tan bonito. Bip.', 'Ok, pero solo porque dijiste por favor.'], 21);
+    movieAct('stubborn');
+    return R('annoyed', ['¿Y la palabra mágica? Bip.', 'Yo no recibo órdenes… recibo sugerencias.', 'Hmm… lo pensaré. Ya lo pensé: no. Bueno… tal vez.', 'Bup. Un droide con carácter decide por sí mismo.'], 16);
+  }
+  if (has('pequeno', 'enano', 'bajito', 'chiquito')) return R('annoyed', ['Pequeño pero peligroso. Bip.', 'El tamaño no importa. Pregúntale a cualquier maestro Jedi.', 'Soy compacto. Es diferente.'], 39);
+  if (has('dorado', 'protocolo', 'c3po', 'c 3po', 'c-3po')) return R('laugh', ['¿Ese droide dorado? Habla demasiado… pero no le digas que lo extraño.', 'Bip-jaja. Siempre preocupado, siempre quejándose. Mi mejor amigo, en secreto.', 'Si estuviera aquí, ya habría dicho "¡estamos perdidos!" diez veces.'], 42);
+  if (has('quien eres', 'como eres', 'tu personalidad', 'presentate', 'como te describes')) return R('chatty', MOVIE_SELF, 35);
+  if (has('jedi', 'fuerza', 'imperio', 'rebelde', 'nave', 'galaxia', 'espacio', 'sable', 'estrella de la muerte')) return R('excited', ['¡Bip! Eso me recuerda mis viejas aventuras. Fueron épicas… gracias a mí.', 'Las misiones galácticas son mi especialidad. ¿Vamos a una? Hay muchas en Modos y Juegos.', 'Una vez entré a una estación enorme y abrí todas sus puertas. Nadie me detuvo.', 'Que la Fuerza nos acompañe… y que no se me acabe la batería.'], 37);
+  return null;
+}
+async function movieAct(k) {
+  if (!(bt.connected || bt.demo)) return;
+  const S = cat => { mindSuppress = true; cmd.sound(pickArr(R2CAT[cat])); mindSuppress = false; };
+  switch (k) {
+    case 'insulted': cmd.leds({ [LED.FR]: 255, [LED.FG]: 0, [LED.FB]: 0, [LED.BR]: 255, [LED.BG]: 0, [LED.BB]: 0 }); cmd.dome(170); await sleep(2500); cmd.dome(0); break;
+    case 'proud': cmd.dome(-30); await sleep(500); cmd.dome(30); await sleep(500); cmd.dome(0); break;
+    case 'brave': cmd.leds({ [LED.FR]: 0, [LED.FG]: 80, [LED.FB]: 255, [LED.BR]: 0, [LED.BG]: 80, [LED.BB]: 255, [LED.LOGIC]: 255 }); for (const a of [-90, 90, 0]) { cmd.dome(a); await sleep(700); } break;
+    case 'stubborn': cmd.dome(160); await sleep(1500); cmd.dome(0); break;
+  }
+}
+// acciones espontáneas al estilo de las películas
+const MOVIE_SPONT = [
+  () => { r2Say('annoyed', pickArr(['Bip… ¿alguien me va a hacer caso o tengo que hacer un escándalo?', 'Bup. Aquí sigo, esperando como un héroe olvidado.', swear() + ' Nadie juega conmigo.'])); movieAct('stubborn'); },
+  () => { r2Say('excited', pickArr(['¡Fiuuu-fiuuu! 🎶 (silbido de droide orgulloso)', 'Bip-bup-biiip. Qué bien me veo hoy.', 'Recordando mis grandes hazañas… fueron muchas.']), 40); },
+  () => { r2Say('alarm', pickArr(['Escaneando el perímetro… todo despejado. De nada.', 'Patrulla de seguridad: nada sospechoso. Por ahora.', 'Detecto movimiento… ah, eras tú, {n}.'].map(fillPh)), 22); domeLook(); },
+  () => { r2Say('hey', pickArr(['¡{n}! Tengo un plan. Es arriesgado. Necesito un compañero.', '¿Nos vamos de aventura o seguimos aquí sin hacer nada?', 'Bip-bip-bip-bip. Eso significa: ¡muévete, que nos vamos!'].map(fillPh)), 9); },
+  () => { cmd.holo(255); cmd.logic(255); setTimeout(() => { cmd.holo(0); }, 1500); r2Say('chatty', pickArr(['Revisando mis herramientas: periscopio ✔️, sonda ✔️, encendedor ✔️, paciencia ❌.', 'Probando el holoproyector… ¿alguien tiene un mensaje secreto para mí?', 'Calibrando sensores. Un héroe siempre está listo.'])); },
+  () => { r2Say('loving', fillPh(pickArr(['Sigo aquí, {n}. Un droide leal nunca abandona a su equipo.', '¿Sabes? De todos los humanos de la galaxia, me tocó el mejor.', 'Si algún día hay peligro, yo voy primero. Promesa de droide.']))); },
+  () => { r2Say('chatty', phrase('chatty'), pickArr([35, 36])); },
+];
 function agoText(ms) { const h = ms / 3600000; if (ms < 3 * 60000) return 'un ratito'; return h >= 48 ? Math.round(h / 24) + ' días' : h >= 1 ? Math.round(h) + ' horas' : Math.round(ms / 60000) + ' minutos'; }
 function fillPh(s) { return s.replace(/([¡¿]|^)\{n\}/g, (m, p) => p + cap(ownerName())).replace(/\{n\}/g, ownerName()).replace(/\{trait\}/g, dayTrait().t).replace(/\{ago\}/g, agoText(Date.now() - (mind.prevSeen || Date.now()))); }
-function phrase(cat) { return fillPh(pickArr(PH[cat] || PH.chatty)); }
+function phrase(cat) { const L = (movieOn() && PH_MOVIE[cat] && Math.random() < 0.55) ? PH_MOVIE[cat] : (PH[cat] || PH.chatty); return fillPh(pickArr(L)); }
 // burbuja de traducción
 function bubble(text, who = 'r2') {
   const b = $('#r2Bubble'); b.innerHTML = '<b>🤖 R2:</b> «' + text.replace(/</g, '&lt;') + '»';
@@ -2950,7 +3026,7 @@ function translateSound(id) {
   if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < (mind.calm ? 12000 : 6000)) return;
   if (typeof busy === 'function' && busy()) return;          // no traducir durante canciones, bailes y misiones
   lastSpeak = Date.now();
-  const cat = R2CAT_OF[id] || 'chatty'; bubble(phrase(cat));
+  const cat = R2CAT_OF[id] || 'chatty'; bubble(movieOn() && (cat === 'annoyed' || cat === 'negative') && Math.random() < 0.3 ? swear() + ' (mejor no te lo traduzco)' : phrase(cat));
 }
 // --- ánimo en las luces ---
 function moodLights() {
@@ -2987,10 +3063,12 @@ async function spontaneous() {
     curious: [() => { r2Say('curious', null, 22); }, () => { r2Say('curious'); domeLook(); }],
     happy:   [() => r2Say('chatty'), () => r2Say('hey', '¡Hola ' + n + '! 👋', 21), () => { r2Say('positive'); domeLook(); }],
   };
-  pickArr(acts[mk])();
+  if (movieOn() && mk !== 'sleepy' && mk !== 'sad' && Math.random() < 0.55) pickArr(MOVIE_SPONT)(); else pickArr(acts[mk])();
   setTimeout(moodLights, 4000);
 }
 async function domeLook() { for (const a of [-60, 50, -20, 0]) { cmd.dome(a); await sleep(700); } }
+$('#movieOn').checked = mind.movie !== false;
+$('#movieOn').onchange = e => { mind.movie = e.target.checked; saveMind(); mindUI(); if (e.target.checked && (bt.connected || bt.demo)) r2Say('excited', '¡Bip-bup! Volví a ser yo: valiente, pícaro y un poquito grosero. 😏', 51); else if (bt.connected || bt.demo) r2Say('positive', 'Ok, seré un droide más educadito. Bip.'); };
 setInterval(() => {
   const m = mind.mood, idle = Date.now() - lastUser;
   if (idle > 120000) m.bored = clamp(m.bored + 1.5);
@@ -3045,6 +3123,7 @@ function chatReply(raw) {
     return R('sad', ['Perdón, me emocioné mucho 😅. Ya me calmo y hablo menos.', 'Upps… entendido. Modo tranquilo activado. 🤫', 'Ok, ok… seré más calmado. Bip suavecito.', 'Lo siento, ' + n + '. Bajo el volumen de mi personalidad.'], 34);
   }
   if (has('habla mas', 'estas muy callado', 'dime algo', 'no hablas', 'despierta')) { setCalm(false); return R('excited', ['¡Bip! ¡Volví con todo! 😄', '¡Ok! Hablaré un poquito más.', '¡Aquí estoy! ¿De qué hablamos?'], 37); }
+  { const mv = movieChat(t, raw, has, R, n); if (mv) return mv; }
   if (has('gracias', 'grax', 'thank')) return R('positive', ['¡De nada, ' + n + '! 😊', '¡Para eso estoy!', 'Bip-bup significa "de nada".', '¡Cuando quieras!'], 21);
   if (has('perdon', 'lo siento', 'disculpa', 'perdoname')) return R('positive', ['Te perdono, ' + n + '. 💙', 'Tranquilo, ya se me olvidó.', 'Todo bien entre nosotros.', '¡Abrazo de droide!'], 46);
   if (has('que haces', 'q haces', 'que estas haciendo')) return R('chatty', ['Aquí, pensando en tornillos.', 'Esperando a que juguemos.', 'Revisando mis circuitos… y pensando en ti.', 'Contando estrellas imaginarias.', 'Nada, ¿y tú, ' + n + '?'], null);
@@ -4470,7 +4549,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.35). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.36). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
