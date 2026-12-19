@@ -48,6 +48,25 @@ body.lt .mbar{background:#dbe5f3}
 body.lt .pwr{background:#fde4e7;border-color:#f0a3ad;color:#c8283c}
 body.lt #chatLog .r2{background:#dceaff;color:#0c2342}
 body.lt #chatLog .me{background:#1d5fd6;color:#fff}
+.iaHero{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 18%,var(--panel)),var(--panel) 65%)!important;border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.iaHero.glow{animation:iaGlow 2s ease-in-out infinite}@keyframes iaGlow{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 45%,transparent),0 0 24px color-mix(in srgb,var(--blue) 40%,transparent)}}
+.iaGift{text-align:center;margin-top:12px;padding:14px;border-radius:16px;background:var(--panel2);border:1px dashed var(--blue);animation:iaPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes iaPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.iaGiftE{font-size:52px;line-height:1.1}.iaGift small{display:block;color:var(--mut);font-size:11px;letter-spacing:1px;text-transform:uppercase}.iaGift b{display:block;font-size:17px;margin:4px 0}.iaGift p{margin:4px 0 10px;font-size:14px;line-height:1.4}.iaGift .b{width:100%}
+.iaReto{margin-top:10px;font-size:13px;line-height:1.5;padding:10px;border-radius:12px;background:var(--panel2)}
+.iaBrainRow{display:flex;gap:10px;align-items:stretch;margin:4px 0 6px}
+#iaBrain{width:96px;flex:0 0 96px;height:96px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;transition:box-shadow .3s}
+#iaBrain.on{box-shadow:0 0 16px color-mix(in srgb,var(--blue) 50%,transparent);border-color:var(--blue)}
+#iaNet{width:100%;height:100%;display:block}
+.iaNow{flex:1;font-size:13.5px;line-height:1.4;background:var(--panel2);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;justify-content:center}.iaNow small{color:var(--mut)}
+.iaDots:after{content:'';animation:iaDot 1.2s steps(4) infinite}@keyframes iaDot{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.iaH3{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px}
+.iaSkills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.iaSk{text-align:center;font-size:22px;padding:6px 2px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);opacity:.45}.iaSk small{display:block;font-size:9.5px;color:var(--mut);margin-top:2px;line-height:1.15}.iaSk.got{opacity:1;border-color:color-mix(in srgb,var(--blue) 60%,var(--line))}
+#iaLearned .b{font-size:20px;padding:8px 3px;line-height:1.15}#iaLearned small{display:block;font-size:10.5px;margin-top:3px;font-weight:600}
+.iaCol{display:block;width:26px;height:20px;border-radius:6px;margin:0 auto;box-shadow:inset 0 0 0 1px #0003}
+.iaList{list-style:none;padding:0;margin:0;font-size:13px}.iaList li{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.35}.iaList small{color:var(--mut);margin-right:6px}.iaList i{display:block;font-style:normal;color:var(--mut);font-size:11.5px}
+.dotnew{position:relative}.dotnew:after{content:'';position:absolute;top:4px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px var(--panel)}
 #themeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #themeGrid button{border:2px solid var(--line);border-radius:14px;padding:8px 4px 7px;background:var(--panel2);color:var(--txt);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px}
 #themeGrid button i{display:block;width:100%;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1px #0002}
@@ -236,6 +255,7 @@ window.addEventListener('error', function (e) {
 </header>
 <nav id="subnav">
   <button data-tab="t-pet" data-sec="inicio">🐾 Mascota</button>
+  <button data-tab="t-ia" data-sec="inicio">🧠 Modo IA</button>
   <button class="act" data-tab="t-drive" data-sec="manejar">🕹️ Manejar</button>
   <button data-tab="t-path" data-sec="manejar">🗺️ Rutas</button>
   <button data-tab="t-seq" data-sec="manejar">📜 Rutinas</button>
@@ -363,6 +383,36 @@ window.addEventListener('error', function (e) {
       <div id="shopList"></div>
     </div>
   </section>
+  <section class="tab" id="t-ia">
+    <div class="card iaHero" id="iaUpd">
+      <div class="ptop"><h2 style="margin:0">📦 Actualización del día</h2><span class="pill" id="iaVer">R2-OS 2.0</span></div>
+      <p class="hint">Cada día R2 recibe una actualización con una sorpresa: un truco, un color, un baile, un dato, un reto, un regalo… ¡o una habilidad nueva para su IA!</p>
+      <button class="b pri" id="iaInstall" style="width:100%;font-size:16px;padding:14px">⬇️ Instalar</button>
+      <div id="iaInstallBox" style="display:none;margin-top:10px"><div class="mbar" style="height:12px"><i id="iaProg" style="background:linear-gradient(90deg,var(--blue),var(--blue2));width:0"></i></div><div id="iaProgTxt" class="hint" style="text-align:center"></div></div>
+      <div id="iaReveal" style="display:none"></div>
+      <div id="iaReto" class="iaReto" style="display:none"></div>
+    </div>
+    <div class="card">
+      <div class="ptop"><h2 style="margin:0">🧠 Modo IA</h2><span class="pill" id="iaLvl">Nivel 3</span></div>
+      <div class="iaBrainRow"><div id="iaBrain"><canvas id="iaNet"></canvas></div>
+        <div id="iaNow" class="iaNow">Modo IA apagado.</div></div>
+      <div class="sw"><span>🧠 Activar Modo IA (R2 decide solo qué hacer)</span><input type="checkbox" id="iaOn"></div>
+      <p class="hint">R2 mira la hora, su ánimo, su energía y cuánto tiempo llevas sin jugar, y decide qué hacer. Te dice por qué lo hizo. No se mueve de su lugar: solo gira la cabeza, hace sonidos, luces y bailes.</p>
+      <h3 class="iaH3">Habilidades</h3>
+      <div id="iaSkills" class="iaSkills"></div>
+    </div>
+    <div class="card">
+      <h2>🎓 Lo que he aprendido</h2>
+      <div id="iaLearned" class="grid"></div>
+    </div>
+    <div class="card">
+      <h2>📝 Decisiones de la IA</h2>
+      <ul id="iaLog" class="iaList"></ul>
+      <h3 class="iaH3">Notas de versión</h3>
+      <ul id="iaNotes" class="iaList"></ul>
+    </div>
+  </section>
+
   <section class="tab" id="t-fx">
     <div class="card">
       <h2>Luces</h2>
@@ -849,10 +899,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.43</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.44</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.43</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.44</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -3480,7 +3530,7 @@ setInterval(() => {
   m.happy += (dayTrait().happy - m.happy) * 0.01;
   m.energy = clamp(m.energy + (bt.connected ? -0.3 : 0.5));
   const d = today(); mind.moodHist[d] = moodKey(); saveMind(); mindUI();
-  if (!$('#spOn').checked || !(bt.connected || bt.demo) || busy()) return;
+  if (!$('#spOn').checked || !(bt.connected || bt.demo) || busy() || (typeof iaOn !== 'undefined' && iaOn)) return;
   const base = { 1: 300, 2: 150, 3: 70 }[+$('#spFreq').value] * (mind.calm ? 1.8 : 1) * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
   if (idle > base * 1000 && Date.now() - lastSpont > base * 1000 && Math.random() < 0.5) { lastSpont = Date.now(); spontaneous(); }
 }, 15000);
@@ -3515,6 +3565,7 @@ function chatReply(raw) {
   const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
   const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
   { const gk = typeof gameChat === 'function' && gameChat(t); if (gk) return gk === 'jealous' ? [null, null, null] : ['excited', pickArr(['¡Siii! ¡A jugar! 🎮', '¡Juguemos, ' + n + '!', '¡Bip-bip! Voy.']), 37]; }
+  { const ia = typeof iaChat === 'function' && iaChat(t); if (ia) return ia; }
   if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
   const hasR = re => re.test(t);
   // risas y emojis
@@ -5175,6 +5226,302 @@ function setTheme(k){
     g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.th===t[0])); }
 }
 setTheme((()=>{try{return localStorage.getItem('r2theme')}catch(e){return null}})()||'espacio');
+/* =====================================================================
+   🧠 MODO IA: cerebro que decide solo + actualización sorpresa diaria
+   ===================================================================== */
+var iaOn = false;
+const IA = mind.ia = Object.assign({ n: 0, last: '', skills: ['mirar', 'hora', 'chiste'], tricks: [], colors: [], words: [], facts: [], jokes: [], dances: [], notes: [], reto: null, log: [] }, mind.ia || {});
+const iaSave = () => { mind.ia = IA; saveMind(); };
+let iaTok = 0, iaTimer = null, iaThinking = false;
+
+const IA_SKILLS = {
+  mirar:    ['👀', 'Explorar', 'Mira a su alrededor cuando está curioso'],
+  hora:     ['🕒', 'Reloj interno', 'Sabe qué hora es y lo comenta'],
+  chiste:   ['😂', 'Humor', 'Cuenta chistes cuando estás feliz'],
+  aburrido: ['🎮', 'Detector de aburrimiento', 'Si no lo tocas un rato, te propone jugar'],
+  mascota:  ['🛢️', 'Autodiagnóstico', 'Revisa su batería y aceite de mascota y te pide lo que necesita'],
+  recuerdo: ['📔', 'Memoria', 'Recuerda cosas que hicieron juntos'],
+  practica: ['🎓', 'Práctica', 'Practica los trucos que aprendió en las actualizaciones'],
+  palabra:  ['🗣️', 'Vocabulario', 'Usa las palabras nuevas que aprendió'],
+  luces:    ['🌈', 'Luces con emoción', 'Cambia sus luces según cómo se siente'],
+  pregunta: ['❓', 'Curiosidad', 'Te hace preguntas para conocerte'],
+  dato:     ['📚', 'Sabiduría', 'Te cuenta datos de Star Wars que aprendió'],
+  baile:    ['💃', 'Ritmo propio', 'Baila solo cuando está contento'],
+  bateria:  ['🔋', 'Ahorro de energía', 'Avisa si su batería real está baja'],
+  cuidado:  ['💙', 'Empatía', 'Se preocupa por ti según la hora y tu ánimo'],
+};
+const IA_SKILL_ORDER = ['aburrido', 'mascota', 'practica', 'recuerdo', 'palabra', 'luces', 'pregunta', 'dato', 'baile', 'bateria', 'cuidado'];
+
+const IA_TRICKS = [
+  ['🫡', 'Saludo de capitán', [['d', -40], ['a', 33], ['w', 1500], ['s', 2813], ['d', 0]]],
+  ['🌀', 'Cabeza loca', [['d', -150], ['w', 500], ['d', 150], ['w', 500], ['d', -150], ['w', 500], ['d', 0], ['s', 2797]]],
+  ['🚨', 'Sirena', [['l', [255, 0, 0]], ['s', 1737], ['w', 400], ['l', [0, 60, 255]], ['w', 400], ['l', [255, 0, 0]], ['w', 400], ['l', [0, 60, 255]], ['w', 400], ['l', [0, 0, 0]]]],
+  ['🤖', 'Robot dormilón', [['l', [0, 0, 40]], ['d', -20], ['s', 1915], ['w', 1600], ['a', 46], ['l', [0, 120, 255]], ['d', 0]]],
+  ['🕵️', 'Modo espía', [['l', [0, 0, 0]], ['d', -70], ['w', 900], ['d', 70], ['w', 900], ['s', 1950], ['d', 0], ['l', [0, 120, 255]]]],
+  ['🎉', 'Mini fiesta', [['a', 54], ['l', [255, 0, 200]], ['w', 600], ['l', [0, 255, 120]], ['w', 600], ['l', [255, 200, 0]], ['s', 3302], ['w', 600], ['l', [0, 120, 255]]]],
+  ['😱', 'Gran susto', [['s', 3797], ['a', 48], ['w', 1800], ['d', 120], ['w', 600], ['d', 0], ['a', 46]]],
+  ['🤔', 'Pensador', [['d', 30], ['s', 1959], ['w', 1200], ['d', -30], ['w', 1200], ['a', 19], ['d', 0]]],
+  ['🌟', 'Holograma secreto', [['h', 255], ['s', 2586], ['w', 2000], ['h', 0], ['a', 40]]],
+  ['😂', 'Ataque de risa', [['s', 2919], ['a', 42], ['w', 1500], ['s', 2950], ['d', -30], ['w', 400], ['d', 30], ['w', 400], ['d', 0]]],
+  ['🚀', 'Hiperespacio', [['l', [255, 255, 255]], ['s', 2586], ['w', 700], ['l', [0, 120, 255]], ['w', 700], ['l', [255, 255, 255]], ['a', 37]]],
+  ['🙇', 'Gran reverencia', [['a', 33], ['w', 1800], ['s', 3309], ['a', 40]]],
+];
+const IA_COLORS = [['Azul Naboo', [30, 120, 255]], ['Verde Endor', [40, 220, 70]], ['Rojo Mustafar', [255, 50, 20]], ['Morado Mace Windu', [160, 40, 255]],
+  ['Dorado C-3PO', [255, 190, 0]], ['Turquesa Kamino', [0, 230, 210]], ['Naranja Rebelde', [255, 120, 0]], ['Blanco Hoth', [255, 255, 255]],
+  ['Amarillo Tatooine', [255, 230, 70]], ['Rosa Nebulosa', [255, 80, 180]], ['Azul Holograma', [80, 200, 255]], ['Verde Yoda', [140, 255, 60]]];
+const IA_WORDS = ['¡Que la Fuerza te acompañe!', '¡Ajá! ¡Lo calculé perfectamente!', '¡Esto es de otra galaxia!', 'Procesando… ¡tú eres genial!',
+  '¡Al hiperespacio y más allá!', '¡Bip-bup! Eso significa "te quiero" en droide.', '¡Misión cumplida, capitán!', '¡Mis circuitos están felices!',
+  'Tengo un buen presentimiento sobre esto.', '¡Somos el mejor equipo de la galaxia!', 'Hazlo o no lo hagas, pero no lo intentes… bueno, sí inténtalo.',
+  '¡Activando modo genial!', '¡Mis sensores dicen que hoy es un gran día!', '¡Eres mi humano favorito!', '¡Recalculando ruta hacia la diversión!'];
+const IA_FACTS = ['El actor dentro de R2-D2 en las películas clásicas fue Kenny Baker.',
+  'Los sonidos de R2 los creó Ben Burtt mezclando su propia voz con un sintetizador.',
+  'Se cuenta que el nombre R2-D2 viene de "Reel 2, Dialog 2", una nota de edición que escuchó George Lucas.',
+  'R2-D2 guardó los planos de la Estrella de la Muerte y los llevó hasta los rebeldes.',
+  'R2 viajó con Luke en su X-wing durante el ataque a la Estrella de la Muerte.',
+  'Tatooine, el planeta de Luke, tiene dos soles.',
+  'C-3PO domina más de seis millones de formas de comunicación.',
+  'De niño, Anakin Skywalker construyó a C-3PO.',
+  'En Dagobah, un monstruo del pantano se tragó a R2… ¡y lo escupió porque no le gustó!',
+  'En El Retorno del Jedi, R2 escondió el sable de luz de Luke y se lo lanzó en el momento justo.',
+  'En las precuelas, R2 usa cohetes para volar.',
+  'R2 es un droide astromecánico: repara naves, incluso en pleno espacio.',
+  'BB-8 es el droide de Poe Dameron.',
+  'Chewbacca es un wookiee del planeta Kashyyyk.',
+  'Yoda vivió 900 años.',
+  'Los sables de luz funcionan con cristales kyber.',
+  'R2 pasó mucho tiempo en modo de bajo consumo cuando Luke desapareció.',
+  'El Halcón Milenario hizo el corredor de Kessel en menos de 12 pársecs.',
+  'R2 tiene herramientas escondidas: brazos, un soldador, un periscopio ¡y hasta un extintor!',
+  'R2-D2 aparece en todas las películas de la saga Skywalker.'];
+const IA_JOKES = ['¿Qué come R2 en el desayuno? ¡Micro-chips con leche!', '¿Por qué Darth Vader no come pizza? ¡Porque siempre se le cae al lado oscuro!',
+  '¿Cómo se llama un droide que cuenta chistes? ¡Un R2-JA-JA!', '¿Qué le dijo Yoda al pastel? ¡Comerte yo debo!',
+  '¿Por qué R2 nunca pierde en las escondidas? ¡Porque tiene un periscopio!', '¿Cuál es la música favorita de los droides? ¡El bip-hop!',
+  '¿Por qué los stormtroopers no juegan a los dardos? ¡Ya sabes por qué! 🎯', '¿Qué hace un wookiee en la peluquería? ¡Esperar muuucho!',
+  '¿Cómo se despide Chewbacca? ¡Grrraaaghh-dios!', '¿Por qué BB-8 es tan feliz? ¡Porque siempre va rodando por la vida!'];
+const IA_RETOS = ['Haz que R2 dé una vuelta completa con el joystick 🔄', 'Juega una partida de Simón dice 🧠', 'Dale de comer a tu droide en Mascota 🛢️',
+  'Enséñale a R2 una rutina nueva 📜', 'Cuéntale a R2 cómo te fue hoy en el chat 💬', 'Pon una canción y que R2 baile 🎵', 'Haz que R2 cambie de color 3 veces 🌈',
+  'Marca un mueble en el mapa anti-choques 🛋️', 'Dile a R2 un chiste en el chat 😂', 'Haz una misión especial 🎖️'];
+const IA_QUESTIONS = ['¿Cuál es tu color favorito?', '¿Qué fue lo mejor de tu día?', '¿Cuál es tu personaje favorito de Star Wars?', '¿Qué superpoder te gustaría tener?',
+  '¿Te gustaría viajar al espacio?', '¿Cuál es tu comida favorita?', '¿Qué juego quieres que juguemos?', '¿Tienes mascota de verdad?', '¿Qué planeta te gustaría visitar?'];
+
+/* ---------- utilidades ---------- */
+const iaConn = () => bt.connected || bt.demo;
+async function iaRunTrick(steps, alive = () => true) {
+  if (!iaConn()) return;
+  mindSuppress = true;
+  for (const [k, v] of steps) {
+    if (!alive()) break;
+    if (k === 'd') cmd.dome(v); else if (k === 'a') cmd.anim(v); else if (k === 's') cmd.sound(v);
+    else if (k === 'l') cmd.leds(rgb(...v)); else if (k === 'h') cmd.holo(v); else if (k === 'w') await sleep(v);
+    if (k !== 'w') await sleep(120);
+  }
+  mindSuppress = false;
+}
+function iaDance(seed) {   // baile determinístico a partir de un número
+  const L = ['dl', 'dr', 'lt', 'sn', 'an', 'tl', 'tr', 'lt', 'dl', 'dr', 'ps'], out = []; let h = seed * 9301 + 49297;
+  for (let i = 0; i < 9; i++) { h = (h * 9301 + 49297) % 233280; out.push(L[h % L.length]); }
+  return out;
+}
+const iaNext = (pool, have) => pool.findIndex((x, i) => !have.includes(i));
+
+/* ---------- actualización diaria ---------- */
+function iaPickSurprise() {
+  const n = IA.n, left = IA_SKILL_ORDER.filter(s => !IA.skills.includes(s));
+  if (left.length && n % 3 === 0) return { t: 'habilidad', v: left[0] };
+  const cycle = ['truco', 'dato', 'color', 'palabra', 'reto', 'baile', 'chiste', 'regalo'];
+  for (let k = 0; k < cycle.length; k++) {
+    const t = cycle[(n + k) % cycle.length];
+    const idx = t === 'truco' ? iaNext(IA_TRICKS, IA.tricks) : t === 'dato' ? iaNext(IA_FACTS, IA.facts) : t === 'color' ? iaNext(IA_COLORS, IA.colors)
+      : t === 'palabra' ? iaNext(IA_WORDS, IA.words) : t === 'chiste' ? iaNext(IA_JOKES, IA.jokes) : t === 'reto' ? n % IA_RETOS.length : 0;
+    if (idx >= 0) return { t, v: idx };
+  }
+  return { t: 'regalo', v: 0 };
+}
+function iaApply(s) {   // guarda la sorpresa y devuelve [emoji, título, texto]
+  const ver = 'R2-OS 2.' + (IA.n + 1);
+  let r;
+  switch (s.t) {
+    case 'habilidad': IA.skills.push(s.v); { const k = IA_SKILLS[s.v]; r = [k[0], 'Nueva habilidad de IA: ' + k[1], k[2] + '. Activa el Modo IA para verla.']; } break;
+    case 'truco': IA.tricks.push(s.v); r = [IA_TRICKS[s.v][0], 'Truco nuevo: ' + IA_TRICKS[s.v][1], 'R2 aprendió un truco. Tócalo en "Lo que he aprendido" para verlo.']; break;
+    case 'dato': IA.facts.push(s.v); r = ['📚', 'Dato galáctico', IA_FACTS[s.v]]; break;
+    case 'color': IA.colors.push(s.v); r = ['🎨', 'Color nuevo: ' + IA_COLORS[s.v][0], 'Un color nuevo para las luces de R2.']; break;
+    case 'palabra': IA.words.push(s.v); r = ['🗣️', 'Palabra nueva', '«' + IA_WORDS[s.v] + '»']; break;
+    case 'chiste': IA.jokes.push(s.v); r = ['😂', 'Chiste nuevo', IA_JOKES[s.v]]; break;
+    case 'baile': IA.dances.push(IA.n + 7); r = ['💃', 'Baile nuevo #' + IA.dances.length, 'R2 inventó una coreografía. Tócala para verla.']; break;
+    case 'reto': IA.reto = { d: today(), i: s.v, done: false }; r = ['🏆', 'Reto del día', IA_RETOS[s.v] + ' · Premio: ⚡ 20 créditos']; break;
+    default: addCr(25); r = ['🎁', 'Regalo sorpresa', '¡25 créditos para la tienda de tu mascota!'];
+  }
+  IA.n++; IA.last = today(); IA.notes.unshift([today(), ver, r[0] + ' ' + r[1]]); IA.notes.length = Math.min(IA.notes.length, 30);
+  iaSave(); diary('Se instaló ' + ver + ': ' + r[1]);
+  return { ver, s, r };
+}
+let iaInstalling = false;
+async function iaInstall() {
+  if (iaInstalling || IA.last === today()) return;
+  iaInstalling = true; const bar = $('#iaProg'), txt = $('#iaProgTxt'), box = $('#iaInstallBox'); box.style.display = '';
+  $('#iaInstall').disabled = true; $('#iaReveal').style.display = 'none';
+  const steps = ['📡 Conectando con la galaxia…', '⬇️ Descargando datos…', '🧠 Entrenando la red neuronal…', '🔧 Ajustando circuitos…', '🔄 Reiniciando R2…'];
+  if (iaConn()) { mindSuppress = true; cmd.sound(1704); mindSuppress = false; }
+  for (let i = 0; i <= 100; i += 2) {
+    bar.style.width = i + '%'; txt.textContent = steps[Math.min(4, Math.floor(i / 21))] + ' ' + i + '%';
+    if (iaConn() && i % 20 === 0) cmd.leds({ [LED.LOGIC]: i % 40 ? 255 : 0, [LED.HOLO]: i % 40 ? 0 : 255 });
+    if (iaConn() && i === 84) { cmd.leds({ ...rgb(0, 0, 0), [LED.LOGIC]: 0, [LED.HOLO]: 0 }); cmd.dome(0); }
+    await sleep(110);
+  }
+  const res = iaApply(iaPickSurprise());
+  box.style.display = 'none'; iaInstalling = false;
+  if (iaConn()) { cmd.leds({ ...rgb(0, 120, 255), [LED.LOGIC]: 255 }); mindSuppress = true; cmd.sound(pickArr(R2CAT.excited || [2600])); mindSuppress = false; cmd.anim(37); }
+  iaShowReveal(res); iaUI();
+  r2Say('excited', '¡Actualización instalada! ' + res.r[0] + ' ' + res.r[1]);
+  if (typeof petOnEvent === 'function') try { petOnEvent('ia'); } catch (e) {}
+}
+function iaShowReveal({ ver, s, r }) {
+  const el = $('#iaReveal'); el.style.display = '';
+  let btn = '';
+  if (s.t === 'truco') btn = `<button class="b pri" data-iat="${s.v}">▶️ Ver el truco</button>`;
+  else if (s.t === 'color') btn = `<button class="b pri" data-iac="${s.v}">🎨 Ponerle este color</button>`;
+  else if (s.t === 'baile') btn = `<button class="b pri" data-iad="${IA.dances.length - 1}">💃 Ver el baile</button>`;
+  else if (s.t === 'reto') btn = `<button class="b pri" id="iaRetoOk">✅ ¡Lo hice!</button>`;
+  else if (s.t === 'habilidad') btn = `<button class="b pri" id="iaTurnOn">🧠 Activar Modo IA</button>`;
+  else if (s.t === 'palabra' || s.t === 'dato' || s.t === 'chiste') btn = `<button class="b pri" data-ias="${s.t}:${s.v}">🔊 Que R2 lo diga</button>`;
+  el.innerHTML = `<div class="iaGift"><div class="iaGiftE">${r[0]}</div><small>${ver} instalada</small><b>${r[1]}</b><p>${r[2]}</p>${btn}</div>`;
+  iaBind(el);
+}
+
+/* ---------- cerebro (Modo IA) ---------- */
+function iaContext() {
+  const hr = new Date().getHours(), idle = Date.now() - lastUser, mk = moodKey();
+  return { hr, idle, mk, night: hr >= 21 || hr < 6, morning: hr >= 6 && hr < 12, batt: typeof lastBatt === 'number' ? lastBatt : null };
+}
+function iaOptions(c) {
+  const n = ownerName(), have = k => IA.skills.includes(k), o = [];
+  if (have('mirar')) o.push([c.mk === 'curious' ? 3 : 1, 'mirar', 'Hay algo nuevo por aquí, voy a revisar 👀', 'Mi ánimo es ' + MOODS[c.mk].t.toLowerCase() + ' y quiero explorar', async () => { r2Say('curious', null, 22); await domeLook(); }]);
+  if (have('hora')) {
+    const h = c.hr, t = h < 6 ? 'Es de madrugada… deberíamos dormir 😴' : h < 12 ? '¡Buenos días, ' + n + '! ☀️ Son las ' + h + '.' : h < 19 ? 'Son las ' + h + '. ¡Buena hora para jugar!' : 'Ya es de noche 🌙. ¿Un último juego?';
+    o.push([c.night ? 2.5 : 0.8, 'hora', t, 'Mi reloj interno marca las ' + h + ':' + String(new Date().getMinutes()).padStart(2, '0'), () => r2Say(c.night ? 'sleepy' : 'chatty', t)]);
+  }
+  if (have('chiste')) { const pool = JOKES.concat(IA.jokes.map(i => IA_JOKES[i])); const j = pickArr(pool);
+    o.push([c.mk === 'happy' || c.mk === 'excited' ? 2 : 0.7, 'chiste', j, 'Estoy de buen humor y quiero hacerte reír', () => { r2Say('chatty', j); setTimeout(() => { mindSuppress = true; cmd.sound(2919); mindSuppress = false; }, 2500); }]); }
+  if (have('aburrido') && c.idle > 180000) { const g = pickArr([['simon', 'Simón dice'], ['ppt', 'Piedra, papel o tijera'], ['emo', 'Adivina la emoción'], ['maze', 'el Laberinto']]);
+    const t = '¿Jugamos ' + g[1] + '? 🎮 Está en Jugar.'; o.push([4, 'aburrido', t, 'No me has tocado en ' + Math.round(c.idle / 60000) + ' minutos', () => r2Say('hey', t, 54)]); }
+  if (have('mascota') && P) { const low = [['bat', 'energía', '🔋'], ['oil', 'aceite', '🛢️'], ['fun', 'diversión', '🎈'], ['shine', 'brillo', '✨']].filter(x => (P[x[0]] || 0) < 45).sort((a, b) => P[a[0]] - P[b[0]]);
+    if (low.length) { const x = low[0], t = 'Mi ' + x[1] + ' está en ' + Math.round(P[x[0]]) + '% ' + x[2] + '. ¿Me ayudas en Mascota?'; o.push([3.5, 'mascota', t, 'Autodiagnóstico: ' + x[1] + ' baja', () => r2Say('sad', t, 47)]); } }
+  if (have('recuerdo') && mind.diary && mind.diary.length > 3) { const d = pickArr(mind.diary.slice(2)); const t = 'Recuerdo cuando… ' + d[1].replace(/^\W+/, '').slice(0, 90) + ' 💭';
+    o.push([1.2, 'recuerdo', t, 'Revisé mi memoria (' + mind.diary.length + ' recuerdos)', () => r2Say('loving', t, 40)]); }
+  if (have('practica') && IA.tricks.length) { const k = pickArr(IA.tricks), tr = IA_TRICKS[k];
+    o.push([1.5, 'practica', 'Practicando mi truco: ' + tr[0] + ' ' + tr[1], 'Quiero mejorar lo que aprendí', async () => { bubble('¡Mira mi truco! ' + tr[0] + ' ' + tr[1]); await iaRunTrick(tr[2], () => iaOn); }]); }
+  if (have('palabra') && IA.words.length) { const w = IA_WORDS[pickArr(IA.words)]; o.push([1.3, 'palabra', w, 'Quiero usar mi vocabulario nuevo', () => r2Say('positive', w, 21)]); }
+  if (have('luces')) { const c2 = MOODS[c.mk].c; o.push([0.9, 'luces', 'Pongo mis luces en modo ' + MOODS[c.mk].t.toLowerCase() + ' 🌈', 'Mis luces muestran cómo me siento', () => { cmd.front(...c2); cmd.back(...c2); r2Say('chatty', 'Así me siento ahora: ' + MOODS[c.mk].e); }]); }
+  if (have('pregunta')) { const q = pickArr(IA_QUESTIONS); o.push([1.2, 'pregunta', q, 'Quiero conocerte mejor', () => { r2Say('curious', q + ' (respóndeme en el chat de Amigo)', 35); IA.askQ = q; }]); }
+  if (have('dato')) { const pool = IA.facts.length ? IA.facts.map(i => IA_FACTS[i]) : IA_FACTS.slice(0, 3); const f = pickArr(pool);
+    o.push([1, 'dato', '¿Sabías? ' + f, 'Comparto lo que sé', () => r2Say('chatty', '¿Sabías? ' + f)]); }
+  if (have('baile') && (c.mk === 'happy' || c.mk === 'excited')) { const sd = IA.dances.length ? pickArr(IA.dances) : 3;
+    o.push([1.6, 'baile', '¡Me dieron ganas de bailar! 💃', 'Estoy feliz', async () => { r2Say('excited', '¡Me dieron ganas de bailar! 💃'); await playChoreo(iaDance(sd), () => iaOn); }]); }
+  if (have('bateria') && c.batt !== null && c.batt < 25 && bt.connected) o.push([6, 'bateria', 'Mi batería está en ' + c.batt + '% 🔋. Conéctame pronto al cargador.', 'Sensor de batería bajo', () => r2Say('sad', 'Mi batería está en ' + c.batt + '% 🔋. Conéctame pronto al cargador.', 47)]);
+  if (have('cuidado')) { const t = c.night ? 'Ya es tarde, ' + n + '. Descansa bien, yo cuido la casa 💙' : c.mk === 'sad' ? 'Oye ' + n + ', si estás triste aquí estoy 💙' : '¿Ya tomaste agua hoy, ' + n + '? 💧';
+    o.push([c.night ? 2 : 0.8, 'cuidado', t, 'Me importas', () => r2Say('loving', t, 40)]); }
+  return o;
+}
+async function iaThink() {
+  if (!iaOn || iaThinking || !iaConn() || busy()) return;
+  iaThinking = true; const tk = ++iaTok;
+  const c = iaContext(), opts = iaOptions(c);
+  $('#iaNow').innerHTML = '<span class="iaDots">🧠 Pensando</span>'; iaPulse = 1;
+  await sleep(1600); if (tk !== iaTok || !iaOn) { iaThinking = false; return; }
+  let tot = opts.reduce((s, x) => s + x[0], 0), r = Math.random() * tot, ch = opts[0];
+  for (const x of opts) { r -= x[0]; if (r <= 0) { ch = x; break; } }
+  if (ch) {
+    const sk = IA_SKILLS[ch[1]];
+    $('#iaNow').innerHTML = `<b>${sk[0]} ${sk[1]}</b><br>${ch[2].replace(/</g, '&lt;')}<br><small>Porque: ${ch[3]}</small>`;
+    IA.log.unshift([Date.now(), sk[0] + ' ' + ch[2].slice(0, 70), ch[3]]); IA.log.length = Math.min(IA.log.length, 12); iaSave(); iaLogUI();
+    try { spBusy = true; await ch[4](); } catch (e) { log('IA: ' + e.message); } finally { spBusy = false; }
+    lastSpont = Date.now(); setTimeout(moodLights, 5000);
+  }
+  iaThinking = false;
+}
+function iaSchedule() { clearTimeout(iaTimer); if (!iaOn) return; const calm = mind.calm ? 1.8 : 1; iaTimer = setTimeout(async () => { await iaThink(); iaSchedule(); }, rnd(22000, 45000) * calm); }
+function iaSet(on) {
+  iaOn = on; localStorage.setItem('r2iaOn', on ? '1' : '0'); $('#iaOn').checked = on; iaTok++;
+  $('#iaNow').innerHTML = on ? (iaConn() ? '🧠 Modo IA activo. Voy a decidir cosas por mi cuenta…' : '🧠 Modo IA activo. Conecta a R2 para que empiece a pensar.') : 'Modo IA apagado.';
+  if (on) { iaSchedule(); if (iaConn()) setTimeout(iaThink, 2500); } else clearTimeout(iaTimer);
+  $('#iaBrain').classList.toggle('on', on);
+}
+function iaChat(t) {
+  const has = (...w) => w.some(x => t.includes(' ' + x));
+  if (has('que aprendiste', 'actualizacion', 'que hay de nuevo', 'novedad')) {
+    const last = IA.notes[0]; return ['chatty', last ? 'Mi última actualización fue ' + last[1] + ': ' + last[2] + '. ' + (IA.last === today() ? '¡Mañana habrá otra!' : '¡Hoy hay una nueva esperándote en Modo IA!') : 'Aún no me he actualizado. ¡Ve a Inicio → Modo IA!', 37];
+  }
+  if (has('modo ia', 'inteligencia')) return ['chatty', 'Mi Modo IA tiene ' + IA.skills.length + ' habilidades. ¡Cada actualización me hace más listo! 🧠', 22];
+  if (IA.askQ && Date.now() - lastSpont < 120000 && t.trim().length > 1) { const q = IA.askQ; IA.askQ = null; diary('Le pregunté «' + q + '» y me respondió: ' + t.trim().slice(0, 40)); iaSave(); return ['loving', pickArr(['¡Lo guardaré en mi memoria! 💾', '¡Qué interesante! Ya lo aprendí. 🧠', '¡Bip! Ahora te conozco un poquito más. 💙']), 40]; }
+  return null;
+}
+
+/* ---------- interfaz ---------- */
+function iaBind(root) {
+  root.querySelectorAll('[data-iat]').forEach(b => b.onclick = () => { if (needConn()) return; const t = IA_TRICKS[+b.dataset.iat]; bubble(t[0] + ' ' + t[1]); iaRunTrick(t[2]); });
+  root.querySelectorAll('[data-iac]').forEach(b => b.onclick = () => { if (needConn()) return; const c = IA_COLORS[+b.dataset.iac]; cmd.front(...c[1]); cmd.back(...c[1]); toast('🎨 ' + c[0]); });
+  root.querySelectorAll('[data-iad]').forEach(b => b.onclick = () => { if (needConn()) return; const tk = ++iaTok; bubble('💃 ¡Mi baile!'); playChoreo(iaDance(IA.dances[+b.dataset.iad]), () => tk === iaTok); });
+  root.querySelectorAll('[data-ias]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.ias.split(':'); const L = { palabra: IA_WORDS, dato: IA_FACTS, chiste: IA_JOKES }[t]; r2Say('chatty', L[+i]); });
+  const ok = root.querySelector('#iaRetoOk'); if (ok) ok.onclick = () => { if (!IA.reto || IA.reto.done) return; IA.reto.done = true; iaSave(); addCr(20, 'Reto cumplido'); r2Say('excited', '¡Reto cumplido! 🏆', 54); iaUI(); ok.disabled = true; ok.textContent = '✅ Cumplido'; };
+  const on = root.querySelector('#iaTurnOn'); if (on) on.onclick = () => { iaSet(true); $('#iaOn').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+}
+function iaLogUI() {
+  const e = $('#iaLog'); if (!e) return;
+  e.innerHTML = IA.log.length ? IA.log.map(x => `<li><small>${new Date(x[0]).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>${x[1].replace(/</g, '&lt;')}<i>${x[2]}</i></li>`).join('') : '<li><small>—</small>Aún no ha tomado decisiones.</li>';
+}
+function iaUntil() { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const mins = Math.round((m - d) / 60000); return Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min'; }
+function iaUI() {
+  if (!$('#iaSkills')) return;
+  const avail = IA.last !== today();
+  $('#iaVer').textContent = 'R2-OS 2.' + IA.n;
+  $('#iaLvl').textContent = 'Nivel de IA ' + IA.skills.length + ' / ' + (3 + IA_SKILL_ORDER.length);
+  $('#iaInstall').disabled = !avail || iaInstalling;
+  $('#iaInstall').textContent = avail ? '⬇️ Instalar R2-OS 2.' + (IA.n + 1) : '✅ Al día · próxima en ' + iaUntil();
+  $('#iaUpd').classList.toggle('glow', avail);
+  $$('nav button[data-tab="t-ia"], #gbar [data-grp="inicio"]').forEach(b => b.classList.toggle('dotnew', avail));
+  const all = ['mirar', 'hora', 'chiste', ...IA_SKILL_ORDER];
+  $('#iaSkills').innerHTML = all.map(k => { const s = IA_SKILLS[k], got = IA.skills.includes(k); return `<div class="iaSk${got ? ' got' : ''}" title="${s[2]}">${got ? s[0] : '🔒'}<small>${got ? s[1] : '???'}</small></div>`; }).join('');
+  const L = [];
+  IA.tricks.forEach(i => L.push(`<button class="b" data-iat="${i}">${IA_TRICKS[i][0]}<small>${IA_TRICKS[i][1]}</small></button>`));
+  IA.dances.forEach((s, i) => L.push(`<button class="b" data-iad="${i}">💃<small>Baile #${i + 1}</small></button>`));
+  IA.colors.forEach(i => L.push(`<button class="b" data-iac="${i}"><i class="iaCol" style="background:rgb(${IA_COLORS[i][1]})"></i><small>${IA_COLORS[i][0]}</small></button>`));
+  IA.words.forEach(i => L.push(`<button class="b" data-ias="palabra:${i}">🗣️<small>${IA_WORDS[i].slice(0, 22)}…</small></button>`));
+  IA.facts.forEach(i => L.push(`<button class="b" data-ias="dato:${i}">📚<small>Dato ${i + 1}</small></button>`));
+  IA.jokes.forEach(i => L.push(`<button class="b" data-ias="chiste:${i}">😂<small>Chiste</small></button>`));
+  $('#iaLearned').innerHTML = L.length ? L.join('') : '<p class="hint" style="grid-column:1/-1">Todavía nada. ¡Instala la primera actualización!</p>';
+  iaBind($('#iaLearned'));
+  const rt = IA.reto && IA.reto.d === today() ? IA.reto : null;
+  $('#iaReto').style.display = rt ? '' : 'none';
+  if (rt) { $('#iaReto').innerHTML = `🏆 <b>Reto de hoy:</b> ${IA_RETOS[rt.i]} ${rt.done ? '<span class="pill">✅ Cumplido</span>' : '<button class="b" id="iaRetoOk" style="padding:6px 10px;font-size:12px">✅ ¡Lo hice!</button>'}`; iaBind($('#iaReto')); }
+  $('#iaNotes').innerHTML = IA.notes.length ? IA.notes.map(x => `<li><small>${x[0].slice(5).split('-').reverse().join('/')} · ${x[1]}</small>${x[2]}</li>`).join('') : '<li>Sin actualizaciones todavía.</li>';
+  iaLogUI();
+}
+/* red neuronal animada */
+let iaPulse = 0;
+(function iaNet() {
+  const cv = $('#iaNet'); if (!cv) return; const g = cv.getContext('2d');
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const sec = $('#t-ia'); if (!sec || !sec.classList.contains('act')) return;
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const sk = IA.skills.length, lay = [3, 3 + Math.min(3, Math.floor(sk / 3)), 3 + Math.min(4, Math.floor(sk / 2)), 2], col = getComputedStyle(document.body).getPropertyValue('--blue').trim() || '#5ac8fa';
+    const pts = lay.map((n, i) => Array.from({ length: n }, (_, j) => [W * (i + 0.5) / lay.length, H * (j + 0.5) / n]));
+    const act = iaOn ? 1 : 0.35; iaPulse *= 0.985;
+    for (let i = 0; i < pts.length - 1; i++) for (const a of pts[i]) for (const b of pts[i + 1]) {
+      const ph = (Math.sin(t / 400 + a[1] * 0.05 + b[1] * 0.03 + i) + 1) / 2;
+      g.strokeStyle = col; g.globalAlpha = (0.08 + 0.35 * ph * act) + iaPulse * 0.3; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    }
+    pts.flat().forEach((p, k) => { const ph = (Math.sin(t / 300 + k) + 1) / 2; g.globalAlpha = 0.5 + 0.5 * ph * act; g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 3.5 + 2 * ph * act + iaPulse * 3, 0, 7); g.fill(); });
+    g.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+})();
+$('#iaOn').addEventListener('change', e => { iaSet(e.target.checked); r2Say(e.target.checked ? 'excited' : 'chatty', e.target.checked ? '🧠 ¡Modo IA activado! Ahora pienso por mi cuenta.' : 'Modo IA en pausa. 💤'); });
+$('#iaInstall').onclick = iaInstall;
+if (localStorage.getItem('r2iaOn') === '1') iaSet(true); else iaSet(false);
+iaUI(); setInterval(iaUI, 60000);
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -5447,7 +5794,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.43). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.44). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
