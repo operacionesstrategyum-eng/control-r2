@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function str(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+    match /profiles/{uid} {
+      allow read: if signed();
+      allow create, update: if signed() && request.auth.uid == uid
+        && str(request.resource.data.pilot, 22) && str(request.resource.data.droidName, 18)
+        && request.resource.data.keys().hasOnly(['pilot','av','col','droid','droidName','side','planet','code','adv','ach','lv','lastSeen']);
+      allow delete: if signed() && request.auth.uid == uid;
+      match /friends/{fid} { allow read, write: if signed() && request.auth.uid == uid; }
+    }
+    match /bips/{id} {
+      allow create: if signed() && request.resource.data.from == request.auth.uid
+        && request.resource.data.kind in ['hola','risa','baile','susto','amor','reto']
+        && str(request.resource.data.fromName, 22) && request.resource.data.to is string;
+      allow read, delete: if signed() && resource.data.to == request.auth.uid;
+    }
+    match /cantina/{id} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.m is int && request.resource.data.m >= 0 && request.resource.data.m < 40
+        && str(request.resource.data.name, 22);
+    }
+  }
+}

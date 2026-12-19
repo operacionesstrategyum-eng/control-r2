@@ -34,6 +34,15 @@ nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
 nav button.act{background:var(--blue);color:#06202c;font-weight:700}
 nav button.act span{filter:none;opacity:1}
 section.tab{display:none} section.tab.act{display:block}
+.pcard{position:relative;display:flex;gap:12px;align-items:center;border-radius:18px;padding:14px;margin:8px 0;color:#fff;box-shadow:0 6px 18px #0006;overflow:hidden}.pcard:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,#fff3,transparent 45%);pointer-events:none}
+.pav{font-size:46px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#0003;border-radius:50%;flex-shrink:0}.pinfo{flex:1;min-width:0}.pinfo>b{display:block;font-size:18px;margin-bottom:2px}.pinfo span{display:block;font-size:12px;opacity:.92;line-height:1.45}.pcode{position:absolute;top:8px;right:12px;font-size:10px;font-family:monospace;opacity:.75;letter-spacing:1px}
+.pact{display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:1}.pact .b{padding:6px 9px;font-size:12px;background:#0004;color:#fff;border-color:#fff4}.pact i.on{width:10px;height:10px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}.prank{font-size:18px}
+.pfdots{display:flex;gap:6px;justify-content:center;margin-bottom:4px}.pfdots i{width:28px;height:5px;border-radius:3px;background:var(--line)}.pfdots i.on{background:var(--blue)}
+#pfStep h3{font-size:14px;margin:12px 0 6px}.pfopt{display:flex;flex-wrap:wrap;gap:6px}.pfopt .b{flex:1 0 auto;min-width:46px;padding:8px}.pfopt .b.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.nseg{display:flex;gap:4px;overflow-x:auto}.nseg button{flex:1 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px;font-size:12px}.nseg button.act{background:var(--blue);color:#06202c;font-weight:700}
+.cantina{max-height:240px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:8px}.cmsg{display:flex;gap:8px;margin:6px 0;align-items:flex-start}.cmsg.me{flex-direction:row-reverse;text-align:right}.cav{font-size:24px}.cmsg div{background:var(--panel2);border-radius:12px;padding:6px 10px;font-size:14px}.cmsg.me div{background:#1d3d5c}.cmsg small{display:block;color:var(--mut);font-size:11px}
+.nphr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:150px;overflow-y:auto}.nphr .b{padding:7px 9px;font-size:12px}
+.bipin{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;width:100%;max-width:380px}
 .pm{display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;color:var(--txt);font-size:16px}.pm b{display:block;font-size:19px;margin-bottom:3px}.pm small{color:var(--mut);font-size:12.5px;line-height:1.35}.pm.sel{border-color:var(--blue);box-shadow:0 0 0 3px #fff2}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;color:var(--txt);text-transform:uppercase;letter-spacing:1px}
@@ -184,12 +193,13 @@ window.addEventListener('error', function (e) {
   <button data-tab="t-holo"><span>🌀</span>Holo</button>
   <button data-tab="t-xmas"><span>🎄</span>Navidad</button>
   <button data-tab="t-games"><span>🎮</span>Juegos</button>
+  <button data-tab="t-net"><span>👥</span>Red</button>
   <button data-tab="t-modes"><span>⚙️</span>Modos</button>
 </nav>
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.38</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.39</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -649,6 +659,41 @@ window.addEventListener('error', function (e) {
     <div class="card" id="jediCard"><h2>🧘 Entrenamiento Jedi</h2><p class="hint">Completa las pruebas para desbloquear nuevos comportamientos. Rango: <b id="jediRank" style="color:var(--txt)"></b></p><div id="jediList"></div></div>
     <div class="card"><h2>🏆 Logros <span id="achCount" style="float:right;color:var(--mut)"></span></h2><div class="achg" id="achList"></div></div>
   </section>
+  <section class="tab" id="t-net">
+    <div class="card" style="border-color:#7b2ff7;background:linear-gradient(160deg,#1c1336,#141824 60%)">
+      <h2>🪪 Mi tarjeta de piloto</h2>
+      <div id="pfCreate" style="display:none">
+        <div id="pfDots" class="pfdots"><i></i><i></i><i></i><i></i></div>
+        <div id="pfPreview"></div>
+        <div id="pfStep"></div>
+        <div class="row" style="margin-top:10px"><button class="b" id="pfBack" style="flex:1">◀ Atrás</button><button class="b pri" id="pfNext" style="flex:2">Siguiente ▶</button></div>
+      </div>
+      <div id="pfView" style="display:none"><div id="pfMine"></div><button class="b" id="pfEdit" style="width:100%;margin-top:8px">✏️ Editar mi tarjeta</button></div>
+    </div>
+    <div class="card"><h2>🌌 Red Galáctica</h2>
+      <div id="nSetup" style="display:none">
+        <p class="hint">La red en línea aún no está activada en esta app. El dueño de la app debe crear un proyecto gratuito de Firebase y pegar aquí su configuración (firebaseConfig).</p>
+        <textarea id="nCfg" rows="5" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }" style="width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px"></textarea>
+        <button class="b pri" id="nCfgSave" style="width:100%;margin-top:6px">Guardar configuración</button>
+      </div>
+      <div id="nAuth" style="display:none">
+        <p class="hint">Crea tu cuenta para ver otros droides conectados, hacer amigos y mandarles bips.</p>
+        <input type="email" id="nEmail" placeholder="Correo electrónico" autocomplete="email" style="margin-bottom:6px">
+        <input type="password" id="nPass" placeholder="Contraseña (mínimo 6)" autocomplete="current-password">
+        <div class="row" style="margin-top:8px"><button class="b pri" id="nLogin" style="flex:1">Entrar</button><button class="b" id="nSignup" style="flex:1">Crear cuenta</button></div>
+        <p class="hint" id="nMsg" style="min-height:16px"></p>
+        <button class="b" id="nForgot" style="width:100%;font-size:12px">Olvidé mi contraseña</button>
+      </div>
+      <div id="nLive" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small id="nWho" style="color:var(--mut)"></small><button class="b" id="nLogout" style="padding:6px 10px;font-size:12px">Salir</button></div>
+        <div class="nseg" id="nTabs" style="margin:10px 0"><button class="act" data-nv="online">🟢 En línea (<span id="nOnlineN">0</span>)</button><button data-nv="friends">💙 Amigos</button><button data-nv="all">🌍 Todos</button><button data-nv="rank">🏆 Ranking</button></div>
+        <div id="nList"></div>
+        <h3 style="margin:14px 0 6px">🍹 Cantina galáctica</h3>
+        <div id="nCantina" class="cantina"></div>
+        <div id="nPhrases" class="nphr"></div>
+      </div>
+    </div>
+  </section>
   <section class="tab" id="t-modes">
     <div class="card" style="border-color:#3a6b8f;background:linear-gradient(160deg,#0f2232,#141824 60%)">
       <h2>🎖️ Misiones especiales</h2>
@@ -721,7 +766,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.38</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.39</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -730,6 +775,7 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 </main>
+<div id="bipBox" style="display:none;position:fixed;inset:0;z-index:250;background:#000a;align-items:center;justify-content:center;padding:20px"></div>
 <div id="pickModel" style="display:none;position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 20%,#132036,#05070f 70%);padding:30px 20px;overflow:auto">
   <h2 style="text-align:center;margin:10px 0 4px;font-size:22px">¿Con qué droide vas a jugar?</h2>
   <p style="text-align:center;color:var(--mut);margin:0 0 18px;font-size:14px">Elige tu droide Sphero. Puedes cambiarlo después tocando el título.</p>
@@ -4406,6 +4452,195 @@ function gameChat(t) {
 }
 setInterval(checkAch, 20000); jediUI(); achUI(); checkAch();
 
+/* =====================================================================
+   PERFIL DE PILOTO + RED GALÁCTICA (Firebase)
+   ===================================================================== */
+// Pega aquí la configuración de tu proyecto Firebase (no es secreta: Firebase la diseña para ir en la app)
+const FB_CONFIG_APP = null;
+const AVATARS = ['🧑‍🚀', '👩‍🚀', '👨‍🚀', '👽', '🤖', '🐻', '🦊', '🐱', '🐸', '🦁', '🐼', '🐙', '🦖', '🧙', '🥷', '👸', '🤴', '🧝', '🦄', '🐲'];
+const PCOLORS = [['#1d6fd6', '#5ac8fa'], ['#7b2ff7', '#c86bfa'], ['#d62d6f', '#ff7aa8'], ['#e0782d', '#ffc36b'], ['#1f9d55', '#7ee2a8'], ['#b8202a', '#ff6b6b'], ['#2c3038', '#a9b8c9'], ['#b08a1e', '#f3d27a']];
+const SIDES = [['luz', '✨', 'Lado luminoso'], ['oscuro', '🌑', 'Lado oscuro'], ['neutral', '🌗', 'Explorador libre']];
+const PLANETS = [['desierto', '🏜️', 'Desierto'], ['hielo', '❄️', 'Hielo'], ['bosque', '🌲', 'Bosque'], ['oceano', '🌊', 'Océano'], ['ciudad', '🌆', 'Ciudad'], ['volcan', '🌋', 'Volcán'], ['nubes', '☁️', 'Nubes']];
+const NAME_A = ['Capitán', 'Capitana', 'Piloto', 'Comandante', 'Agente', 'Cadete', 'Almirante', 'Maestro', 'Maestra'];
+const NAME_B = ['Estrella', 'Cometa', 'Nebulosa', 'Galaxia', 'Rayo', 'Meteoro', 'Luna', 'Sol', 'Turbo', 'Plasma', 'Nova', 'Órbita', 'Trueno', 'Chispa', 'Aurora'];
+const BAD = ['puta', 'puto', 'mierda', 'verga', 'pendej', 'culo', 'cono', 'marica', 'idiot', 'estupid', 'imbecil', 'sexo', 'porn', 'fuck', 'shit', 'bitch', 'hijueputa', 'malparid', 'gonorrea', 'cabron', 'polla', 'nazi', 'caca'];
+const clean = s => { const t = (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''); return !BAD.some(w => t.includes(w)); };
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let prof = JSON.parse(localStorage.getItem('r2profile') || 'null');
+const saveProf = () => { localStorage.setItem('r2profile', JSON.stringify(prof)); };
+const advCount = () => Object.entries(mind.counts || {}).filter(([k]) => !/^prog/.test(k)).reduce((a, [, b]) => a + b, 0);
+const achCount = () => Object.keys(mind.ach || {}).length;
+const levelOf = adv => 1 + Math.floor(Math.sqrt((adv || 0) / 3));
+const RANKS = ['Cadete', 'Cadete', 'Piloto', 'Piloto', 'Explorador', 'Explorador', 'Capitán', 'Capitán', 'Comandante', 'Héroe galáctico', 'Leyenda'];
+const rankOf = l => RANKS[Math.min(l, RANKS.length - 1)];
+function cardHTML(p, extra = '') {
+  const c = PCOLORS[p.col || 0], sd = SIDES.find(x => x[0] === p.side) || SIDES[2], pl = PLANETS.find(x => x[0] === p.planet) || PLANETS[0];
+  const lv = p.lv || levelOf(p.adv), md = MODELS[p.droid] || MODELS.r2d2;
+  return `<div class="pcard" style="background:linear-gradient(150deg,${c[0]},${c[1]} 120%)">
+    <div class="pav">${p.av || '🧑‍🚀'}</div>
+    <div class="pinfo"><b>${esc(p.pilot || 'Piloto sin nombre')}</b>
+      <span>${md.emo} Piloto de <b>${esc(p.droidName || md.name)}</b> · ${md.name}</span>
+      <span>${sd[1]} ${sd[2]} · ${pl[1]} ${pl[2]}</span>
+      <span>⭐ Nivel ${lv} · ${rankOf(lv)} · 🏆 ${p.ach || 0}/8</span></div>
+    <div class="pcode">${esc(p.code || '')}</div>${extra}</div>`;
+}
+function myCardData() { return Object.assign({}, prof, { adv: advCount(), ach: achCount(), lv: levelOf(advCount()) }); }
+// ---------- creador de perfil ----------
+let draft = null, pfStepN = 0;
+function newCode() { const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789'; return L[Math.random() * 24 | 0] + N[Math.random() * 8 | 0] + '-' + L[Math.random() * 24 | 0] + N[Math.random() * 8 | 0] + L[Math.random() * 24 | 0]; }
+function startCreator() {
+  draft = prof ? Object.assign({}, prof) : { av: pickArr(AVATARS), col: Math.random() * 8 | 0, pilot: '', droid: model || 'r2d2', droidName: MD().name, side: 'luz', planet: 'desierto', code: newCode() };
+  pfStepN = 0; $('#pfCreate').style.display = ''; $('#pfView').style.display = 'none'; drawCreator();
+}
+function drawCreator() {
+  const box = $('#pfStep'), pv = $('#pfPreview'); pv.innerHTML = cardHTML(Object.assign({ adv: advCount(), ach: achCount() }, draft));
+  $$('#pfDots i').forEach((d, i) => d.classList.toggle('on', i <= pfStepN));
+  const opt = (arr, key, fmt) => '<div class="pfopt">' + arr.map((v, i) => `<button class="b ${draft[key] === (Array.isArray(v) ? v[0] : v) ? 'sel' : ''}" data-k="${key}" data-v="${Array.isArray(v) ? v[0] : v}">${fmt(v, i)}</button>`).join('') + '</div>';
+  if (pfStepN === 0) box.innerHTML = '<h3>1. Elige tu avatar</h3>' + opt(AVATARS, 'av', v => '<span style="font-size:28px">' + v + '</span>') +
+    '<h3>Color de tu tarjeta</h3><div class="pfopt">' + PCOLORS.map((c, i) => `<button class="b ${draft.col === i ? 'sel' : ''}" data-k="col" data-v="${i}" style="background:linear-gradient(150deg,${c[0]},${c[1]});height:40px"></button>`).join('') + '</div>';
+  if (pfStepN === 1) box.innerHTML = '<h3>2. ¿Cómo te llamas, piloto?</h3><div class="row"><input type="text" id="pfName" maxlength="22" placeholder="Tu nombre o apodo" value="' + esc(draft.pilot) + '" style="flex:3"><button class="b" id="pfRand" style="flex:1">🎲</button></div><p class="hint">Toca 🎲 para un nombre galáctico al azar. No uses tu nombre completo ni datos personales.</p>';
+  if (pfStepN === 2) box.innerHTML = '<h3>3. Tu droide</h3>' + opt(Object.keys(MODELS), 'droid', k => MODELS[k].emo + ' ' + MODELS[k].name) +
+    '<label class="l">¿Cómo se llama tu droide?</label><div class="row"><input type="text" id="pfDroid" maxlength="18" value="' + esc(draft.droidName) + '" style="flex:3"><button class="b" id="pfDRand" style="flex:1">🎲</button></div>';
+  if (pfStepN === 3) box.innerHTML = '<h3>4. ¿De qué lado estás?</h3>' + opt(SIDES, 'side', v => v[1] + ' ' + v[2]) + '<h3>Tu planeta favorito</h3>' + opt(PLANETS, 'planet', v => v[1] + ' ' + v[2]);
+  $('#pfBack').style.visibility = pfStepN ? 'visible' : 'hidden';
+  $('#pfNext').textContent = pfStepN === 3 ? '✅ ¡Crear mi tarjeta!' : 'Siguiente ▶';
+  const nm = $('#pfName'); if (nm) nm.oninput = () => { draft.pilot = nm.value; $('#pfPreview').innerHTML = cardHTML(Object.assign({ adv: advCount(), ach: achCount() }, draft)); };
+  const dn = $('#pfDroid'); if (dn) dn.oninput = () => { draft.droidName = dn.value; $('#pfPreview').innerHTML = cardHTML(Object.assign({ adv: advCount(), ach: achCount() }, draft)); };
+  if ($('#pfRand')) $('#pfRand').onclick = () => { draft.pilot = pickArr(NAME_A) + ' ' + pickArr(NAME_B); drawCreator(); };
+  if ($('#pfDRand')) $('#pfDRand').onclick = () => { const L = 'BCDKQRTXZ'; draft.droidName = pickArr(['R', 'K', 'Q', 'T', 'BB', 'C']) + (1 + Math.random() * 9 | 0) + '-' + L[Math.random() * L.length | 0] + (1 + Math.random() * 9 | 0); drawCreator(); };
+}
+$('#pfStep').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; draft[k] = k === 'col' ? +b.dataset.v : b.dataset.v; if (k === 'droid') draft.droidName = MODELS[b.dataset.v].name; sendFirst(DID.io, 7, [...u16(187), 0]); drawCreator(); });
+$('#pfBack').onclick = () => { if (pfStepN) { pfStepN--; drawCreator(); } };
+$('#pfNext').onclick = () => {
+  if (pfStepN === 1) { draft.pilot = draft.pilot.trim(); if (draft.pilot.length < 2) return toast('Escribe tu nombre de piloto (o toca 🎲)'); if (!clean(draft.pilot)) return toast('Ese nombre no está permitido. Prueba otro 🙂'); }
+  if (pfStepN === 2) { draft.droidName = (draft.droidName || '').trim() || MODELS[draft.droid].name; if (!clean(draft.droidName)) return toast('Ese nombre de droide no está permitido'); }
+  if (pfStepN < 3) { pfStepN++; drawCreator(); return; }
+  const isNew = !prof; prof = draft; saveProf(); profUI(); netPushProfile();
+  if (bt.connected || bt.demo) { r2Say('excited', isNew ? '¡Bienvenido a la tripulación, ' + prof.pilot + '! Ahora somos oficiales. 🚀' : '¡Tarjeta actualizada! Te ves increíble.', 54); rainbow(() => true, 2500); }
+  else toast('🎉 ¡Tarjeta de piloto creada!');
+  if (isNew && !mind.owner) setOwner(prof.pilot.split(' ').slice(-1)[0]);
+};
+function profUI() {
+  $('#pfCreate').style.display = prof ? 'none' : ''; $('#pfView').style.display = prof ? '' : 'none';
+  if (prof) { $('#pfMine').innerHTML = cardHTML(myCardData()); } else if (!draft) startCreator();
+  netUI();
+}
+$('#pfEdit').onclick = startCreator;
+// ---------- Firebase ----------
+const fbCfg = () => { try { return JSON.parse(localStorage.getItem('r2fb') || 'null') || FB_CONFIG_APP; } catch (e) { return FB_CONFIG_APP; } };
+let fbx = null, fbUser = null, unsub = [], presTimer = null, netList = [], friends = {}, loginAt = 0;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar ' + src)); document.head.appendChild(s); }); }
+async function fbInit() {
+  if (fbx) return fbx; const cfg = fbCfg(); if (!cfg) return null;
+  if (!window.firebase) { for (const f of ['app', 'auth', 'firestore']) await loadScript('vendor/firebase-' + f + '-compat.js'); }
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+  const auth = app.auth(), db = app.firestore();
+  if (cfg.emulator) { auth.useEmulator('http://127.0.0.1:9099'); db.useEmulator('127.0.0.1', 8080); }
+  fbx = { auth, db, FV: firebase.firestore.FieldValue };
+  auth.onAuthStateChanged(u => { fbUser = u; if (u) netStart(); else netStop(); netUI(); });
+  return fbx;
+}
+const AUTH_ERR = { 'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Usa "Entrar".', 'auth/invalid-email': 'El correo no es válido.', 'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.', 'auth/wrong-password': 'Contraseña incorrecta.', 'auth/user-not-found': 'No hay cuenta con ese correo. Usa "Crear cuenta".', 'auth/invalid-credential': 'Correo o contraseña incorrectos.', 'auth/invalid-login-credentials': 'Correo o contraseña incorrectos.', 'auth/too-many-requests': 'Demasiados intentos. Espera un momento.', 'auth/network-request-failed': 'Sin conexión a internet.' };
+async function netAuth(create) {
+  if (!prof) return toast('Primero crea tu tarjeta de piloto 👆');
+  const em = $('#nEmail').value.trim(), pw = $('#nPass').value;
+  try { const f = await fbInit(); if (!f) return toast('La red aún no está configurada');
+    $('#nMsg').textContent = '⏳ Conectando…';
+    if (create) await f.auth.createUserWithEmailAndPassword(em, pw); else await f.auth.signInWithEmailAndPassword(em, pw);
+    $('#nMsg').textContent = '';
+  } catch (e) { $('#nMsg').textContent = '❌ ' + (AUTH_ERR[e.code] || e.message); }
+}
+$('#nLogin').onclick = () => netAuth(false); $('#nSignup').onclick = () => netAuth(true);
+$('#nLogout').onclick = () => fbx && fbx.auth.signOut();
+$('#nForgot').onclick = async () => { const em = $('#nEmail').value.trim(); if (!em) return toast('Escribe tu correo primero'); try { await (await fbInit()).auth.sendPasswordResetEmail(em); toast('📧 Te enviamos un correo para cambiar la contraseña'); } catch (e) { $('#nMsg').textContent = '❌ ' + (AUTH_ERR[e.code] || e.message); } };
+function pubProfile() { const d = myCardData(); return { pilot: d.pilot, av: d.av, col: d.col, droid: d.droid, droidName: d.droidName, side: d.side, planet: d.planet, code: d.code, adv: d.adv, ach: d.ach, lv: d.lv, lastSeen: fbx.FV.serverTimestamp() }; }
+async function netPushProfile() { if (!fbx || !fbUser || !prof) return; try { await fbx.db.collection('profiles').doc(fbUser.uid).set(pubProfile(), { merge: true }); } catch (e) { log('Red: ' + e.message); } }
+const isOnline = p => p.lastSeen && p.lastSeen.toMillis && Date.now() - p.lastSeen.toMillis() < 3 * 60000;
+function netStart() {
+  netStop(); loginAt = Date.now(); const db = fbx.db, me = fbUser.uid;
+  netPushProfile(); presTimer = setInterval(netPushProfile, 60000);
+  unsub.push(db.collection('profiles').orderBy('lastSeen', 'desc').limit(40).onSnapshot(s => { netList = s.docs.map(d => Object.assign({ id: d.id }, d.data())); drawNet(); }, e => log('Red: ' + e.message)));
+  unsub.push(db.collection('profiles').doc(me).collection('friends').onSnapshot(s => { friends = {}; s.docs.forEach(d => friends[d.id] = d.data()); drawNet(); }));
+  unsub.push(db.collection('bips').where('to', '==', me).onSnapshot(s => { s.docChanges().forEach(ch => { if (ch.type === 'added') { gotBip(ch.doc.data()); ch.doc.ref.delete().catch(() => {}); } }); }, e => log('Red bips: ' + e.message)));
+  unsub.push(db.collection('cantina').orderBy('ts', 'desc').limit(30).onSnapshot(s => {
+    const msgs = s.docs.map(d => d.data()).reverse(); drawCantina(msgs);
+    s.docChanges().forEach(ch => { const m = ch.doc.data(); if (ch.type === 'added' && m.uid !== me && m.ts && m.ts.toMillis() > loginAt && (bt.connected || bt.demo) && !busy()) { mindSuppress = true; cmd.sound(pickArr(R2CAT.chatty)); mindSuppress = false; } });
+  }));
+  if (bt.connected || bt.demo) setTimeout(() => r2Say('excited', '¡Conectados a la Red Galáctica! Veamos quién anda por ahí. 📡', 37), 800);
+}
+function netStop() { unsub.forEach(u => { try { u(); } catch (e) {} }); unsub = []; clearInterval(presTimer); presTimer = null; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) netPushProfile(); });
+// ---------- bips: reacciones que tu droide hace cuando un amigo te las manda ----------
+const BIPS = { hola: ['👋', 'un saludo'], risa: ['😂', 'una risa'], baile: ['💃', 'un baile'], susto: ['😱', 'un susto'], amor: ['💙', 'un abrazo de droide'], reto: ['⚔️', 'un reto'] };
+async function sendBip(to, kind) {
+  if (!fbUser) return; const last = +(sessionStorage.getItem('bip_' + to) || 0); if (Date.now() - last < 8000) return toast('Espera un momento antes de mandar otro bip');
+  sessionStorage.setItem('bip_' + to, Date.now());
+  try { await fbx.db.collection('bips').add({ from: fbUser.uid, fromName: prof.pilot, fromAv: prof.av, to, kind, ts: fbx.FV.serverTimestamp() }); toast('📡 ' + BIPS[kind][0] + ' enviado'); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); }
+  catch (e) { toast('No se pudo enviar: ' + e.message); }
+}
+async function gotBip(b) {
+  const who = (b.fromAv || '') + ' ' + (b.fromName || 'Alguien'), k = b.kind; toast(who + ' te mandó ' + (BIPS[k] || ['', 'un bip'])[1] + ' ' + (BIPS[k] || [''])[0]);
+  mindEvent('chat');
+  if (!(bt.connected || bt.demo) || busy()) return;
+  const al = () => true;
+  if (k === 'hola') r2Say('hey', '¡' + b.fromName + ' nos manda saludos desde la red! 👋', 33);
+  else if (k === 'risa') r2Say('laugh', b.fromName + ' se está riendo… ¡y yo también! 😂', 42);
+  else if (k === 'baile') { r2Say('excited', '¡' + b.fromName + ' quiere que bailemos! 💃', null); await wiggle(al, 8, 60); await rainbow(al, 1500); }
+  else if (k === 'susto') r2Say('scream', '¡AAAH! ' + b.fromName + ' me asustó desde la red. 😱', 48);
+  else if (k === 'amor') { cmd.leds({ ...rgb(255, 40, 140) }); r2Say('loving', b.fromName + ' nos manda un abrazo de droide. 💙', 40); }
+  else if (k === 'reto') r2Say('excited', '¡' + b.fromName + ' te reta a jugar Simón dice! ¿Aceptas? ⚔️', 37);
+}
+// ---------- cantina: chat con frases de droide (seguro, sin texto libre) ----------
+const CANTINA = ['¡Hola a todos! 👋', '¿Quién quiere jugar?', '¡Mi droide está bailando! 💃', 'Mi droide se cayó otra vez 😅', '¡Que la Fuerza los acompañe! ✨', '¡Bip bup! 🤖', '¡Acabo de completar una misión! 🎖️', '¡Desbloqueé un logro! 🏆', 'Mi droide está dormido 💤', '¡Buenas noches, pilotos! 🌙', '¡Buenos días, galaxia! ☀️', '¿Alguien tiene un BB-8?', '¿Alguien tiene un R2-Q5?', '¡Jajaja! 😂', '¡Qué genial! 🤩', '¡Gracias! 💙', '¡Me voy de aventura! 🚀', '¡Vuelvo pronto! 👋', '¡Mi droide canta villancicos! 🎄', '¡Llegué al nivel siguiente! ⭐', '¡Estoy en el planeta helado! ❄️', '¡Feliz Navidad! 🎅', '¿Cómo están sus droides?', '¡Mi droide está celoso! 😒', '¡Bip bip, amigos! 💫', '¡Modo hiperespacio activado! 🌌'];
+let lastCantina = 0;
+function drawCantina(msgs) {
+  const el = $('#nCantina'); if (!el) return; const me = fbUser && fbUser.uid;
+  el.innerHTML = msgs.map(m => `<div class="cmsg ${m.uid === me ? 'me' : ''}"><span class="cav">${m.av || '🤖'}</span><div><small>${esc(m.name)} · ${esc(m.droidName || '')}</small>${esc(CANTINA[m.m] || '¡Bip!')}</div></div>`).join('') || '<p class="hint">Todavía no hay mensajes. ¡Saluda primero!</p>';
+  el.scrollTop = el.scrollHeight;
+}
+async function sayCantina(i) {
+  if (!fbUser || !prof) return; if (Date.now() - lastCantina < 5000) return toast('Espera un poquito antes de mandar otro mensaje');
+  lastCantina = Date.now();
+  try { await fbx.db.collection('cantina').add({ uid: fbUser.uid, name: prof.pilot, av: prof.av, droidName: prof.droidName, m: i, ts: fbx.FV.serverTimestamp() }); mind.counts.net = (mind.counts.net || 0) + 1; saveMind(); }
+  catch (e) { toast('No se pudo enviar: ' + e.message); }
+}
+$('#nPhrases').innerHTML = CANTINA.map((c, i) => `<button class="b" data-c="${i}">${c}</button>`).join('');
+$('#nPhrases').onclick = e => { const b = e.target.closest('[data-c]'); if (b) sayCantina(+b.dataset.c); };
+// ---------- listas ----------
+let netView = 'online';
+function drawNet() {
+  const el = $('#nList'); if (!el || !fbUser) return; const me = fbUser.uid;
+  let L = netList.filter(p => p.id !== me);
+  if (netView === 'online') L = L.filter(isOnline);
+  if (netView === 'friends') L = L.filter(p => friends[p.id]);
+  if (netView === 'rank') L = netList.slice().sort((a, b) => (b.adv || 0) - (a.adv || 0)).slice(0, 15);
+  el.innerHTML = L.map((p, i) => cardHTML(p, `<div class="pact">${isOnline(p) ? '<i class="on"></i>' : ''}${netView === 'rank' ? '<b class="prank">#' + (i + 1) + '</b>' : ''}${p.id === me ? '<small>Tú</small>' : (friends[p.id] ? '<button class="b" data-bipto="' + p.id + '">📡 Bip</button>' : '<button class="b" data-add="' + p.id + '">➕ Amigo</button>')}</div>`)).join('') ||
+    `<p class="hint" style="text-align:center">${netView === 'online' ? 'No hay otros pilotos conectados ahora mismo. ¡Invita a tus amigos a crear su tarjeta!' : netView === 'friends' ? 'Aún no tienes amigos. Agrégalos desde "En línea" o "Todos".' : 'Nadie por aquí todavía.'}</p>`;
+  $('#nOnlineN').textContent = netList.filter(p => p.id !== me && isOnline(p)).length;
+}
+$$('#nTabs [data-nv]').forEach(b => b.onclick = () => { netView = b.dataset.nv; $$('#nTabs [data-nv]').forEach(x => x.classList.toggle('act', x === b)); drawNet(); });
+$('#nList').addEventListener('click', async e => {
+  const a = e.target.closest('[data-add]'), t = e.target.closest('[data-bipto]');
+  if (a) { try { await fbx.db.collection('profiles').doc(fbUser.uid).collection('friends').doc(a.dataset.add).set({ since: fbx.FV.serverTimestamp() }); toast('💙 ¡Nuevo amigo droide!'); sendBip(a.dataset.add, 'hola'); if (bt.connected || bt.demo) r2Say('excited', '¡Un nuevo amigo en la galaxia! 🤝', 40); } catch (er) { toast(er.message); } }
+  if (t) { const id = t.dataset.bipto; $('#bipTo').textContent = (netList.find(p => p.id === id) || {}).pilot || ''; $('#bipBox').dataset.to = id; $('#bipBox').style.display = 'flex'; }
+});
+$('#bipBox').innerHTML = '<div class="bipin"><b>📡 Mandar un bip a <span id="bipTo"></span></b><p class="hint">Su droide hará la reacción en su casa.</p><div class="grid">' + Object.entries(BIPS).map(([k, [e, t]]) => `<button class="b" data-bip="${k}"><span style="font-size:26px">${e}</span><br><small>${t}</small></button>`).join('') + '</div><button class="b" id="bipClose" style="width:100%;margin-top:8px">Cancelar</button></div>';
+$('#bipBox').onclick = e => { const b = e.target.closest('[data-bip]'); if (b) { sendBip($('#bipBox').dataset.to, b.dataset.bip); $('#bipBox').style.display = 'none'; } else if (e.target.id === 'bipClose' || e.target.id === 'bipBox') $('#bipBox').style.display = 'none'; };
+// ---------- configuración de la red ----------
+$('#nCfgSave').onclick = () => {
+  const raw = $('#nCfg').value.trim();
+  try { const m = raw.match(/\{[\s\S]*\}/); const obj = Function('return (' + m[0] + ')')(); if (!obj.apiKey || !obj.projectId) throw 0; localStorage.setItem('r2fb', JSON.stringify(obj)); toast('✅ Red configurada'); location.reload(); }
+  catch (e) { toast('No entendí la configuración. Copia todo el bloque firebaseConfig.'); }
+};
+function netUI() {
+  const cfg = fbCfg();
+  $('#nSetup').style.display = cfg ? 'none' : ''; $('#nAuth').style.display = cfg && !fbUser ? '' : 'none'; $('#nLive').style.display = fbUser ? '' : 'none';
+  if (fbUser) $('#nWho').textContent = (prof ? prof.av + ' ' + prof.pilot : '') + ' · ' + (fbUser.email || '');
+  if (cfg && !fbx) fbInit().catch(e => { $('#nMsg').textContent = '❌ ' + e.message; });
+}
+setInterval(() => { if (fbUser) drawNet(); if (prof && $('#pfMine')) $('#pfMine').innerHTML = cardHTML(myCardData()); }, 30000);
+profUI();
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -4680,7 +4915,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.38). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.39). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
