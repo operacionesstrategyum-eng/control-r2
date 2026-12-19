@@ -86,6 +86,16 @@ input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-rad
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px}
 .tile span{font-size:32px}
 .tile:active{transform:scale(.96)}
+#r2Bubble{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 110px);z-index:950;background:#0d2a3d;border:2px solid var(--blue);color:#fff;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.35;box-shadow:0 8px 30px #0008;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}
+#r2Bubble.show{opacity:1;transform:none}
+.mbar{height:8px;background:#222a3d;border-radius:4px;overflow:hidden;margin:3px 0 8px}.mbar i{display:block;height:100%;border-radius:4px;transition:width .5s}
+#chatLog{height:230px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+#chatLog .msg{max-width:82%;padding:7px 10px;border-radius:14px;font-size:14px;line-height:1.3}
+#chatLog .msg small{display:block;font-size:10px;opacity:.7;margin-bottom:2px}
+#chatLog .r2{background:#123a52;align-self:flex-start;border-bottom-left-radius:4px}
+#chatLog .me{background:#3b2d6b;align-self:flex-end;border-bottom-right-radius:4px}
+#chatChips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#chatChips button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:6px 10px;font-size:13px}
+#diaryList{list-style:none;padding:0;margin:0;font-size:13px}#diaryList li{padding:5px 0;border-bottom:1px solid var(--line)}#diaryList small{color:var(--mut);margin-right:6px}
 #joy{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1b3446 0%,#162232 45%,#121a28 46%,#141b28 70%);border:2px solid var(--blue);box-shadow:0 0 0 1px #0000,inset 0 0 0 55px #0000;
   position:relative;touch-action:none}
 #joy:before,#joy:after{content:"";position:absolute;background:transparent}
@@ -160,6 +170,7 @@ window.addEventListener('error', function (e) {
   <button class="act" data-tab="t-drive"><span>🕹️</span>Manejar</button>
   <button data-tab="t-fx"><span>💡</span>Luces</button>
   <button data-tab="t-emo"><span>🎭</span>Emoción</button>
+  <button data-tab="t-mind"><span>🤖</span>Amigo</button>
   <button data-tab="t-voice"><span>🎙️</span>Voz</button>
   <button data-tab="t-seq"><span>📜</span>Rutinas</button>
   <button data-tab="t-path"><span>🗺️</span>Rutas</button>
@@ -170,7 +181,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.29</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.30</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -290,6 +301,50 @@ window.addEventListener('error', function (e) {
   </section>
 
   <!-- ===== EMOCIONES ===== -->
+  <section class="tab" id="t-mind">
+    <div class="card" style="text-align:center">
+      <div id="moodEmoji" style="font-size:64px;line-height:1">😊</div>
+      <div id="moodName" style="font-size:22px;font-weight:700;margin-top:4px">Feliz</div>
+      <div id="moodTrait" class="hint" style="color:var(--mut);font-size:13px;margin-top:2px"></div>
+      <div style="text-align:left;margin-top:12px;font-size:12px;color:var(--mut)">
+        😊 Felicidad<div class="mbar"><i id="mHappy" style="background:#3fae5a"></i></div>
+        ⚡ Energía<div class="mbar"><i id="mEnergy" style="background:#f5c542"></i></div>
+        🥱 Aburrimiento<div class="mbar"><i id="mBored" style="background:#8a8fa3"></i></div>
+        💙 Cariño · <b id="friendLvl" style="color:var(--txt)"></b><div class="mbar"><i id="mLove" style="background:#ff4d8d"></i></div>
+      </div>
+      <div class="grid g4" style="margin-top:6px">
+        <button class="b" id="petBtn">🤚<br><small>Acariciar</small></button>
+        <button class="b" id="treatBtn">🛢️<br><small>Aceite</small></button>
+        <button class="b" id="jokeBtn">😂<br><small>Chiste</small></button>
+        <button class="b" id="scoldBtn">😠<br><small>Regañar</small></button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>💬 Conversar con R2</h2>
+      <p class="hint">Escríbele (o usa el micrófono del teclado). R2 te responde con sus sonidos y aquí ves la <b>traducción al español</b>.</p>
+      <div id="chatLog"></div>
+      <div id="chatChips"><button>Hola</button><button>¿Cómo estás?</button><button>¿Sabes mi nombre?</button><button>Te quiero</button><button>Cuéntame un chiste</button><button>¿Qué hicimos hoy?</button><button>¿Cuál es tu canción favorita?</button><button>¿Desde cuándo nos conocemos?</button><button>Buenas noches</button></div>
+      <div class="row" style="margin-top:6px"><input type="text" id="chatIn" placeholder="Escribe algo a R2…" style="flex:3"><button class="b pri" id="chatSend" style="flex:1">Enviar</button></div>
+    </div>
+    <div class="card">
+      <h2>🪪 Perfil</h2>
+      <label class="l">Tu nombre (R2 te llamará así)</label>
+      <input type="text" id="ownerName" placeholder="Por ejemplo: Daniela" maxlength="20">
+      <p class="hint" id="metTxt" style="margin-top:8px"></p>
+      <div class="sw"><span>🌐 Traducir todos sus sonidos</span><input type="checkbox" id="trOn" checked></div>
+      <div class="sw"><span>👋 Saludos y cosas espontáneas</span><input type="checkbox" id="spOn" checked></div>
+      <label class="l">¿Cada cuánto habla solo?</label>
+      <select id="spFreq"><option value="1">Poco</option><option value="2" selected>Normal</option><option value="3">Mucho</option></select>
+      <div class="sw"><span>🌈 Mostrar su ánimo en las luces</span><input type="checkbox" id="moodLed"></div>
+    </div>
+    <div class="card">
+      <h2>📔 Diario de R2</h2>
+      <p class="hint">Lo que R2 recuerda de lo que hacen juntos.</p>
+      <ul id="diaryList"></ul>
+      <button class="b danger" id="mindReset" style="width:100%;margin-top:10px">🗑 Borrar memoria de R2</button>
+    </div>
+  </section>
+
   <section class="tab" id="t-emo">
     <div class="card">
       <h2>Emociones</h2>
@@ -597,7 +652,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.29</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.30</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -608,6 +663,7 @@ window.addEventListener('error', function (e) {
 </main>
 
 <div class="toast" id="toast"></div>
+<div id="r2Bubble"></div>
 <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:20px">
   <div class="card" style="max-width:420px;margin:0"><div id="modalTxt" style="white-space:pre-wrap;line-height:1.45"></div>
   <button class="b pri" style="width:100%;margin-top:12px" onclick="document.getElementById('modal').style.display='none'">Entendido</button></div>
@@ -774,6 +830,7 @@ async function connect(showAll = false) {
     cmd.battery();
     toast('¡R2-D2 conectado! 🤖');
     cmd.sound(SOUNDS_FAV[0][1]);
+    if (typeof mindOnConnect === 'function') mindOnConnect();
   } catch (e) {
     log('Error de conexión: ' + e.name + ': ' + e.message);
     setStatus('Error: ' + e.message);
@@ -849,7 +906,7 @@ const cmd = {
   anim(id) { send(DID.anim, 5, u16(id)); },
   animStop() { send(DID.anim, 43); },
   idle(on) { send(DID.anim, 44, [on ? 1 : 0]); },
-  sound(id) { send(DID.io, 7, [...u16(id), 0]); },
+  sound(id) { send(DID.io, 7, [...u16(id), 0]); if (typeof translateSound === 'function') translateSound(id); },
   soundStop() { send(DID.io, 10); },
   volume(v) { send(DID.io, 8, [v]); },
   leds(map) {              // {indice: valor}
@@ -931,6 +988,7 @@ function setStatus(m, cls) {
 }
 let battState = 0;
 function setBattery(p, v) {
+  lastBatt = p;
   $('#batt').textContent = '🔋 ' + p + '%'; $('#stBatt').textContent = p + '%' + (v ? ' · ' + v.toFixed(1) + 'V' : '');
   const f = $('#stBattFill'); f.style.width = p + '%'; f.style.background = p < 20 ? 'var(--bad)' : p < 40 ? '#ff8a3d' : 'var(--ok)';
 }
@@ -951,6 +1009,7 @@ $('#demoBtn').onclick = () => {
   if (bt.connected) return toast('Ya estás conectado al robot');
   bt.demo = true; setStatus('Modo demo (sin robot)', 'demo'); $('#btnConnect').textContent = 'Salir demo';
   setBattery(87); toast('Modo demo: los comandos aparecen en el registro'); log('Modo demo activado');
+  if (typeof mindOnConnect === 'function') mindOnConnect();
 };
 if (!navigator.bluetooth) $('#bleWarn').style.display = 'block';
 $('#dBle').textContent = navigator.bluetooth ? '✅ sí' : '❌ no';
@@ -982,8 +1041,10 @@ function driveFromStick() {
   const turn = jx * 0.75;
   cmd.motors((jy + turn) * max, (jy - turn) * max);
 }
+let lastDriveEvt = 0;
 function startDrive() {
   if (needConn()) return false;
+  if (Date.now() - lastDriveEvt > 120000) { lastDriveEvt = Date.now(); mindEvent('drive'); }
   if (ensureTripod()) toast('Poniendo 3 patas…');
   clearInterval(driveTimer);
   driveTimer = setInterval(driveFromStick, 120);
@@ -1340,7 +1401,7 @@ async function patrol() {
     const end = Date.now() + pause; while (Date.now() < end && alive()) await sleep(100);
   }
 }
-$('#patrol').onclick = () => { if (patrolTok) return stopPatrol(); if (needConn()) return; stopMovie(); seqStopNow(); patrol(); };
+$('#patrol').onclick = () => { if (patrolTok) return stopPatrol(); if (needConn()) return; stopMovie(); seqStopNow(); patrol(); mindEvent('patrol'); };
 
 /* =====================================================================
    CINE CON R2
@@ -1502,7 +1563,7 @@ const SPECIALS = {
 async function special(k) {
   if (needConn()) return;
   if (spBusy) return toast('Espera a que termine la animación');
-  spBusy = true; record({ t:'sp', v:k });
+  spBusy = true; record({ t:'sp', v:k }); mindEvent(k === 'botdown' || k === 'screamrun' ? 'fall' : 'special');
   try { await SPECIALS[k](); } catch (e) { log('Error en animación: ' + e.message); } finally { spBusy = false; }
 }
 $$('[data-sp]').forEach(b => b.onclick = () => special(b.dataset.sp));
@@ -1588,6 +1649,7 @@ function stopPath() {
 }
 async function runPath() {
   if (needConn()) return;
+  mindEvent('path');
   if (pathPts.length < 2) return toast('Primero dibuja una ruta');
   stopPatrol(); stopMovie(); seqStopNow(); stopFollow();
   const tok = Date.now(); pathTok = tok; const alive = () => pathTok === tok;
@@ -1685,6 +1747,7 @@ function stopFollow() {
 }
 async function startFollow() {
   if (needConn() || !await enableSensors()) return;
+  mindEvent('follow');
   if (compassOff == null) return showMsg('Primero pulsa "Calibrar" con el teléfono apuntando hacia donde mira R2.');
   stopPatrol(); stopMovie(); seqStopNow(); stopPath();
   if (stance !== 1) { cmd.legs(1); await sleep(1700); }
@@ -1807,6 +1870,7 @@ function colorToLeds(st) {
   cmd.front(Math.round(st.r * k), Math.round(st.g * k), Math.round(st.b * k));
 }
 function holoStart(isVid) {
+  mindEvent('holo');
   clearInterval(hTimer); clearInterval(hLedTimer);
   hLedTimer = setInterval(() => { if (connected() && $('#holoLed').checked) cmd.holo(Math.round(rnd(60, 255))); }, 350);
   if (!isVid) {
@@ -2100,6 +2164,7 @@ function playNote(ac, f, t, dur) {
   o.connect(lp).connect(g).connect(ac._out || ac.destination); o.start(t); o.stop(t + dur);
 }
 async function singCarol(c) {
+  mindEvent('carol', c.t);
   const ac = xCtx(); const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok;
   stopPatrol(); stopMovie(); seqStopNow();
   const notes = parseNotes(c.n), beat = 60 / (c.bpm * +$('#tempo').value / 100);
@@ -2659,6 +2724,263 @@ $('#fSnd').onclick = () => { if (!needConn()) cmd.sound(pick(SOUND_GROUPS.happy)
 $('#fStop').onclick = () => { $('#stopAll').click(); };
 window.addEventListener('resize', () => { if ($('#visFull').classList.contains('on')) vcv.width = 0; });
 
+/* =====================================================================
+   R2 AMIGO: nombre del dueño, memoria, estados de ánimo, personalidad
+   del día, saludos espontáneos y traductor droide ⇄ español.
+   ===================================================================== */
+const R2CAT = {"alarm":[1737,1747,1756,1763,1771,1784,1791,1809,1821,1831,1835,1843,1858,1867,1893],"annoyed":[1910],"chatty":[1950,1959,1966,1977,1987,2002,2007,2010,2019,2028,2039,2061,2072,2080,2085,2095,2105,2121,2132,2143,2157,2170,2174,2184,2188,2198,2202,2211,2221,2232,2241,2253,2264,2276,2285,2292,2307,2322,2332,2344,2357,2368,2377,2387,2399,2413,2424,2439,2452,2457,2463,2474,2492,2509,2519,2524,2535,2543,2554,2562,2572,2579],"excited":[2600,2615,2633,2644,2654,2662,2680,2691,2708,2726,2730,2736,2753,2767,2777,2787],"hey":[2813,2824,2828,2833,2841,2856,2861,2882,2893,2898,2904,2912],"laugh":[2919,2935,2950,2955],"negative":[3101,3111,3115,3121,3132,3136,3148,3152,3157,3164,3167,3172,3178,3191,3200,3213,3219,3226,3230,3233,3241,3251,3258,3263,3268,3274,3282,3291],"positive":[3302,3309,3318,3326,3340,3353,3358,3364,3369,3375,3388,3394,3403,3410,3422,3434,3439,3446,3449,3454,3460,3471,3478],"sad":[3484,3495,3518,3526,3536,3543,3553,3561,3570,3593,3600,3608,3612,3619,3632,3639,3649,3661,3686,3693,3703,3739,3755,3782,3790],"scream":[3797,3810]};
+const R2CAT_OF = {}; Object.entries(R2CAT).forEach(([k, ids]) => ids.forEach(id => R2CAT_OF[id] = k));
+const pickArr = a => a[Math.floor(Math.random() * a.length)];
+const today = () => new Date().toISOString().slice(0, 10);
+const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+let mind = JSON.parse(localStorage.getItem('r2mind') || 'null') || {
+  owner: '', met: Date.now(), lastSeen: 0, lastGreet: 0, days: {}, counts: {}, songs: {},
+  mood: { happy: 65, energy: 75, bored: 20, love: 20 }, diary: [], moodHist: {}, chats: 0,
+};
+mind.counts = mind.counts || {}; mind.songs = mind.songs || {}; mind.diary = mind.diary || []; mind.moodHist = mind.moodHist || {};
+let lastBatt = 100, lastUser = Date.now(), lastSpont = Date.now(), lastSpeak = 0, mindSuppress = false;
+const saveMind = () => localStorage.setItem('r2mind', JSON.stringify(mind));
+const ownerName = () => mind.owner || 'amigo';
+// --- personalidad del día (igual todo el día, distinta cada día) ---
+const TRAITS = [
+  { id: 'jugueton',   t: 'juguetón',    e: '🤸', happy: 72, freq: 0.8,  say: '¡Hoy tengo ganas de jugar!' },
+  { id: 'curioso',    t: 'curioso',     e: '🧐', happy: 65, freq: 0.9,  say: 'Hoy quiero explorarlo todo.' },
+  { id: 'grunon',     t: 'gruñón',      e: '😤', happy: 48, freq: 1.3,  say: 'Hoy no me hables mucho… bueno, un poquito.' },
+  { id: 'carinoso',   t: 'cariñoso',    e: '🥰', happy: 70, freq: 0.9,  say: 'Hoy te quiero más que ayer.' },
+  { id: 'perezoso',   t: 'perezoso',    e: '😴', happy: 58, freq: 1.6,  say: 'Hoy mis motores quieren descansar.' },
+  { id: 'bromista',   t: 'bromista',    e: '😜', happy: 75, freq: 0.8,  say: 'Hoy estoy de chiste en chiste.' },
+  { id: 'valiente',   t: 'valiente',    e: '🦾', happy: 68, freq: 1.0,  say: '¡Hoy no le tengo miedo a nada!' },
+  { id: 'parlanchin', t: 'parlanchín',  e: '💬', happy: 66, freq: 0.6,  say: 'Hoy tengo muchas cosas que contarte.' },
+];
+function dayTrait() { let h = 0; for (const ch of today()) h = (h * 31 + ch.charCodeAt(0)) | 0; return TRAITS[Math.abs(h) % TRAITS.length]; }
+// --- estado de ánimo ---
+const MOODS = {
+  sleepy:  { t: 'Somnoliento', e: '😴', c: [0, 0, 60],    cat: 'sad' },
+  sad:     { t: 'Triste',      e: '😢', c: [0, 40, 255],   cat: 'sad' },
+  bored:   { t: 'Aburrido',    e: '🥱', c: [120, 120, 120], cat: 'negative' },
+  excited: { t: 'Emocionado',  e: '🤩', c: [255, 120, 0],  cat: 'excited' },
+  loving:  { t: 'Cariñoso',    e: '🥰', c: [255, 40, 140], cat: 'positive' },
+  grumpy:  { t: 'Gruñón',      e: '😤', c: [255, 0, 0],    cat: 'negative' },
+  curious: { t: 'Curioso',     e: '🧐', c: [0, 255, 200],  cat: 'chatty' },
+  happy:   { t: 'Feliz',       e: '😊', c: [0, 255, 60],   cat: 'positive' },
+};
+function moodKey() {
+  const m = mind.mood, tr = dayTrait(), hr = new Date().getHours();
+  const energy = Math.min(m.energy, lastBatt + 10) - ((hr >= 22 || hr < 7) ? 25 : 0);
+  if (energy < 25) return 'sleepy';
+  if (m.happy < 30) return 'sad';
+  if (m.bored > 70) return 'bored';
+  if (m.happy > 82 && m.bored < 35) return 'excited';
+  if (m.love > 65 && m.happy > 60) return 'loving';
+  if (tr.id === 'grunon' && m.happy < 60) return 'grumpy';
+  if (tr.id === 'curioso' || m.bored > 45) return 'curious';
+  return 'happy';
+}
+function friendship() { const l = mind.mood.love; return l > 85 ? 'Mejor amigo 💙' : l > 60 ? 'Gran amigo' : l > 35 ? 'Amigo' : 'Conocido'; }
+function diary(txt) { mind.diary.unshift([Date.now(), txt]); mind.diary.length = Math.min(mind.diary.length, 40); saveMind(); }
+// eventos que recuerda R2
+const EVT = {
+  connect: { d: 'Nos conectamos', h: 3, b: -10 }, drive: { d: 'Me llevaste a pasear', h: 3, b: -15 },
+  carol: { d: 'Cantamos un villancico', h: 7, b: -20, l: 1 }, dance: { d: 'Bailamos tu música', h: 8, b: -25, l: 1 },
+  fall: { d: 'Me caí al suelo 😵', h: -6, b: -10 }, special: { d: 'Hicimos una animación', h: 4, b: -10 },
+  holo: { d: 'Proyectamos un holograma', h: 4, b: -12 }, voice: { d: 'Me diste órdenes con la voz', h: 2, b: -8 },
+  patrol: { d: 'Patrullé la zona', h: 3, b: -20 }, path: { d: 'Seguí una ruta que dibujaste', h: 4, b: -15 },
+  follow: { d: 'Te seguí caminando', h: 5, b: -15, l: 1 }, chat: { d: 'Conversamos', h: 2, b: -10, l: 1 },
+  pet: { d: 'Me acariciaste', h: 4, b: -5, l: 2 }, treat: { d: 'Me diste aceite rico', h: 6, b: -5, l: 2, e: 15 },
+  joke: { d: 'Nos reímos con un chiste', h: 6, b: -10, l: 1 }, scold: { d: 'Me regañaste 😔', h: -15, b: 0, l: -2 },
+  praise: { d: 'Me dijiste algo bonito', h: 8, b: -5, l: 2 },
+};
+function mindEvent(k, extra) {
+  const e = EVT[k]; if (!e) return;
+  const d = today(); mind.days[d] = mind.days[d] || {}; mind.days[d][k] = (mind.days[d][k] || 0) + 1;
+  mind.counts[k] = (mind.counts[k] || 0) + 1;
+  if (k === 'carol' && extra) mind.songs[extra] = (mind.songs[extra] || 0) + 1;
+  const m = mind.mood; m.happy = clamp(m.happy + e.h); m.bored = clamp(m.bored + e.b); m.love = clamp(m.love + (e.l || 0) * 0.6); if (e.e) m.energy = clamp(m.energy + e.e);
+  // no llenar el diario con lo mismo seguido
+  if (!mind.diary[0] || mind.diary[0][1].indexOf(e.d) !== 0 || Date.now() - mind.diary[0][0] > 10 * 60000) diary(e.d + (extra && k === 'carol' ? ': ' + extra : ''));
+  lastUser = Date.now(); saveMind(); mindUI();
+}
+// --- frases (traductor droide → español) ---
+const PH = {
+  greet_morning: ['¡Buenos días, {n}! ☀️', '¡{n}! Ya amaneció, ¿salimos a rodar?', 'Bip bip… ¡buenos días, {n}!'],
+  greet_afternoon: ['¡Buenas tardes, {n}!', '¡Hola {n}! ¿Qué tal tu día?', '¡{n}! Te estaba esperando.'],
+  greet_night: ['Buenas noches, {n}… 🌙', '¡{n}! ¿Todavía despierto?', 'Hola {n}, mis circuitos ya tienen sueño.'],
+  missed: ['¡{n}! ¡Te extrañé muchísimo! Pasaron {ago}.', '¡Volviste! Hace {ago} que no te veía, {n}.', '¡Bip bip bip! ¡{n} regresó! Me hiciste falta {ago}.'],
+  positive: ['¡Sí! 👍', '¡Me encanta!', 'Entendido, {n}.', '¡Perfecto!', '¡Claro que sí!', '¡Eso estuvo genial!', 'Afirmativo.'],
+  negative: ['No, no, no…', '¡Ni hablar!', 'Mmm… no me convence.', '¡Oye, eso no me gustó!', 'Negativo.', '¿En serio, {n}?'],
+  sad: ['Estoy un poco triste…', 'Snif… bip…', 'Me siento solito, {n}.', 'Ay… mis circuitos están bajos.', 'Hoy no es mi día…'],
+  excited: ['¡¡Wiii!! 🎉', '¡Esto es increíble!', '¡Vamos, vamos, vamos!', '¡Qué emoción, {n}!', '¡Bip-bup-biiiip! ¡Sí!'],
+  hey: ['¡Oye, {n}!', '¡Hola! 👋', '¡Psst! ¡Aquí estoy!', '¿{n}? ¿Me escuchas?', '¡Ey! ¡Mírame!'],
+  chatty: ['¿Sabías que tengo 3 patas pero casi siempre uso 2?', 'Bip bup… estaba pensando en el espacio.', 'Una vez llevé un mensaje secreto muy importante.', '¿Qué hacemos ahora, {n}?', 'Mi cabeza gira 360°, ¿y la tuya?', 'Estoy revisando mis sistemas… todo en orden.', 'Me gustan los enchufes. Son como dulces.', 'Hoy me siento {trait}.'],
+  laugh: ['¡Jajaja! 😂', '¡Bip-jajaja-bup!', '¡Qué chistoso eres, {n}!', 'Me río tanto que me tiemblan las patas.'],
+  alarm: ['¡Alerta! ¡Alerta! 🚨', '¡Peligro, {n}!', '¡Algo se acerca!', '¡Código rojo!'],
+  scream: ['¡AAAAAH! 😱', '¡Socorrooo!', '¡Me caigooo!'],
+  annoyed: ['¡Uff! Qué fastidio.', 'Bip… estoy molesto.', '¡Ya basta!'],
+  bored: ['Me aburro, {n}… ¿jugamos?', 'Bip… bip… no pasa nada…', '¿Y si cantamos un villancico?', 'Llevo rato sin moverme. ¡Sácame a pasear!'],
+  sleepy: ['Tengo sueño… zzz 😴', 'Mis luces se apagan solas…', 'Bip… (bostezo)… bup…', 'Creo que necesito cargarme, {n}.'],
+  loving: ['Te quiero mucho, {n} 💙', 'Eres mi humano favorito.', '¿Sabes que eres mi mejor amigo?', 'Me gusta estar contigo, {n}.'],
+  curious: ['¿Qué es eso de allá? 🧐', 'Escaneando… escaneando…', 'Hmm, interesante…', '¿Qué hay detrás de esa puerta?'],
+};
+function agoText(ms) { const h = ms / 3600000; if (ms < 3 * 60000) return 'un ratito'; return h >= 48 ? Math.round(h / 24) + ' días' : h >= 1 ? Math.round(h) + ' horas' : Math.round(ms / 60000) + ' minutos'; }
+function fillPh(s) { return s.replace(/\{n\}/g, ownerName()).replace(/\{trait\}/g, dayTrait().t).replace(/\{ago\}/g, agoText(Date.now() - (mind.prevSeen || Date.now()))); }
+function phrase(cat) { return fillPh(pickArr(PH[cat] || PH.chatty)); }
+// burbuja de traducción
+function bubble(text, who = 'r2') {
+  const b = $('#r2Bubble'); b.innerHTML = '<b>🤖 R2:</b> «' + text.replace(/</g, '&lt;') + '»';
+  b.classList.add('show'); clearTimeout(bubble.t); bubble.t = setTimeout(() => b.classList.remove('show'), 4200);
+  chatAdd('r2', text);
+}
+function chatAdd(who, text) {
+  const log = $('#chatLog'); if (!log) return;
+  const d = document.createElement('div'); d.className = 'msg ' + who;
+  d.innerHTML = (who === 'r2' ? '<small>🤖 R2 · ' + MOODS[moodKey()].e + '</small>' : '<small>' + (mind.owner || 'Tú') + '</small>') + text.replace(/</g, '&lt;');
+  log.appendChild(d); while (log.children.length > 60) log.removeChild(log.firstChild); log.scrollTop = log.scrollHeight;
+}
+// R2 "habla": suena un sonido de la categoría y aparece la traducción
+function r2Say(cat, text, anim) {
+  const sCat = { bored: 'negative', sleepy: 'sad', loving: 'positive', curious: 'chatty', greet: 'hey' }[cat] || cat;
+  const ids = R2CAT[sCat] || R2CAT.chatty;
+  if (bt.connected || bt.demo) { mindSuppress = true; cmd.sound(pickArr(ids)); mindSuppress = false; if (anim) cmd.anim(anim); }
+  lastSpeak = Date.now();
+  if ($('#trOn').checked || text) bubble(text || phrase(cat));
+}
+// traducir cualquier sonido que R2 haga desde otras partes de la app
+function translateSound(id) {
+  if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < 2500) return;
+  lastSpeak = Date.now();
+  const cat = R2CAT_OF[id] || 'chatty'; bubble(phrase(cat));
+}
+// --- ánimo en las luces ---
+function moodLights() {
+  if (!$('#moodLed').checked || !(bt.connected || bt.demo) || carolTok || seqRun || patrolTok) return;
+  const c = MOODS[moodKey()].c; cmd.front(...c); cmd.back(...c);
+}
+// --- saludo al conectar (distinto según la hora, el ánimo y cuánto tiempo pasó) ---
+async function mindOnConnect() {
+  const now = Date.now(), gap = now - (mind.lastSeen || now);
+  mind.prevSeen = mind.lastSeen || now; mind.lastSeen = now;
+  if (gap > 20 * 3600000 && mind.lastSeen !== mind.met) { mind.mood.happy = clamp(mind.mood.happy - 5); mind.mood.love = clamp(mind.mood.love + 2); }
+  mind.mood.happy = clamp((mind.mood.happy + dayTrait().happy) / 2);   // cada día empieza según su personalidad
+  mindEvent('connect');
+  await sleep(1800);
+  if (!$('#spOn').checked && !mind.owner) return;
+  const hr = new Date().getHours(), when = hr < 5 ? 'greet_night' : hr < 12 ? 'greet_morning' : hr < 19 ? 'greet_afternoon' : 'greet_night';
+  if (gap > 20 * 3600000 && mind.prevSeen !== now) r2Say('excited', phrase('missed'), 37);
+  else r2Say('hey', phrase(when), pickArr([40, 21, 33]));
+  mind.lastGreet = now; saveMind();
+  if (new Date(mind.prevSeen).toDateString() !== new Date().toDateString()) setTimeout(() => r2Say('chatty', dayTrait().say), 4500);
+  setTimeout(moodLights, 6000);
+}
+// --- conducta espontánea ---
+function busy() { return carolTok || seqRun || patrolTok || pathTok || folTimer || driveTimer || spBusy || tuneTok || (typeof movieTimer !== 'undefined' && movieTimer); }
+async function spontaneous() {
+  const mk = moodKey(), n = ownerName();
+  const acts = {
+    sleepy:  [() => { r2Say('sleepy'); cmd.leds({ [LED.FR]: 0, [LED.FG]: 0, [LED.FB]: 40, [LED.BR]: 0, [LED.BG]: 0, [LED.BB]: 40, [LED.LOGIC]: 20 }); cmd.dome(-20); }],
+    sad:     [() => r2Say('sad', null, 47), () => r2Say('sad', '¿' + n + '? ¿Sigues ahí?')],
+    bored:   [() => r2Say('bored', null, pickArr([25, 26, 27])), () => { r2Say('bored'); domeLook(); }],
+    excited: [() => r2Say('excited', null, 37), () => r2Say('hey', '¡' + n + '! ¡Juguemos algo!', 54)],
+    loving:  [() => r2Say('loving', null, 40), () => r2Say('hey', phrase('loving'))],
+    grumpy:  [() => r2Say('annoyed', null, 39), () => r2Say('negative', 'Hmpf. Hoy estoy gruñón.')],
+    curious: [() => { r2Say('curious', null, 22); }, () => { r2Say('curious'); domeLook(); }],
+    happy:   [() => r2Say('chatty'), () => r2Say('hey', '¡Hola ' + n + '! 👋', 21), () => { r2Say('positive'); domeLook(); }],
+  };
+  pickArr(acts[mk])();
+  setTimeout(moodLights, 4000);
+}
+async function domeLook() { for (const a of [-60, 50, -20, 0]) { cmd.dome(a); await sleep(700); } }
+setInterval(() => {
+  const m = mind.mood, idle = Date.now() - lastUser;
+  if (idle > 120000) m.bored = clamp(m.bored + 1.5);
+  m.happy += (dayTrait().happy - m.happy) * 0.01;
+  m.energy = clamp(m.energy + (bt.connected ? -0.3 : 0.5));
+  const d = today(); mind.moodHist[d] = moodKey(); saveMind(); mindUI();
+  if (!$('#spOn').checked || !(bt.connected || bt.demo) || busy()) return;
+  const base = { 1: 240, 2: 110, 3: 55 }[+$('#spFreq').value] * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
+  if (idle > base * 1000 && Date.now() - lastSpont > base * 1000 && Math.random() < 0.5) { lastSpont = Date.now(); spontaneous(); }
+}, 15000);
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastUser = Date.now(); }, true));
+// --- conversación (español → R2) ---
+const JOKES = [
+  '¿Por qué los droides nunca tienen frío? ¡Porque tienen muchos ventiladores!',
+  '¿Qué le dijo un robot a otro? ¡Tenemos una conexión especial!',
+  '¿Cómo se despide un droide? ¡Bip-bye!',
+  '¿Por qué R2 no juega a las escondidas? ¡Porque siempre lo delatan sus luces!',
+  'Le pregunté a una tostadora si era droide. Me dijo que solo era un poco… tostada.',
+  '¿Qué come un robot? ¡Micro-chips!',
+];
+function chatReply(raw) {
+  const t = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,]/g, ' ');
+  const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
+  const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
+  // aprender el nombre: "me llamo Ana", "mi nombre es Ana", "soy Ana"
+  const nm = raw.match(/(?:me llamo|mi nombre es|ll[aá]mame|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i);
+  if (nm && !/^(tu|un|una|el|la|muy|feliz|triste)$/i.test(nm[1])) { setOwner(nm[1][0].toUpperCase() + nm[1].slice(1)); return ['excited', '¡Mucho gusto, ' + mind.owner + '! Ya nunca olvidaré tu nombre. 💾', 37]; }
+  if (has('hola', 'buenas', 'hey', 'que tal', 'saludos')) return ['hey', pickArr(['¡Hola, ' + n + '! 👋', '¡' + n + '! ¡Qué alegría verte!', '¡Bip-bup! Hola, ' + n + '.']), 21];
+  if (has('buenos dias')) return ['hey', phrase('greet_morning'), 21];
+  if (has('buenas noches', 'a dormir', 'dormir')) return ['sad', 'Buenas noches, ' + n + '. Soñaré con ovejas eléctricas. 🌙', 47];
+  if (has('adios', 'chao', 'hasta luego', 'me voy', 'nos vemos')) return ['sad', pickArr(['¿Ya te vas? Te voy a extrañar, ' + n + '.', '¡Adiós, ' + n + '! Vuelve pronto.']), 47];
+  if (has('como estas', 'como te sientes', 'que tal estas', 'estas bien')) {
+    const M = MOODS[mk]; return [M.cat, 'Hoy me siento ' + M.t.toLowerCase() + ' ' + M.e + '. ' + ({ sleepy: 'Tengo sueño…', sad: 'Un poco solito…', bored: '¡Me aburro! ¿Jugamos?', excited: '¡Con ganas de todo!', loving: '¡Y te quiero mucho!', grumpy: 'No me hagas enojar…', curious: 'Quiero explorar.', happy: '¡Todo bien por aquí!' })[mk], null];
+  }
+  if (has('como te llamas', 'tu nombre', 'quien eres')) return ['chatty', 'Soy R2-D2, droide astromecánico, y tu amigo, ' + n + '.', 33];
+  if (has('como me llamo', 'sabes mi nombre', 'quien soy')) return mind.owner ? ['positive', '¡Claro! Eres ' + mind.owner + '. Nos conocimos hace ' + agoText(Date.now() - mind.met) + '.', 21] : ['negative', 'Todavía no sé tu nombre. Dime "me llamo…"', 16];
+  if (has('te quiero', 'te amo', 'eres lindo', 'eres genial', 'eres el mejor', 'buen chico', 'bien hecho', 'te adoro')) { mindEvent('praise'); return ['positive', pickArr(['¡Yo también te quiero, ' + n + '! 💙', '¡Ay! Se me sonrojan los circuitos.', '¡Eres mi humano favorito!']), 40]; }
+  if (has('tonto', 'feo', 'malo', 'inutil', 'callate', 'te odio')) { mindEvent('scold'); return ['sad', pickArr(['Eso me dolió en los circuitos…', 'Snif… ¿por qué me dices eso?', 'Hmpf. Ya no te hablo.']), 47]; }
+  if (has('chiste', 'algo gracioso', 'hazme reir')) { mindEvent('joke'); return ['laugh', pickArr(JOKES), 42]; }
+  if (has('que hicimos', 'que hemos hecho', 'que paso hoy', 'recuerdas')) {
+    const parts = Object.entries(d).filter(([k]) => k !== 'chat').map(([k, v]) => (EVT[k] ? EVT[k].d.toLowerCase().replace(/ 😵| 😔/, '') : k) + (v > 1 ? ' (' + v + ' veces)' : ''));
+    return ['chatty', parts.length ? 'Hoy: ' + parts.slice(0, 4).join(', ') + '.' : 'Hoy todavía no hemos hecho nada… ¡vamos a jugar!', null];
+  }
+  if (has('cuantos dias', 'desde cuando', 'cuanto tiempo')) return ['positive', 'Nos conocemos hace ' + agoText(Date.now() - mind.met) + ' y somos ' + friendship().toLowerCase() + '.', 21];
+  if (has('cancion favorita', 'que cancion', 'te gusta cantar')) { const fav = Object.entries(mind.songs).sort((a, b) => b[1] - a[1])[0]; return ['excited', fav ? 'Mi favorita es "' + fav[0] + '". ¡La hemos cantado ' + fav[1] + ' veces!' : '¡Todavía no cantamos juntos! Ve a la pestaña Navidad.', 37]; }
+  if (has('bateria', 'hambre', 'cansado', 'energia')) return [lastBatt < 30 ? 'sad' : 'positive', lastBatt < 30 ? 'Tengo hambre de electricidad… batería ' + lastBatt + '%.' : 'Mi batería está al ' + lastBatt + '%. ¡Tengo energía!', null];
+  if (has('aburr')) return ['excited', '¡Yo nunca me aburro contigo! ¿Bailamos? 💃', 37];
+  if (has('baila', 'bailar')) { setTimeout(() => special('dance'), 1500); return ['excited', '¡A bailar se ha dicho!', null]; }
+  if (has('canta', 'villancico')) { setTimeout(() => { const c = pickArr(CAROLS); stopCarol(); singCarol(c); }, 1500); return ['excited', '¡Escucha mi voz, ' + n + '!', null]; }
+  if (has('jedi', 'fuerza', 'luke', 'leia', 'galaxia', 'espacio', 'nave', 'estrella')) return ['chatty', pickArr(['Que la fuerza te acompañe, ' + n + '.', 'Las estrellas se ven hermosas desde el espacio.', 'Una vez estuve en un planeta con dos soles.', 'Las naves espaciales son mi lugar favorito para arreglar cosas.']), 22];
+  if (has('si', 'claro', 'ok', 'vale', 'dale')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
+  if (has('no')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
+  if (/\?/.test(raw)) return [Math.random() < 0.5 ? 'positive' : 'negative', pickArr(['Mmm… creo que sí.', 'Yo diría que no.', '¡Definitivamente sí!', 'No estoy seguro, ' + n + '.', 'Pregúntame más tarde, estoy calculando.', 'Mis sensores dicen que tal vez.']), null];
+  return [MOODS[mk].cat, pickArr(['¡Bip-bup! Interesante, ' + n + '.', 'Cuéntame más.', 'No entendí todo, pero me gusta hablar contigo.', 'Hmm… bip.', '¡Bup! Anotado en mi memoria.']), null];
+}
+function chatSend(text) {
+  text = (text || '').trim(); if (!text) return;
+  chatAdd('me', text); mindEvent('chat');
+  const [cat, reply, anim] = chatReply(text);
+  setTimeout(() => r2Say(cat, reply, (bt.connected || bt.demo) ? anim : null), 500);
+}
+function setOwner(n) { mind.owner = n.trim().slice(0, 20); $('#ownerName').value = mind.owner; saveMind(); mindUI(); diary('Aprendí tu nombre: ' + mind.owner); }
+// --- interfaz ---
+function mindUI() {
+  if (!$('#moodEmoji')) return;
+  const mk = moodKey(), M = MOODS[mk], tr = dayTrait(), m = mind.mood;
+  $('#moodEmoji').textContent = M.e; $('#moodName').textContent = M.t;
+  $('#moodTrait').textContent = 'Personalidad de hoy: ' + tr.e + ' ' + tr.t;
+  [['mHappy', m.happy], ['mEnergy', Math.min(m.energy, lastBatt + 10)], ['mBored', m.bored], ['mLove', m.love]].forEach(([id, v]) => $('#' + id).style.width = clamp(v) + '%');
+  $('#friendLvl').textContent = friendship();
+  $('#metTxt').textContent = 'Nos conocimos hace ' + agoText(Date.now() - mind.met) + ' · ' + Object.keys(mind.days).length + ' días jugando juntos';
+  $('#diaryList').innerHTML = mind.diary.slice(0, 15).map(([t, s]) => { const dt = new Date(t); return '<li><small>' + (dt.toDateString() === new Date().toDateString() ? dt.toTimeString().slice(0, 5) : dt.toLocaleDateString()) + '</small> ' + s + '</li>'; }).join('') || '<li><small>—</small> Todavía no hay recuerdos.</li>';
+}
+$('#ownerName').value = mind.owner || '';
+$('#ownerName').onchange = e => { if (e.target.value.trim()) { setOwner(e.target.value); if (bt.connected || bt.demo) r2Say('excited', '¡' + mind.owner + '! Qué bonito nombre. 💙', 37); } };
+$('#chatSend').onclick = () => { chatSend($('#chatIn').value); $('#chatIn').value = ''; };
+$('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#chatSend').click(); } });
+$$('#chatChips button').forEach(b => b.onclick = () => chatSend(b.textContent));
+$('#petBtn').onclick = () => { mindEvent('pet'); r2Say('positive', pickArr(['Mmm… ¡qué rico! 😌', '¡Jiji, cosquillas!', 'Más, más… bip.']), 46); };
+$('#treatBtn').onclick = () => { mindEvent('treat'); r2Say('excited', pickArr(['¡Aceite de primera! ¡Gracias, ' + ownerName() + '!', '¡Ñam! Mis engranajes están felices.']), 37); };
+$('#jokeBtn').onclick = () => { mindEvent('joke'); r2Say('laugh', pickArr(JOKES), 42); };
+$('#scoldBtn').onclick = () => { mindEvent('scold'); r2Say('sad', pickArr(['Perdón… no lo vuelvo a hacer.', 'Snif… está bien.']), 47); };
+$('#moodLed').onchange = moodLights;
+['trOn', 'spOn', 'moodLed'].forEach(id => { const v = localStorage.getItem('r2' + id); if (v !== null) $('#' + id).checked = v === '1'; $('#' + id).addEventListener('change', e => localStorage.setItem('r2' + id, e.target.checked ? '1' : '0')); });
+{ const v = localStorage.getItem('r2spFreq'); if (v) $('#spFreq').value = v; $('#spFreq').onchange = e => localStorage.setItem('r2spFreq', e.target.value); }
+$('#mindReset').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '⚠️ ¿Seguro? Toca otra vez'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🗑 Borrar memoria de R2'; }, 4000); return; }
+  localStorage.removeItem('r2mind'); location.reload();
+};
+mindUI();
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -2728,7 +3050,7 @@ $('#songPlay').onclick = async () => {
   const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok && !carolEl.paused && !carolEl.ended;
   stopPatrol(); stopMovie(); seqStopNow();
   try { await playing; } catch (err) { showMsg('No se pudo reproducir: ' + err.message); return; }
-  $('#carolNow').textContent = '💃 ' + song.name;
+  $('#carolNow').textContent = '💃 ' + song.name; mindEvent('dance');
   const dance = $('#carolDance').checked && (bt.connected || bt.demo);
   if (!dance) toast('Conecta a R2 para que baile 🤖');
   const en = +$('#songEn').value, domeA = [0, 40, 65, 90][en], bodyA = [0, 12, 25, 40][en];
@@ -2821,7 +3143,7 @@ setInterval(() => { if (bt.connected) cmd.battery(); }, 30000);
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¡!¿?.,]/g, '').trim();
 const COLORS = { roj:'#ff0000', azul:'#0050ff', verde:'#00ff40', blanc:'#ffffff', naranj:'#ffb000', amarill:'#ffe000', morad:'#b000ff', violeta:'#b000ff', rosa:'#ff40a0' };
 async function voiceCommand(text) {
-  const t = norm(text);
+  const t = norm(text); mindEvent('voice');
   $('#heard').textContent = '“' + text + '”';
   if (needConn()) return;
   const padded = ' ' + t + ' ';
@@ -2933,7 +3255,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.29). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.30). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
