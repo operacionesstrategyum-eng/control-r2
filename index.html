@@ -161,7 +161,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.21</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.22</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -461,6 +461,8 @@ window.addEventListener('error', function (e) {
       <label class="l">Voz</label>
       <div class="seg" style="display:inline-flex"><button class="act" id="vR2">🤖 Bips de R2</button><button id="vBell">🔔 Campanitas</button><button id="vSolo">🧪 R2 solito</button></div>
       <p class="hint" id="soloHint" style="display:none">🧪 <b>R2 solito (experimental):</b> la canción sale del parlante de R2, sin el teléfono. R2 solo tiene unos pocos tonos de prueba en su memoria, así que la melodía se reconoce sobre todo por el ritmo.</p>
+      <label class="l">🔊 Potencia del sonido: <b id="xPowV">Fuerte</b></label>
+      <input type="range" id="xPow" min="1" max="3" value="2">
       <label class="l">Velocidad: <b id="tempoV">100%</b></label>
       <input type="range" id="tempo" min="60" max="150" value="100">
       <div class="grid g2" style="margin-top:10px">
@@ -541,7 +543,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.21</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.22</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -1988,8 +1990,9 @@ function wavFrom(samples, rate) {
   v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
   v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
   let peak = 0.0001; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(samples[i]));
-  const k = 0.9 / peak;
-  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i] * k)) * 32767, true);
+  // más volumen: compresión suave (tanh) según "Potencia"
+  const d = [0.01, 1.2, 2.4, 4][+(($('#xPow') || {}).value || 2)], k = 1 / peak, nd = Math.tanh(d);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.tanh(samples[i] * k * d) / nd * 0.98 * 32767, true);
   return new Blob([buf], { type: 'audio/wav' });
 }
 function unlockAudioEl() {   // debe llamarse dentro del toque
@@ -2003,6 +2006,14 @@ async function renderCarol(notes, beat) {
   if (!OAC) throw new Error('sin OfflineAudioContext');
   const rate = 22050; let total = 0.2; notes.forEach(([, b]) => total += b * beat);
   const oac = new OAC(1, Math.ceil((total + 1.2) * rate), rate);
+  // bus principal con un poco de eco: suena más lleno en el parlante del teléfono
+  const bus = oac.createGain(); bus.connect(oac.destination);
+  const dl = oac.createDelay(1); dl.delayTime.value = 0.12;
+  const fb = oac.createGain(); fb.gain.value = 0.28;
+  const wet = oac.createGain(); wet.gain.value = 0.25;
+  const hp = oac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300;  // el parlante del iPhone no da graves
+  bus.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(oac.destination);
+  oac._out = hp; hp.connect(bus);
   let t = 0.1; notes.forEach(([nm, b]) => { const d = b * beat; if (nm !== 'R') playNote(oac, freq(nm), t, d * 0.92); t += d; });
   const buf = await new Promise((res, rej) => {
     oac.oncomplete = e => res(e.renderedBuffer);
@@ -2016,9 +2027,9 @@ function playNote(ac, f, t, dur) {
     o.type = 'sine'; o.frequency.setValueAtTime(f * 2, t);
     const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(f * 5.4, t);
     const g2 = ac.createGain(); g2.gain.setValueAtTime(0.06, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(1.2, dur + .6));
-    o2.connect(g2).connect(ac.destination); o2.start(t); o2.stop(t + dur + .7);
+    o2.connect(g2).connect(ac._out || ac.destination); o2.start(t); o2.stop(t + dur + .7);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(1.5, dur + .8));
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .9); return;
+    o.connect(g).connect(ac._out || ac.destination); o.start(t); o.stop(t + dur + .9); return;
   }
   // voz de bips: chirrido al empezar + vibrato
   f *= 2;
@@ -2029,7 +2040,7 @@ function playNote(ac, f, t, dur) {
   const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
   g.gain.setValueAtTime(0.18, t + Math.max(0.02, dur * 0.85)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.98);
-  o.connect(lp).connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+  o.connect(lp).connect(g).connect(ac._out || ac.destination); o.start(t); o.stop(t + dur);
 }
 async function singCarol(c) {
   const ac = xCtx(); const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok;
@@ -2055,6 +2066,7 @@ async function singCarol(c) {
   const med = pitched[Math.floor(pitched.length / 2)] || 440;
   const toneFor = f => { const q = f / med; return q < 0.6 ? 0 : q < 1 ? 1 : q < 1.6 ? 2 : 3; };
   if (solo) {
+    cmd.volume(255); $('#vol').value = 255; $('#volV').textContent = '100%';   // parlante de R2 al máximo
     const t0 = performance.now() + 150; clock = () => (performance.now() - t0) / 1000;
   } else try {
     const blob = await renderCarol(notes, beat);
@@ -2224,6 +2236,7 @@ $('#songPlay').onclick = async () => {
     if (dance) { cmd.dome(0); cmd.roll(0, baseH); cmd.holo(0); await sleep(600); cmd.anim(pick([12, 40, 37])); }
   }
 };
+$('#xPow').oninput = e => $('#xPowV').textContent = ['', 'Normal', 'Fuerte', '¡Máxima!'][e.target.value];
 $('#tempo').oninput = e => $('#tempoV').textContent = e.target.value + '%';
 function setVoice(v) {
   bellVoice = v === 'bell'; soloVoice = v === 'solo';
@@ -2393,7 +2406,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.21). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.22). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
