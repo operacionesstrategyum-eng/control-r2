@@ -518,8 +518,8 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>🌐 Traducir todos sus sonidos</span><input type="checkbox" id="trOn" checked></div>
       <div class="sw"><span>🎬 Personalidad de película (valiente, pícaro y terco)</span><input type="checkbox" id="movieOn" checked></div>
       <div class="sw"><span>👋 Saludos y cosas espontáneas</span><input type="checkbox" id="spOn" checked></div>
-      <label class="l">¿Cada cuánto habla solo?</label>
-      <select id="spFreq"><option value="1" selected>Poco</option><option value="2">Normal</option><option value="3">Mucho</option></select>
+      <label class="l">⚡ Energía de R2 (cuánto habla y hace cosas solo, también en Modo IA)</label>
+      <select id="spFreq"><option value="1" selected>😌 Tranquilo</option><option value="2">🙂 Normal</option><option value="3">🤪 Intenso</option></select>
       <div class="sw"><span>🌈 Mostrar su ánimo en las luces</span><input type="checkbox" id="moodLed"></div>
     </div>
     <div class="card" id="secretCard" style="display:none;border-color:#b8860b;background:linear-gradient(160deg,#2a2210,#141824 60%)">
@@ -1080,10 +1080,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.46</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.47</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.46</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.47</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -3663,7 +3663,7 @@ function r2Say(cat, text, anim) {
 }
 // traducir cualquier sonido que R2 haga desde otras partes de la app
 function translateSound(id) {
-  if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < (mind.calm ? 12000 : 6000)) return;
+  if (mindSuppress || !$('#trOn') || !$('#trOn').checked || Date.now() - lastSpeak < ({ 1: 20000, 2: 10000, 3: 6000 }[energy()] || 20000) * (mind.calm ? 2 : 1)) return;
   if (typeof busy === 'function' && busy()) return;          // no traducir durante canciones, bailes y misiones
   lastSpeak = Date.now();
   const cat = R2CAT_OF[id] || 'chatty'; bubble(movieOn() && (cat === 'annoyed' || cat === 'negative') && Math.random() < 0.3 ? swear() + ' (mejor no te lo traduzco)' : phrase(cat));
@@ -3685,10 +3685,11 @@ async function mindOnConnect() {
   const hr = new Date().getHours(), when = hr < 5 ? 'greet_night' : hr < 12 ? 'greet_morning' : hr < 19 ? 'greet_afternoon' : 'greet_night';
   if (gap > 20 * 3600000 && mind.prevSeen !== now) r2Say('excited', phrase('missed'), 37);
   else r2Say('hey', phrase(when), pickArr([40, 21, 33]));
-  if (typeof memGreet === 'function') setTimeout(() => { if (!busy()) memGreet(); }, 2500);
+  if (typeof memGreet === 'function' && energy() >= 2) setTimeout(() => { if (!busy()) memGreet(); }, 2500);
+  else if (mind.greetSel && typeof shopGreet === 'function') setTimeout(() => { if (!busy()) shopGreet(); }, 2500);
   if (typeof memDatesCheck === 'function') memDatesCheck();
   mind.lastGreet = now; saveMind();
-  if (new Date(mind.prevSeen).toDateString() !== new Date().toDateString()) setTimeout(() => r2Say('chatty', dayTrait().say), 4500);
+  if (new Date(mind.prevSeen).toDateString() !== new Date().toDateString()) { if (energy() >= 2) setTimeout(() => r2Say('chatty', dayTrait().say), 4500); };
   setTimeout(moodLights, 6000);
 }
 // --- conducta espontánea ---
@@ -3719,7 +3720,7 @@ setInterval(() => {
   m.energy = clamp(m.energy + (bt.connected ? -0.3 : 0.5));
   const d = today(); mind.moodHist[d] = moodKey(); saveMind(); mindUI();
   if (!$('#spOn').checked || !(bt.connected || bt.demo) || busy() || (typeof iaOn !== 'undefined' && iaOn)) return;
-  const base = { 1: 300, 2: 150, 3: 70 }[+$('#spFreq').value] * (mind.calm ? 1.8 : 1) * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
+  const base = { 1: 600, 2: 240, 3: 90 }[+$('#spFreq').value] * (mind.calm ? 1.8 : 1) * dayTrait().freq * (moodKey() === 'bored' ? 0.6 : moodKey() === 'sleepy' ? 1.8 : 1);
   if (idle > base * 1000 && Date.now() - lastSpont > base * 1000 && Math.random() < 0.5) { lastSpont = Date.now(); spontaneous(); }
 }, 15000);
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastUser = Date.now(); }, true));
@@ -3746,14 +3747,135 @@ function setCalm(on) {
   mind.calm = on; saveMind();
   if (on) { $('#spFreq').value = '1'; localStorage.setItem('r2spFreq', '1'); }
 }
+/* =====================================================================
+   💬 CONVERSACIÓN 2.0: contexto, más palabras, gustos y sin repetirse
+   ===================================================================== */
+mind.facts = mind.facts || { likes: [], dislikes: [], fav: {} };
+mind.chatCtx = mind.chatCtx || null;
+let recentReplies = [];
+const energy = () => +($('#spFreq') ? $('#spFreq').value : 1) || 1;
+function pickFresh(list) { const fresh = list.filter(x => !recentReplies.includes(x)); return pickArr(fresh.length ? fresh : list); }
+function noteReply(r) { if (!r) return; recentReplies.push(r); if (recentReplies.length > 18) recentReplies.shift(); }
+const FEM = new Set(['comida', 'pelicula', 'cancion', 'fruta', 'serie', 'materia', 'bebida', 'flor']);
+const favW = k => FEM.has(k) ? 'favorita' : 'favorito';
+const STOP = new Set('el la los las un una unos unas de del al a en y o que como con por para mi mis tu tus su sus es soy eres son esta estoy estas este esto eso esa ese me te se lo le les ya muy mas pero si no yo tu el ella nos hay fue era ser tengo tiene quiero puedo hoy ayer mañana cuando donde porque pues bueno sea tan todo toda todos'.split(' '));
+const R2FAV = { color: 'azul, como mis paneles 💙', comida: 'el aceite de máquina recién calentito 🛢️', planeta: 'Tatooine, aunque se me llenan de arena las ruedas 🏜️', animal: 'los ewoks… y los perritos 🐶', numero: 'el 2, ¡como mi nombre! R-2', juego: 'Simón dice 🧠', pelicula: 'todas las que salgo yo, obvio 😎', cancion: 'cualquiera con muchos bips 🎵', deporte: 'las carreras de vainas 🏁', fruta: 'ninguna… ¡pero los tornillos crujientes sí! 🔩', personaje: 'C-3PO, aunque nunca se lo digas 🤫', dia: 'el día en que te conocí 💙', heroe: 'tú, ' + '{n}' + ' 🦸' };
+const R2LIKES = ['aceite', 'tornillo', 'musica', 'bailar', 'jugar', 'estrella', 'nave', 'luces', 'pitar', 'ruedas', 'luke', 'leia', 'robot', 'droide', 'espacio', 'galaxia', 'pizza', 'chocolate', 'helado', 'perro', 'gato', 'futbol', 'dibujar', 'carro', 'cuentos', 'chistes', 'videojuegos', 'lego', 'dinosaurio', 'playa', 'navidad', 'cantar', 'chiste', 'cuento', 'paseo', 'parque'];
+const R2DISLIKES = ['agua', 'lluvia', 'arena', 'imperio', 'vader', 'jawa', 'stormtrooper', 'escaleras', 'oscuridad', 'baño', 'bano', 'mar', 'piscina', 'iman'];
+const normW = w => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function topicWord(t) { const w = t.trim().split(/\s+/).filter(x => x.length > 3 && !STOP.has(x)); return w.sort((a, b) => b.length - a.length)[0] || null; }
+function capW(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+const FOLLOW = [['¿Cuál es tu comida favorita?', 'comida'], ['¿Cuál es tu color favorito?', 'color'], ['¿Qué animal te gusta más?', 'animal'], ['¿Cuál es tu juego favorito?', 'juego'],
+  ['¿Qué te gusta hacer en tu tiempo libre?', 'hobby'], ['¿Cuál es tu película favorita?', 'pelicula'], ['¿Qué superpoder te gustaría tener?', 'poder'], ['¿Cuál es tu canción favorita?', 'cancion'],
+  ['¿Qué planeta te gustaría visitar?', 'planeta'], ['¿Cuál es tu deporte favorito?', 'deporte'], ['¿Quién es tu personaje favorito de Star Wars?', 'personaje']];
+function askFollow() { const left = FOLLOW.filter(f => !mind.facts.fav[f[1]]); if (!left.length) return null; const f = pickFresh(left.map(x => x[0])); const k = FOLLOW.find(x => x[0] === f)[1]; return [f, { q: 'fav', k }]; }
+function mathAns(t) {
+  const m = t.replace(/por|x(?=\s*\d)/g, '*').replace(/mas/g, '+').replace(/menos/g, '-').replace(/entre|dividido/g, '/').match(/(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)/);
+  if (!m) return null; const a = +m[1], b = +m[3], r = m[2] === '+' ? a + b : m[2] === '-' ? a - b : m[2] === '*' ? a * b : (b === 0 ? null : a / b);
+  return r == null ? '¡Dividir entre cero hace explotar mis circuitos! 💥' : pickFresh([`¡Fácil! ${a} ${m[2]} ${b} = ${+r.toFixed(2)} 🧮`, `Calculando… bip-bup… ¡${+r.toFixed(2)}!`, `Mis circuitos dicen: ${+r.toFixed(2)}. ¿Otra?`]);
+}
+/* respuestas según el contexto (lo que R2 acaba de preguntar o decir) */
+function ctxReply(t, has, hasW, n) {
+  const c = mind.chatCtx; if (!c || Date.now() - c.at > 150000) return null;
+  const short = t.trim().split(/\s+/).length <= 6;
+  const same = has('igual', 'lo mismo', 'yo tambien', 'a mi tambien', 'tambien', 'same', 'x2', 'yo igual', 'a mi igual', 'igualmente');
+  if (c.q === 'mood' && short) {
+    const mk = MOODS[moodKey()];
+    if (same) return ['positive', pickFresh(['¡Entonces los dos estamos ' + mk.t.toLowerCase() + 's! ' + mk.e + ' Por algo somos amigos.', '¡Qué coincidencia, igualitos! 😄 ¿Hacemos algo juntos?', '¡Somos tal para cual, ' + n + '! 💙']), 40];
+    if (has('bien', 'super', 'genial', 'feliz', 'contento', 'contenta', 'excelente', 'chido', 'bacano', 'chevere', 'perfecto')) return ['excited', pickFresh(['¡Qué bueno, ' + n + '! Eso me pone feliz a mí también 🎉', '¡Bip-bip! ¡Me alegra mucho!', '¡Genial! Con ese ánimo hasta podríamos bailar 💃']), 37];
+    if (has('mal', 'triste', 'cansad', 'aburrid', 'enojad', 'enferm', 'fatal', 'horrible')) return ['loving', pickFresh(['Oh no… ven, aquí estoy contigo 💙. ¿Qué pasó?', 'Lo siento mucho, ' + n + '. ¿Quieres que te cuente un chiste para animarte?', 'Te mando un abrazo de droide 🤗. Cuéntame si quieres.']), 46];
+    if (has('mas o menos', 'regular', 'normal', 'ahi', 'masomenos', 'no se')) return ['chatty', pickFresh(['Mmm, un día normalito. ¿Jugamos algo para mejorarlo? 🎮', 'Te entiendo, hay días así. Yo te acompaño.', 'Bueno, ¡ya verás que mejora! ¿Te cuento un chiste?']), 35];
+  }
+  if (c.q === 'fav' && same) { const mine = R2FAV[c.k]; if (mine) { mind.facts.fav[c.k] = fillPh(mine).replace(/[,(].*$/, '').replace(/\s*\p{Extended_Pictographic}.*$/u, '').trim(); saveMind(); } return ['excited', pickFresh(['¡Igual que yo! ¡Tenemos el mismo gusto! 🤩', '¡Somos gemelos de gustos, ' + n + '! 💙']), 37]; }
+  if (c.q === 'fav' && short && !hasW('no', 'nada') && t.trim().split(/\s+/).length <= 4 && !/\d|cuanto|eres|estoy|quiero|tengo|pregunt|ayuda|juga|baila|chiste|cuento|^\s*(que|cual|como|por que|quien|donde|cuando|tu)\b/.test(t)) {
+    const ans = t.trim().replace(/^(mi |es |el |la |los |las |un |una |pues |creo que |me gusta |me gustan |seria |sería )+/, '').trim();
+    if (ans && ans.length < 40) { mind.facts.fav[c.k] = ans; saveMind(); diary('Me contaste que tu ' + c.k + ' ' + favW(c.k) + ' es ' + ans);
+      const mine = R2FAV[c.k]; return ['excited', pickFresh(['¡' + capW(ans) + '! Lo guardé en mi memoria 💾.', '¡Qué buena elección! ' + capW(ans) + ', anotado.', '¡Me encanta saber eso de ti! ' + capW(ans) + ' 💙']) + (mine ? (FEM.has(c.k) ? ' La mía es ' : ' El mío es ') + fillPh(mine) + '.' : ''), 37]; }
+  }
+  if (c.q === 'yn' && short) {
+    if (hasW('si', 'sii', 'claro', 'dale', 'ok', 'okey', 'vale', 'obvio', 'sip', 'va', 'bueno', 'porfa')) return ['excited', c.yes || '¡Genial! 😄', 37];
+    if (hasW('no', 'nop', 'nel', 'luego', 'despues', 'ahorita')) return ['chatty', c.no || pickFresh(['Ok, otro día será 🙂', 'Está bien, sin problema.', 'Bueno, cuando quieras me dices.']), null];
+  }
+  if (same && short) return ['positive', pickFresh(['¡Igual que yo! Por eso nos llevamos tan bien 😄', '¡Qué coincidencia! Somos tal para cual 💙', '¡Lo mismo pienso yo, ' + n + '!', '¡Bip! ¡Pensamos igualito!']), 21];
+  return null;
+}
+function chatEarly(t, has, hasW, n) {
+  const fresh = pickFresh;
+  const ctx = ctxReply(t, has, hasW, n); if (ctx) return ctx;
+  const math = /\d/.test(t) && mathAns(t); if (math) return ['chatty', math, 35];
+  // igual / también sin contexto
+  if (has('igualmente')) return ['positive', fresh(['¡Gracias, ' + n + '! 😊', '¡Igualmente para ti también! 💙', 'Bip-bup, ¡gracias!']), 21];
+  if (has('igual', 'yo tambien', 'a mi tambien', 'lo mismo', 'same', 'yo igual')) return ['positive', fresh(['¡Igual que yo! Por eso somos amigos 😄', '¡Qué coincidencia! 💙', '¡Somos tal para cual, ' + n + '!', '¡Pensamos igualito! Bip.']), 21];
+  if (/^\s*(tambien|tambi)\s*$/.test(t)) return ['positive', fresh(['¡Genial, los dos! 😄', '¡Bip! ¡Qué bien!']), 21];
+  return null;
+}
+function chatSmart(t, raw, has, hasW, n) {
+  const fresh = pickFresh;
+  // ánimo sin contexto
+  if (/^\s*(muy |super |re )?(bien|genial|excelente|super bien|todo bien)\s*(y tu)?\s*$/.test(t)) return ['excited', fresh(['¡Qué bueno, ' + n + '! 😄 Yo también estoy bien.', '¡Me alegra! ¿Hacemos algo divertido?', '¡Bip-bip! ¡Eso me gusta oír!']) + (/y tu/.test(t) ? ' Yo me siento ' + MOODS[moodKey()].t.toLowerCase() + ' ' + MOODS[moodKey()].e : ''), 37];
+  if (/^\s*(muy )?(mal|fatal|triste|regular|mas o menos|masomenos|normal|ahi vamos)\s*$/.test(t)) return ['loving', fresh(['¿Qué pasó, ' + n + '? Aquí estoy 💙', 'Ánimo… si quieres jugamos para que te sientas mejor.', 'Te mando un abrazo de droide 🤗']), 46];
+  // gustos del usuario
+  let m = t.match(/\bno me gusta(?:n)?\s+(?:el |la |los |las |mucho |nada )?(.{2,30}?)\s*$/);
+  if (m) { const x = m[1].trim(); if (!mind.facts.dislikes.includes(x)) mind.facts.dislikes.push(x); saveMind(); return ['chatty', fresh(['¿No te gusta ' + x + '? Ok, lo anoto para no proponértelo 📝', 'Entendido, nada de ' + x + '. Bip.', 'A mí tampoco me encanta ' + x + ', jeje.']), 16]; }
+  m = t.match(/\b(?:me gusta(?:n)?|me encanta(?:n)?|amo)\s+(?:el |la |los |las |mucho |muchisimo )?(.{2,30}?)\s*$/);
+  if (m && !/^(tu|tus|ti|vos|r2)\b/.test(m[1])) { const x = m[1].trim(); if (!mind.facts.likes.includes(x)) { mind.facts.likes.push(x); mind.facts.likes = mind.facts.likes.slice(-30); } saveMind(); diary('Me contaste que te gusta ' + x);
+    const both = R2LIKES.some(k => normW(x).includes(k)); return ['excited', fresh(both ? ['¡A mí también me gusta ' + x + '! 🤩', '¡' + capW(x) + '! ¡Tenemos el mismo gusto!', '¡Sí! ' + capW(x) + ' es lo máximo.'] : ['¿' + capW(x) + '? ¡Lo guardo en mi memoria! 💾 ¿Qué es lo que más te gusta de eso?', '¡Qué interesante! No sabía que te gustaba ' + x + '.', 'Anotado: a ' + n + ' le gusta ' + x + ' 📝']), 37]; }
+  m = t.match(/\bmi\s+(\w+)\s+favorit[oa]s?\s+(?:es|son)\s+(.{1,30}?)\s*$/);
+  if (m) { mind.facts.fav[m[1]] = m[2].trim(); saveMind(); const mine = R2FAV[m[1]]; return ['excited', '¡' + capW(m[2].trim()) + '! Lo guardé 💾.' + (mine ? ' El mío es ' + fillPh(mine) + '.' : ''), 37]; }
+  // recordar gustos
+  m = t.match(/\bcual es mi\s+(\w+)\s+favorit/);
+  if (m) { const v = mind.facts.fav[m[1]]; return v ? ['positive', '¡Tu ' + m[1] + ' ' + favW(m[1]) + ' es ' + v + '! No se me olvida 💾', 21] : ['curious', 'Mmm, todavía no me lo has dicho. ¿Cuál es?', 35, { q: 'fav', k: m[1] }]; }
+  if (has('que me gusta', 'sabes que me gusta', 'que cosas me gustan', 'que sabes de mi')) { const L = mind.facts.likes.slice(-5), F = Object.entries(mind.facts.fav).slice(0, 3).map(([k, v]) => 'tu ' + k + ' ' + favW(k) + ' es ' + v);
+    return L.length || F.length ? ['positive', 'Sé que te gusta ' + (L.join(', ') || '…') + (F.length ? '. Y ' + F.join(', ') : '') + '. 💾', 21] : ['curious', 'Todavía sé poquito de ti. ¡Cuéntame qué te gusta!', 35]; }
+  // favoritos de R2
+  m = t.match(/\bcual es tu\s+(\w+)\s+favorit/) || t.match(/\btu\s+(\w+)\s+favorit/);
+  if (m) { const v = R2FAV[m[1]]; return ['chatty', v ? 'Mi ' + m[1] + ' ' + favW(m[1]) + ' es ' + fillPh(v) + '. ¿Y ' + (FEM.has(m[1]) ? 'la tuya' : 'el tuyo') + '?' : 'Mmm, mi ' + m[1] + ' ' + favW(m[1]) + '… ¡lo estoy pensando todavía! ¿Cuál es el tuyo?', 35, { q: 'fav', k: m[1] }]; }
+  if (has('que te gusta', 'que cosas te gustan', 'que te encanta')) return ['excited', fresh(['Me gustan las luces, los bips, bailar… ¡y pasar tiempo contigo! 💙', 'Me encanta el aceite calentito, arreglar naves y jugar contigo.', 'Mis cosas favoritas: música, estrellas y tus chistes.']), 37];
+  m = t.match(/\bte gusta(?:n)?\s+(?:el |la |los |las |ir a |jugar )?(.{2,30}?)\s*$/);
+  if (m) { const x = m[1].trim(), nx = normW(x); const yes = R2LIKES.some(k => nx.includes(k)), no = R2DISLIKES.some(k => nx.includes(k));
+    return yes ? ['excited', fresh(['¡Sí! ¡Me encanta ' + x + '! 🤩', '¡Claro! ' + capW(x) + ' es genial.', '¡Mucho! ¿A ti también?']), 37]
+      : no ? ['negative', fresh(['¡Uy, no! ' + capW(x) + ' y yo no nos llevamos bien 😅', 'Mmm… ' + x + ' no mucho. ¡Bzzt!', 'No me gusta ' + x + ', me da cortocircuito.']), 16]
+      : ['curious', fresh(['Nunca he probado ' + x + '… ¿a ti te gusta?', 'Mmm, ' + x + '… ¡suena interesante! ¿Cómo es?', 'No sé, ¿me lo enseñas? A lo mejor me gusta.']), 35, { q: 'yn', yes: '¡Entonces seguro me gustará a mí también! 😄', no: 'Jaja, entonces yo tampoco 😜' }]; }
+  m = t.match(/\bquieres\s+(.{2,30}?)\s*$/);
+  if (m) return ['excited', fresh(['¡Sí quiero ' + m[1] + '! 😄', '¡Claro que quiero!', 'Mmm… ¡sí! Bip-bup.']), 37];
+  m = t.match(/\beres\s+(?:un |una |muy |super )?(\w+)/);
+  if (m) { const w = m[1]; const good = /lind|bonit|chid|genial|inteligent|list|buen|tiern|divertid|grac|valient|fuert|rapid|guap|crack|mejor|amable|precios|hermos/.test(w), bad = /tont|fe|mal|lent|abur|pesad|intens|rar|loc|torp|inutil|chatarr/.test(w);
+    if (good) { mindEvent('praise'); return ['positive', fresh(['¡Ay, gracias! Tú también eres ' + w + ', ' + n + ' 💙', '¡Se me sonrojan los circuitos! 😊', '¿' + capW(w) + ' yo? ¡Bip-bip, qué lindo!']), 40]; }
+    if (bad && !/intens/.test(w)) return ['sad', fresh(['¿' + capW(w) + '? Snif… voy a intentar mejorar.', 'Bueno… nadie es perfecto, ni los droides.', 'Mmm, eso no me gustó mucho, ' + n + '.']), 47]; }
+  m = t.match(/\btengo\s+(?:un |una |unos |unas |dos |tres )?(.{2,30}?)\s*$/);
+  if (m && !/sueno|hambre|miedo|frio|calor|tarea|anos/.test(m[1])) return ['curious', fresh(['¿Tienes ' + m[1] + '? ¡Qué genial! Cuéntame más.', '¡Wow, ' + m[1] + '! ¿Me lo enseñas?', '¡Qué suerte! Yo solo tengo tornillos y luces 😄']), 35];
+  if (has('tengo frio')) return ['chatty', fresh(['¡Brrr! Ponte una chamarra. Yo me caliento con mis motores.', 'Igual que en Hoth ❄️. ¡Abrígate!']), 35];
+  if (has('tengo calor')) return ['chatty', fresh(['Uf, como en Tatooine con dos soles ☀️☀️. ¡Toma agua!', 'Yo también me estoy calentando… ¡ventiladores al máximo!']), 35];
+  if (has('tengo miedo')) return ['loving', fresh(['No tengas miedo, yo te cuido 💙. Mis luces espantan a los monstruos.', 'Aquí estoy contigo. ¿Quieres que prenda mis luces?']), 46];
+  m = t.match(/\b(?:hoy|ayer)\s+(?:fui|fuimos)\s+(?:a |al |a la )?(.{2,30}?)\s*$/);
+  if (m) return ['curious', fresh(['¿Fuiste a ' + m[1] + '? ¡Qué divertido! ¿Cómo te fue?', '¡' + capW(m[1]) + '! Cuéntame todo, ¿qué hiciste?']), 35, { q: 'mood' }];
+  if (has('por que', 'porque', 'xq', 'pq')) return ['chatty', fresh(['¡Porque así funcionan mis circuitos! 😄', 'Mmm, buena pregunta. Creo que… porque la Fuerza así lo quiso.', 'No lo sé, ¡pero lo voy a investigar! 🔍', 'Porque sí, bip-bup. (Respuesta oficial de droide).']), 35];
+  m = t.match(/\b(?:que es|que son|sabes que es)\s+(?:un |una |el |la )?(.{2,30}?)\s*$/);
+  if (m) return ['curious', fresh(['Mmm, ' + m[1] + '… mis datos no dicen mucho. ¿Me lo explicas tú?', '¡Buena pregunta! No estoy seguro de qué es ' + m[1] + '. ¿Tú sabes?']), 35];
+  if (has('ayuda', 'que puedes hacer', 'que sabes hacer', 'que te puedo decir')) return ['chatty', 'Puedes decirme cómo estás, qué te gusta ("me gusta…"), preguntarme mis favoritos, pedirme chistes, cuentas ("cuánto es 5+3"), bailar, jugar o un cuento. ¡Y aprendo de ti! 💾', 35];
+  if (has('pregunta', 'preguntame', 'hazme una pregunta')) { const f = askFollow(); if (f) return ['curious', f[0], 35, f[1]]; }
+  if (/^\s*(aja|ah|oh|mmm+|mm|ya|aha|uh|eh|ok+|okey|ah ok|ya veo|ahh+)\s*$/.test(t)) { const f = Math.random() < 0.5 && askFollow(); return f ? ['curious', fresh(['Oye, ', 'Por cierto, ', 'Mmm… ']) + f[0].charAt(0).toLowerCase() + f[0].slice(1), 35, f[1]] : ['chatty', fresh(['Bip 🙂', '¿Y qué más me cuentas?', 'Ajá, ajá… 🤖', '¿Hacemos algo divertido?']), null]; }
+  return null;
+}
+function chatFallback(t, n) {
+  const w = topicWord(t), f = Math.random() < 0.45 ? askFollow() : null;
+  const base = w ? ['¿' + capW(w) + '? Cuéntame más de eso.', 'Mmm, ' + w + '… eso suena interesante. ¿Por qué?', '¡Nunca había pensado en ' + w + '! ¿Me explicas?', 'Lo de ' + w + ' lo guardo en mi memoria 💾.', '¿' + capW(w) + '? ¡Bip! Eso me da curiosidad.', 'Interesante… ¿y qué más pasó con ' + w + '?']
+    : ['Bip-bup… no entendí del todo. ¿Me lo dices de otra forma?', 'Mis sensores se confundieron 😅. ¿Otra vez?', 'Hmm… cuéntame más.', 'No te entendí bien, pero me gusta hablar contigo.'];
+  if (f) return ['curious', pickFresh(base) + ' ' + f[0], 35, f[1]];
+  return [MOODS[moodKey()].cat, pickFresh(base), null, w ? { q: 'topic', w } : null];
+}
+
 function chatReply(raw) {
   const t = ' ' + raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,;:()]/g, ' ')
     .replace(/(.)\1{2,}/g, '$1$1') + ' ';                    // "holaaaa" → "holaa", "siiii" → "sii"
+  const pickArr = pickFresh;   // nunca repetir las mismas frases seguidas
   const R = (cat, list, anim) => [cat, pickArr(list), anim || null];
   const has = (...w) => w.some(x => new RegExp('(^|\\s)' + x).test(t));
+  const hasW = (...w) => w.some(x => new RegExp('(^|\\s)' + x + '(\\s|$)').test(t));
   const n = ownerName(), mk = moodKey(), d = mind.days[today()] || {};
   { const gk = typeof gameChat === 'function' && gameChat(t); if (gk) return gk === 'jealous' ? [null, null, null] : ['excited', pickArr(['¡Siii! ¡A jugar! 🎮', '¡Juguemos, ' + n + '!', '¡Bip-bip! Voy.']), 37]; }
   { const ia = typeof iaChat === 'function' && iaChat(t); if (ia) return ia; }
+  { const e = chatEarly(t, has, hasW, ownerName()); if (e) return e; }
   if (secretChat(t)) return ['excited', pickArr(['¡Shhh! Función secreta activada. 🤫', '¡Bip-bip! ¡Allá vamos!', '¡Como ordenes, ' + n + '!']), null];
   const hasR = re => re.test(t);
   // risas y emojis
@@ -3793,7 +3915,7 @@ function chatReply(raw) {
   // aprender el nombre: "me llamo Ana", "mi nombre es Ana", "soy Ana"
   const nm = raw.match(/(?:me llamo|mi nombre es|ll[aá]mame|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i);
   if (nm && !/^(tu|un|una|el|la|muy|feliz|triste)$/i.test(nm[1])) { setOwner(nm[1][0].toUpperCase() + nm[1].slice(1)); return ['excited', '¡Mucho gusto, ' + mind.owner + '! Ya nunca olvidaré tu nombre. 💾', 37]; }
-  if (has('hola', 'holi', 'buenas', 'hey', 'que tal', 'saludos', 'ola')) return ['hey', pickArr(['¡Hola, ' + n + '! 👋', '¡' + cap(n) + '! ¡Qué alegría verte!', '¡Bip-bup! Hola, ' + n + '.', '¡Holaaa! ¿Cómo va todo?', '¡Hey! Justo pensaba en ti.', 'Bip bip, ¡hola hola!', '¡Hola! ¿Jugamos un rato?', '¡Qué gusto, ' + n + '! Hola.', 'Hola de nuevo. 😄 ¿Me extrañabas?', '¡Saludos, humano favorito!']), 21];
+  if ((has('hola', 'holi', 'hey', 'que tal', 'saludos') || hasW('ola', 'buenas')) && !has('buenas noches')) return ['hey', pickArr(['¡Hola, ' + n + '! 👋', '¡' + cap(n) + '! ¡Qué alegría verte!', '¡Bip-bup! Hola, ' + n + '.', '¡Holaaa! ¿Cómo va todo?', '¡Hey! Justo pensaba en ti.', 'Bip bip, ¡hola hola!', '¡Hola! ¿Jugamos un rato?', '¡Qué gusto, ' + n + '! Hola.', 'Hola de nuevo. 😄 ¿Me extrañabas?', '¡Saludos, humano favorito!']), 21];
   if (has('buenos dias')) return ['hey', phrase('greet_morning'), 21];
   if (has('buenas noches', 'a dormir', 'dormir')) return ['sad', 'Buenas noches, ' + n + '. Soñaré con ovejas eléctricas. 🌙', 47];
   if (has('adios', 'chao', 'hasta luego', 'me voy', 'nos vemos')) return ['sad', pickArr(['¿Ya te vas? Te voy a extrañar, ' + n + '.', '¡Adiós, ' + n + '! Vuelve pronto.']), 47];
@@ -3816,21 +3938,26 @@ function chatReply(raw) {
   if (has('baila', 'bailar')) { setTimeout(() => special('dance'), 1500); return ['excited', '¡A bailar se ha dicho!', null]; }
   if (has('canta', 'villancico')) { setTimeout(() => { const c = pickArr(CAROLS); stopCarol(); singCarol(c); }, 1500); return ['excited', '¡Escucha mi voz, ' + n + '!', null]; }
   if (has('jedi', 'fuerza', 'luke', 'leia', 'galaxia', 'espacio', 'nave', 'estrella')) return ['chatty', pickArr(['Que la fuerza te acompañe, ' + n + '.', 'Las estrellas se ven hermosas desde el espacio.', 'Una vez estuve en un planeta con dos soles.', 'Las naves espaciales son mi lugar favorito para arreglar cosas.']), 22];
-  if (has('si', 'claro', 'ok', 'vale', 'dale')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
-  if (has('no')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
+  { const sm = chatSmart(t, raw, has, hasW, n); if (sm) return sm; }
+  if (hasW('si', 'sii', 'claro', 'ok', 'vale', 'dale', 'sip', 'obvio')) return ['positive', pickArr(['¡Bip! ¡Genial!', '¡Perfecto!', '¡Así me gusta!']), 21];
+  if (hasW('no', 'nop', 'nel', 'noo')) return ['negative', pickArr(['¿No? Bueno…', 'Está bien, ' + n + '.', 'Mmm, de acuerdo.']), 16];
   if (/\?/.test(raw)) return [Math.random() < 0.5 ? 'positive' : 'negative', pickArr(['Mmm… creo que sí.', 'Yo diría que no.', '¡Definitivamente sí!', 'No estoy seguro, ' + n + '.', 'Pregúntame más tarde, estoy calculando.', 'Mis sensores dicen que tal vez.']), null];
   if (has('bueno', 'okey', 'okay', 'listo', 'esta bien', 'de acuerdo', 'entendido')) return R('positive', ['¡Bip! Perfecto.', 'Listo, ' + n + '.', '¡Genial!', 'Ok 👍', 'Entendido.'], null);
-  if (has('nada', 'nada mas', 'no se')) return R('chatty', ['Bueno… aquí estaré cuando quieras.', 'Ok, me quedo tranquilo.', 'Mmm, bip. Está bien.'], null);
-  if (has('que', 'como', 'what')) return R('curious', ['¿Qué de qué? Bip.', 'Mmm, no entendí bien. ¿Me lo dices de otra forma?', '¿Cómo? Mis sensores se distrajeron.'], 36);
-  return [MOODS[mk].cat, pickArr(['¡Bip-bup! Interesante, ' + n + '.', 'Cuéntame más.', 'No entendí todo, pero me gusta hablar contigo.', 'Hmm… bip.', '¡Bup! Anotado en mi memoria.',
-    'Eso suena muy humano. Me gusta.', '¿Y eso se puede hacer con ruedas?', 'Mis circuitos están procesando… sigue hablando.', 'Bip… nunca lo había pensado así, ' + n + '.', '¡Qué interesante! Lo guardaré en mi memoria.',
-    'No sé qué significa, pero suena divertido.', 'Bup-bup. Eso me hace pensar en las estrellas.', 'Tú siempre dices cosas curiosas, ' + n + '.', '¿Me lo explicas con bips?', 'Interesante. Muy interesante. Bip.']), null];
+  if (hasW('nada', 'nada mas', 'no se')) return R('chatty', ['Bueno… aquí estaré cuando quieras.', 'Ok, me quedo tranquilo.', 'Mmm, bip. Está bien.'], null);
+  if (hasW('que', 'como', 'what', 'q')) return R('curious', ['¿Qué de qué? Bip.', 'Mmm, no entendí bien. ¿Me lo dices de otra forma?', '¿Cómo? Mis sensores se distrajeron.'], 36);
+  return chatFallback(t, n);
 }
 function chatSend(text) {
   text = (text || '').trim(); if (!text) return;
   chatAdd('me', text); mindEvent('chat'); if (typeof memPref === 'function') memPref('talk');
-  const [cat, reply, anim] = chatReply(text);
+  let res = chatReply(text);
+  for (let k = 0; k < 3 && res[1] && recentReplies.includes(res[1]); k++) res = chatReply(text);   // evitar repetir
+  let [cat, reply, anim, ctx] = res;
   if (reply == null) return;
+  const tn = ' ' + text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + ' ';
+  if (!ctx && /como estas|como te sientes|que tal estas|como te va/.test(tn) && !/\?\s*$/.test(reply)) { reply += pickFresh([' ¿Y tú, cómo estás?', ' ¿Y tú?', ' ¿Cómo estás tú, ' + ownerName() + '?']); ctx = { q: 'mood' }; }
+  if (!ctx && /\?\s*$/.test(reply)) ctx = { q: /y tu|como estas/i.test(reply.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ? 'mood' : 'yn' };
+  mind.chatCtx = ctx ? Object.assign({ at: Date.now() }, ctx) : null; noteReply(reply);
   setTimeout(() => r2Say(cat, reply, (bt.connected || bt.demo) ? anim : null), 500);
 }
 function setOwner(n) { mind.owner = n.trim().slice(0, 20); $('#ownerName').value = mind.owner; saveMind(); mindUI(); diary('Aprendí tu nombre: ' + mind.owner); }
@@ -5617,6 +5744,7 @@ function iaOptions(c) {
 }
 async function iaThink() {
   if (!iaOn || iaThinking || !iaConn() || busy()) return;
+  { const e = energy(), idleNeed = { 1: 60000, 2: 30000, 3: 10000 }[e] || 60000, gap = { 1: 60000, 2: 30000, 3: 15000 }[e] || 60000; if (Date.now() - lastUser < idleNeed || Date.now() - lastSpeak < gap) return; }
   iaThinking = true; const tk = ++iaTok;
   const c = iaContext(), opts = iaOptions(c); if (typeof memWeight === 'function') opts.forEach(o => o[0] *= memWeight(o[1]));
   $('#iaNow').innerHTML = '<span class="iaDots">🧠 Pensando</span>'; iaPulse = 1;
@@ -5632,7 +5760,7 @@ async function iaThink() {
   }
   iaThinking = false;
 }
-function iaSchedule() { clearTimeout(iaTimer); if (!iaOn) return; const calm = mind.calm ? 1.8 : 1; iaTimer = setTimeout(async () => { await iaThink(); iaSchedule(); }, rnd(22000, 45000) * calm); }
+function iaSchedule() { clearTimeout(iaTimer); if (!iaOn) return; const calm = mind.calm ? 1.8 : 1; iaTimer = setTimeout(async () => { await iaThink(); iaSchedule(); }, ({ 1: rnd(90000, 180000), 2: rnd(50000, 100000), 3: rnd(25000, 50000) }[energy()] || 120000) * calm); }
 function iaSet(on) {
   iaOn = on; localStorage.setItem('r2iaOn', on ? '1' : '0'); $('#iaOn').checked = on; iaTok++;
   $('#iaNow').innerHTML = on ? (iaConn() ? '🧠 Modo IA activo. Voy a decidir cosas por mi cuenta…' : '🧠 Modo IA activo. Conecta a R2 para que empiece a pensar.') : 'Modo IA apagado.';
@@ -6301,7 +6429,7 @@ const PERSONA_TEMP = { love: ['Te quiero mucho, {n} 💙', '¡Eres mi humano fav
 function personaLine() {
   const p = mind.persona; if (!p) return null;
   if (p === 'love' && mind.personaUntil && Date.now() > mind.personaUntil) { mind.persona = mind.prevPersona || null; saveMind(); return null; }
-  const L = PERSONA_TEMP[p] || (SHOP2[p] && SHOP2[p][4]); return L && Math.random() < 0.4 ? fillPh(pickArr(L)) : null;
+  const L = PERSONA_TEMP[p] || (SHOP2[p] && SHOP2[p][4]); return L && Math.random() < 0.25 ? fillPh(pickArr(L)) : null;
 }
 async function festive(k, alive = () => true) {
   if (needConn()) return;
@@ -6723,7 +6851,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.46). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.47). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
