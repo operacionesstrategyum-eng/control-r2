@@ -34,6 +34,7 @@ nav button span{font-size:20px;filter:grayscale(1) brightness(1.6);opacity:.75}
 nav button.act{background:var(--blue);color:#06202c;font-weight:700}
 nav button.act span{filter:none;opacity:1}
 section.tab{display:none} section.tab.act{display:block}
+.pm{display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;color:var(--txt);font-size:16px}.pm b{display:block;font-size:19px;margin-bottom:3px}.pm small{color:var(--mut);font-size:12.5px;line-height:1.35}.pm.sel{border-color:var(--blue);box-shadow:0 0 0 3px #fff2}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;color:var(--txt);text-transform:uppercase;letter-spacing:1px}
 .card p.hint{color:var(--mut);font-size:13px;margin:4px 0 10px;line-height:1.4}
@@ -167,7 +168,7 @@ window.addEventListener('error', function (e) {
 </head>
 <body>
 <header>
-  <h1><span id="dot" class="dot"></span>Control R2<small id="status">Desconectado</small></h1>
+  <h1 id="hTitle" style="cursor:pointer"><span id="dot" class="dot"></span><span id="hName">Control R2</span><small id="status">Desconectado</small></h1>
   <div class="batt" id="batt">🔋 --</div>
   <button class="b pri" id="btnConnect">Conectar</button>
   <button class="pwr" id="pwrBtn" title="Apagar R2">⏻</button>
@@ -188,7 +189,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.36</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.37</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -720,7 +721,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.36</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.37</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -729,6 +730,15 @@ window.addEventListener('error', function (e) {
     </div>
   </section>
 </main>
+<div id="pickModel" style="display:none;position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 20%,#132036,#05070f 70%);padding:30px 20px;overflow:auto">
+  <h2 style="text-align:center;margin:10px 0 4px;font-size:22px">¿Con qué droide vas a jugar?</h2>
+  <p style="text-align:center;color:var(--mut);margin:0 0 18px;font-size:14px">Elige tu droide Sphero. Puedes cambiarlo después tocando el título.</p>
+  <div style="display:grid;gap:14px;max-width:420px;margin:0 auto">
+    <button class="pm" data-model="r2d2"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#e9eef5"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#c9d3df"/><circle cx="30" cy="16" r="4" fill="#1d6fd6"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#1d6fd6"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#1d6fd6"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#c9d3df"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#c9d3df"/></svg><div><b>R2-D2</b><small>Astromecánico azul y blanco · cabeza que gira, 3 patas, sonidos y hologramas</small></div></button>
+    <button class="pm" data-model="q5"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#1b1d22"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#2a2c33"/><circle cx="30" cy="16" r="4" fill="#e04040"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#e0b341"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#e0b341"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#2a2c33"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#2a2c33"/></svg><div><b>R2-Q5</b><small>Astromecánico imperial negro y dorado · mismas funciones que R2-D2</small></div></button>
+    <button class="pm" data-model="bb8"><svg viewBox="0 0 60 70" width="64"><circle cx="30" cy="46" r="22" fill="#f1f1ee"/><circle cx="30" cy="46" r="11" fill="none" stroke="#ff8a2a" stroke-width="5"/><path d="M15 24a15 12 0 0 1 30 0z" fill="#f1f1ee"/><rect x="15" y="22" width="30" height="3" fill="#ff8a2a"/><circle cx="33" cy="16" r="3.5" fill="#222"/></svg><div><b>BB-8</b><small>Droide esférico · manejar, luces, rutas, rutinas y juegos de movimiento (no tiene cabeza que gire, patas ni sonidos propios)</small></div></button>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 <div id="r2Bubble"></div>
@@ -780,6 +790,47 @@ function buildPacket(did, cid, data = []) {
 const f32 = v => { const b = new DataView(new ArrayBuffer(4)); b.setFloat32(0, v); return [...new Uint8Array(b.buffer)]; };
 const u16 = v => [(v >> 8) & 0xFF, v & 0xFF];
 
+/* ---------- modelos de droide ---------- */
+const MODELS = {
+  r2d2: { name: 'R2-D2', short: 'R2', prefix: 'D2-', accent: '#5ac8fa', accent2: '#7fd6ff', emo: '🤖', v1: false },
+  q5:   { name: 'R2-Q5', short: 'Q5', prefix: 'Q5-', accent: '#e0b341', accent2: '#f3d27a', emo: '🖤', v1: false },
+  bb8:  { name: 'BB-8',  short: 'BB-8', prefix: 'BB-', accent: '#ff8a2a', accent2: '#ffb36b', emo: '🟠', v1: true },
+};
+let model = localStorage.getItem('r2model') || '';
+const MD = () => MODELS[model] || MODELS.r2d2;
+/* BB-8 usa el protocolo Sphero API v1 (más antiguo) */
+const UUID1 = {
+  radio: '22bb746f-2bb0-7554-2d6f-726568705327', antiDos: '22bb746f-2bbd-7554-2d6f-726568705327',
+  txPower: '22bb746f-2bb2-7554-2d6f-726568705327', wake: '22bb746f-2bbf-7554-2d6f-726568705327',
+  ctrl: '22bb746f-2ba0-7554-2d6f-726568705327', cmd: '22bb746f-2ba1-7554-2d6f-726568705327', resp: '22bb746f-2ba6-7554-2d6f-726568705327',
+};
+let seq1 = 0, battSeq1 = -1;
+function buildV1(did, cid, data = [], answer = false) {
+  const s1 = seq1; seq1 = (seq1 + 1) & 0xFF;
+  const body = [did, cid, s1, data.length + 1, ...data];
+  const chk = (~body.reduce((a, b) => a + b, 0)) & 0xFF;
+  return { pkt: new Uint8Array([0xFF, answer ? 0xFF : 0xFE, ...body, chk]), seq: s1 };
+}
+let bb8Main = [0, 0, 0];
+// traduce los comandos del R2 (API v2) a BB-8 (API v1); lo que BB-8 no tiene se ignora
+function v1Translate(did, cid, data) {
+  if (did === 22 && cid === 7) return buildV1(0x02, 0x30, [data[0], data[1], data[2], 1]).pkt;     // rodar con rumbo
+  if (did === 22 && cid === 6) return buildV1(0x02, 0x01, [0, 0]).pkt;                               // fijar rumbo 0
+  if (did === 19 && cid === 1) return buildV1(0x00, 0x22, [0, 0, 0, 0, 0]).pkt;                      // dormir
+  if (did === 19 && cid === 3) { const r = buildV1(0x00, 0x20, [], true); battSeq1 = r.seq; return r.pkt; } // batería
+  if (did === 26 && cid === 14) {                                                                    // luces
+    const mask = (data[0] << 8) | data[1]; const v = {}; let k = 2;
+    for (let i = 0; i < 8; i++) if (mask & (1 << i)) v[i] = data[k++];
+    if (0 in v || 1 in v || 2 in v) bb8Main = [v[0] ?? bb8Main[0], v[1] ?? bb8Main[1], v[2] ?? bb8Main[2]];
+    else if (4 in v || 5 in v || 6 in v) bb8Main = [v[4] ?? bb8Main[0], v[5] ?? bb8Main[1], v[6] ?? bb8Main[2]];
+    else if (3 in v || 7 in v) return buildV1(0x02, 0x21, [Math.max(v[3] || 0, v[7] || 0)]).pkt;   // luz trasera
+    else return null;
+    return buildV1(0x02, 0x20, [...bb8Main, 0]).pkt;
+  }
+  return null;
+}
+function makePkt(did, cid, data) { return MD().v1 ? v1Translate(did, cid, data) : buildPacket(did, cid, data); }
+
 /* ---------- conexión ---------- */
 const bt = { device:null, api:null, connected:false, demo:false };
 const queue = [];
@@ -789,7 +840,8 @@ function hex(a){ return [...a].map(x => x.toString(16).padStart(2,'0')).join(' '
 
 function send(did, cid, data = [], key = null) {
   if (!bt.connected && !bt.demo) return false;
-  const pkt = buildPacket(did, cid, data);
+  const pkt = makePkt(did, cid, data);
+  if (!pkt) return true;
   if (key) {
     const i = queue.findIndex(q => q.key === key);
     if (i >= 0) { queue[i].pkt = pkt; return true; }
@@ -800,7 +852,8 @@ function send(did, cid, data = [], key = null) {
 }
 function sendFirst(did, cid, data = []) {   // se envía antes que lo que está en cola (notas de R2)
   if (!bt.connected && !bt.demo) return false;
-  queue.unshift({ pkt: buildPacket(did, cid, data), key: null }); pump(); return true;
+  const pkt = makePkt(did, cid, data); if (!pkt) return true;
+  queue.unshift({ pkt, key: null }); pump(); return true;
 }
 async function pump() {
   if (pumping) return;
@@ -823,6 +876,22 @@ function onNotify(ev) {
   for (const b of v) {
     rx.push(b);
     if (b === 0xD8) { handlePacket(rx); rx = []; }
+  }
+}
+let rx1 = [];
+function onNotifyV1(ev) {
+  rx1.push(...new Uint8Array(ev.target.value.buffer));
+  while (rx1.length >= 6) {
+    const st = rx1.findIndex((b, i) => b === 0xFF && (rx1[i + 1] === 0xFF || rx1[i + 1] === 0xFE)); if (st < 0) { rx1 = []; return; }
+    if (st > 0) rx1 = rx1.slice(st);
+    if (rx1.length < 5) return;
+    const len = rx1[1] === 0xFF ? rx1[4] : ((rx1[3] << 8) | rx1[4]);
+    if (rx1.length < 5 + len) return;
+    const pk = rx1.slice(0, 5 + len); rx1 = rx1.slice(5 + len);
+    if (pk[1] === 0xFF && pk[3] === battSeq1 && pk[2] === 0 && len >= 5) {     // estado de energía: ver, estado, voltaje
+      const v = ((pk[7] << 8) | pk[8]) / 100, pct = Math.round(Math.max(0, Math.min(1, (v - 3.5) / (4.1 - 3.5))) * 100);
+      log('Batería BB-8: ' + v.toFixed(2) + ' V'); setBattery(pct, v);
+    }
   }
 }
 function handlePacket(raw) {
@@ -868,10 +937,13 @@ async function connect(showAll = false) {
     return;
   }
   try {
-    setStatus('Buscando R2-D2…');
+    if (!model) { pickModel(); return; }
+    setStatus('Buscando ' + MD().name + '…');
+    const allSvc = [UUID.apiService, UUID.dfuService, UUID1.radio, UUID1.ctrl];
     const opts = showAll
-      ? { acceptAllDevices: true, optionalServices: [UUID.apiService, UUID.dfuService] }
-      : { filters: [{ namePrefix: 'D2-' }, { services: [UUID.apiService] }], optionalServices: [UUID.apiService, UUID.dfuService] };
+      ? { acceptAllDevices: true, optionalServices: allSvc }
+      : MD().v1 ? { filters: [{ namePrefix: MD().prefix }, { services: [UUID1.ctrl] }], optionalServices: allSvc }
+      : { filters: [{ namePrefix: MD().prefix }, { services: [UUID.apiService] }], optionalServices: allSvc };
     const dev = await navigator.bluetooth.requestDevice(opts);
     log('Elegido: ' + (dev.name || '(sin nombre)'));
     bt.device = dev;
@@ -879,6 +951,28 @@ async function connect(showAll = false) {
     setStatus('Conectando a ' + dev.name + '…');
     const server = await dev.gatt.connect();
     log('Conectado a GATT de ' + dev.name);
+    if (MD().v1 || /^BB-/.test(dev.name || '')) {
+      if (!MD().v1) { setModel('bb8'); }
+      const radio = await server.getPrimaryService(UUID1.radio);
+      await bleWrite(await radio.getCharacteristic(UUID1.antiDos), new TextEncoder().encode('011i3'));
+      await bleWrite(await radio.getCharacteristic(UUID1.txPower), new Uint8Array([7]));
+      await bleWrite(await radio.getCharacteristic(UUID1.wake), new Uint8Array([1]));
+      log('BB-8 desbloqueado y despierto');
+      const ctrl = await server.getPrimaryService(UUID1.ctrl);
+      bt.api = await ctrl.getCharacteristic(UUID1.cmd);
+      try { const rc = await ctrl.getCharacteristic(UUID1.resp); await rc.startNotifications(); rc.addEventListener('characteristicvaluechanged', onNotifyV1); } catch (e) { log('Sin respuestas BB-8: ' + e.message); }
+      bt.connected = true; bt.demo = false; stance = 1;
+      setStatus('Conectado: ' + dev.name, 'on'); $('#diag').style.display = 'none';
+      $('#btnConnect').textContent = 'Desconectar';
+      await sleep(300);
+      queue.push({ pkt: buildV1(0x02, 0x02, [1]).pkt }); pump();          // estabilización encendida
+      cmd.resetYaw(); cmd.front(0, 120, 255); cmd.holo(255); cmd.battery();
+      toast('¡BB-8 conectado! 🟠 (sin cabeza móvil, patas ni sonidos propios)');
+      if (typeof mindOnConnect === 'function') mindOnConnect();
+      return;
+    }
+    if (/^Q5-/.test(dev.name || '') && model !== 'q5') setModel('q5');
+    if (/^D2-/.test(dev.name || '') && model !== 'r2d2') setModel('r2d2');
     // Desbloqueo (anti-DoS) requerido por los droides Star Wars de Sphero
     const dfu = await server.getPrimaryService(UUID.dfuService);
     const ad = await dfu.getCharacteristic(UUID.antiDos);
@@ -896,14 +990,14 @@ async function connect(showAll = false) {
     await sleep(600);
     cmd.volume(+$('#vol').value);
     cmd.battery();
-    toast('¡R2-D2 conectado! 🤖');
+    toast('¡' + MD().name + ' conectado! ' + MD().emo);
     cmd.sound(SOUNDS_FAV[0][1]);
     if (typeof mindOnConnect === 'function') mindOnConnect();
   } catch (e) {
     log('Error de conexión: ' + e.name + ': ' + e.message);
     setStatus('Error: ' + e.message);
     if (!/cancel/i.test(e.message)) showMsg('No se pudo conectar:\n' + e.name + ': ' + e.message +
-      '\n\nPrueba: 1) que el R2-D2 esté encendido y cerca, 2) en Ajustes del iPhone > Bluefy, permite Bluetooth, 3) usa "Buscar todos los dispositivos" en la pestaña Modos.');
+      '\n\nPrueba: 1) que el ' + MD().name + ' esté encendido y cerca, 2) en Ajustes del iPhone > Bluefy, permite Bluetooth, 3) usa "Buscar todos los dispositivos" en la pestaña Modos.');
   }
 }
 function onDisconnected() {
@@ -911,7 +1005,7 @@ function onDisconnected() {
   stopPatrol(); stopMovie(); seqStopNow(); stopPath(); stopFollow(); stopFallLoop();
   clearInterval(hLedTimer); clearInterval(hTimer);
   setStatus('Desconectado'); $('#btnConnect').textContent = 'Conectar';
-  toast('R2-D2 se desconectó');
+  toast(MD().name + ' se desconectó');
   log('Desconectado');
 }
 function disconnect() {
@@ -1061,6 +1155,22 @@ function setBattery(p, v) {
   const f = $('#stBattFill'); f.style.width = p + '%'; f.style.background = p < 20 ? 'var(--bad)' : p < 40 ? '#ff8a3d' : 'var(--ok)';
 }
 function needConn() { if (!bt.connected && !bt.demo) { toast('Primero conecta el robot (o usa modo demo)'); return true; } return false; }
+function setModel(m) {
+  model = m; localStorage.setItem('r2model', m);
+  const d = MD(), r = document.documentElement.style;
+  r.setProperty('--blue', d.accent); r.setProperty('--blue2', d.accent2);
+  $('#hName').textContent = 'Control ' + d.name; document.title = 'Control ' + d.name;
+  document.body.classList.toggle('bb8', m === 'bb8');
+  $$('.pm').forEach(b => b.classList.toggle('sel', b.dataset.model === m));
+}
+function pickModel() { $$('.pm').forEach(b => b.classList.toggle('sel', b.dataset.model === model)); $('#pickModel').style.display = 'block'; }
+$$('.pm').forEach(b => b.onclick = () => {
+  const m = b.dataset.model;
+  if (bt.connected && m !== model) disconnect();
+  setModel(m); $('#pickModel').style.display = 'none'; toast(MD().emo + ' ' + MD().name + ' seleccionado');
+});
+$('#hName').onclick = pickModel;
+if (model) setModel(model); else setTimeout(pickModel, 50);
 const hexToRgb = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16));
 
 /* ---------- pestañas ---------- */
@@ -3003,7 +3113,7 @@ function fillPh(s) { return s.replace(/([¡¿]|^)\{n\}/g, (m, p) => p + cap(owne
 function phrase(cat) { const L = (movieOn() && PH_MOVIE[cat] && Math.random() < 0.55) ? PH_MOVIE[cat] : (PH[cat] || PH.chatty); return fillPh(pickArr(L)); }
 // burbuja de traducción
 function bubble(text, who = 'r2') {
-  const b = $('#r2Bubble'); b.innerHTML = '<b>🤖 R2:</b> «' + text.replace(/</g, '&lt;') + '»';
+  const b = $('#r2Bubble'); b.innerHTML = '<b>' + MD().emo + ' ' + MD().short + ':</b> «' + text.replace(/</g, '&lt;') + '»';
   b.classList.add('show'); clearTimeout(bubble.t); bubble.t = setTimeout(() => b.classList.remove('show'), 4200);
   chatAdd('r2', text);
 }
@@ -3156,7 +3266,7 @@ function chatReply(raw) {
   if (has('como estas', 'como te sientes', 'que tal estas', 'estas bien')) {
     const M = MOODS[mk]; return [M.cat, 'Hoy me siento ' + M.t.toLowerCase() + ' ' + M.e + '. ' + ({ sleepy: 'Tengo sueño…', sad: 'Un poco solito…', bored: '¡Me aburro! ¿Jugamos?', excited: '¡Con ganas de todo!', loving: '¡Y te quiero mucho!', grumpy: 'No me hagas enojar…', curious: 'Quiero explorar.', happy: '¡Todo bien por aquí!' })[mk], null];
   }
-  if (has('como te llamas', 'tu nombre', 'quien eres')) return ['chatty', 'Soy R2-D2, droide astromecánico, y tu amigo, ' + n + '.', 33];
+  if (has('como te llamas', 'tu nombre', 'quien eres')) return ['chatty', 'Soy ' + MD().name + ', ' + (model === 'bb8' ? 'droide esférico' : 'droide astromecánico') + ', y tu amigo, ' + n + '.', 33];
   if (has('como me llamo', 'sabes mi nombre', 'quien soy')) return mind.owner ? ['positive', '¡Claro! Eres ' + mind.owner + '. Nos conocimos hace ' + agoText(Date.now() - mind.met) + '.', 21] : ['negative', 'Todavía no sé tu nombre. Dime "me llamo…"', 16];
   if (has('te quiero', 'te amo', 'eres lindo', 'eres genial', 'eres el mejor', 'buen chico', 'bien hecho', 'te adoro')) { mindEvent('praise'); return ['positive', pickArr(['¡Yo también te quiero, ' + n + '! 💙', '¡Ay! Se me sonrojan los circuitos.', '¡Eres mi humano favorito!']), 40]; }
   if (has('tonto', 'feo', 'malo', 'inutil', 'callate', 'te odio')) { mindEvent('scold'); return ['sad', pickArr(['Eso me dolió en los circuitos…', 'Snif… ¿por qué me dices eso?', 'Hmpf. Ya no te hablo.']), 47]; }
@@ -4549,7 +4659,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.36). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.37). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
