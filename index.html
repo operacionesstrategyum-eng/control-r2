@@ -189,7 +189,7 @@ window.addEventListener('error', function (e) {
 
 <main>
   <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.37</b><br>
+    <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.38</b><br>
     Bluetooth en este navegador: <b id="dBle">…</b><br>
     Navegador: <span id="dUa">…</span><br>
     Último evento: <b id="dLast">ninguno</b>
@@ -721,7 +721,7 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.37</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.38</p>
     </div>
     <div class="card">
       <h2>Registro técnico</h2>
@@ -736,6 +736,7 @@ window.addEventListener('error', function (e) {
   <div style="display:grid;gap:14px;max-width:420px;margin:0 auto">
     <button class="pm" data-model="r2d2"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#e9eef5"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#c9d3df"/><circle cx="30" cy="16" r="4" fill="#1d6fd6"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#1d6fd6"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#1d6fd6"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#c9d3df"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#c9d3df"/></svg><div><b>R2-D2</b><small>Astromecánico azul y blanco · cabeza que gira, 3 patas, sonidos y hologramas</small></div></button>
     <button class="pm" data-model="q5"><svg viewBox="0 0 60 70" width="64"><rect x="10" y="26" width="40" height="34" rx="5" fill="#1b1d22"/><path d="M10 28a20 20 0 0 1 40 0z" fill="#2a2c33"/><circle cx="30" cy="16" r="4" fill="#e04040"/><rect x="18" y="34" width="24" height="5" rx="2" fill="#e0b341"/><rect x="18" y="43" width="10" height="10" rx="2" fill="#e0b341"/><rect x="4" y="30" width="6" height="34" rx="2" fill="#2a2c33"/><rect x="50" y="30" width="6" height="34" rx="2" fill="#2a2c33"/></svg><div><b>R2-Q5</b><small>Astromecánico imperial negro y dorado · mismas funciones que R2-D2</small></div></button>
+    <button class="pm" data-model="bb9e"><svg viewBox="0 0 60 70" width="64"><circle cx="30" cy="46" r="22" fill="#24272d"/><circle cx="30" cy="46" r="11" fill="none" stroke="#a9b8c9" stroke-width="5"/><circle cx="30" cy="46" r="4" fill="#e04040"/><path d="M14 25 L18 15 H42 L46 25 Z" fill="#2c3038"/><rect x="14" y="23" width="32" height="3" fill="#a9b8c9"/><circle cx="30" cy="19" r="3" fill="#e04040"/></svg><div><b>BB-9E</b><small>Droide esférico de la Primera Orden · manejar, luces, rutas, rutinas y juegos de movimiento (no tiene cabeza que gire, patas ni bocina)</small></div></button>
     <button class="pm" data-model="bb8"><svg viewBox="0 0 60 70" width="64"><circle cx="30" cy="46" r="22" fill="#f1f1ee"/><circle cx="30" cy="46" r="11" fill="none" stroke="#ff8a2a" stroke-width="5"/><path d="M15 24a15 12 0 0 1 30 0z" fill="#f1f1ee"/><rect x="15" y="22" width="30" height="3" fill="#ff8a2a"/><circle cx="33" cy="16" r="3.5" fill="#222"/></svg><div><b>BB-8</b><small>Droide esférico · manejar, luces, rutas, rutinas y juegos de movimiento (no tiene cabeza que gire, patas ni sonidos propios)</small></div></button>
   </div>
 </div>
@@ -794,6 +795,7 @@ const u16 = v => [(v >> 8) & 0xFF, v & 0xFF];
 const MODELS = {
   r2d2: { name: 'R2-D2', short: 'R2', prefix: 'D2-', accent: '#5ac8fa', accent2: '#7fd6ff', emo: '🤖', v1: false },
   q5:   { name: 'R2-Q5', short: 'Q5', prefix: 'Q5-', accent: '#e0b341', accent2: '#f3d27a', emo: '🖤', v1: false },
+  bb9e: { name: 'BB-9E', short: 'BB-9E', prefix: 'GB-', accent: '#a9b8c9', accent2: '#cfd9e4', emo: '⚫', v1: false, map9e: true },
   bb8:  { name: 'BB-8',  short: 'BB-8', prefix: 'BB-', accent: '#ff8a2a', accent2: '#ffb36b', emo: '🟠', v1: true },
 };
 let model = localStorage.getItem('r2model') || '';
@@ -829,7 +831,24 @@ function v1Translate(did, cid, data) {
   }
   return null;
 }
-function makePkt(did, cid, data) { return MD().v1 ? v1Translate(did, cid, data) : buildPacket(did, cid, data); }
+// BB-9E usa la API v2 como R2, pero sin cabeza que gire, sin patas y sin bocina; sus luces son cuerpo RGB, cabeza y luz de rumbo
+function bb9eTranslate(did, cid, data) {
+  if (did === 23 || (did === 26 && (cid === 7 || cid === 8 || cid === 10)) || (did === 22 && cid === 1)) return null;
+  if (did === 26 && cid === 14) {
+    const mask = (data[0] << 8) | data[1]; const v = {}; let k = 2;
+    for (let i = 0; i < 8; i++) if (mask & (1 << i)) v[i] = data[k++];
+    const o = {};
+    if (0 in v || 1 in v || 2 in v) { o[0] = v[0] || 0; o[1] = v[1] || 0; o[2] = v[2] || 0; }
+    else if (4 in v || 5 in v || 6 in v) { o[0] = v[4] || 0; o[1] = v[5] || 0; o[2] = v[6] || 0; }
+    if (7 in v) o[4] = v[7];                                           // holoproyector → luz de la cabeza
+    if (3 in v) o[3] = v[3];                                           // luz lógica → luz de rumbo
+    const ks = Object.keys(o).map(Number); if (!ks.length) return null;
+    let m2 = 0; const vals = []; for (let i = 0; i < 5; i++) if (i in o) { m2 |= 1 << i; vals.push(o[i]); }
+    return buildPacket(26, 14, [...u16(m2), ...vals]);
+  }
+  return buildPacket(did, cid, data);
+}
+function makePkt(did, cid, data) { return MD().v1 ? v1Translate(did, cid, data) : MD().map9e ? bb9eTranslate(did, cid, data) : buildPacket(did, cid, data); }
 
 /* ---------- conexión ---------- */
 const bt = { device:null, api:null, connected:false, demo:false };
@@ -972,6 +991,7 @@ async function connect(showAll = false) {
       return;
     }
     if (/^Q5-/.test(dev.name || '') && model !== 'q5') setModel('q5');
+    if (/^GB-/.test(dev.name || '') && model !== 'bb9e') setModel('bb9e');
     if (/^D2-/.test(dev.name || '') && model !== 'r2d2') setModel('r2d2');
     // Desbloqueo (anti-DoS) requerido por los droides Star Wars de Sphero
     const dfu = await server.getPrimaryService(UUID.dfuService);
@@ -990,7 +1010,8 @@ async function connect(showAll = false) {
     await sleep(600);
     cmd.volume(+$('#vol').value);
     cmd.battery();
-    toast('¡' + MD().name + ' conectado! ' + MD().emo);
+    if (MD().map9e) { stance = 1; cmd.front(0, 120, 255); cmd.holo(255); }
+    toast('¡' + MD().name + ' conectado! ' + MD().emo + (MD().map9e ? ' (sin cabeza móvil, patas ni bocina)' : ''));
     cmd.sound(SOUNDS_FAV[0][1]);
     if (typeof mindOnConnect === 'function') mindOnConnect();
   } catch (e) {
@@ -1160,7 +1181,7 @@ function setModel(m) {
   const d = MD(), r = document.documentElement.style;
   r.setProperty('--blue', d.accent); r.setProperty('--blue2', d.accent2);
   $('#hName').textContent = 'Control ' + d.name; document.title = 'Control ' + d.name;
-  document.body.classList.toggle('bb8', m === 'bb8');
+  document.body.classList.toggle('bb8', m === 'bb8' || m === 'bb9e');
   $$('.pm').forEach(b => b.classList.toggle('sel', b.dataset.model === m));
 }
 function pickModel() { $$('.pm').forEach(b => b.classList.toggle('sel', b.dataset.model === model)); $('#pickModel').style.display = 'block'; }
@@ -3266,7 +3287,7 @@ function chatReply(raw) {
   if (has('como estas', 'como te sientes', 'que tal estas', 'estas bien')) {
     const M = MOODS[mk]; return [M.cat, 'Hoy me siento ' + M.t.toLowerCase() + ' ' + M.e + '. ' + ({ sleepy: 'Tengo sueño…', sad: 'Un poco solito…', bored: '¡Me aburro! ¿Jugamos?', excited: '¡Con ganas de todo!', loving: '¡Y te quiero mucho!', grumpy: 'No me hagas enojar…', curious: 'Quiero explorar.', happy: '¡Todo bien por aquí!' })[mk], null];
   }
-  if (has('como te llamas', 'tu nombre', 'quien eres')) return ['chatty', 'Soy ' + MD().name + ', ' + (model === 'bb8' ? 'droide esférico' : 'droide astromecánico') + ', y tu amigo, ' + n + '.', 33];
+  if (has('como te llamas', 'tu nombre', 'quien eres')) return ['chatty', 'Soy ' + MD().name + ', ' + (model === 'bb8' || model === 'bb9e' ? 'droide esférico' : 'droide astromecánico') + ', y tu amigo, ' + n + '.', 33];
   if (has('como me llamo', 'sabes mi nombre', 'quien soy')) return mind.owner ? ['positive', '¡Claro! Eres ' + mind.owner + '. Nos conocimos hace ' + agoText(Date.now() - mind.met) + '.', 21] : ['negative', 'Todavía no sé tu nombre. Dime "me llamo…"', 16];
   if (has('te quiero', 'te amo', 'eres lindo', 'eres genial', 'eres el mejor', 'buen chico', 'bien hecho', 'te adoro')) { mindEvent('praise'); return ['positive', pickArr(['¡Yo también te quiero, ' + n + '! 💙', '¡Ay! Se me sonrojan los circuitos.', '¡Eres mi humano favorito!']), 40]; }
   if (has('tonto', 'feo', 'malo', 'inutil', 'callate', 'te odio')) { mindEvent('scold'); return ['sad', pickArr(['Eso me dolió en los circuitos…', 'Snif… ¿por qué me dices eso?', 'Hmpf. Ya no te hablo.']), 47]; }
@@ -4659,7 +4680,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.37). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.38). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
