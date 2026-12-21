@@ -338,16 +338,17 @@ label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8p
 .ic.icm{background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;font-style:normal}
 .ic.icb{width:28px;height:28px;vertical-align:middle;margin-bottom:2px}
 .ic.ico{width:1.5em;height:1.5em}
-h2 .ic{width:1.35em;height:1.35em;color:#5fd3f5}
+h2 .ic{width:1.35em;height:1.35em;color:var(--blue2)}
 body.lt h2 .ic{color:#1d6fd6}
 nav button .ic{width:16px;height:16px;vertical-align:-3px}
 #gbar button i.icw{filter:none;opacity:.75}#gbar button i.icw .ic{width:25px;height:25px;display:block}
 #gbar button.act i.icw{opacity:1}
-body.icons .tile{background:radial-gradient(120% 90% at 50% 20%,#14305a 0%,#0b1a33 60%,#081428 100%);border:2px solid #3fc6f2;box-shadow:0 0 0 1px #3fc6f222,inset 0 0 22px #3fc6f218;color:#fff;border-radius:18px;gap:6px;letter-spacing:.2px}
+body.icons .tile{background:radial-gradient(120% 90% at 50% 20%,#14305a 0%,#0b1a33 60%,#081428 100%);border:2px solid var(--blue);box-shadow:0 0 0 1px #3fc6f222,inset 0 0 22px #3fc6f218;color:#fff;border-radius:18px;gap:6px;letter-spacing:.2px}
 body.icons .tile span.icw{font-size:0;line-height:0}
 body.icons .tile span.icw .ic{width:66px;height:66px;filter:drop-shadow(0 0 6px #7fdcff55)}
-body.icons .tile:active{box-shadow:0 0 0 2px #3fc6f2,inset 0 0 26px #3fc6f240}
-body.icons .ggrid .b{background:radial-gradient(120% 90% at 50% 15%,#14305a 0%,#0b1a33 65%,#081428 100%);border:1.5px solid #3fc6f2aa;color:#fff;border-radius:16px}
+body.icons .tile:active{box-shadow:0 0 0 2px var(--blue),inset 0 0 26px #3fc6f240}
+body.icons .ggrid .b{background:radial-gradient(120% 90% at 50% 15%,#14305a 0%,#0b1a33 65%,#081428 100%);border:1.5px solid var(--blue);color:#fff;border-radius:16px}
+body.icons .tile svg.icd,body.icons .ggrid .b svg.icd{color:var(--droidc,#fff)}
 body.icons .ggrid .b span.icw{font-size:0;line-height:0;margin-bottom:5px}
 body.icons .ggrid .b span.icw .ic{width:42px;height:42px}body.icons .ggrid .b span.icw .ic.icd{width:52px;height:52px;margin:-4px 0 -3px}
 body.icons.lt .tile,body.icons.lt .ggrid .b{background:linear-gradient(180deg,#eef6ff,#dcebfb);color:#0d2a4d;border-color:#2a9fd8}
@@ -1818,10 +1819,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.58</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.59</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.58</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.59</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -2300,7 +2301,7 @@ function needConn() { if (!bt.connected && !bt.demo) { toast('Primero conecta el
 function setModel(m) {
   model = m; localStorage.setItem('r2model', m);
   const d = MD(), r = document.documentElement.style;
-  r.setProperty('--blue', d.accent); r.setProperty('--blue2', d.accent2);
+  r.setProperty('--blue', d.accent); r.setProperty('--blue2', d.accent2); r.setProperty('--droidc', { r2d2: '#ffffff', q5: '#f3d27a', bb8: '#ffb36b', bb9e: '#d7e0ea' }[m] || '#ffffff');
   $('#hName').textContent = 'Control ' + d.name; document.title = 'Control ' + d.name;
   document.body.classList.toggle('bb8', m === 'bb8' || m === 'bb9e');
   $$('.pm').forEach(b => b.classList.toggle('sel', b.dataset.model === m));
@@ -10629,7 +10630,12 @@ const ICN = (() => {
   const f = n => +n.toFixed(2);
   /* droide base (rejilla 48) */
   const R2B = '<path d="M14.5 22a9.5 9.5 0 0 1 19 0z"/><circle cx="24" cy="16.2" r="2.4"/><path d="M29.2 18.6h.01"/><rect x="14.5" y="22" width="19" height="14" rx="2.5"/><path d="M19 27h10M19 31h6"/><path d="M14.5 24H11v15h5M33.5 24H37v15h-5"/><path d="M21 36v3h6v-3"/>';
-  const dr = (o = {}) => { const s = o.s || .8, dx = o.dx || 0, dy = o.dy || 0, r = o.r || 0; return `<g transform="translate(${24 + dx} ${26 + dy}) rotate(${r}) scale(${s}) translate(-24 -26)">${o.b || R2B}</g>`; };
+  /* cada droide con su propia silueta (rejilla 48, centrada como R2B) */
+  const Q5B = '<path d="M14.5 22l3.2-8.6h12.6l3.2 8.6z"/><path d="M20.5 17.8h7"/><rect x="14.5" y="22" width="19" height="14" rx="1.5"/><path d="M20.5 26v6M27.5 26v6"/><path d="M14.5 24H11v15h5M33.5 24H37v15h-5"/><path d="M21 36v3h6v-3"/>';
+  const BB8B = '<path d="M16.2 18.8a7.8 6.8 0 0 1 15.6 0z"/><circle cx="24" cy="14.6" r="1.8"/><path d="M28.5 12V7.5"/><circle cx="24" cy="30" r="10.6"/><circle cx="24" cy="30" r="4.4"/>';
+  const BB9B = '<path d="M16.4 18.8l2.2-6.6h10.8l2.2 6.6z"/><circle cx="24" cy="15.6" r="1.8"/><circle cx="24" cy="30" r="10.6"/><circle cx="24" cy="30" r="4.4"/><path d="M24 19.4v6.2M24 34.4v6.2M13.4 30h6.2M28.4 30h6.2"/>';
+  const BODIES = { r2d2: R2B, q5: Q5B, bb8: BB8B, bb9e: BB9B }; let CUR = R2B;
+  const dr = (o = {}) => { const s = o.s || .8, dx = o.dx || 0, dy = o.dy || 0, r = o.r || 0; return `<g transform="translate(${24 + dx} ${26 + dy}) rotate(${r}) scale(${s}) translate(-24 -26)">${o.b || CUR}</g>`; };
   const spark = (x, y, r) => `<path d="M${x} ${f(y - r)}Q${x} ${y} ${f(x + r)} ${y}Q${x} ${y} ${x} ${f(y + r)}Q${x} ${y} ${f(x - r)} ${y}Q${x} ${y} ${x} ${f(y - r)}z"/>`;
   const note = (x, y, k = 1) => `<circle cx="${x}" cy="${y}" r="${f(2.4 * k)}"/><path d="M${f(x + 2.4 * k)} ${y}V${f(y - 10 * k)}l${f(5 * k)} ${f(2 * k)}"/>`;
   const bang = (x, y) => `<path d="M${x} ${y - 8}v6M${x} ${y + 2}h.01"/>`;
@@ -10641,7 +10647,7 @@ const ICN = (() => {
   const spiral = (cx, cy, rMax, turns) => { let d = ''; const N = 60; for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * 2 * Math.PI, r = .6 + rMax * t; d += (i ? 'L' : 'M') + f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a)); } return `<path d="${d}"/>`; };
   const burst = (cx, cy, r1, r2, n) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n - Math.PI / 2, r = i % 2 ? r1 : r2; d += (i ? 'L' : 'M') + f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a)); } return `<path d="${d}z"/>`; };
   const bolt = (x, y, s = 1) => `<path d="M${x} ${y}l${-4 * s} ${8 * s}h${4 * s}l${-2 * s} ${7 * s}l${7 * s} ${-10 * s}h${-4.5 * s}l${2.5 * s} ${-5 * s}z"/>`;
-  const D = {
+  const buildD = () => ({
     d_bot: dr({ s: .92, dy: -1 }),
     d_show: dr({ dy: 3 }) + spark(9, 11, 5) + spark(40, 9, 4) + spark(41, 25, 2.8),
     d_dance: dr({ r: -12, dx: -4, dy: 3 }) + note(37, 21) + note(9, 13, .75),
@@ -10666,7 +10672,9 @@ const ICN = (() => {
     d_walk: dr({ r: 8, dx: 4, dy: 3 }) + speed,
     d_hug: dr({ dx: -3, dy: 4 }) + heart(38, 11, 4.6) + '<path d="M6 30q-3-6 3-9M42 30q3-6-3-9" />',
     d_create: '<rect x="9" y="9" width="30" height="30" rx="8"/><path d="M24 17v14M17 24h14"/>'
-  };
+  });
+  const DS = {}; const Dfor = m => DS[m] || (DS[m] = (CUR = BODIES[m] || R2B, buildD())); const curM = () => (typeof model !== 'undefined' && BODIES[model]) ? model : 'r2d2';
+  const D = new Proxy({}, { get: (t, k) => Dfor(curM())[k], has: (t, k) => k in Dfor(curM()), ownKeys: () => Reflect.ownKeys(Dfor(curM())), getOwnPropertyDescriptor: (t, k) => ({ value: Dfor(curM())[k], enumerable: true, configurable: true }) });
   /* iconos genéricos (rejilla 24) */
   const face = m => '<circle cx="12" cy="12" r="9"/>' + m;
   const G = {
@@ -10931,7 +10939,7 @@ const ICN = (() => {
     const kc = k.match(/^([0-9#*])\u20E3$/); if (kc) return wrap(`<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><text x="12" y="16.3" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${kc[1]}</text>`);
     return '';
   };
-  const svg = n => { const d = D[n], g = d ? 0 : G[n]; if (!d && !g) return ''; return `<svg class="ic${d ? ' icd' : ''}" viewBox="0 0 ${d ? 48 : 24} ${d ? 48 : 24}" fill="none" stroke="currentColor" stroke-width="${d ? 2.7 : 1.6}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d || g}</svg>`; };
+  const svg = n => { if (n === 'robot') { const b = D.d_bot; return `<svg class="ic icr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`; } const d = D[n], g = d ? 0 : G[n]; if (!d && !g) return ''; return `<svg class="ic${d ? ' icd' : ''}" viewBox="0 0 ${d ? 48 : 24} ${d ? 48 : 24}" fill="none" stroke="currentColor" stroke-width="${d ? 2.7 : 1.6}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d || g}</svg>`; };
   return { D, G, M, SP, GM, svg, special };
 })();
 /* motor: cualquier emoji del texto -> icono (dibujo propio, o dibujo de línea generado del emoji) */
@@ -10981,7 +10989,7 @@ function icnNode(e, btn, first) {
   if (nm && /^d_/.test(nm)) h = ICN.svg(nm);
   if (!h) h = ICN.special(k);
   if (!h && nm) h = ICN.svg(nm);
-  if (h) { icnTpl.innerHTML = h; const s = icnTpl.content.firstChild; s.setAttribute('data-e', e); return s; }
+  if (h) { icnTpl.innerHTML = h; const s = icnTpl.content.firstChild; s.setAttribute('data-e', e); if (nm && (/^d_/.test(nm) || nm === 'robot') && /\bic(d|r)\b/.test(h)) s.setAttribute('data-dn', nm); return s; }
   const u = icnArt(e); if (!u) return null;
   const i = document.createElement('i'); i.className = 'ic icm'; i.setAttribute('data-e', e); i.setAttribute('aria-hidden', 'true');
   i.style.webkitMaskImage = i.style.maskImage = `url(${u})`; return i;
@@ -11038,6 +11046,8 @@ const icnObs = new MutationObserver(recs => {
   }
   if (!icnRaf) icnRaf = requestAnimationFrame(() => { icnRaf = 0; const a = [...icnPend]; icnPend.clear(); a.forEach(n => n.isConnected && icnScan(n)); });
 });
+/* al cambiar de droide, sus dibujos cambian a la silueta de ese droide */
+{ const s0 = setModel; setModel = function (m) { const r = s0.apply(this, arguments); try { icnImg.delete('🤖'); $$('svg[data-dn]').forEach(s => { icnTpl.innerHTML = ICN.svg(s.dataset.dn); const n = icnTpl.content.firstChild; if (!n) return; n.setAttribute('data-e', s.getAttribute('data-e') || ''); n.setAttribute('data-dn', s.dataset.dn); s.replaceWith(n); }); } catch (e) {} return r; }; }
 /* textos que no pueden llevar imagen: diálogos del sistema */
 ['alert', 'confirm', 'prompt'].forEach(fn => { const o = window[fn]; if (o) window[fn] = function (m, ...r) { return o.call(window, icnOn && typeof m === 'string' ? icnStrip(m) : m, ...r); }; });
 /* dibujos de lienzos (mapas, mascota, juegos): emoji -> icono rasterizado */
@@ -12227,7 +12237,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.58). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.59). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
