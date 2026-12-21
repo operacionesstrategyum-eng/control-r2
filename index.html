@@ -1819,10 +1819,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.59</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.60</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.59</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.60</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -6277,22 +6277,51 @@ function drawPet() {
   g.fillStyle = bg[5]; g.fillRect(0, H * 0.68, W, H * 0.32);
   const cx = W / 2, by = H * 0.74, bob = P.sleep ? Math.sin(t) * 2 : Math.sin(t * 2.2) * 5, s = W / 600;
   g.fillStyle = '#0005'; g.beginPath(); g.ellipse(cx, by + 4, 95 * s, 16 * s, 0, 0, 7); g.fill();
-  const dm = (prof && prof.droid) || model || 'r2d2';
+  const dm = MODELS[model] ? model : ((prof && prof.droid) || 'r2d2');
   g.save(); g.translate(cx, by - 10 * s + bob); g.scale(s, s);
+  const eyeC = P.sleep ? '#223' : (P.sick ? '#c33' : null), blink = Math.sin(t * 6) > 0 && !P.sleep;
+  if (dm === 'q5' || dm === 'bb9e') { g.shadowColor = dm === 'q5' ? '#e0b34170' : '#c9d6e570'; g.shadowBlur = 26; }
   if (dm === 'bb8' || dm === 'bb9e') {
-    const body = dm === 'bb8' ? '#f1f1ee' : '#24272d', acc = dm === 'bb8' ? '#ff8a2a' : '#a9b8c9';
-    g.fillStyle = body; g.beginPath(); g.arc(0, -85, 85, 0, 7); g.fill(); g.strokeStyle = acc; g.lineWidth = 14; g.beginPath(); g.arc(0, -85, 42, 0, 7); g.stroke();
-    g.fillStyle = body; g.beginPath(); g.ellipse(0, -172, 52, 34, 0, Math.PI, 0); g.fill(); g.fillStyle = acc; g.fillRect(-52, -175, 104, 8);
-    g.fillStyle = '#111'; g.beginPath(); g.arc(12, -190, 12, 0, 7); g.fill(); g.fillStyle = '#fff8'; g.beginPath(); g.arc(8, -194, 4, 0, 7); g.fill();
+    const b8 = dm === 'bb8', body = b8 ? '#f1f1ee' : '#24272d', acc = b8 ? '#ff8a2a' : '#a9b8c9', det = b8 ? '#b9c0c8' : '#3a3f48';
+    // cuerpo esférico
+    g.fillStyle = body; g.beginPath(); g.arc(0, -85, 85, 0, 7); g.fill();
+    g.strokeStyle = '#0003'; g.lineWidth = 3; g.beginPath(); g.arc(0, -85, 85, 0, 7); g.stroke();
+    g.strokeStyle = acc; g.lineWidth = 14; g.beginPath(); g.arc(0, -85, 42, 0, 7); g.stroke();
+    g.fillStyle = det; g.beginPath(); g.arc(0, -85, 20, 0, 7); g.fill();
+    if (b8) { g.strokeStyle = acc; g.lineWidth = 10; [[-1, 0.9], [1, 0.9]].forEach(([sx]) => { g.beginPath(); g.arc(sx * 62, -85, 28, sx > 0 ? Math.PI * 0.6 : -Math.PI * 0.4, sx > 0 ? Math.PI * 1.4 : Math.PI * 0.4); g.stroke(); }); }
+    else { g.strokeStyle = acc; g.lineWidth = 8; g.beginPath(); g.moveTo(0, -170); g.lineTo(0, -127); g.moveTo(0, -43); g.lineTo(0, 0); g.moveTo(-85, -85); g.lineTo(-42, -85); g.moveTo(42, -85); g.lineTo(85, -85); g.stroke(); }
+    // cabeza
+    if (b8) {
+      g.fillStyle = body; g.beginPath(); g.ellipse(0, -170, 54, 38, 0, Math.PI, 0); g.closePath(); g.fill(); g.fillStyle = acc; g.fillRect(-52, -180, 104, 8); g.fillStyle = det; g.fillRect(-44, -172, 88, 4);
+      g.strokeStyle = '#8a9099'; g.lineWidth = 4; g.beginPath(); g.moveTo(22, -204); g.lineTo(22, -236); g.moveTo(32, -200); g.lineTo(32, -222); g.stroke();
+      g.fillStyle = '#111'; g.beginPath(); g.arc(-6, -192, 13, 0, 7); g.fill(); g.fillStyle = eyeC || '#fff8'; g.beginPath(); g.arc(-10, -196, 4.5, 0, 7); g.fill();
+      g.fillStyle = '#111'; g.beginPath(); g.arc(24, -184, 6, 0, 7); g.fill();
+    } else {
+      g.fillStyle = body; g.beginPath(); g.moveTo(-58, -170); g.lineTo(-40, -215); g.lineTo(40, -215); g.lineTo(58, -170); g.closePath(); g.fill();
+      g.fillStyle = acc; g.fillRect(-56, -180, 112, 7); g.fillStyle = '#8a9099'; g.fillRect(-34, -212, 68, 5);
+      g.fillStyle = '#0b0c0f'; g.beginPath(); g.arc(0, -195, 12, 0, 7); g.fill(); g.fillStyle = eyeC || (blink ? '#ff3b30' : '#7a1a16'); g.beginPath(); g.arc(0, -195, 5, 0, 7); g.fill();
+      g.strokeStyle = '#8a9099'; g.lineWidth = 4; g.beginPath(); g.moveTo(-26, -215); g.lineTo(-26, -232); g.stroke();
+    }
   } else {
-    const body = dm === 'q5' ? '#1b1d22' : '#e9eef5', dome = dm === 'q5' ? '#2a2c33' : '#c9d3df', acc = dm === 'q5' ? '#e0b341' : '#1d6fd6';
+    const q5 = dm === 'q5', body = q5 ? '#1b1d22' : '#e9eef5', dome = q5 ? '#2a2c33' : '#c9d3df', acc = q5 ? '#e0b341' : '#1d6fd6';
     g.fillStyle = dome; g.fillRect(-92, -150, 26, 150); g.fillRect(66, -150, 26, 150);
-    g.fillStyle = body; g.fillRect(-66, -165, 132, 150); g.fillStyle = acc; g.fillRect(-42, -130, 84, 14); g.fillRect(-42, -102, 36, 40); g.fillRect(6, -102, 36, 18);
-    g.fillStyle = dome; g.beginPath(); g.arc(0, -165, 66, Math.PI, 0); g.fill(); g.fillStyle = acc; g.fillRect(-66, -180, 132, 8);
-    g.fillStyle = '#111'; g.beginPath(); g.arc(0, -200, 13, 0, 7); g.fill(); g.fillStyle = P.sleep ? '#223' : (P.sick ? '#c33' : '#3af'); g.beginPath(); g.arc(0, -200, 6, 0, 7); g.fill();
-    g.fillStyle = Math.sin(t * 6) > 0 && !P.sleep ? '#f44' : '#622'; g.beginPath(); g.arc(30, -190, 6, 0, 7); g.fill();
+    g.fillStyle = body; g.fillRect(-66, -165, 132, 150);
+    if (q5) { g.fillStyle = acc; g.fillRect(-40, -140, 14, 90); g.fillRect(-7, -140, 14, 90); g.fillRect(26, -140, 14, 90); g.fillStyle = '#c33'; g.fillRect(-52, -40, 104, 6); }
+    else { g.fillStyle = acc; g.fillRect(-42, -130, 84, 14); g.fillRect(-42, -102, 36, 40); g.fillRect(6, -102, 36, 18); }
+    if (q5) {
+      // cúpula cónica del Q5
+      g.fillStyle = dome; g.beginPath(); g.moveTo(-66, -165); g.lineTo(-40, -228); g.lineTo(40, -228); g.lineTo(66, -165); g.closePath(); g.fill();
+      g.fillStyle = acc; g.fillRect(-66, -180, 132, 8); g.fillRect(-36, -222, 72, 6);
+      g.fillStyle = '#0b0c0f'; g.fillRect(-30, -206, 60, 14); g.fillStyle = eyeC || '#ff3b30'; g.beginPath(); g.arc(14, -199, 5, 0, 7); g.fill();
+      g.fillStyle = blink ? '#e0b341' : '#5a4a1a'; g.beginPath(); g.arc(-34, -190, 5, 0, 7); g.fill();
+    } else {
+      g.fillStyle = dome; g.beginPath(); g.arc(0, -165, 66, Math.PI, 0); g.fill(); g.fillStyle = acc; g.fillRect(-66, -180, 132, 8);
+      g.fillStyle = '#111'; g.beginPath(); g.arc(0, -200, 13, 0, 7); g.fill(); g.fillStyle = eyeC || '#3af'; g.beginPath(); g.arc(0, -200, 6, 0, 7); g.fill();
+      g.fillStyle = blink ? '#f44' : '#622'; g.beginPath(); g.arc(30, -190, 6, 0, 7); g.fill();
+    }
   }
-  if (P.acc && ACCS[P.acc]) { g.font = '64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ACCS[P.acc][0], 0, (dm === 'bb8' || dm === 'bb9e') ? -225 : -262); }
+  g.shadowBlur = 0;
+  if (P.acc && ACCS[P.acc]) { g.font = '64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ACCS[P.acc][0], 0, dm === 'bb8' ? -235 : dm === 'bb9e' ? -255 : dm === 'q5' ? -268 : -262); }
   g.restore();
   // polvo / brillo
   const dust = pMode === 'clean' ? spots : Array.from({ length: Math.round((100 - P.shine) / 12) }, (_, i) => ({ x: 0.41 + (i * 37 % 18) / 100, y: 0.42 + (i * 53 % 24) / 100, r: 0.025, a: 1 }));
@@ -12237,7 +12266,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.59). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.60). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
