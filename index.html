@@ -333,23 +333,23 @@ label.tgl{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:8p
 .osLog{font-family:ui-monospace,monospace;font-size:11.5px;max-height:200px;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px}.osLog small{color:var(--mut)}
 .osP{background:var(--panel2);border-radius:10px;padding:6px 8px;margin:4px 0}
 .rcDays{gap:4px;margin-top:6px}.rcD{flex:1;text-align:center}.rcD input{display:none}.rcD span{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 0;font-weight:700;color:var(--mut)}.rcD input:checked+span{background:var(--blue);color:var(--onblue)}
-/* v1.56 iconos dibujados */
-svg.ic{width:1.3em;height:1.3em;vertical-align:-.3em;flex:0 0 auto;overflow:visible}
-svg.ic.icl{margin-right:.32em}
-svg.ic.icb{width:28px;height:28px;display:inline-block;vertical-align:middle;margin-bottom:2px}
-svg.ic.ico{width:1.5em;height:1.5em}
-h2 svg.ic{width:1.35em;height:1.35em;color:#5fd3f5}
-body.lt h2 svg.ic{color:#1d6fd6}
-nav button svg.ic{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
-#gbar button i.icw{filter:none;opacity:.75}#gbar button i.icw svg{width:25px;height:25px;display:block}
+/* v1.57 iconos dibujados (todos los emojis) */
+.ic{width:1.3em;height:1.3em;vertical-align:-.3em;flex:0 0 auto;overflow:visible;display:inline-block}
+.ic.icm{background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;font-style:normal}
+.ic.icb{width:28px;height:28px;vertical-align:middle;margin-bottom:2px}
+.ic.ico{width:1.5em;height:1.5em}
+h2 .ic{width:1.35em;height:1.35em;color:#5fd3f5}
+body.lt h2 .ic{color:#1d6fd6}
+nav button .ic{width:16px;height:16px;vertical-align:-3px}
+#gbar button i.icw{filter:none;opacity:.75}#gbar button i.icw .ic{width:25px;height:25px;display:block}
 #gbar button.act i.icw{opacity:1}
 body.icons .tile{background:radial-gradient(120% 90% at 50% 20%,#14305a 0%,#0b1a33 60%,#081428 100%);border:2px solid #3fc6f2;box-shadow:0 0 0 1px #3fc6f222,inset 0 0 22px #3fc6f218;color:#fff;border-radius:18px;gap:6px;letter-spacing:.2px}
 body.icons .tile span.icw{font-size:0;line-height:0}
-body.icons .tile span.icw svg{width:66px;height:66px;filter:drop-shadow(0 0 6px #7fdcff55)}
+body.icons .tile span.icw .ic{width:66px;height:66px;filter:drop-shadow(0 0 6px #7fdcff55)}
 body.icons .tile:active{box-shadow:0 0 0 2px #3fc6f2,inset 0 0 26px #3fc6f240}
 body.icons .ggrid .b{background:radial-gradient(120% 90% at 50% 15%,#14305a 0%,#0b1a33 65%,#081428 100%);border:1.5px solid #3fc6f2aa;color:#fff;border-radius:16px}
 body.icons .ggrid .b span.icw{font-size:0;line-height:0;margin-bottom:5px}
-body.icons .ggrid .b span.icw svg{width:42px;height:42px}body.icons .ggrid .b span.icw svg.icd{width:52px;height:52px;margin:-4px 0 -3px}
+body.icons .ggrid .b span.icw .ic{width:42px;height:42px}body.icons .ggrid .b span.icw .ic.icd{width:52px;height:52px;margin:-4px 0 -3px}
 body.icons.lt .tile,body.icons.lt .ggrid .b{background:linear-gradient(180deg,#eef6ff,#dcebfb);color:#0d2a4d;border-color:#2a9fd8}
 </style>
 <script>
@@ -1496,7 +1496,7 @@ window.addEventListener('error', function (e) {
   </section>
   <section class="tab" id="t-tools">
     <div class="card"><h2>🖼️ Iconos dibujados</h2>
-      <p class="hint">Cambia los emojis por dibujos de línea (tarjetas azul marino con borde cian). Apágalo para volver a los emojis.</p>
+      <p class="hint">Cambia todos los emojis de la app por dibujos de línea (tarjetas azul marino con borde cian). Apágalo para volver a los emojis.</p>
       <label class="sw"><span>Usar iconos dibujados</span><input type="checkbox" id="icnTog" checked></label>
     </div>
     <div class="card"><h2>⌨️ Control con teclado</h2>
@@ -1620,10 +1620,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.56</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.57</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.56</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.57</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -10426,7 +10426,7 @@ async function trGoTo() {
 $$('nav button[data-tab="t-tools"]').forEach(b => b.addEventListener('click', () => setTimeout(() => { rcUI(); lnkUI(); ecoCheck(); kbHud(); if (!V3.raf) v3Draw(); }, 30)));
 { const s0 = $('#stopAll').onclick; $('#stopAll').onclick = e => { TR.go = 0; KB.keys.clear(); s0(e); }; }
 
-/* ---------- v1.56 Iconos dibujados: reemplazan los emojis por dibujos de línea propios ---------- */
+/* ---------- v1.56/1.57 Iconos dibujados: reemplazan los emojis por dibujos de línea propios ---------- */
 const ICN = (() => {
   const f = n => +n.toFixed(2);
   /* droide base (rejilla 48) */
@@ -10574,7 +10574,8 @@ const ICN = (() => {
     wave: '<path d="M2.5 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
     volcano: '<path d="M3 20l5.5-9h7L21 20z"/><path d="M10 11l2 2.5 2-2.5M9 7c1-2 0-3 1.5-4.5M15 7c-1-2 0-3-1.5-4.5"/>',
     rainbow: '<path d="M3 17a9 9 0 0 1 18 0M6.5 17a5.5 5.5 0 0 1 11 0M10 17a2 2 0 0 1 4 0"/>',
-    brain: '<circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/>',
+    simon: '<circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/>',
+    brain: '<path d="M12 5.5a3 3 0 0 0-5.5-1A3.5 3.5 0 0 0 4 9a3.5 3.5 0 0 0 .5 6A3.5 3.5 0 0 0 9 19.5a3 3 0 0 0 3 1.5zM12 5.5a3 3 0 0 1 5.5-1A3.5 3.5 0 0 1 20 9a3.5 3.5 0 0 1-.5 6 3.5 3.5 0 0 1-4.5 4.5 3 3 0 0 1-3 1.5M12 5.5V21M8 9.5c1 0 2 .7 2 2M16 9.5c-1 0-2 .7-2 2M7.5 15c1.2 0 2-.5 2.5-1.5M16.5 15c-1.2 0-2-.5-2.5-1.5"/>',
     magnet: '<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0zM5 8h4M15 8h4"/>',
     tornado: '<path d="M3 4.5h18M5 8.5h14M7.5 12.5h9M9.5 16.5h5M11 20.5h2"/>',
     orb: '<circle cx="12" cy="10.5" r="7"/><path d="M6.5 20.5h11l-1.5-3h-8zM9 8a3.5 3.5 0 0 1 3-2"/>',
@@ -10633,6 +10634,49 @@ const ICN = (() => {
     diamond: '<path d="M12 3l8 9-8 9-8-9z"/>',
     wave2: '<path d="M2.5 9c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2.5 15c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
     tlight: '<rect x="7.5" y="2.5" width="9" height="19" rx="3"/><circle cx="12" cy="7" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="17" r="1.8"/>',
+    wink: face('<path d="M8 9.5q1-1 2 0M15 9.5h.01M8.5 14q3.5 3 7 0"/>'),
+    smirk: face('<path d="M9 9.5h.01M15 9.5h.01M9 15q4 .5 6.5-2"/>'),
+    sweat: face('<path d="M8 10q1-1.5 2 0M14 10q1-1.5 2 0M8 14q4 4 8 0M18.5 4.5c1.2 1.6 1.2 2.6 0 3.2-1.2-.6-1.2-1.6 0-3.2z"/>'),
+    tongue: face('<path d="M8 9.5q1-1 2 0M15 9.5h.01M8 13.5h8M10.5 13.5v2a1.5 1.5 0 0 0 3 0v-2"/>'),
+    cool: face('<path d="M5.5 9h13M6.5 9v1.5a2 2 0 0 0 4 0V9M13.5 9v1.5a2 2 0 0 0 4 0V9M9 15.5q3 2 6 0"/>'),
+    calm: face('<path d="M8 10q1 1 2 0M14 10q1 1 2 0M9 14.5q3 2 6 0"/>'),
+    stars: face('<path d="M15 14q-3 3-6 0z"/>') + spark(8.8, 9.5, 2) + spark(15.2, 9.5, 2),
+    dizzy: face('<path d="M7.5 8l2.5 2.5M10 8l-2.5 2.5M14 8l2.5 2.5M16.5 8L14 10.5M10 15.5h4"/>'),
+    sick: face('<path d="M9 9.5h.01M15 9.5h.01M9 15.5h6"/>') + '<path d="M17 2.5v5"/><circle cx="17" cy="8.5" r="1.3"/>',
+    think: face('<path d="M8 9l2-.6M14.5 8.5h1.5M9.5 11.5h.01M15 11.5h.01M10 15.5h4"/>') + '<path d="M6 20.5l3-2.5"/>',
+    grin: face('<path d="M7.5 9l2 1-2 1M16.5 9l-2 1 2 1M7.5 13.5h9a4.5 4.5 0 0 1-9 0z"/>'),
+    huff: face('<path d="M7.5 8.5l2.5 1M16.5 8.5l-2.5 1M9.5 11h.01M14.5 11h.01M9.5 16h5"/>'),
+    yawn: face('<path d="M8 10q1 1 2 0M14 10q1 1 2 0"/><ellipse cx="12" cy="15.5" rx="2" ry="2.5"/>'),
+    wow: face('<path d="M9 9.5h.01M15 9.5h.01"/><circle cx="12" cy="15" r="2.2"/>'),
+    meh: face('<path d="M9 9.5h.01M15 9.5h.01M9 15h6"/>'),
+    worry: face('<path d="M7.5 8.5l2.5-1M16.5 8.5l-2.5-1M9 11h.01M15 11h.01M9 16q3-2 6 0"/>'),
+    halo: face('<path d="M9 10.5q1 1 2 0M13 10.5q1 1 2 0M8.5 14.5q3.5 3 7 0"/>') + '<ellipse cx="12" cy="2.5" rx="5" ry="1.3"/>',
+    hearteyes: face('<path d="M8.5 15q3.5 3 7 0"/>') + heart(8.8, 9.5, 1.6) + heart(15.2, 9.5, 1.6),
+    crazy: face('<circle cx="9" cy="9.5" r="1.8"/><path d="M15 10h.01M8 14q4 3 8 0M12.5 15.6v2"/>'),
+    cry: face('<path d="M8 10q1-1 2 0M14 10q1-1 2 0M9 16.5q3-2.5 6 0M8.5 12v3M15.5 12v3"/>'),
+    ghost: '<path d="M5 20V10a7 7 0 0 1 14 0v10l-2.3-1.8L14.3 20 12 18.2 9.7 20l-2.4-1.8z"/><path d="M9.5 10.5h.01M14.5 10.5h.01M10.5 14h3"/>',
+    devil: face('<path d="M7.5 8l3 1.5M16.5 8l-3 1.5M9.5 11.5h.01M14.5 11.5h.01M8.5 15q3.5 3 7 0"/>') + '<path d="M5.5 6L4.5 2.5l3.5 2M18.5 6l1-3.5-3.5 2"/>',
+    warn: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    shake: '<path d="M2.5 9l4-3.5 3.5 2 3-1.5 4.5 2 4 3M2.5 9l5 6.5 2 1.5M21.5 11l-5.5 5.5-1.5.5M10 11l2.5-2 4 3.5M9.5 17l1.5 1.5M12 15.5l2 2"/>',
+    arm: '<path d="M6 20c-2-4-1-9 2-12l2-3.5a1.8 1.8 0 0 1 3 1.8L11.5 9c2-1 5-.5 6.5 2s1 5-1 6.5c-2.5 2-8 3-11 2.5z"/><path d="M12 13c1.5-1 3-1 4.5.2"/>',
+    swords: '<path d="M4 4l10 10M14 14l-2 3M14 14l3-2M15.5 15.5l3.5 3.5M20 4L10 14M10 14l2 3M10 14l-3-2M8.5 15.5L5 19"/>',
+    fire: '<path d="M12 21c-4 0-6.5-2.6-6.5-6 0-4 3.5-6 4-10.5 3 2 4.5 4.5 4.5 7 1-1 1.5-2 1.5-3.5 2 1.5 3 4.5 3 7 0 3.4-2.5 6-6.5 6z"/><path d="M12 21c-1.6 0-2.7-1-2.7-2.5 0-1.8 1.5-2.6 2.2-4 1.6 1 3.2 2.3 3.2 4 0 1.5-1.1 2.5-2.7 2.5z"/>',
+    torch: '<path d="M7 3h10v4l-3 3v10.5h-4V10L7 7zM7 7h10M12 13v2"/>',
+    plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/>',
+    flower: '<circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.6-4 3.2-4 1.6 0M14.2 10c4-1.6 4 3.2 0 1.6M12 12.2c1.6 4-3.2 4-1.6 0M9.8 10c-4 1.6-4-3.2 0-1.6M12 14v7M12 18c-2-2-4-2-5-1.5"/>',
+    drop: '<path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/>',
+    cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 17.8 8.5 5 5 0 0 1 17 18.5z"/>',
+    unlock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.8-1.2M12 14.5v2.5"/>',
+    door: '<path d="M5 21h14M7 21V3.5h10V21M14 12h.01"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14a6.5 6.5 0 0 1 4 6"/>',
+    mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/>',
+    wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
+    mirror: '<ellipse cx="12" cy="9.5" rx="6" ry="7"/><path d="M12 16.5V21M9 21h6M9.5 6.5l2-2M9.5 10l4.5-4.5"/>',
+    hand2: '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-2.5 0-4-1.2-5.5-3.5L3 14.6a1.5 1.5 0 0 1 2.5-1.6L8 15.5"/><path d="M19.5 3.5l1.5-1M20.5 7h2"/>',
+    bubble: '<path d="M12 4c4.7 0 8.5 2.9 8.5 6.5S16.7 17 12 17c-1 0-2-.1-2.8-.4L5 19l1-3.8C4.5 14 3.5 12.3 3.5 10.5 3.5 6.9 7.3 4 12 4z"/><path d="M5 21.5h.01M3 19.5h.01"/>',
+    moon2: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
     shuffle: '<path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M18 14l3 3-3 3M3 17h3.5c1.7 0 3-1.4 4.2-3M14 8.5c1.1-1 2.3-1.5 3.5-1.5H21M18 4l3 3-3 3"/>'
   };
   /* emoji -> icono */
@@ -10664,65 +10708,187 @@ const ICN = (() => {
   add('🧬', 'dna'); add('⏳ ⌛', 'hourglass'); add('🌙', 'moon'); add('👎', 'thumbd'); add('➖', 'minus'); add('📺', 'tv'); add('🎞️', 'clap');
   add('🗂️ 📁 📂', 'folder'); add('⌨️', 'keyb'); add('💎', 'gem'); add('🎛️ 🎚️', 'sliders'); add('🌱 🪴', 'sprout'); add('🪙', 'coin'); add('↗️', 'ne');
   add('🛍️', 'bag'); add('🧱', 'brick'); add('🔷 🟦', 'diamond'); add('🌊', 'wave2'); add('🪪 📔', 'passport'); add('😱', 'd_scream'); add('🥰', 'd_love');
+  add('😉', 'wink'); add('😏', 'smirk'); add('😅', 'sweat'); add('😜 😝 😛 😋', 'tongue'); add('😎', 'cool'); add('😌 🫡', 'calm'); add('🤩', 'stars');
+  add('😵 😵‍💫', 'dizzy'); add('🤒 🤧 🤕', 'sick'); add('🤔 🧐 🤨', 'think'); add('😆', 'grin'); add('😤', 'huff'); add('🥱', 'yawn'); add('😮 😲 😯 🫢', 'wow');
+  add('😐 😑 😶', 'meh'); add('😨 😰 😟 😕 😔 😞 ☹️ 😣 😩 😬 😥', 'worry'); add('😇', 'halo'); add('😍', 'hearteyes'); add('🤪', 'crazy'); add('😭', 'cry');
+  add('😡 🤬', 'angry'); add('😈', 'devil'); add('👻', 'ghost'); add('🥳', 'party'); add('😹', 'laugh');
+  add('⚠️', 'warn'); add('❌ ✕ ✖️ ❎', 'x'); add('🤝', 'shake'); add('💪 🦾', 'arm'); add('⚔️', 'swords'); add('🔥', 'fire'); add('🔦', 'torch'); add('🔌', 'plug');
+  add('🌸 🌼 🌻 🌺 🌷', 'flower'); add('💧 💦', 'drop'); add('☁️ 🌫️', 'cloud'); add('🔓', 'unlock'); add('🚪', 'door'); add('👤 🧑 🧒 👶', 'user'); add('👥', 'users');
+  add('🔇 🔕', 'mute'); add('🌬️ 💨', 'wind'); add('🪞', 'mirror'); add('👋', 'hand2'); add('💭 🗯️', 'bubble'); add('🗣️ 📣', 'speaker'); add('🌑 🌗 🌙', 'moon');
+  add('👏 🙌 ✌️ 🤟 🙋 🤙 🫳 🙏 🖐 🤚', 'hand'); add('☝️ 👈', 'point'); add('🥇 🥈 🥉 🏅', 'medal'); add('🎆 🎇', 'spark'); add('📧', 'mail'); add('📉', 'chart');
+  add('🛰️', 'sat'); add('🔎', 'mag'); add('🪫', 'battery'); add('⚽', 'ball'); add('🔩', 'wrench'); add('🍀 🌿', 'sprout'); add('🎻 🎷 🥁', 'music'); add('🔭', 'mag');
+  add('↔️ ⇄', 'shuffle'); add('↘️ ↖️', 'ne'); add('↻ 🔃', 'repeat'); add('↺', 'loop'); add('🙈 🙉 🙊', 'd_hide'); add('🦿 🦵', 'run');
   /* contexto: animaciones y juegos con droide propio */
   const SP = { showtime: 'd_show', dance: 'd_dance', lights: 'd_lights', botdown: 'd_down', panic: 'd_panic', confused: 'd_confused', screamrun: 'd_scream', getup: 'd_up' };
-  const GM = { hide: 'd_hide', dream: 'd_dream', jealous: 'd_jealous', disobey: 'd_shh', attention: 'd_attn', tickle: 'd_tickle', loving: 'd_love', bored: 'd_bored', villain: 'd_villain', broken: 'd_broken', rebel: 'd_rebel', jedi: 'd_jedi', dance: 'd_dance', simon: 'brain', maze: 'swirl', emo: 'masks', ppt: 'fist', hyper: 'rocket', repair: 'wrench', message: 'mail', pilot: 'ufo', force: 'spark', destruct: 'boom', light: 'tlight', race: 'watch', code: 'lock', treasure: 'key', freeze: 'snow', truth: 'target', song: 'music', detective: 'mag' };
+  const GM = { hide: 'd_hide', dream: 'd_dream', jealous: 'd_jealous', disobey: 'd_shh', attention: 'd_attn', tickle: 'd_tickle', loving: 'd_love', bored: 'd_bored', villain: 'd_villain', broken: 'd_broken', rebel: 'd_rebel', jedi: 'd_jedi', dance: 'd_dance', simon: 'simon', maze: 'swirl', emo: 'masks', ppt: 'fist', hyper: 'rocket', repair: 'wrench', message: 'mail', pilot: 'ufo', force: 'spark', destruct: 'boom', light: 'tlight', race: 'watch', code: 'lock', treasure: 'key', freeze: 'snow', truth: 'target', song: 'music', detective: 'mag' };
+  const COL = { '🔴': '#ff4b4b', '🟠': '#ff9f2e', '🟡': '#ffd23f', '🟢': '#3fd67a', '🔵': '#3d8bfd', '🟣': '#a66bff', '🟤': '#a5714a', '⚫': '#222', '⚪': '#f2f2f2' };
+  const SQ = { '🟥': '#ff4b4b', '🟧': '#ff9f2e', '🟨': '#ffd23f', '🟩': '#3fd67a', '🟦': '#3d8bfd', '🟪': '#a66bff', '🟫': '#a5714a', '⬛': '#222', '⬜': '#f2f2f2' };
+  const HC = { '❤': '#ff4b6b', '🧡': '#ff9f2e', '💛': '#ffd23f', '💚': '#3fd67a', '💙': '#4aa8ff', '💜': '#a66bff', '🤎': '#a5714a', '🖤': '#bbb', '🤍': '#fff', '💕': '#ff7ab6', '💞': '#ff7ab6', '💗': '#ff7ab6', '💖': '#ff7ab6', '💘': '#ff7ab6', '💔': '#ff4b6b', '💌': '#ff7ab6' };
+  const wrap = (body, cls = '') => `<svg class="ic${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const special = k => {
+    if (COL[k]) return wrap(`<circle cx="12" cy="12" r="7.5" fill="${COL[k]}" stroke="#ffffffcc"/>`, ' icc');
+    if (SQ[k]) return wrap(`<rect x="4.5" y="4.5" width="15" height="15" rx="3" fill="${SQ[k]}" stroke="#ffffffcc"/>`, ' icc');
+    if (HC[k]) return wrap(heart(12, 12, 6).replace('<path ', `<path fill="${HC[k]}33" stroke="${HC[k]}" `) + (k === '💔' ? `<path d="M12 7.8l-1.5 3 2.5 1.5-1 3" stroke="${HC[k]}"/>` : ''), ' icc');
+    const ri = [...k]; if (ri.length === 2 && ri.every(c => c.codePointAt(0) >= 0x1F1E6 && c.codePointAt(0) <= 0x1F1FF)) { const cc = ri.map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 65)).join(''); return wrap(`<path d="M4 21V3.5"/><rect x="4" y="4" width="16" height="11" rx="1.5"/><text x="12" y="12.6" text-anchor="middle" font-size="7.2" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${cc}</text>`, ' icf'); }
+    const kc = k.match(/^([0-9#*])\u20E3$/); if (kc) return wrap(`<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><text x="12" y="16.3" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${kc[1]}</text>`);
+    return '';
+  };
   const svg = n => { const d = D[n], g = d ? 0 : G[n]; if (!d && !g) return ''; return `<svg class="ic${d ? ' icd' : ''}" viewBox="0 0 ${d ? 48 : 24} ${d ? 48 : 24}" fill="none" stroke="currentColor" stroke-width="${d ? 2.7 : 1.6}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d || g}</svg>`; };
-  return { D, G, M, SP, GM, svg };
+  return { D, G, M, SP, GM, svg, special };
 })();
-const ICN_RE = /^\s*((?:\p{Extended_Pictographic}|[▶◀▲▼⏻⛶➕＋➤∞⟲])(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*)/u;
-function icnName(btn, emo) {
-  const k = emo.replace(/\uFE0F/g, '');
-  if (btn) {
+/* motor: cualquier emoji del texto -> icono (dibujo propio, o dibujo de línea generado del emoji) */
+const ICN_G = /(?:[\u{1F1E6}-\u{1F1FF}]{2})|(?:[0-9#*]\uFE0F?\u20E3)|(?:(?![©®™‼⁉])\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])*)*)/gu;
+const ICN_T = /[\u{1F1E6}-\u{1F1FF}\u20E3]|(?![©®™‼⁉])\p{Extended_Pictographic}/u;
+const icnKey = e => e.replace(/\uFE0F/g, '').replace(/[\u{1F3FB}-\u{1F3FF}]/gu, '');
+const icnArtC = new Map(), icnFillRaw = window.CanvasRenderingContext2D ? CanvasRenderingContext2D.prototype.fillText : null;
+function icnArt(e) {
+  if (icnArtC.has(e)) return icnArtC.get(e);
+  let url = null;
+  try {
+    const S = 72, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true });
+    g.font = '56px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; icnFillRaw.call(g, e, S / 2, S / 2 + 3);
+    const d = g.getImageData(0, 0, S, S).data, A = new Float32Array(S * S), L = new Float32Array(S * S);
+    let n = 0, x0 = S, y0 = S, x1 = 0, y1 = 0;
+    for (let i = 0; i < S * S; i++) { const a = d[i * 4 + 3] / 255; A[i] = a; L[i] = a * (.3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2]) / 255; if (a > .1) { n++; const x = i % S, y = (i / S) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (n >= 20) {
+      const E = new Float32Array(S * S);
+      const sob = (F, i) => Math.hypot(F[i - S + 1] + 2 * F[i + 1] + F[i + S + 1] - F[i - S - 1] - 2 * F[i - 1] - F[i + S - 1], F[i + S - 1] + 2 * F[i + S] + F[i + S + 1] - F[i - S - 1] - 2 * F[i - S] - F[i - S + 1]);
+      for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) { const i = y * S + x; E[i] = Math.max(sob(A, i) * 1.1, sob(L, i) * 2); }
+      const o = g.createImageData(S, S), od = o.data;
+      for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+        let m = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const v = E[(y + dy) * S + x + dx]; if (v > m) m = v; }
+        const i = (y * S + x) * 4; od[i] = od[i + 1] = od[i + 2] = 255; od[i + 3] = Math.max(0, Math.min(1, (m - .45) / .5)) * 255;
+      }
+      g.clearRect(0, 0, S, S); g.putImageData(o, 0, 0);
+      const bw = x1 - x0 + 5, bh = y1 - y0 + 5, bs = Math.max(bw, bh), out = document.createElement('canvas'); out.width = out.height = 64;
+      out.getContext('2d').drawImage(c, x0 - 2 - (bs - bw) / 2, y0 - 2 - (bs - bh) / 2, bs, bs, 2, 2, 60, 60);
+      url = out.toDataURL('image/png');
+    }
+  } catch (_) { url = null; }
+  icnArtC.set(e, url); return url;
+}
+function icnName(btn, k, first) {
+  if (btn && first) {
     if (btn.id === 'tileCreate') return 'd_create';
-    if (btn.dataset && btn.dataset.sp && ICN.SP[btn.dataset.sp]) return ICN.SP[btn.dataset.sp];
-    if (btn.dataset && btn.dataset.g && ICN.GM[btn.dataset.g]) return ICN.GM[btn.dataset.g];
+    if (btn.dataset.sp && ICN.SP[btn.dataset.sp]) return ICN.SP[btn.dataset.sp];
+    if (btn.dataset.g && ICN.GM[btn.dataset.g]) return ICN.GM[btn.dataset.g];
   }
   return ICN.M[k] || ICN.M[k.replace(/\u200D.*/, '')] || '';
 }
-function icnFix(el) {
-  if (!el || el.nodeType !== 1 || !el.isConnected || el.closest('svg, textarea, #osOut')) return;
-  /* contenedor de emoji solo (span en tarjetas, i de la barra) */
-  const holder = el.matches('#gbar button') ? el.querySelector('i') : (el.matches('.tile, .ggrid .b') ? el.querySelector(':scope > span') : null);
-  let tn = null;
-  if (holder) { tn = holder.firstChild && holder.firstChild.nodeType === 3 ? holder.firstChild : null; }
-  else {
-    for (let n = el.firstChild; n; n = n.nextSibling) {
-      if (n.nodeType === 3) { if (n.nodeValue.trim()) { tn = n; break; } continue; }
-      if (n.nodeType === 1 && n.tagName === 'SPAN' && !n.children.length && n.textContent.trim() && ICN_RE.test(n.textContent) && n.textContent.trim().length <= 4) { tn = n.firstChild; break; }
-      break;
-    }
-  }
-  if (!tn) return;
-  const m = tn.nodeValue.match(ICN_RE); if (!m) return;
-  const name = icnName(el.closest('button'), m[1]); if (!name) return;
-  const html = ICN.svg(name); if (!html) return;
-  const t = document.createElement('template'); t.innerHTML = html; const s = t.content.firstChild;
-  const rest = tn.nodeValue.slice(m[0].length);
-  if (holder) { holder.textContent = ''; holder.appendChild(s); holder.classList.add('icw'); return; }
-  tn.nodeValue = rest.replace(/^\s+/, '');
-  tn.parentNode.insertBefore(s, tn);
-  if (rest.length && !/^<br/i.test(rest)) s.classList.add('icl');
-  const nx = s.nextSibling && s.nextSibling.nodeType === 3 && !s.nextSibling.nodeValue.trim() ? s.nextSibling.nextSibling : s.nextSibling;
-  if (nx && nx.nodeType === 1 && nx.tagName === 'BR') s.classList.add('icb');
-  else if (!tn.nodeValue && !s.nextSibling) s.classList.add('ico');
+const icnTpl = document.createElement('template');
+function icnNode(e, btn, first) {
+  const k = icnKey(e);
+  let h = '';
+  const nm = icnName(btn, k, first);
+  if (nm && /^d_/.test(nm)) h = ICN.svg(nm);
+  if (!h) h = ICN.special(k);
+  if (!h && nm) h = ICN.svg(nm);
+  if (h) { icnTpl.innerHTML = h; const s = icnTpl.content.firstChild; s.setAttribute('data-e', e); return s; }
+  const u = icnArt(e); if (!u) return null;
+  const i = document.createElement('i'); i.className = 'ic icm'; i.setAttribute('data-e', e); i.setAttribute('aria-hidden', 'true');
+  i.style.webkitMaskImage = i.style.maskImage = `url(${u})`; return i;
 }
-const ICN_SEL = 'button, h2, .tile';
+const ICN_SKIP = 'script,style,textarea,input,select,option,svg,canvas,noscript,[contenteditable],.noicn';
+function icnText(tn) {
+  const v = tn.nodeValue; if (!v || !ICN_T.test(v)) return;
+  const par = tn.parentNode; if (!par || par.nodeType !== 1 || par.closest(ICN_SKIP)) return;
+  const btn = par.closest('button');
+  ICN_G.lastIndex = 0; let m, last = 0, any = false; const frag = document.createDocumentFragment();
+  const lead = btn ? !/\S/.test(icnBefore(btn, tn)) : false;
+  let idx = 0;
+  while ((m = ICN_G.exec(v))) {
+    const node = icnNode(m[0], btn, lead && idx === 0 && !v.slice(0, m.index).trim()); idx++;
+    if (!node) continue;
+    if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index).replace(/[\uFE0F\u200D]/g, '')));
+    frag.appendChild(node); last = m.index + m[0].length; any = true;
+  }
+  if (!any) return;
+  if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last).replace(/^\uFE0F/, '')));
+  const nodes = [...frag.childNodes];
+  par.replaceChild(frag, tn);
+  /* clases de tamaño según contexto */
+  const ics = nodes.filter(n => n.nodeType === 1);
+  if (ics.length === 1 && nodes.length === 1 && par !== btn && /^(SPAN|I|B|EM|DIV)$/.test(par.tagName) && par.childNodes.length === 1) par.classList.add('icw');
+  ics.forEach(s => {
+    let nx = s.nextSibling; while (nx && nx.nodeType === 3 && !nx.nodeValue.trim()) nx = nx.nextSibling;
+    if (nx && nx.nodeType === 1 && nx.tagName === 'BR') s.classList.add('icb');
+  });
+  if (btn && !btn.textContent.trim() && btn.querySelectorAll('.ic').length === 1) ics[0].classList.add('ico');
+}
+function icnBefore(root, tn) { let t = ''; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { if (w.currentNode === tn) break; t += w.currentNode.nodeValue; } return t; }
+function icnStrip(t) { return t.replace(ICN_G, '').replace(/[\uFE0F\u200D]/g, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' '); }
+function icnAttr(el) {
+  if (el.tagName === 'OPTION' || el.tagName === 'OPTGROUP') { const k = el.tagName === 'OPTION' ? 'text' : 'label'; const v = el[k]; if (v && ICN_T.test(v)) el[k] = icnStrip(v); }
+  const ph = el.getAttribute && el.getAttribute('placeholder'); if (ph && ICN_T.test(ph)) el.setAttribute('placeholder', icnStrip(ph));
+}
 function icnScan(root) {
-  if (root.nodeType !== 1) return;
-  if (root.matches && root.matches(ICN_SEL)) icnFix(root);
-  root.querySelectorAll && root.querySelectorAll(ICN_SEL).forEach(icnFix);
+  if (!root) return;
+  if (root.nodeType === 3) { icnText(root); return; }
+  if (root.nodeType !== 1 || root.closest('svg')) return;
+  icnAttr(root);
+  root.querySelectorAll('option,optgroup,[placeholder]').forEach(icnAttr);
+  if (root.closest(ICN_SKIP)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => ICN_T.test(n.nodeValue) ? 1 : 3 });
+  const L = []; while (w.nextNode()) L.push(w.currentNode); L.forEach(icnText);
 }
 let icnOn = localStorage.getItem('r2icons') !== '0';
 const icnPend = new Set(); let icnRaf = 0;
 const icnObs = new MutationObserver(recs => {
   for (const r of recs) {
-    const t = r.target.nodeType === 1 ? r.target : r.target.parentElement; if (!t) continue;
-    const c = t.closest(ICN_SEL); if (c) icnPend.add(c);
-    if (r.addedNodes) r.addedNodes.forEach(n => { if (n.nodeType === 1) icnPend.add(n); });
+    if (r.type === 'characterData') icnPend.add(r.target);
+    else r.addedNodes.forEach(n => icnPend.add(n));
   }
-  if (!icnRaf) icnRaf = requestAnimationFrame(() => { icnRaf = 0; const a = [...icnPend]; icnPend.clear(); a.forEach(icnScan); });
+  if (!icnRaf) icnRaf = requestAnimationFrame(() => { icnRaf = 0; const a = [...icnPend]; icnPend.clear(); a.forEach(n => n.isConnected && icnScan(n)); });
 });
+/* textos que no pueden llevar imagen: diálogos del sistema */
+['alert', 'confirm', 'prompt'].forEach(fn => { const o = window[fn]; if (o) window[fn] = function (m, ...r) { return o.call(window, icnOn && typeof m === 'string' ? icnStrip(m) : m, ...r); }; });
+/* dibujos de lienzos (mapas, mascota, juegos): emoji -> icono rasterizado */
+const icnImg = new Map();
+function icnRaster(e) {
+  const k = icnKey(e); if (icnImg.has(k)) return icnImg.get(k);
+  const nm = ICN.M[k] || ''; let h = ICN.special(k) || (nm ? ICN.svg(nm) : '');
+  let r = null;
+  if (h) {
+    const im = new Image(); r = { img: im, ok: false, col: /\bicc\b/.test(h) };
+    h = h.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ').replace(/currentColor/g, '#fff');
+    im.onload = () => { r.ok = true; }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h);
+  }
+  const u = icnArt(e);
+  if (u) { const im2 = new Image(); im2.src = u; r = r || { img: null, ok: false }; r.art = im2; }
+  icnImg.set(k, r); return r;
+}
+const icnTint = document.createElement('canvas');
+if (window.CanvasRenderingContext2D) {
+  const P = CanvasRenderingContext2D.prototype, oFill = icnFillRaw;
+  P.fillText = function (t, x, y, mw) {
+    if (!icnOn || typeof t !== 'string' || !ICN_T.test(t)) return oFill.call(this, t, x, y, mw);
+    const parts = []; let last = 0, m; ICN_G.lastIndex = 0;
+    while ((m = ICN_G.exec(t))) { if (m.index > last) parts.push([0, t.slice(last, m.index)]); parts.push([1, m[0]]); last = m.index + m[0].length; }
+    if (last < t.length) parts.push([0, t.slice(last)]);
+    const fs = parseFloat((this.font.match(/([\d.]+)px/) || [0, 16])[1]), sz = fs * 1.05;
+    const wOf = p => p[0] ? sz : this.measureText(p[1].replace(/[\uFE0F\u200D]/g, '')).width;
+    const total = parts.reduce((a, p) => a + wOf(p), 0);
+    const al = this.textAlign, bl = this.textBaseline, dir = this.direction;
+    let sx = al === 'center' ? x - total / 2 : (al === 'right' || al === 'end') ? x - total : x;
+    const cy = bl === 'middle' ? y : bl === 'top' || bl === 'hanging' ? y + fs / 2 : bl === 'bottom' || bl === 'ideographic' ? y - fs / 2 : y - fs * .36;
+    this.save(); this.textAlign = 'left';
+    for (const p of parts) {
+      if (!p[0]) { oFill.call(this, p[1].replace(/[\uFE0F\u200D]/g, ''), sx, y); sx += wOf(p); continue; }
+      const r = icnRaster(p[1]); const src = r && (r.ok ? r.img : r.art && r.art.complete && r.art.naturalWidth ? r.art : null);
+      if (!src) { oFill.call(this, p[1], sx, y); sx += sz; continue; }
+      let col = typeof this.fillStyle === 'string' ? this.fillStyle : '#fff';
+      const hx = /^#([0-9a-f]{3,8})$/i.exec(col); if (hx) { let h = hx[1]; if (h.length < 6) h = h.split('').map(c => c + c).join(''); const lum = (parseInt(h.slice(0, 2), 16) * .3 + parseInt(h.slice(2, 4), 16) * .59 + parseInt(h.slice(4, 6), 16) * .11) / 255; if (lum < .35) col = '#fff'; }
+      if (r.ok && r.col) this.drawImage(src, sx, cy - sz / 2, sz, sz);
+      else {
+        const T = icnTint, px = Math.max(16, Math.ceil(sz * 2)); T.width = T.height = px; const tg = T.getContext('2d');
+        tg.drawImage(src, 0, 0, px, px); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = col; tg.fillRect(0, 0, px, px);
+        this.shadowColor = '#0009'; this.shadowBlur = Math.max(2, sz * .08); this.drawImage(T, sx, cy - sz / 2, sz, sz); this.shadowBlur = 0;
+      }
+      sx += sz;
+    }
+    this.restore(); this.textBaseline = bl; this.direction = dir;
+  };
+}
 function icnStart() { document.body.classList.add('icons'); icnScan(document.body); icnObs.observe(document.body, { childList: true, subtree: true, characterData: true }); }
 if (icnOn) icnStart();
 $('#icnTog').checked = icnOn;
@@ -10999,7 +11165,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.56). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.57). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
