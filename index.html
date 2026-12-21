@@ -1576,7 +1576,7 @@ window.addEventListener('error', function (e) {
       <label class="sw"><span>Activar ahorro automático</span><input type="checkbox" id="ecoOn" checked></label><div id="ecoSt" class="hint"></div>
     </div>
     <div class="card"><h2>🧊 Vista 3D interactiva</h2>
-      <p class="hint">Arrastra para girar. Muestra en vivo la cabeza, las luces y la postura de R2.</p>
+      <p class="hint">Arrastra para girar. Muestra en vivo la cabeza, las luces y la postura de tu droide.</p>
       <canvas id="v3Cv" width="600" height="420" style="width:100%;border-radius:14px;background:radial-gradient(circle at 50% 40%,#1b2540,#05070f);touch-action:none"></canvas>
       <div class="row" style="margin-top:6px"><button class="b" id="v3Auto">🔄 Giro automático</button><button class="b" id="v3Reset">🎯 Centrar</button></div>
     </div>
@@ -1819,10 +1819,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.60</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.61</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.60</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.61</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -1912,6 +1912,7 @@ const MODELS = {
 };
 let model = localStorage.getItem('r2model') || '';
 const MD = () => MODELS[model] || MODELS.r2d2;
+const DCOL = () => ({ r2d2: { body: '#e8edf5', acc: '#2f63c9', dome: '#c9d1de', bb: 0 }, q5: { body: '#2a2d34', acc: '#e0b341', dome: '#3a3e47', bb: 0 }, bb8: { body: '#f1f1ee', acc: '#ff8a2a', dome: '#f1f1ee', det: '#b9c0c8', bb: 1 }, bb9e: { body: '#2a2e35', acc: '#a9b8c9', dome: '#30353e', det: '#3d434d', bb: 1 } })[MODELS[model] ? model : 'r2d2'];
 /* BB-8 usa el protocolo Sphero API v1 (más antiguo) */
 const UUID1 = {
   radio: '22bb746f-2bb0-7554-2d6f-726568705327', antiDos: '22bb746f-2bbd-7554-2d6f-726568705327',
@@ -7991,7 +7992,7 @@ function mapFrame(cv, pts) {
   const sc = Math.min(W / (b.x1 - b.x0), H / (b.y1 - b.y0), 400), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
   return { W, H, sc, tp: (x, y) => [W / 2 + (x - cx) * sc, H / 2 - (y - cy) * sc], fromPx: (px, py) => [cx + (px - W / 2) / sc, cy - (py - H / 2) / sc] };
 }
-function drawR2(g, tp, s) { const [x, y] = tp(odo.x, odo.y), a = (odo.yaw + odo.off) * Math.PI / 180; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#fff'; g.strokeStyle = '#1d6fd6'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -16 * s); g.lineTo(11 * s, 12 * s); g.lineTo(-11 * s, 12 * s); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+function drawR2(g, tp, s) { const [x, y] = tp(odo.x, odo.y), a = (odo.yaw + odo.off) * Math.PI / 180; g.save(); g.translate(x, y); g.rotate(a); { const C = DCOL(); g.fillStyle = C.body; g.strokeStyle = C.acc; } g.lineWidth = 3; g.beginPath(); g.moveTo(0, -16 * s); g.lineTo(11 * s, 12 * s); g.lineTo(-11 * s, 12 * s); g.closePath(); g.fill(); g.stroke(); g.restore(); }
 function emo(g, e, x, y, size) { g.fillStyle = '#fff'; g.font = size + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, x, y); g.textBaseline = 'alphabetic'; }
 function drawSmap(replay) {
   const cv = $('#smCv'); if (!cv) return;
@@ -8234,8 +8235,8 @@ function drawPup() {
   const da = pupDome * Math.PI / 180; g.fillStyle = '#4aa8ff'; g.beginPath(); g.arc(G.cx + Math.sin(da) * G.ring, G.cy - Math.cos(da) * G.ring, 16 * s, 0, 7); g.fill();
   if (pupA) { const rx = G.cx + (odo.x - pupA.x) * G.sc, ry = G.cy - (odo.y - pupA.y) * G.sc; g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(rx, ry, 22 * s, 0, 7); g.fill(); }
   const px = G.cx + pupP.x * G.sc, py = G.cy - pupP.y * G.sc;
-  g.fillStyle = '#e8eef7'; g.strokeStyle = '#1d6fd6'; g.lineWidth = 4 * s; g.beginPath(); g.arc(px, py, 30 * s, 0, 7); g.fill(); g.stroke();
-  g.fillStyle = '#1d6fd6'; g.beginPath(); g.arc(px + Math.sin(da) * 16 * s, py - Math.cos(da) * 16 * s, 8 * s, 0, 7); g.fill();
+  const DC = DCOL(); g.fillStyle = DC.body; g.strokeStyle = DC.acc; g.lineWidth = 4 * s; g.beginPath(); g.arc(px, py, 30 * s, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = DC.acc; g.beginPath(); g.arc(px + Math.sin(da) * 16 * s, py - Math.cos(da) * 16 * s, 8 * s, 0, 7); g.fill();
   g.fillStyle = '#9ab'; g.font = `${14 * s}px sans-serif`; g.textAlign = 'center'; g.fillText(pupTok ? '🎭 R2 imita a la marioneta (fantasma = R2 real)' : 'Toca "Empezar"', G.cx, G.H - 12 * s);
 }
 function pupPt(e) { const cv = $('#pupCv'), r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; }
@@ -9569,7 +9570,7 @@ function stDrawSim(x, y, h, dome, col, holo, logic, trail, t) {
   for (let i = -6; i <= 6; i++) { g.beginPath(); g.moveTo(X(cx + i * 0.25), 0); g.lineTo(X(cx + i * 0.25), H); g.stroke(); g.beginPath(); g.moveTo(0, Y(cy + i * 0.25)); g.lineTo(W, Y(cy + i * 0.25)); g.stroke(); }
   g.strokeStyle = '#f5a142'; g.lineWidth = 3; g.beginPath(); trail.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.lineTo(X(x), Y(y)); g.stroke();
   const px = X(x), py = Y(y), a = h * Math.PI / 180, da = (h + dome) * Math.PI / 180;
-  g.shadowColor = col; g.shadowBlur = 25; g.fillStyle = '#dfe6f3'; g.beginPath(); g.arc(px, py, 22, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.shadowColor = col; g.shadowBlur = 25; g.fillStyle = DCOL().body; g.beginPath(); g.arc(px, py, 22, 0, 7); g.fill(); g.shadowBlur = 0; g.strokeStyle = DCOL().acc; g.lineWidth = 3; g.stroke();
   g.fillStyle = col; g.beginPath(); g.arc(px, py, 13, 0, 7); g.fill();
   g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.sin(a) * 34, py - Math.cos(a) * 34); g.stroke();
   g.fillStyle = holo ? '#9fe8ff' : '#223'; g.beginPath(); g.arc(px + Math.sin(da) * 15, py - Math.cos(da) * 15, 6, 0, 7); g.fill();
@@ -10568,31 +10569,56 @@ function ecoCheck() {
 setInterval(ecoCheck, 20000); $('#ecoOn').onchange = ecoCheck;
 // ---------- vista 3D interactiva (render por software) ----------
 const V3 = { yaw: 2.6, pitch: 0.25, auto: false, raf: 0, mesh: null };
-function v3Mesh() {
+function v3Mesh(m) {
   const T = []; const tri = (a, b, c, col, part) => T.push([a, b, c, col, part || 'body']);
   const quad = (a, b, c, d, col, part) => { tri(a, b, c, col, part); tri(a, c, d, col, part); };
   const box = (x0, y0, z0, x1, y1, z1, col, part) => { const p = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
     [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]].forEach(f => quad(p[f[0]], p[f[1]], p[f[2]], p[f[3]], col, part)); };
-  const N = 18, R = 10;
+  const C = { r2d2: { body: '#e8edf5', acc: '#2f63c9', dome: '#c9d1de' }, q5: { body: '#2a2d34', acc: '#e0b341', dome: '#3a3e47' }, bb8: { body: '#f1f1ee', acc: '#ff8a2a', dome: '#f1f1ee', det: '#b9c0c8' }, bb9e: { body: '#2a2e35', acc: '#a9b8c9', dome: '#30353e', det: '#3d434d' } }[m] || {};
+  const N = 18;
+  if (m === 'bb8' || m === 'bb9e') {
+    // cuerpo esférico: anillos de color alrededor de 6 ejes
+    const RB = 12, YB = 12, LA = 20, LO = 36, ax = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]];
+    const colAt = n => { for (const v of ax) { const d = n[0] * v[0] + n[1] * v[1] + n[2] * v[2], ang = Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI; if (ang < 13) return C.det; if (ang < 30 && ang > 19) return C.acc; } if (m === 'bb9e') { for (const v of ax.slice(0, 4)) { if (Math.abs(n[1]) < 0.09 && Math.abs(n[0] * v[0] + n[2] * v[2]) > 0.75) return C.acc; } } return C.body; };
+    for (let j = 0; j < LA; j++) for (let i = 0; i < LO; i++) { const t0 = -Math.PI / 2 + j / LA * Math.PI, t1 = -Math.PI / 2 + (j + 1) / LA * Math.PI, a0 = i / LO * Math.PI * 2, a1 = (i + 1) / LO * Math.PI * 2;
+      const S = (t, a) => [Math.sin(a) * Math.cos(t) * RB, YB + Math.sin(t) * RB, Math.cos(a) * Math.cos(t) * RB], tm = (t0 + t1) / 2, am = (a0 + a1) / 2, n = [Math.sin(am) * Math.cos(tm), Math.sin(tm), Math.cos(am) * Math.cos(tm)];
+      quad(S(t0, a0), S(t0, a1), S(t1, a1), S(t1, a0), colAt(n), 'body'); }
+    // cabeza
+    if (m === 'bb8') { const RH = 7.5, YH = 24.6; for (let j = 0; j < 5; j++) for (let i = 0; i < N; i++) { const t0 = j / 5 * Math.PI / 2, t1 = (j + 1) / 5 * Math.PI / 2, a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, S = (t, a) => [Math.sin(a) * Math.cos(t) * RH, YH + Math.sin(t) * RH * 0.85, Math.cos(a) * Math.cos(t) * RH];
+        const col = j === 0 ? C.acc : j === 1 && (i === 0 || i === N - 1) ? 'EYE' : C.dome; quad(S(t0, a0), S(t0, a1), S(t1, a1), S(t1, a0), col, 'dome'); }
+      for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2; tri([0, YH, 0], [Math.sin(a1) * RH, YH, Math.cos(a1) * RH], [Math.sin(a0) * RH, YH, Math.cos(a0) * RH], C.det, 'dome'); }
+      box(1.6, 30, -0.3, 2.1, 35, 0.3, '#8a9099', 'dome'); box(-1.8, 29.5, 2, -1.4, 33, 2.4, '#8a9099', 'dome'); box(-1, 26.4, 6.6, 1, 28, 7.6, 'HOLO', 'dome');
+    } else { const YH = 24.2, H2 = 7, R0 = 8.2, R1 = 5.4; for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, P = (a, y, r) => [Math.sin(a) * r, y, Math.cos(a) * r];
+        quad(P(a0, YH, R0), P(a1, YH, R0), P(a1, YH + 1.2, R0 - .45), P(a0, YH + 1.2, R0 - .45), C.acc, 'dome');
+        const front = i === 0 || i === N - 1; quad(P(a0, YH + 1.2, R0 - .45), P(a1, YH + 1.2, R0 - .45), P(a1, YH + H2, R1), P(a0, YH + H2, R1), front ? 'EYE' : C.dome, 'dome');
+        tri([0, YH + H2, 0], P(a0, YH + H2, R1), P(a1, YH + H2, R1), C.acc, 'dome'); tri([0, YH, 0], P(a1, YH, R0), P(a0, YH, R0), C.det, 'dome'); }
+      box(-2.6, 31, -0.3, -2.1, 34, 0.3, '#8a9099', 'dome'); box(-3.5, 25.8, 7, -1.8, 27, 7.9, 'LOGIC', 'dome'); }
+    return T;
+  }
+  const q5 = m === 'q5', R = 10;
   for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, P = (a, y) => [Math.sin(a) * R, y, Math.cos(a) * R];
-    const front = Math.cos((a0 + a1) / 2) > 0.55; quad(P(a0, 4), P(a1, 4), P(a1, 30), P(a0, 30), i % 3 === 0 ? '#2f63c9' : '#e8edf5');
-    if (front) { quad(P(a0, 18), P(a1, 18), P(a1, 22), P(a0, 22), '#2f63c9'); }
+    const front = Math.cos((a0 + a1) / 2) > 0.55; quad(P(a0, 4), P(a1, 4), P(a1, 30), P(a0, 30), (q5 ? i % 2 === 0 && front : i % 3 === 0) ? C.acc : C.body);
+    if (front) { quad(P(a0, q5 ? 8 : 18), P(a1, q5 ? 8 : 18), P(a1, q5 ? 9.5 : 22), P(a0, q5 ? 9.5 : 22), q5 ? '#c33' : C.acc); }
     tri([0, 4, 0], P(a1, 4), P(a0, 4), '#9aa5b8'); }
-  const LAT = 5; for (let j = 0; j < LAT; j++) for (let i = 0; i < N; i++) { const t0 = j / LAT * Math.PI / 2, t1 = (j + 1) / LAT * Math.PI / 2, a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, S = (t, a) => [Math.sin(a) * Math.cos(t) * R, 30 + Math.sin(t) * R, Math.cos(a) * Math.cos(t) * R];
-    const col = j === 1 && i % 3 === 1 ? '#2f63c9' : j === 2 && (i % 6 === 0) ? '#2f63c9' : '#c9d1de'; quad(S(t0, a0), S(t0, a1), S(t1, a1), S(t1, a0), j === 1 && (i === 0 || i === N - 1) ? 'EYE' : col, 'dome'); }
-  box(-1.4, 35.5, 9.2, 1.4, 37.5, 10.6, 'HOLO', 'dome'); box(-3, 33, 8.6, 3, 34.6, 10.2, 'LOGIC', 'dome');
-  [-1, 1].forEach(s => { box(s * 10.5, 2, -3, s * 14.5, 29, 3, '#e8edf5', 'leg'); box(s * 10, -2, -6, s * 15, 2, 6, '#c9d1de', 'leg'); box(s * 14.5, 20, -2, s * 15.5, 28, 2, '#2f63c9', 'leg'); });
-  box(-2.5, -2, -12, 2.5, 6, -6, '#c9d1de', 'mid');
+  const LAT = 5; for (let j = 0; j < LAT; j++) for (let i = 0; i < N; i++) { const t0 = j / LAT * Math.PI / 2, t1 = (j + 1) / LAT * Math.PI / 2, a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2;
+    const S = q5 ? (t, a) => { const f = t / (Math.PI / 2), r = R * (1 - 0.42 * f); return [Math.sin(a) * r, 30 + f * 9, Math.cos(a) * r]; } : (t, a) => [Math.sin(a) * Math.cos(t) * R, 30 + Math.sin(t) * R, Math.cos(a) * Math.cos(t) * R];
+    const col = q5 ? (j === 0 ? C.acc : j === 4 ? C.acc : C.dome) : (j === 1 && i % 3 === 1 ? C.acc : j === 2 && (i % 6 === 0) ? C.acc : C.dome);
+    quad(S(t0, a0), S(t0, a1), S(t1, a1), S(t1, a0), (q5 ? j === 2 : j === 1) && (i === 0 || i === N - 1) ? 'EYE' : col, 'dome'); }
+  if (q5) { for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2, r = R * 0.58; tri([0, 39, 0], [Math.sin(a0) * r, 39, Math.cos(a0) * r], [Math.sin(a1) * r, 39, Math.cos(a1) * r], C.dome, 'dome'); }
+    box(-1.2, 32, 8.6, 1.2, 33.6, 9.9, 'HOLO', 'dome'); box(4, 31.5, 7.4, 6.5, 33, 8.8, 'LOGIC', 'dome'); }
+  else { box(-1.4, 35.5, 9.2, 1.4, 37.5, 10.6, 'HOLO', 'dome'); box(-3, 33, 8.6, 3, 34.6, 10.2, 'LOGIC', 'dome'); }
+  [-1, 1].forEach(s => { box(s * 10.5, 2, -3, s * 14.5, 29, 3, C.body, 'leg'); box(s * 10, -2, -6, s * 15, 2, 6, C.dome, 'leg'); box(s * 14.5, 20, -2, s * 15.5, 28, 2, C.acc, 'leg'); });
+  box(-2.5, -2, -12, 2.5, 6, -6, C.dome, 'mid');
   return T;
 }
 function v3Draw() {
   const cv = $('#v3Cv'); if (!cv || !cv.offsetParent) { V3.raf = 0; return; } V3.raf = requestAnimationFrame(v3Draw); if (V3.auto) V3.yaw += 0.01;
-  const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H); if (!V3.mesh) V3.mesh = v3Mesh();
-  const dome = -(odo.dome || 0) * Math.PI / 180, cy = Math.cos(V3.yaw), sy = Math.sin(V3.yaw), cp = Math.cos(V3.pitch), sp = Math.sin(V3.pitch), tri3 = stance === 1;
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H); const v3m = MODELS[model] ? model : 'r2d2', isBB = v3m === 'bb8' || v3m === 'bb9e'; if (!V3.mesh || V3.mm !== v3m) { V3.mesh = v3Mesh(v3m); V3.mm = v3m; }
+  const dome = -(odo.dome || 0) * Math.PI / 180, cy = Math.cos(V3.yaw), sy = Math.sin(V3.yaw), cp = Math.cos(V3.pitch), sp = Math.sin(V3.pitch), tri3 = isBB || stance === 1;
   const lean = tri3 ? 0 : -0.12, cl = Math.cos(lean), sl = Math.sin(lean);
   const xf = (p, part) => { let [x, y, z] = p; if (part === 'dome') { const c = Math.cos(dome), s = Math.sin(dome); [x, z] = [x * c + z * s, -x * s + z * c]; }
     if (part !== 'leg') { const y2 = y - 2; [y, z] = [y2 * cl - z * sl + 2, y2 * sl + z * cl]; }
-    y -= 18; let X = x * cy + z * sy, Z = -x * sy + z * cy; let Y = y * cp - Z * sp; Z = y * sp + Z * cp; const f = 520 / (Z + 95); return [W / 2 + X * f * 1.12, H / 2 + 10 - Y * f * 1.12, Z]; };
+    y -= isBB ? 15 : 18; let X = x * cy + z * sy, Z = -x * sy + z * cy; let Y = y * cp - Z * sp; Z = y * sp + Z * cp; const f = 520 / (Z + 95); return [W / 2 + X * f * 1.12, H / 2 + 10 - Y * f * 1.12, Z]; };
   const L = [0.4, 0.7, 0.6], css = a => `rgb(${a[0]},${a[1]},${a[2]})`;
   const fr = LEDST.f, out = [];
   V3.mesh.forEach(([a, b, c, col, part]) => { if (part === 'mid' && !tri3) return; const A = xf(a, part), B = xf(b, part), C = xf(c, part);
@@ -10604,7 +10630,7 @@ function v3Draw() {
   out.sort((p, q) => q[0] - p[0]);
   g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(W / 2, H * 0.9, 150, 26, 0, 0, 7); g.fill();
   out.forEach(([, A, B, C, col, glow]) => { g.fillStyle = css(col); g.strokeStyle = css(col); g.shadowBlur = glow ? 18 : 0; g.shadowColor = css(col); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill(); g.stroke(); });
-  g.shadowBlur = 0; g.fillStyle = '#9aa7c2'; g.font = '16px sans-serif'; g.fillText((bt.connected ? '🟢 En vivo' : bt.demo ? '🧪 Simulación' : '⚪ Sin conexión') + ' · cabeza ' + Math.round(odo.dome || 0) + '° · ' + (tri3 ? 'tres patas' : 'dos patas'), 12, 24);
+  g.shadowBlur = 0; g.fillStyle = '#9aa7c2'; g.font = '16px sans-serif'; g.fillText((bt.connected ? '🟢 En vivo' : bt.demo ? '🧪 Simulación' : '⚪ Sin conexión') + ' · ' + MD().name + ' · cabeza ' + Math.round(odo.dome || 0) + '°' + (isBB ? '' : ' · ' + (tri3 ? 'tres patas' : 'dos patas')), 12, 24);
 }
 { const cv = $('#v3Cv'); let d = null; cv.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY, V3.yaw, V3.pitch]; V3.auto = false; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', e => { if (!d) return; V3.yaw = d[2] + (e.clientX - d[0]) * 0.01; V3.pitch = Math.max(-0.3, Math.min(1.2, d[3] + (e.clientY - d[1]) * 0.01)); }); cv.addEventListener('pointerup', () => d = null); cv.addEventListener('pointercancel', () => d = null); }
 $('#v3Auto').onclick = () => { V3.auto = !V3.auto; }; $('#v3Reset').onclick = () => { V3.yaw = 2.6; V3.pitch = 0.25; };
@@ -12266,7 +12292,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.60). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.61). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
