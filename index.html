@@ -481,7 +481,7 @@ window.addEventListener('error', function (e) {
     </div>
     <div class="card" style="border-color:#ff8a3a">
       <h2>🛡️ Anti-choques</h2>
-      <div class="sw"><span>🛑 Freno automático cerca de objetos</span><input type="checkbox" id="obBrake" checked></div>
+      <div class="sw"><span>🛑 Freno automático (al chocar y cerca de objetos marcados)</span><input type="checkbox" id="obBrake" checked></div>
       <div class="sw"><span>💥 Detectar choques y marcarlos en el mapa</span><input type="checkbox" id="obDetect" checked></div>
       <p class="hint">R2 no tiene cámara ni sensores de distancia. Por eso <b>tú le enseñas tu cuarto</b>: elige un objeto y tócalo en el <b>Mapa</b> donde está (el punto verde es donde empezó R2). Cuando R2 choca con algo, lo marca solo con 💥. Luego los verás en la vista de <b>Ojos</b> con su distancia, y R2 frenará antes de chocar.</p>
       <div class="scanCard">
@@ -1821,10 +1821,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.65</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.66</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.65</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.66</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -2130,7 +2130,7 @@ async function connect(showAll = false, reuseDev = null) {
     await sleep(600);
     cmd.volume(+$('#vol').value);
     cmd.battery();
-    send(24, 17, [1, 90, 130, 90, 130, 50]);          // detección de choques (acelerómetro)
+    send(24, 17, [1, 70, 70, 100, 100, 40]);          // detección de choques (acelerómetro): método, umbral X, umbral Y, velocidad X, velocidad Y, pausa
     if (!MD().map9e && typeof sensStart === 'function') setTimeout(() => { if (bt.connected) sensStart(); }, 1500);
     if (MD().map9e) { stance = 1; cmd.front(0, 120, 255); cmd.holo(255); }
     toast('¡' + MD().name + ' conectado! ' + MD().emo + (MD().map9e ? ' (sin cabeza móvil, patas ni bocina)' : ''));
@@ -12244,6 +12244,52 @@ const EMO_RX = /\p{Extended_Pictographic}/u;
   return [res[0], out, res[2], res[3]];
 }; }
 
+/* ---------- v1.66 Anti-choques que de verdad frena ---------- */
+const CRASH = { t: 0, dir: 0, stallN: 0, n: 0 };
+function crashCfg() {            // detección de choques del droide (orden correcto de la API v2; BB-8 se traduce a v1)
+  if (!bt.connected) return;
+  send(24, 17, [1, 70, 70, 100, 100, 40]);
+}
+{ const _vt = v1Translate; v1Translate = function (did, cid, data) {
+  if (did === 24 && cid === 17) return buildV1(0x02, 0x12, [data[0], data[1], data[3], data[2], data[4], data[5]]).pkt;
+  return _vt(did, cid, data);
+}; }
+{ const _ac = antiCrash; antiCrash = function (speed, deg) {
+  if (speed && (!$('#obBrake') || $('#obBrake').checked) && Date.now() - CRASH.t < 1700) {
+    const dir = (speed < 0 ? deg + 180 : deg) + odo.off;
+    if (Math.abs(angDiff(dir, CRASH.dir)) < 75) {
+      if (Date.now() - lastWarn > 1500) { lastWarn = Date.now(); toast('🛑 Freno anti-choques: hay algo enfrente. Retrocede o gira.'); }
+      return 0;
+    }
+  }
+  return _ac(speed, deg);
+}; }
+{ const _oc = onCollision; onCollision = function () {
+  const now = Date.now(), moving = odo.spd > 0;
+  if (moving && now - CRASH.t > 900 && (!$('#obBrake') || $('#obBrake').checked)) {
+    CRASH.t = now; CRASH.n++; CRASH.dir = ((odo.back ? lastHeading + 180 : lastHeading) + odo.off + 360) % 360;
+    for (let i = queue.length - 1; i >= 0; i--) if (queue[i].key === 'drive') queue.splice(i, 1);   // borrar órdenes de avanzar pendientes
+    sendFirst(DID.drive, 7, [0, ...u16(lastHeading), 0]); odoCmd(0, lastHeading, false);
+    if (!$('#obDetect') || !$('#obDetect').checked) {     // si no se marca en el mapa, igual retrocede un poquito
+      const h = lastHeading, back = !odo.back; setTimeout(() => cmd.roll(back ? -70 : 70, h), 150); setTimeout(() => cmd.roll(0, h), 550);
+      toast('🛑 ¡Choque! R2 frenó y retrocedió');
+    }
+  }
+  return _oc.apply(this, arguments);
+}; }
+/* respaldo con los sensores en vivo: golpe brusco o atascado contra algo */
+if (typeof sensAnalyze === 'function') { const _sa = sensAnalyze; sensAnalyze = function (dt) {
+  const r = _sa.apply(this, arguments);
+  try {
+    const now = Date.now(), am = Math.hypot(SENS.ax, SENS.ay, SENS.az), jolt = Math.abs(am - 1);
+    if (odo.spd > 40 && now - lastCmdT < 1500 && jolt > 0.9 && now - CRASH.t > 1200) { log('💥 Golpe detectado por el acelerómetro (' + jolt.toFixed(2) + ' g)'); onCollision(); }
+    else if (odo.spd > 90 && now - steadySince > 900 && SENS.mpsN >= 3 && SENS.spd < 0.04) { if (++CRASH.stallN >= 4 && now - CRASH.t > 2000) { CRASH.stallN = 0; log('💥 R2 está atascado contra algo'); onCollision(); } }
+    else CRASH.stallN = 0;
+  } catch (e) {}
+  return r;
+}; }
+setInterval(() => { if (bt.connected && Date.now() - (CRASH.cfgT || 0) > 30000) { CRASH.cfgT = Date.now(); crashCfg(); } }, 3000);
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12516,7 +12562,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.65). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.66). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
