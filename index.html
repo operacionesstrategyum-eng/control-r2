@@ -395,6 +395,7 @@ body.ckFullOn nav,body.ckFullOn .gbar{display:none!important}
 .tmDays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .tmDays .b{padding:8px 4px;font-size:12.5px;text-transform:capitalize}
 #rgBox canvas,#plMis canvas{max-width:100%}
+.memSep{text-align:center;font-size:11.5px;color:var(--mut);margin:8px 0;letter-spacing:.5px}.memSep::before,.memSep::after{content:"";display:inline-block;width:22%;height:1px;background:var(--line);vertical-align:middle;margin:0 8px}#chatLog .memOld{opacity:.7}
 </style>
 <script>
 window.__errs = [];
@@ -680,6 +681,7 @@ window.addEventListener('error', function (e) {
       <div id="chatLog"></div>
       <div id="chatChips"><button>Hola</button><button>¿Cómo estás?</button><button>¿Sabes mi nombre?</button><button>Te quiero</button><button>Cuéntame un chiste</button><button>¿Qué hicimos hoy?</button><button>¿Cuál es tu canción favorita?</button><button>¿Desde cuándo nos conocemos?</button><button>Buenas noches</button></div>
       <div class="row" style="margin-top:6px"><input type="text" id="chatIn" placeholder="Escribe algo a R2…" style="flex:3"><button class="b pri" id="chatSend" style="flex:1">Enviar</button></div>
+      <p class="hint" style="margin-top:6px">💾 R2 recuerda lo que hablan (también con la IA): pregúntale "¿te acuerdas de…?" o "¿qué sabes de mí?". Todo se guarda solo en este teléfono. <button class="b" id="memClear" style="padding:3px 10px;font-size:12px">🧹 Borrar memoria</button></p>
     </div>
     <div class="card">
       <h2>🪪 Perfil</h2>
@@ -1819,10 +1821,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.62</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.63</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.62</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.63</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -12071,6 +12073,115 @@ const PAR_BAD = /tont|feo|fea|mal|lent|abur|pesad|rar|loc|torp|inutil|chatarr|ba
   return res;
 }; }
 
+/* ---------- v1.63 Memoria de conversaciones: R2 recuerda lo que hablaron ---------- */
+const CMEM = { log: (() => { try { return JSON.parse(localStorage.getItem('r2memlog') || '[]'); } catch (e) { return []; } })() };
+mind.facts.notes = mind.facts.notes || {}; mind.facts.events = mind.facts.events || [];
+const cmemSave = () => { try { localStorage.setItem('r2memlog', JSON.stringify(CMEM.log.slice(-400))); } catch (e) {} };
+function memAdd(who, x, src) { x = String(x || '').trim(); if (!x) return; CMEM.log.push([Date.now(), who, x.slice(0, 400), src || 'chat']); if (CMEM.log.length > 400) CMEM.log.splice(0, CMEM.log.length - 400); cmemSave(); }
+function memWhen(t) {
+  const d = new Date(t), now = new Date(), days = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 86400000), hh = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (Date.now() - t < 10 * 60000) return 'hace un ratito'; if (days === 0) return 'hoy a las ' + hh; if (days === 1) return 'ayer a las ' + hh; if (days < 7) return 'el ' + d.toLocaleDateString('es', { weekday: 'long' }); return 'el ' + d.toLocaleDateString('es', { day: 'numeric', month: 'long' });
+}
+const memKeys = s => normW(s).replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && !/^(acuerdas|recuerdas|acuerdes|dije|dijiste|conte|contaste|hablamos|hablaste|antes|ayer|sobre|algo|cosa|cosas|eso|esto|aquello|vez|ultima|dias|semana|pasada|sabes|mensaje|anterior|recordar|memoria|olvidaste|olvidas|pregunte|preguntaste|decia|decias|platicamos|conversamos)$/.test(w));
+const memFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
+const memCap = s => s.split(' ').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
+const CREL = { perro: 'tu perro', perrito: 'tu perrito', perra: 'tu perrita', gato: 'tu gato', gata: 'tu gatita', gatito: 'tu gatito', mascota: 'tu mascota', hamster: 'tu hámster', pez: 'tu pez', tortuga: 'tu tortuga', conejo: 'tu conejo', loro: 'tu loro', hermano: 'tu hermano', hermana: 'tu hermana', mama: 'tu mamá', papa: 'tu papá', abuela: 'tu abuela', abuelo: 'tu abuelo', tio: 'tu tío', tia: 'tu tía', primo: 'tu primo', prima: 'tu prima', 'mejor amigo': 'tu mejor amigo', 'mejor amiga': 'tu mejor amiga', amigo: 'tu amigo', amiga: 'tu amiga', novio: 'tu novio', novia: 'tu novia', esposo: 'tu esposo', esposa: 'tu esposa', hijo: 'tu hijo', hija: 'tu hija', profe: 'tu profe', profesor: 'tu profesor', profesora: 'tu profesora', maestra: 'tu maestra', maestro: 'tu maestro', jefe: 'tu jefe', bebe: 'tu bebé', muneca: 'tu muñeca', peluche: 'tu peluche', carro: 'tu carro' };
+const CRELRX = Object.keys(CREL).sort((a, b) => b.length - a.length).join('|');
+function memNote(k, v) { mind.facts.notes[k] = { v, t: Date.now() }; saveMind(); diary('Recordaré: ' + k + ' → ' + v); }
+/* aprende datos de lo que dices */
+const CMEM_REF = /\b(te acuerdas|recuerdas|acuerdate|te acordas|no te acuerdas|ya no te acuerdas|lo que te (dije|conte|platique|pregunte)|lo que (hablamos|platicamos|conversamos|me dijiste)|te (dije|conte|platique|hable) (de|sobre|que|lo de|antes|ayer)|de que hablamos|que te dije|que hablamos|que me dijiste|lo de antes|como te decia|como te dije|lo que te decia|olvidaste lo que|se te olvido|mensaje anterior|lo anterior|la ultima vez|que sabes de mi|que recuerdas de mi|como se llama mi|cuantos anos tengo|donde vivo|cuando es mi cumpleanos)\b/;
+const memIsQ = s => CMEM_REF.test(' ' + normW(s).replace(/[¿?¡!.,;:()]/g, ' ') + ' ');
+function memLearn(raw) {
+  const t = ' ' + normW(raw).replace(/[¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ') + ' ', o = ' ' + String(raw).replace(/[¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const orig = (w) => { const i = normW(o).indexOf(w); return i >= 0 ? o.substr(i, w.length) : w; };
+  let m = t.match(new RegExp(`\\bmi (${CRELRX}) se llama (\\w+)`)) || t.match(new RegExp(`\\btengo (?:un|una) (${CRELRX}) (?:que se llama|llamad[oa]) (\\w+)`)) || t.match(new RegExp(`\\b(?:el nombre de mi|mi) (${CRELRX}) es (\\w+)`));
+  if (m && !/^(muy|bien|un|una|el|la|mi|tu)$/.test(m[2])) { const nm = memCap(orig(m[2])); memNote('nombre:' + m[1], nm); return ['excited', pickFresh(['¡' + nm + '! Qué buen nombre para ' + CREL[m[1]] + '. Lo guardo en mi memoria 💾.', '¡Anotado! ' + memFirst(CREL[m[1]]) + ' se llama ' + nm + '. No se me va a olvidar. 💾', '¡Bip! ' + nm + '… me encanta. Salúdame a ' + nm + ' de mi parte.']), 37]; }
+  m = t.match(/\btengo (\d{1,3}) anos\b/); if (m) { memNote('edad', m[1]); return ['positive', pickFresh(['¡' + m[1] + ' años! Lo guardo 💾. Yo tengo como 66 en años de droide.', '¡Anotado: ' + m[1] + ' años! Eres más joven que mis tornillos.']), 21]; }
+  m = t.match(/\bvivo en (.{2,30}?)\s*$/); if (m) { const v = memCap(orig(m[1].trim())); memNote('vivo', v); return ['curious', pickFresh(['¡' + v + '! Lo guardo en mi mapa 🗺️. ¿Cómo es por allá?', 'Anotado: vives en ' + v + '. ¡Algún día rodaré por esas calles!']), 35]; }
+  m = t.match(/\bmi cumpleanos es (?:el )?(.{2,25}?)\s*$/); if (m) { memNote('cumple', orig(m[1].trim())); return ['excited', '¡Tu cumpleaños es el ' + orig(m[1].trim()) + '! Lo marco en mi calendario 🎂💾', 37]; }
+  m = t.match(/\b(?:estudio en|voy al colegio|voy a la escuela|estoy en el colegio) (.{2,30}?)\s*$/); if (m) { memNote('colegio', memCap(orig(m[1].trim()))); return ['positive', '¡Anotado: ' + memCap(orig(m[1].trim())) + '! ¿Qué es lo que más te gusta de allí?', 35]; }
+  m = t.match(/\bestoy en (\w+(?: \w+)?) (?:grado|de primaria|de secundaria|de bachillerato|ano)\b/); if (m) { memNote('grado', m[1]); return ['positive', '¡' + memFirst(m[1]) + '! Ya eres todo un experto. Lo guardo 💾.', 35]; }
+  m = t.match(/\btrabajo (?:en|de|como) (.{2,30}?)\s*$/); if (m) { memNote('trabajo', orig(m[1].trim())); return ['curious', '¡Trabajas en ' + orig(m[1].trim()) + '! Lo recuerdo 💾. ¿Te gusta?', 35]; }
+  // cosas que pasaron (memoria de eventos)
+  m = t.match(/\b(?:hoy|ayer|esta manana|esta tarde|anoche|el fin de semana)\s+(?:yo\s+)?(fui|fuimos|estuve|estuvimos|jugue|jugamos|comi|comimos|vi|vimos|gane|ganamos|perdi|aprendi|conoci|hice|hicimos|visite|visitamos|me cai|me enferme|saque|tuve|tuvimos)\b.{2,80}/);
+  const fut = !m && t.match(/\b(?:manana|pasado manana|el (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)|la proxima semana|este fin de semana|en vacaciones)\s+(?:yo\s+)?(tengo|voy|vamos|hay|me toca|iremos|viene|vienen)\b.{2,80}/);
+  if (m || fut) { mind.facts.events.push([Date.now(), String(raw).trim().slice(0, 160)]); mind.facts.events = mind.facts.events.slice(-40); saveMind();
+    return m ? ['excited', pickFresh(['¡Qué buena historia! La guardo en mi diario 💾. ¿Qué fue lo que más te gustó?', '¡Wow! Lo anoto en mi memoria para no olvidarlo 💾. ¿Cómo te fue?', '¡Bip-bip! Me encanta que me cuentes tus cosas. ¡Guardado! ¿Y qué más pasó?']), 37]
+      : ['positive', pickFresh(['¡Lo anoto en mi calendario 📅💾! Después me cuentas cómo te fue, ¿sí?', '¡Guardado! No se me va a olvidar preguntarte cómo te fue. 💾', '¡Uy! Te deseo lo mejor. Lo dejo anotado 📅.']), 21]; }
+  return null;
+}
+/* recordar */
+function memRecall(raw) {
+  const t = ' ' + normW(raw).replace(/[¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ') + ' ', n = ownerName(), N = mind.facts.notes, F = mind.facts;
+  // preguntas por datos guardados
+  let m = t.match(new RegExp(`\\b(?:como se llama|cual es el nombre de|sabes como se llama|te acuerdas como se llama|recuerdas como se llama) (?:mi|el de mi) (${CRELRX})\\b`));
+  if (m) { const v = N['nombre:' + m[1]]; return v ? ['positive', pickFresh(['¡Claro! ' + memFirst(CREL[m[1]]) + ' se llama ' + v.v + '. Me lo dijiste ' + memWhen(v.t) + ' 💾', '¡' + v.v + '! ¿Cómo está ' + v.v + '?']), 21] : ['curious', 'Mmm, todavía no me has dicho cómo se llama ' + CREL[m[1]] + '. ¿Cómo se llama?', 35]; }
+  if (/\b(cuantos anos tengo|sabes mi edad|que edad tengo)\b/.test(t)) return N.edad ? ['positive', '¡Tienes ' + N.edad.v + ' años! (Me lo dijiste ' + memWhen(N.edad.t) + '.)', 21] : ['curious', 'Todavía no me lo has dicho. ¿Cuántos años tienes?', 35];
+  if (/\b(donde vivo|sabes donde vivo)\b/.test(t)) return N.vivo ? ['positive', 'Vives en ' + N.vivo.v + '. ¡Lo tengo en mi mapa! 🗺️', 21] : ['curious', 'No me lo has dicho. ¿Dónde vives?', 35];
+  if (/\b(cuando es mi cumpleanos|sabes mi cumpleanos|cuando cumplo)\b/.test(t)) return N.cumple ? ['excited', '¡Tu cumpleaños es el ' + N.cumple.v + '! 🎂', 37] : ['curious', 'Todavía no sé cuándo es tu cumpleaños. ¿Me lo dices?', 35];
+  if (/\b(que sabes de mi|que recuerdas de mi|que te acuerdas de mi|que me conoces|que sabes sobre mi)\b/.test(t)) {
+    const L = []; if (mind.owner) L.push('te llamas ' + mind.owner); if (N.edad) L.push('tienes ' + N.edad.v + ' años'); if (N.vivo) L.push('vives en ' + N.vivo.v); if (N.cumple) L.push('cumples el ' + N.cumple.v); if (N.colegio) L.push('estudias en ' + N.colegio.v); if (N.trabajo) L.push('trabajas en ' + N.trabajo.v);
+    Object.keys(N).filter(k => k.startsWith('nombre:')).forEach(k => L.push(CREL[k.slice(7)] + ' se llama ' + N[k].v));
+    Object.entries(F.fav || {}).slice(0, 4).forEach(([k, v]) => L.push('tu ' + k + ' ' + favW(k) + ' es ' + v)); if ((F.likes || []).length) L.push('te gusta ' + F.likes.slice(-3).join(', '));
+    const ev = F.events.slice(-1)[0]; if (ev) L.push('y ' + memWhen(ev[0]) + ' me contaste: «' + ev[1] + '»');
+    return L.length ? ['loving', 'Sé muchas cosas de ti 💾: ' + L.join('; ') + '.', 40] : ['curious', 'Todavía sé poquito de ti. ¡Cuéntame cosas y las guardo en mi memoria!', 35];
+  }
+  // referencias a conversaciones anteriores
+  const refers = CMEM_REF.test(t);
+  if (!refers) return null;
+  const past = CMEM.log.filter(e => e[1] === 'me' && Date.now() - e[0] > 2000 && !memIsQ(e[2]));
+  if (!past.length) return ['curious', 'Mmm… todavía no tengo conversaciones guardadas contigo. Desde ahora sí las recuerdo todas 💾. ¿Me lo cuentas otra vez?', 35];
+  const keys = memKeys(raw);
+  if (keys.length) {
+    const hits = past.map(e => [e, keys.filter(k => normW(e[2]).includes(k.replace(/s$/, ''))).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || b[0][0] - a[0][0]);
+    if (hits.length) { const e = hits[0][0];
+      return ['positive', pickFresh(['¡Claro que me acuerdo! ' + memFirst(memWhen(e[0])) + ' me dijiste: «' + e[2] + '».', '¡Sí! Lo tengo guardado 💾: ' + memWhen(e[0]) + ' me contaste «' + e[2] + '».', 'Bip-bup, revisando memoria… ¡aquí está! ' + memFirst(memWhen(e[0])) + ': «' + e[2] + '».']) + ' ' + pickFresh(['¿Qué pasó con eso?', '¿Me cuentas más?', '¿Cómo sigue eso?']), 21, { q: 'topic', w: keys[0] }]; }
+    const ev = F.events.filter(e => keys.some(k => normW(e[1]).includes(k))).pop(); if (ev) return ['positive', '¡Sí! ' + memFirst(memWhen(ev[0])) + ' me contaste: «' + ev[1] + '». ¿Cómo te fue?', 21];
+    return ['curious', pickFresh(['Mmm, busqué en mi memoria y no encuentro que me hayas hablado de ' + keys.join(' ') + '. ¿Me lo cuentas?', 'Bip… no tengo nada guardado sobre ' + keys.join(' ') + '. ¡Cuéntame y no se me olvida!']), 35];
+  }
+  // sin tema concreto: resumen de lo último que hablamos
+  const yday = /\bayer\b/.test(t), dayOf = x => new Date(x).toDateString(), target = yday ? new Date(Date.now() - 86400000).toDateString() : null;
+  let sel = past.filter(e => (!target || dayOf(e[0]) === target) && e[2].length > 6 && !/^(hola|holi|ok|si|no|jaja)/i.test(normW(e[2])));
+  if (!target && /\b(lo que te dije|que te dije|mensaje anterior|lo anterior|como te decia|como te dije|lo que te decia|lo de antes)\b/.test(t)) { const e = sel[sel.length - 1]; if (e) return ['positive', 'Me dijiste ' + memWhen(e[0]) + ': «' + e[2] + '». ¡Claro que me acuerdo! 💾 ¿Seguimos con eso?', 21]; }
+  sel = sel.slice(-4); if (!sel.length) return ['curious', yday ? 'Ayer no hablamos, o fue muy poquito. ¡Hoy sí hablemos mucho!' : 'No encuentro algo importante en lo que hablamos. ¿De qué me quieres recordar?', 35];
+  return ['positive', (yday ? 'Ayer hablamos de varias cosas 💾: ' : 'Lo último que hablamos 💾: ') + sel.map(e => '«' + e[2].slice(0, 70) + '» (' + memWhen(e[0]) + ')').join(', ') + '. ¿Sobre cuál quieres seguir?', 21];
+}
+{ const _cr = chatReply; chatReply = function (raw) {
+  let res = null; try { res = memRecall(raw) || memLearn(raw); } catch (e) { res = null; }
+  if (!res) res = _cr.apply(this, arguments);
+  CMEM.lastReply = res && res[1];
+  return res;
+}; }
+{ const _cs = chatSend; chatSend = function (text) {
+  const tx = String(text || '').trim(); CMEM.lastReply = null;
+  const r = _cs.apply(this, arguments);
+  if (tx) { memAdd('me', tx, 'chat'); if (CMEM.lastReply) memAdd('r2', CMEM.lastReply, 'chat'); }
+  return r; }; }
+/* la IA también recuerda: memoria en el mensaje de sistema + registro */
+function memBlock() {
+  const N = mind.facts.notes, F = mind.facts, L = [];
+  Object.entries(N).forEach(([k, v]) => L.push((k.startsWith('nombre:') ? 'Nombre de ' + CREL[k.slice(7)].replace('tu ', 'su ') : k) + ': ' + v.v));
+  Object.entries(F.fav || {}).forEach(([k, v]) => L.push(k + ' favorito: ' + v)); if ((F.likes || []).length) L.push('Le gusta: ' + F.likes.slice(-8).join(', ')); if ((F.dislikes || []).length) L.push('No le gusta: ' + F.dislikes.slice(-6).join(', '));
+  F.events.slice(-6).forEach(e => L.push('Evento (' + memWhen(e[0]) + '): ' + e[1]));
+  const recent = CMEM.log.slice(-40).map(e => `[${memWhen(e[0])}] ${e[1] === 'me' ? ownerName() : 'R2'}: ${e[2].slice(0, 160)}`);
+  return `\n\nMEMORIA (datos reales que ${ownerName()} te contó; úsalos con naturalidad cuando venga al caso y nunca digas que no recuerdas algo que esté aquí):\n${L.length ? L.map(x => '- ' + x).join('\n') : '- (aún nada)'}\n\nCONVERSACIONES ANTERIORES (las más recientes al final; si te preguntan por algo que hablaron antes, búscalo aquí):\n${recent.join('\n') || '(ninguna)'}`;
+}
+{ const _sys = aiSystem; aiSystem = function () { return _sys.apply(this, arguments) + memBlock(); }; }
+{ const _as = aiSend; aiSend = async function (text) {
+  const tx = String(text || '').trim(); const log = $('#aiLog'), before = log ? log.querySelectorAll('.msg.r2').length : 0;
+  try { memLearn(tx); } catch (e) {}
+  const r = await _as.apply(this, arguments);
+  if (tx) memAdd('me', tx, 'ia'); if (log) [...log.querySelectorAll('.msg.r2')].slice(before).forEach(d => memAdd('r2', d.textContent, 'ia'));
+  return r; }; }
+/* al abrir la app, se ve la conversación anterior */
+(function memRestore() {
+  const L = $('#chatLog'); if (!L) return; const last = CMEM.log.filter(e => e[3] === 'chat').slice(-12); if (!last.length) return;
+  const h = document.createElement('div'); h.className = 'memSep'; h.textContent = '💾 Conversación anterior'; L.appendChild(h);
+  last.forEach(e => { const d = document.createElement('div'); d.className = 'msg ' + (e[1] === 'me' ? 'me' : 'r2') + ' memOld'; d.innerHTML = '<small>' + (e[1] === 'me' ? esc(mind.owner || 'Tú') : '🤖 R2') + ' · ' + esc(memWhen(e[0])) + '</small>' + esc(e[2]); L.appendChild(d); });
+  const s = document.createElement('div'); s.className = 'memSep'; s.textContent = 'Hoy'; L.appendChild(s); L.scrollTop = L.scrollHeight;
+})();
+$('#memClear').onclick = () => { if (!confirm('¿Borrar todo lo que R2 recuerda de sus conversaciones contigo?')) return; CMEM.log = []; cmemSave(); mind.facts.notes = {}; mind.facts.events = []; saveMind(); $$('#chatLog .memOld, #chatLog .memSep').forEach(d => d.remove()); toast('🧹 Memoria de conversaciones borrada'); };
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12343,7 +12454,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.62). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.63). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
