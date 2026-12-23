@@ -396,6 +396,14 @@ body.ckFullOn nav,body.ckFullOn .gbar{display:none!important}
 .tmDays .b{padding:8px 4px;font-size:12.5px;text-transform:capitalize}
 #rgBox canvas,#plMis canvas{max-width:100%}
 .memSep{text-align:center;font-size:11.5px;color:var(--mut);margin:8px 0;letter-spacing:.5px}.memSep::before,.memSep::after{content:"";display:inline-block;width:22%;height:1px;background:var(--line);vertical-align:middle;margin:0 8px}#chatLog .memOld{opacity:.7}
+.dqCard{background:var(--panel);border:2px solid var(--blue);border-radius:20px;padding:16px;box-shadow:0 8px 30px #0006}
+.dqT{font-weight:800;font-size:18px;margin-bottom:8px;line-height:1.3}.dqSub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.dqDots{display:flex;gap:6px;margin-bottom:10px}.dqDots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.dqDots i.on{background:var(--blue)}
+.dqOpts{display:grid;gap:9px}.dqO{display:flex;align-items:center;gap:12px;text-align:left;background:#0003;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--txt);font-size:15px;transition:transform .15s}
+.dqO b{display:block;font-size:16px}.dqO small{color:var(--mut);font-size:13px}.dqO .dqE{font-size:30px;line-height:1}.dqO.sel,.dqO:active{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent);transform:scale(.98)}
+.dqSkip{display:block;margin:10px auto 0;background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline}
+.dqRes{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}.dqRes span{background:#0003;border:1.5px solid var(--blue);border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600}
+.dqSay{font-style:italic;color:var(--blue2);margin:0 0 12px}
 </style>
 <script>
 window.__errs = [];
@@ -1821,10 +1829,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.66</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.67</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.66</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.67</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -11071,7 +11079,7 @@ function icnNode(e, btn, first) {
   const i = document.createElement('i'); i.className = 'ic icm'; i.setAttribute('data-e', e); i.setAttribute('aria-hidden', 'true');
   i.style.webkitMaskImage = i.style.maskImage = `url(${u})`; return i;
 }
-const ICN_SKIP = 'script,style,textarea,input,select,option,svg,canvas,noscript,[contenteditable],.noicn,.msg,#chatLog,#aiLog,#cvLog,#r2Bubble,#chatChips';
+const ICN_SKIP = 'script,style,textarea,input,select,option,svg,canvas,noscript,[contenteditable],.noicn,.msg,#chatLog,#aiLog,#cvLog,#r2Bubble,#chatChips,#dqBox';
 function icnText(tn) {
   const v = tn.nodeValue; if (!v || !ICN_T.test(v)) return;
   const par = tn.parentNode; if (!par || par.nodeType !== 1 || par.closest(ICN_SKIP)) return;
@@ -12290,6 +12298,68 @@ if (typeof sensAnalyze === 'function') { const _sa = sensAnalyze; sensAnalyze = 
 }; }
 setInterval(() => { if (bt.connected && Date.now() - (CRASH.cfgT || 0) > 30000) { CRASH.cfgT = Date.now(); crashCfg(); } }, 3000);
 
+/* ---------- v1.67 Quiz diario: ¿cómo quieres que actúe hoy tu droide? ---------- */
+const DQ = [
+  { q: '¿Con cuánta energía lo quieres hoy?', o: [['🔋', 'Tranquilo', 'Se mueve poco y con calma', 'calm'], ['⚡', 'Normal', 'Ni mucho ni poco', 'norm'], ['🚀', 'Hiperactivo', '¡A mil por hora!', 'hyper']] },
+  { q: '¿Cómo quieres que te hable?', o: [['😇', 'Tierno', 'Amable y cariñoso', 'sweet'], ['😏', 'Respondón', 'Pícaro, cansón y con jerga', 'sass'], ['🎬', 'De película', 'Valiente y terco como en Star Wars', 'movie'], ['🤫', 'Pocas palabras', 'Casi solo bips', 'quiet']] },
+  { q: '¿Qué humor quieres que tenga?', o: [['😂', 'Bromista', 'De chiste en chiste', 'bromista'], ['🧐', 'Curioso', 'Pregunta y explora todo', 'curioso'], ['🦾', 'Valiente', 'No le teme a nada', 'valiente'], ['🥰', 'Cariñoso', 'Te llena de amor', 'carinoso'], ['😤', 'Gruñón', 'Refunfuña… pero te quiere', 'grunon']] },
+  { q: '¿Qué tanto quieres que haga cosas por su cuenta?', o: [['🪑', 'Quietito', 'Solo cuando se lo pidas', 1], ['🙂', 'A veces', 'De vez en cuando te sorprende', 2], ['🤸', '¡Mucho!', 'Baila, habla y juega solo', 3]] },
+];
+const dqGet = () => { try { const v = JSON.parse(localStorage.getItem('r2dq') || 'null'); return v && v.d === today() ? v : null; } catch (e) { return null; } };
+let dqStep = 0, dqAns = [];
+{ const _dt = dayTrait; dayTrait = function () { const v = dqGet(); if (v && v.a && v.a[2]) { const t = TRAITS.concat(TRAITS_MOVIE).find(x => x.id === v.a[2]); if (t) return t; } return _dt.apply(this, arguments); }; }
+function dqApply(a, quiet) {
+  const [en, talk, , auto] = a;
+  setCalm(en === 'calm' || talk === 'quiet');
+  const f = String(en === 'hyper' ? Math.max(auto, 3) : en === 'calm' ? 1 : auto);
+  $('#spFreq').value = f; localStorage.setItem('r2spFreq', f);
+  localStorage.setItem('r2sass', talk === 'sass' ? '1' : '0'); const ss = $('#sassOn'); if (ss) ss.checked = talk === 'sass';
+  mind.movie = talk === 'movie' || talk === 'sass'; $('#movieOn').checked = mind.movie;
+  saveMind(); if (typeof mindUI === 'function') mindUI();
+}
+function dqRender() {
+  const box = $('#dqBox'); if (!box) return; const v = dqGet();
+  if (v && !v.skip && dqStep === 0) {
+    const L = v.a.map((x, i) => DQ[i].o.find(o => o[3] === x)).filter(Boolean);
+    box.innerHTML = `<div class="dqCard"><div class="dqT">🎭 Así será tu ${esc(MD().short)} hoy</div><div class="dqRes">${L.map(o => `<span>${o[0]} ${o[1]}</span>`).join('')}</div><p class="dqSay">«${esc(dayTrait().say)}»</p><div class="grid g2"><button class="b pri" id="dqGo">¡Vamos! 🚀</button><button class="b" id="dqRedo">🔄 Cambiar</button></div></div>`;
+    $('#dqGo').onclick = () => { $('#pickModel').style.display = 'none'; };
+    $('#dqRedo').onclick = () => { dqStep = 1; dqAns = []; dqRender(); };
+    return;
+  }
+  if (dqStep === 0) {
+    box.innerHTML = `<div class="dqCard"><div class="dqT">🎭 ¿Cómo quieres que actúe hoy tu droide?</div><p class="dqSub">Un quiz rapidito de 4 preguntas. Cada día puedes elegir una personalidad distinta.</p><button class="b pri" id="dqStart" style="width:100%">Empezar el quiz ✨</button><button class="dqSkip" id="dqSkip">Hoy no, gracias</button></div>`;
+    $('#dqStart').onclick = () => { dqStep = 1; dqAns = []; dqRender(); };
+    $('#dqSkip').onclick = () => { localStorage.setItem('r2dq', JSON.stringify({ d: today(), skip: 1, a: [] })); $('#pickModel').style.display = 'none'; };
+    return;
+  }
+  const Q = DQ[dqStep - 1];
+  box.innerHTML = `<div class="dqCard"><div class="dqDots">${DQ.map((_, i) => `<i class="${i < dqStep ? 'on' : ''}"></i>`).join('')}</div><div class="dqT">${dqStep}. ${Q.q}</div><div class="dqOpts">${Q.o.map((o, i) => `<button class="dqO" data-i="${i}"><span class="dqE">${o[0]}</span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>${dqStep > 1 ? '<button class="dqSkip" id="dqBack">← Atrás</button>' : ''}</div>`;
+  box.querySelectorAll('.dqO').forEach(b => b.onclick = () => {
+    b.classList.add('sel'); dqAns[dqStep - 1] = Q.o[+b.dataset.i][3];
+    setTimeout(() => {
+      if (dqStep < DQ.length) { dqStep++; dqRender(); return; }
+      localStorage.setItem('r2dq', JSON.stringify({ d: today(), a: dqAns.slice() })); dqApply(dqAns); dqStep = 0; dqRender();
+      if (typeof diary === 'function') diary('Hoy me pediste ser ' + dayTrait().t);
+      if (bt.connected || bt.demo) r2Say('excited', dayTrait().say, 'happy');
+    }, 260);
+  });
+  const bk = $('#dqBack'); if (bk) bk.onclick = () => { dqStep--; dqRender(); };
+}
+(function dqInit() {
+  const pm = $('#pickModel'); if (!pm) return;
+  const box = document.createElement('div'); box.id = 'dqBox'; box.style.cssText = 'max-width:420px;margin:18px auto 0'; pm.appendChild(box);
+  const _pick = pickModel; pickModel = function () { dqStep = 0; const r = _pick.apply(this, arguments); dqRender(); return r; };
+  $('#hName').onclick = pickModel;
+  // si el quiz de hoy está pendiente, elegir droide no cierra la pantalla: baja al quiz
+  $$('.pm').forEach(b => { const old = b.onclick; b.onclick = () => {
+    const v = dqGet(); if (v) return old();
+    const m = b.dataset.model; if (bt.connected && m !== model) disconnect();
+    setModel(m); toast(MD().emo + ' ' + MD().name + ' seleccionado'); dqRender(); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }; });
+  const v = dqGet(); if (v && !v.skip) dqApply(v.a, true);
+  if (!v) setTimeout(() => { pickModel(); }, 120); else dqRender();
+})();
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12562,7 +12632,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.66). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.67). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
