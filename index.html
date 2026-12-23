@@ -1829,10 +1829,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.68</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.69</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.68</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.69</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -12366,6 +12366,40 @@ function dqRender() {
     return r; };
 })();
 
+/* ---------- v1.69 El estilo del quiz se nota de verdad en cada respuesta ---------- */
+const dqStyle = () => { const v = dqGet(); return v && v.a && v.a.length === 4 ? v.a[1] : null; };
+const ST_OPEN = ['Ash, bueno… ', 'Qué pereza, pero bueno: ', 'Uy, sí, ajá… ', 'Mmm, como digas. ', 'Hágale pues: ', '¿En serio me preguntas eso? Bueno: ', 'Ay, qué cansón… ', 'Bip, obvio: ', 'Ajá, ajá… ', 'Pff, ya qué: '];
+const ST_CLOSE = [' ¿Sí o qué? 😏', ' Pilas, ah. 😒', ' Y no me mires así. 🙄', ' Bip, dije. 😤', ' ¿Entendido o te lo dibujo? 😏', ' De nada, ¿eh? 🙄', ' Anótalo, que no lo repito. 😒', ' Qué jartera explicar todo. 😮‍💨'];
+const ST_LOVE = [' …pero no te acostumbres. 😏', ' Pero no se lo cuentes a nadie. 😒', ' Bueno, ya, qué cursilería. 🙄', ' …un poquito nada más, ¿eh? 😤'];
+const ST_SWEET = [' 💙', ' 🥰', ', amiguito 💙', ' ¡Te quiero mucho! 💙', ' 🤗'];
+const ST_RX = /^[¡¿]?(ash|que pereza|uy|mmm|hagale|en serio|ay|bip|aja|pff|de una|ni de|va pues|obvio|quiubo)/;
+{ const _cr = chatReply; chatReply = function (raw) {
+  const res = _cr.apply(this, arguments), st = dqStyle();
+  if (!st || !res || typeof res[1] !== 'string' || (res[3] && res[3].q === 'riddle')) return res;
+  let [cat, r, anim, ctx] = res;
+  if (st === 'sass') {
+    if (cat === 'annoyed' || Math.random() < 0.12) return res;
+    if (cat === 'loving') r = r.replace(/\s*$/, '') + pickFresh(ST_LOVE);
+    else if (cat === 'sad') r = r.replace(/\s*$/, '') + ' Bueno, ya, no te pongas así que me oxido. 😒';
+    else {
+      const starts = ST_RX.test(normW(r)), q = /\?\s*\S{0,3}\s*$/.test(r), x = Math.random();
+      if (!starts && (x < 0.55 || q)) r = pickFresh(ST_OPEN) + (r.charAt(0) === '¡' || r.charAt(0) === '¿' || /^(R2|Yo|[A-ZÁÉÍÓÚ]{2})/.test(r) ? r : r.charAt(0).toLowerCase() + r.slice(1));
+      if (!q && (x >= 0.55 || x < 0.2)) r = r.replace(/\s*$/, '') + pickFresh(ST_CLOSE);
+    }
+    return [cat === 'loving' || cat === 'sad' ? cat : (Math.random() < 0.5 ? 'annoyed' : cat), r, anim, ctx];
+  }
+  if (st === 'sweet') { if (cat === 'annoyed' || cat === 'negative') cat = 'positive'; if (!/[💙🥰🤗❤]/u.test(r) && Math.random() < 0.6) r = r.replace(/\s*$/, '') + pickFresh(ST_SWEET); return [cat, r, anim, ctx]; }
+  if (st === 'quiet') { const s = (r.match(/^[^?]*\?\s*.*?[.!…](\s|$)|^.*?[.!?…](\s|$)/) || [r])[0].trim(); return [cat, pickFresh(['Bip-bup. ', 'Bip. ', 'Bup-bip… ', '']) + (s.length > 70 ? s.slice(0, 68) + '…' : s), anim, ctx]; }
+  return res;
+}; }
+{ const _ph = phrase; phrase = function (cat) {
+  const st = dqStyle();
+  if (st === 'sass' && PH_SASSY[cat] && Math.random() < 0.8) return fillPh(pickFresh(PH_SASSY[cat]));
+  if (st === 'quiet' && Math.random() < 0.7) return pickFresh(['Bip.', 'Bip-bup.', 'Bup… bip.', '¡Bip!']);
+  return _ph.apply(this, arguments); }; }
+{ const _ai = aiSystem; aiSystem = function () { const st = dqStyle(), s = _ai.apply(this, arguments);
+  return s + (st === 'sass' ? '\nESTILO DE HOY (elegido por tu dueño en el quiz): MUY respondón, pícaro y cansón en TODAS tus respuestas, con jerga juvenil, sin ser grosero ni ofensivo.' : st === 'sweet' ? '\nESTILO DE HOY (elegido en el quiz): muy tierno, dulce y cariñoso; nada respondón.' : st === 'quiet' ? '\nESTILO DE HOY (elegido en el quiz): casi no hablas; responde con una frase muy corta y muchos bips.' : st === 'movie' ? '\nESTILO DE HOY (elegido en el quiz): como en las películas: valiente, terco y pícaro, con referencias a Star Wars.' : ''); }; }
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12638,7 +12672,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.68). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.69). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
