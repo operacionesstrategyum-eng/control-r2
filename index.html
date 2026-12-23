@@ -1821,10 +1821,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.64</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.65</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.64</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.65</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -6323,7 +6323,7 @@ function drawPet() {
       g.fillStyle = blink ? '#f44' : '#622'; g.beginPath(); g.arc(30, -190, 6, 0, 7); g.fill();
     }
   }
-  g.shadowBlur = 0;
+  g.shadowBlur = 0; petShade(g, dm);
   if (P.acc && ACCS[P.acc]) { g.font = '64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ACCS[P.acc][0], 0, dm === 'bb8' ? -235 : dm === 'bb9e' ? -255 : dm === 'q5' ? -268 : -262); }
   g.restore();
   // polvo / brillo
@@ -6336,6 +6336,26 @@ function drawPet() {
   hearts = hearts.filter(h => h.t < 1); hearts.forEach(h => { h.t += 0.012; h.y -= h.vy; g.globalAlpha = 1 - h.t; g.font = '34px sans-serif'; g.textAlign = 'center'; g.fillText(h.e || '💙', h.x * W, h.y * H); g.globalAlpha = 1; });
   // estado
   const need = petNeed(); g.font = '40px sans-serif'; g.textAlign = 'center'; g.fillText(need[0], W * 0.1, H * 0.13);
+}
+function petShade(g, dm) {
+  const cyl = (x, y, w, h) => { const lg = g.createLinearGradient(x, 0, x + w, 0); lg.addColorStop(0, 'rgba(255,255,255,.30)'); lg.addColorStop(.35, 'rgba(255,255,255,0)'); lg.addColorStop(.7, 'rgba(0,0,0,.06)'); lg.addColorStop(1, 'rgba(0,0,0,.34)'); g.fillStyle = lg; g.fillRect(x, y, w, h); };
+  const sph = (x, y, r) => { const rg = g.createRadialGradient(x - r * .4, y - r * .45, r * .05, x, y, r); rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(.35, 'rgba(255,255,255,.05)'); rg.addColorStop(.8, 'rgba(0,0,0,.14)'); rg.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  if (dm === 'bb8' || dm === 'bb9e') {
+    sph(0, -85, 85);
+    g.save(); g.beginPath(); if (dm === 'bb8') { g.ellipse(0, -170, 54, 38, 0, Math.PI, 0); g.closePath(); } else { g.moveTo(-58, -170); g.lineTo(-40, -215); g.lineTo(40, -215); g.lineTo(58, -170); g.closePath(); } g.clip(); cyl(-58, -240, 116, 72); g.restore();
+    g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(0, -167, 46, 6, 0, 0, 7); g.fill();
+    g.fillStyle = dm === 'bb8' ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.28)'; g.beginPath(); g.ellipse(-38, -128, 14, 7, -0.7, 0, 7); g.fill();
+  } else {
+    const q5 = dm === 'q5';
+    cyl(-92, -150, 26, 150); cyl(66, -150, 26, 150); cyl(-66, -165, 132, 150);
+    g.save(); g.beginPath(); if (q5) { g.moveTo(-66, -165); g.lineTo(-40, -228); g.lineTo(40, -228); g.lineTo(66, -165); g.closePath(); } else g.arc(0, -165, 66, Math.PI, 0); g.clip();
+    const rg = g.createRadialGradient(-24, -215, 4, 0, -170, 80); rg.addColorStop(0, 'rgba(255,255,255,.65)'); rg.addColorStop(.4, 'rgba(255,255,255,.08)'); rg.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = rg; g.fillRect(-70, -235, 140, 72); g.restore();
+    g.strokeStyle = q5 ? 'rgba(255,255,255,.14)' : 'rgba(30,45,65,.35)'; g.lineWidth = 2; g.strokeRect(-66, -165, 132, 150); g.strokeRect(-92, -150, 26, 150); g.strokeRect(66, -150, 26, 150);
+    if (!q5) { g.fillStyle = '#8f9aa8'; for (let i = 0; i < 4; i++) g.fillRect(14, -78 + i * 9, 28, 4); }
+    g.fillStyle = q5 ? '#4a4f58' : '#9aa4b1'; [-92, 66].forEach(x => { g.beginPath(); g.moveTo(x - 6, 0); g.lineTo(x + 32, 0); g.lineTo(x + 26, -14); g.lineTo(x, -14); g.closePath(); g.fill(); });
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); if (q5) g.arc(12.5, -200.5, 1.7, 0, 7); else g.arc(-4, -204, 3.5, 0, 7); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-66, -166, 132, 4);
+  }
 }
 function petNeed() {
   if (P.sick) return ['🤒', 'Está averiado: ¡repáralo!'];
@@ -10686,11 +10706,11 @@ $$('nav button[data-tab="t-tools"]').forEach(b => b.addEventListener('click', ()
 const ICN = (() => {
   const f = n => +n.toFixed(2);
   /* droide base (rejilla 48) */
-  const R2B = '<path d="M14.5 22a9.5 9.5 0 0 1 19 0z"/><circle cx="24" cy="16.2" r="2.4"/><path d="M29.2 18.6h.01"/><rect x="14.5" y="22" width="19" height="14" rx="2.5"/><path d="M19 27h10M19 31h6"/><path d="M14.5 24H11v15h5M33.5 24H37v15h-5"/><path d="M21 36v3h6v-3"/>';
+  const R2B = '<g stroke="#1a2533" stroke-width=".8" stroke-linejoin="round"><path d="M10.4 23.4h4.6v12.6l1.7 3.4h-8l1.7-3.4z" fill="#e8ecf1"/><path d="M37.6 23.4H33v12.6l-1.7 3.4h8l-1.7-3.4z" fill="#dfe4ea"/><rect x="11.5" y="25.6" width="2.4" height="7.4" rx=".6" fill="#2d6bd0" stroke="none"/><rect x="34.1" y="25.6" width="2.4" height="7.4" rx=".6" fill="#2d6bd0" stroke="none"/><path d="M20.4 36h7.2l1.1 3.3h-9.4z" fill="#a9b3bf"/><rect x="15" y="22" width="18" height="14.6" rx="2" fill="#f2f5f9"/><rect x="18" y="24.4" width="12" height="3" rx=".7" fill="#2d6bd0" stroke="none"/><rect x="18" y="28.8" width="5.2" height="5.2" rx=".7" fill="#2d6bd0" stroke="none"/><path d="M25 29.4h5M25 31.4h5M25 33.4h5" stroke="#97a3b1" stroke-width="1.1"/><path d="M29.6 22.3h1.4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1.4z" fill="#0b1a2e" opacity=".13" stroke="none"/><path d="M14.5 22a9.5 9.5 0 0 1 19 0z" fill="#d3dae3"/><rect x="14.7" y="20.4" width="18.6" height="1.6" fill="#2d6bd0" stroke="none"/><rect x="17.6" y="17.4" width="2.6" height="2.5" rx=".4" fill="#2d6bd0" stroke="none"/><rect x="21.6" y="12.9" width="4.8" height="1.4" rx=".5" fill="#2d6bd0" stroke="none"/><path d="M29.4 13.9a9.5 9.5 0 0 1 4.1 8.1h-2.6a8.6 8.6 0 0 0-1.5-8.1z" fill="#0b1a2e" opacity=".14" stroke="none"/><path d="M16.9 18.2a8.4 8.4 0 0 1 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><circle cx="24" cy="16.6" r="2.4" fill="#0f1822"/><circle cx="23.2" cy="15.8" r=".75" fill="#fff" stroke="none" opacity=".85"/><circle cx="29.3" cy="18.4" r="1.1" fill="#e2443b"/><circle cx="18.9" cy="21.2" r=".1" stroke="none"/></g>';
   /* cada droide con su propia silueta (rejilla 48, centrada como R2B) */
-  const Q5B = '<path d="M14.5 22l3.2-8.6h12.6l3.2 8.6z"/><path d="M20.5 17.8h7"/><rect x="14.5" y="22" width="19" height="14" rx="1.5"/><path d="M20.5 26v6M27.5 26v6"/><path d="M14.5 24H11v15h5M33.5 24H37v15h-5"/><path d="M21 36v3h6v-3"/>';
-  const BB8B = '<path d="M16.2 18.8a7.8 6.8 0 0 1 15.6 0z"/><circle cx="24" cy="14.6" r="1.8"/><path d="M28.5 12V7.5"/><circle cx="24" cy="30" r="10.6"/><circle cx="24" cy="30" r="4.4"/>';
-  const BB9B = '<path d="M16.4 18.8l2.2-6.6h10.8l2.2 6.6z"/><circle cx="24" cy="15.6" r="1.8"/><circle cx="24" cy="30" r="10.6"/><circle cx="24" cy="30" r="4.4"/><path d="M24 19.4v6.2M24 34.4v6.2M13.4 30h6.2M28.4 30h6.2"/>';
+  const Q5B = '<g stroke="#6b7482" stroke-width=".7" stroke-linejoin="round"><path d="M10.4 23.4h4.6v12.6l1.7 3.4h-8l1.7-3.4z" fill="#2b2f36"/><path d="M37.6 23.4H33v12.6l-1.7 3.4h8l-1.7-3.4z" fill="#24282e"/><rect x="11.5" y="25.6" width="2.4" height="7.4" rx=".6" fill="#c9933c" stroke="none"/><rect x="34.1" y="25.6" width="2.4" height="7.4" rx=".6" fill="#c9933c" stroke="none"/><path d="M20.4 36h7.2l1.1 3.3h-9.4z" fill="#555c66"/><rect x="15" y="22" width="18" height="14.6" rx="1.6" fill="#2a2e35"/><rect x="18" y="24.4" width="12" height="2.6" rx=".6" fill="#c9933c" stroke="none"/><path d="M20.6 28.6v5.4M24 28.6v5.4M27.4 28.6v5.4" stroke="#d9a849" stroke-width="1.2"/><path d="M15.6 23a1.4 1.4 0 0 1 1.4-.6h1v13.6h-1a1.4 1.4 0 0 1-1.4-1.4z" fill="#fff" opacity=".1" stroke="none"/><path d="M14.5 22l3.2-8.6h12.6l3.2 8.6z" fill="#1f2227"/><path d="M15.4 19.6h17.2l.5 1.4H14.9z" fill="#d9a849" stroke="none"/><path d="M18.9 15.6h10.2l.3.9H18.6z" fill="#d9a849" stroke="none"/><path d="M18.6 14.2l-2.5 7" stroke="#fff" stroke-width="1" opacity=".3" stroke-linecap="round"/><circle cx="24" cy="17.7" r="1.9" fill="#120f10"/><circle cx="24" cy="17.7" r="1.1" fill="#ff3b30" stroke="none"/><circle cx="23.6" cy="17.3" r=".4" fill="#fff" stroke="none"/></g>';
+  const BB8B = '<g stroke="#7d6a55" stroke-width=".7" stroke-linejoin="round"><path d="M28.5 12.2V6.8M26.6 12.6V9.4" stroke="#a7b0ba" stroke-width="1" stroke-linecap="round"/><circle cx="24" cy="30" r="10.6" fill="#f6f2ea"/><path d="M16.6 22.6a10.6 10.6 0 0 1 6-3.1l.6 3.6a7 7 0 0 0-4 2.1z" fill="#f08a24" stroke="none"/><path d="M31.4 37.4a10.6 10.6 0 0 1-6 3.1l-.6-3.6a7 7 0 0 0 4-2.1z" fill="#f08a24" stroke="none"/><path d="M14 33.2a10.6 10.6 0 0 1-.4-5.8l3.5.8a7 7 0 0 0 .3 3.8z" fill="#f08a24" stroke="none"/><circle cx="24" cy="30" r="4.6" fill="#cfd5dc" stroke="#f08a24" stroke-width="1.8"/><circle cx="24" cy="30" r="1.6" fill="#8d97a3" stroke="none"/><path d="M30.6 21.7a10.6 10.6 0 0 1-8.8 18.7 9.2 9.2 0 0 0 8.8-18.7z" fill="#5a3a1a" opacity=".14" stroke="none"/><ellipse cx="19.4" cy="24.8" rx="2.4" ry="1.4" transform="rotate(-35 19.4 24.8)" fill="#fff" stroke="none" opacity=".9"/><path d="M16.2 18.8a7.8 6.8 0 0 1 15.6 0z" fill="#f6f2ea"/><rect x="16.2" y="17.4" width="15.6" height="1.5" fill="#f08a24" stroke="none"/><path d="M17.6 14.2h12.8" stroke="#aeb6c0" stroke-width="1"/><circle cx="24" cy="14.4" r="1.9" fill="#111"/><circle cx="23.4" cy="13.8" r=".55" fill="#fff" stroke="none"/><circle cx="27.6" cy="15.8" r=".8" fill="#222"/></g>';
+  const BB9B = '<g stroke="#6d7886" stroke-width=".7" stroke-linejoin="round"><circle cx="24" cy="30" r="10.6" fill="#1f2328"/><path d="M24 19.4v6M24 34.6v6M13.4 30h6M28.6 30h6" stroke="#b27a43" stroke-width="1.7"/><path d="M16.5 22.5l3 3M31.5 37.5l-3-3M31.5 22.5l-3 3M16.5 37.5l3-3" stroke="#555e6a" stroke-width="1.3"/><circle cx="24" cy="30" r="4.6" fill="#2d333b" stroke="#8b96a3" stroke-width="1.6"/><circle cx="24" cy="30" r="1.6" fill="#b27a43" stroke="none"/><ellipse cx="19.2" cy="24.6" rx="2.4" ry="1.3" transform="rotate(-35 19.2 24.6)" fill="#fff" stroke="none" opacity=".22"/><path d="M16.4 18.8l2.2-6.6h10.8l2.2 6.6z" fill="#23272d"/><path d="M17.3 16.6h13.4l.4 1.1H16.9z" fill="#8b96a3" stroke="none"/><circle cx="24" cy="14.9" r="1.9" fill="#0b0b0d"/><circle cx="24" cy="14.9" r="1.1" fill="#ff2d2d" stroke="none"/><circle cx="24" cy="14.9" r="2.8" fill="#ff2d2d" stroke="none" opacity=".18"/></g>';
   const BODIES = { r2d2: R2B, q5: Q5B, bb8: BB8B, bb9e: BB9B }; let CUR = R2B;
   const dr = (o = {}) => { const s = o.s || .8, dx = o.dx || 0, dy = o.dy || 0, r = o.r || 0; return `<g transform="translate(${24 + dx} ${26 + dy}) rotate(${r}) scale(${s}) translate(-24 -26)">${o.b || CUR}</g>`; };
   const spark = (x, y, r) => `<path d="M${x} ${f(y - r)}Q${x} ${y} ${f(x + r)} ${y}Q${x} ${y} ${x} ${f(y + r)}Q${x} ${y} ${f(x - r)} ${y}Q${x} ${y} ${x} ${f(y - r)}z"/>`;
@@ -11051,7 +11071,7 @@ function icnNode(e, btn, first) {
   const i = document.createElement('i'); i.className = 'ic icm'; i.setAttribute('data-e', e); i.setAttribute('aria-hidden', 'true');
   i.style.webkitMaskImage = i.style.maskImage = `url(${u})`; return i;
 }
-const ICN_SKIP = 'script,style,textarea,input,select,option,svg,canvas,noscript,[contenteditable],.noicn';
+const ICN_SKIP = 'script,style,textarea,input,select,option,svg,canvas,noscript,[contenteditable],.noicn,.msg,#chatLog,#aiLog,#cvLog,#r2Bubble,#chatChips';
 function icnText(tn) {
   const v = tn.nodeValue; if (!v || !ICN_T.test(v)) return;
   const par = tn.parentNode; if (!par || par.nodeType !== 1 || par.closest(ICN_SKIP)) return;
@@ -12213,6 +12233,17 @@ function abbrExpand(s) {
 { const _cr = chatReply; chatReply = function (raw) { return _cr.call(this, abbrExpand(raw)); }; }
 if (typeof cvReply === 'function') { const _cv = cvReply; cvReply = function (t) { return _cv.call(this, abbrExpand(t)); }; }
 
+/* ---------- v1.65 Emojis naturales en el chat ---------- */
+const EMO_CAT = { positive: ['😊', '😄', '🙂', '✨', '👍'], excited: ['🤩', '🎉', '😃', '🙌', '🚀'], sad: ['😢', '🥺', '😔'], loving: ['💙', '🥰', '🤗', '😊'], laugh: ['😂', '🤣', '😆', '😜'], curious: ['🤔', '👀', '🧐'], annoyed: ['😒', '🙄', '😤'], chatty: ['😄', '😉', '🤖', '😁'], negative: ['😬', '😕', '🙈'], scared: ['😱', '😨'], calm: ['😌', '🌙'] };
+const EMO_RX = /\p{Extended_Pictographic}/u;
+{ const _cr = chatReply; chatReply = function (raw) {
+  const res = _cr.apply(this, arguments);
+  if (!res || typeof res[1] !== 'string' || EMO_RX.test(res[1]) || Math.random() < 0.3) return res;
+  const L = EMO_CAT[res[0]] || EMO_CAT.chatty, e = pickArr(L), r = res[1];
+  const out = /\?\s*$/.test(r) ? r.replace(/\s*$/, ' ' + e) : r.replace(/([.!…]?)\s*$/, (m, p) => (p === '.' ? '' : p) + ' ' + e);
+  return [res[0], out, res[2], res[3]];
+}; }
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12485,7 +12516,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.64). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.65). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
