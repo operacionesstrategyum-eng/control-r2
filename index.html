@@ -1829,10 +1829,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.67</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.68</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.67</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.68</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -12319,7 +12319,7 @@ function dqApply(a, quiet) {
 }
 function dqRender() {
   const box = $('#dqBox'); if (!box) return; const v = dqGet();
-  if (v && !v.skip && dqStep === 0) {
+  if (v && !v.skip && !v.pending && dqStep === 0) {
     const L = v.a.map((x, i) => DQ[i].o.find(o => o[3] === x)).filter(Boolean);
     box.innerHTML = `<div class="dqCard"><div class="dqT">🎭 Así será tu ${esc(MD().short)} hoy</div><div class="dqRes">${L.map(o => `<span>${o[0]} ${o[1]}</span>`).join('')}</div><p class="dqSay">«${esc(dayTrait().say)}»</p><div class="grid g2"><button class="b pri" id="dqGo">¡Vamos! 🚀</button><button class="b" id="dqRedo">🔄 Cambiar</button></div></div>`;
     $('#dqGo').onclick = () => { $('#pickModel').style.display = 'none'; };
@@ -12327,9 +12327,9 @@ function dqRender() {
     return;
   }
   if (dqStep === 0) {
-    box.innerHTML = `<div class="dqCard"><div class="dqT">🎭 ¿Cómo quieres que actúe hoy tu droide?</div><p class="dqSub">Un quiz rapidito de 4 preguntas. Cada día puedes elegir una personalidad distinta.</p><button class="b pri" id="dqStart" style="width:100%">Empezar el quiz ✨</button><button class="dqSkip" id="dqSkip">Hoy no, gracias</button></div>`;
+    box.innerHTML = `<div class="dqCard"><div class="dqT">🎭 ¿Cómo quieres que actúe hoy tu droide?</div><p class="dqSub">Un quiz rapidito de 4 preguntas. Sale cada día y cada vez que desconectas tu droide.</p><button class="b pri" id="dqStart" style="width:100%">Empezar el quiz ✨</button><button class="dqSkip" id="dqSkip">Hoy no, gracias</button></div>`;
     $('#dqStart').onclick = () => { dqStep = 1; dqAns = []; dqRender(); };
-    $('#dqSkip').onclick = () => { localStorage.setItem('r2dq', JSON.stringify({ d: today(), skip: 1, a: [] })); $('#pickModel').style.display = 'none'; };
+    $('#dqSkip').onclick = () => { const pv = dqGet(); localStorage.setItem('r2dq', JSON.stringify({ d: today(), skip: 1, a: (pv && pv.a) || [] })); $('#pickModel').style.display = 'none'; };
     return;
   }
   const Q = DQ[dqStep - 1];
@@ -12352,12 +12352,18 @@ function dqRender() {
   $('#hName').onclick = pickModel;
   // si el quiz de hoy está pendiente, elegir droide no cierra la pantalla: baja al quiz
   $$('.pm').forEach(b => { const old = b.onclick; b.onclick = () => {
-    const v = dqGet(); if (v) return old();
+    const v = dqGet(); if (v && !v.pending) return old();
     const m = b.dataset.model; if (bt.connected && m !== model) disconnect();
     setModel(m); toast(MD().emo + ' ' + MD().name + ' seleccionado'); dqRender(); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }; });
-  const v = dqGet(); if (v && !v.skip) dqApply(v.a, true);
-  if (!v) setTimeout(() => { pickModel(); }, 120); else dqRender();
+  const v = dqGet(); if (v && v.a && v.a.length === 4) dqApply(v.a, true);
+  if (!v || v.pending) setTimeout(() => { pickModel(); }, 120); else dqRender();
+  // cada vez que se desconecta el droide, vuelve a salir el quiz
+  const _od = onDisconnected; onDisconnected = function () {
+    const r = _od.apply(this, arguments);
+    const pv = dqGet(); localStorage.setItem('r2dq', JSON.stringify({ d: today(), pending: 1, a: (pv && pv.a) || [] }));
+    setTimeout(() => { if (!bt.connected) pickModel(); }, 900);
+    return r; };
 })();
 
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
@@ -12632,7 +12638,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.67). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.68). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
