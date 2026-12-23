@@ -1829,10 +1829,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.70</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.71</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.70</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.71</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -3517,7 +3517,7 @@ async function singCarol(c) { if (typeof memPref === 'function') memPref('music'
   const ac = xCtx(); const tok = Date.now(); carolTok = tok; const alive = () => carolTok === tok;
   stopPatrol(); stopMovie(); seqStopNow();
   const notes = parseNotes(c.n); let beat = 60 / (c.bpm * +$('#tempo').value / 100);
-  if (soloVoice && !(r2Lib && r2Lib.some(x => x.f > 0))) {          // R2 solito sin afinar: R2 no alcanza notas muy rápidas
+  if (soloVoice) {                                                   // R2 solito: R2 no alcanza notas muy rápidas
     const minB = Math.min(...notes.filter(([nm]) => nm !== 'R').map(([, b]) => b));
     if (minB * beat < 0.3) beat = 0.3 / minB;
   }
@@ -3576,8 +3576,8 @@ async function singCarol(c) { if (typeof memPref === 'function') memPref('music'
       else {
         sendFirst(DID.io, 7, [...u16(p.id), 0]);
         const nx = plan[j + 1];
-        if (!nx || nx === p || b * beat > Math.max(0.25, p.dur + 0.05))
-          setTimeout(() => { if (carolTok === tk) sendFirst(DID.io, 10); }, (p.lat + Math.min(b * beat * 0.85, p.dur + 0.15)) * 1000);
+        if (!nx || nx === p || b * beat > p.dur + 0.05)
+          setTimeout(() => { if (carolTok === tk) sendFirst(DID.io, 10); }, (p.lat + Math.min(b * beat * 0.85, p.dur + 0.03)) * 1000);
       }
       j++;
     }
@@ -3601,7 +3601,7 @@ async function singCarol(c) { if (typeof memPref === 'function') memPref('music'
         beatCount += events[i][2];
         if (beatCount >= 2) {              // cada 2 tiempos: cabeza y cuerpo al otro lado
           beatCount = 0; side = -side; swings++;
-          cmd.dome(side * 70);
+          if (!solo) cmd.dome(side * 70);
           if (!solo) cmd.roll(0, baseH + side * 25);  // gira en su sitio (en R2 solito no: el ruido del motor tapa la canción)
           if (!solo && swings % 8 === 0) cmd.sound(pick(SOUND_GROUPS.happy));
         }
@@ -3772,17 +3772,36 @@ $('#tuneClear').onclick = () => { r2Lib = []; localStorage.removeItem('r2pitch')
 tuneUI();
 // Elegir para cada nota el sonido de R2 más parecido (probando varias transposiciones)
 function planTuned(notes) {
-  const lib = r2Lib.filter(x => x.f > 0), plan = [];
-  if (!lib.length) return null;
+  const all = r2Lib.filter(x => x.f > 0);
+  if (!all.length) return null;
+  // 1) quedarse solo con sonidos "limpios": nota estable un buen rato y que no empiecen con otro sonido antes
+  const lats = all.map(x => x.lat).sort((a, b) => a - b), mLat = lats[lats.length >> 1];
+  let lib = all.filter(x => x.dur >= 0.1 && x.lat <= mLat + 0.12);
+  if (lib.length < 4) lib = all.filter(x => x.dur >= 0.06 && x.lat <= mLat + 0.15);
+  if (lib.length < 3) lib = all;
+  // un solo sonido por semitono (el más largo y estable)
+  const bySemi = {}; lib.forEach(x => { const k = Math.round(midiOf(x.f)); if (!bySemi[k] || x.dur > bySemi[k].dur) bySemi[k] = x; });
+  lib = Object.values(bySemi).sort((a, b) => a.f - b.f);
   const libM = lib.map(x => midiOf(x.f));
-  const cost = (m) => { let b = 1e9, bi = 0; libM.forEach((lm, i) => { let d = Math.abs(lm - m); d = Math.min(d, Math.abs(lm - m - 12) + 1.5, Math.abs(lm - m + 12) + 1.5); if (d < b) { b = d; bi = i; } }); return [b, bi]; };
+  const near = m => { let b = 1e9, bi = 0; libM.forEach((lm, i) => { const d = Math.abs(lm - m); if (d < b) { b = d; bi = i; } }); return [b, bi]; };
+  // 2) buscar la transposición con menos error
+  const mel = notes.filter(([nm]) => nm !== 'R').map(([nm]) => midiOf(freq(nm)));
   let bestT = 0, bestC = 1e9;
-  for (let T = -30; T <= 30; T++) {
-    let c = 0; notes.forEach(([nm]) => { if (nm !== 'R') c += cost(midiOf(freq(nm)) + T)[0]; });
-    if (c < bestC) { bestC = c; bestT = T; }
+  for (let T = -36; T <= 36; T++) { let c = 0; mel.forEach(m => c += Math.min(3, near(m + T)[0])); if (c < bestC) { bestC = c; bestT = T; } }
+  const err = bestC / Math.max(1, mel.length);
+  let pick;
+  if (err <= 0.8) pick = nm => lib[near(midiOf(freq(nm)) + bestT)[1]];
+  else {
+    // 3) si R2 no tiene las notas exactas: conservar la forma de la melodía (sube/baja) con todos sus sonidos limpios
+    const distinct = [...new Set(mel.map(m => Math.round(m)))].sort((a, b) => a - b), k = distinct.length;
+    const idx = r => lib.length >= k ? Math.round(r * (lib.length - 1) / Math.max(1, k - 1)) : Math.min(lib.length - 1, Math.floor(r * lib.length / k));
+    pick = nm => lib[idx(distinct.indexOf(Math.round(midiOf(freq(nm)))))];
   }
-  notes.forEach(([nm]) => plan.push(nm === 'R' ? null : lib[cost(midiOf(freq(nm)) + bestT)[1]]));
-  log('R2 afinado: transposición ' + bestT + ', error medio ' + (bestC / notes.length).toFixed(2) + ' semitonos');
+  // 4) mismo adelanto para todas las notas: así el ritmo queda parejo
+  const used = notes.map(([nm]) => nm === 'R' ? null : pick(nm));
+  const ul = used.filter(Boolean).map(x => x.lat).sort((a, b) => a - b), lead = ul.length ? ul[ul.length >> 1] : 0.15;
+  const plan = used.map(x => x && Object.assign({}, x, { lat: lead }));
+  log('R2 afinado: ' + lib.length + ' sonidos limpios de ' + all.length + ', ' + (err <= 0.8 ? 'notas exactas (transposición ' + bestT + ', error ' + err.toFixed(2) + ' semitonos)' : 'forma de la melodía (error ' + err.toFixed(1) + ' semitonos)'));
   return plan;
 }
 /* =====================================================================
@@ -12678,7 +12697,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.70). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.71). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
