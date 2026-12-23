@@ -1819,10 +1819,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.61</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.62</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.61</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.62</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -12020,6 +12020,57 @@ $$('nav button[data-tab="t-r2x"]').forEach(b => b.addEventListener('click', () =
 { const s0 = $('#stopAll').onclick; $('#stopAll').onclick = e => { ['rg', 'rs', 'ci', 'cvb', 'pw', 'pt', 'pl', 'skb', 'tm', 'es', 'cm', 'dr', 'drv'].forEach(v58Stop); ckStop(); CI.playing = 0; if (PW.tk) PW_RUN.tk(); return s0(e); }; }
 { const b0 = busy; busy = function () { return b0() || CK.on || RS.busy || CI.playing; }; }
 
+/* ---------- v1.62 Conversación: entiende "pareces disco rayado" y no repite respuestas ---------- */
+const CHV = { strict: 0 };
+const REP_COMPLAINT = /disco rayado|(^|\s)rayad[oa]|(^|\s)te repites|(^|\s)repites|repitiendo|(^|\s)repetis|siempre (me )?(dices|respondes|contestas|repites) (lo mismo|eso)|(^|\s)lo mismo (otra vez|de siempre|y lo mismo)|otra vez (con )?lo mismo|ya me (lo )?(dijiste|habias dicho)|ya lo dijiste|eso ya (me )?lo (dijiste|se)|(como|pareces) (un )?loro|cambia (el|de) disco|(pareces|como) (una )?grabadora|no sabes decir otra cosa|di (algo|otra cosa) (diferente|distinto|nuevo)|(^|\s)di otra cosa|(^|\s)aburres con lo mismo|siempre igual/;
+const REP_SORRY = [
+  '¡Uy, tienes razón! Se me rayó el disco 💿😅. Déjame cambiar la canción.',
+  'Bip… bip… bip… ¡clic! Ya, ya me desatasqué. Perdón por repetirme. 😅',
+  '¡Ups! Mis circuitos se quedaron en bucle. Gracias por avisarme. 🔁',
+  'Jaja, sí, parezco loro de chatarra 🦜. Voy a esforzarme por decir cosas nuevas.',
+  'Tienes razón, {n}. Reinicio mi banco de frases… ¡listo! 🔄',
+  'Perdón, a veces mi memoria de droide da vueltas como un trompo. 🌀'
+];
+const REP_PIVOT = ['Mejor cuéntame algo tú: ', 'Cambio de tema: ', 'A ver, algo nuevo: ', 'Te propongo otra cosa: '];
+function chvNew() {
+  const f = typeof askFollow === 'function' && askFollow();
+  const r = Math.random();
+  if (f && r < 0.45) return [f[0], f[1]];
+  if (r < 0.75) return ['¿Sabías que…? ' + pickFresh(CH_FACTS), null];
+  return ['Te cuento un chiste: ' + pickFresh(JOKES), null];
+}
+const PAR_GOOD = /lind|bonit|chid|genial|inteligent|list|buen|tiern|divertid|grac|valient|fuert|rapid|guap|crack|mejor|amable|precios|hermos|sabi|genio|heroe|jedi|estrella|campeon|artista|famos|real|vivo|persona|humano|perrito|gatito|osito/;
+const PAR_BAD = /tont|feo|fea|mal|lent|abur|pesad|rar|loc|torp|inutil|chatarr|basur|tostador|licuador|lata|cafeter|aspirador|cubeta|bote|olla|lavador|microond|calculador|viej|oxidad|enfad|enojad|triste|cansad|dormid|zombi|fantasma|bobo|menso|payaso/;
+{ const _cr = chatReply; chatReply = function (raw) {
+  const t = ' ' + normW(String(raw || '')).replace(/[¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ') + ' ', n = ownerName();
+  // 1) se queja de que R2 repite
+  if (REP_COMPLAINT.test(t)) {
+    CHV.strict = Date.now() + 10 * 60000;
+    const s = fillPh(pickFresh(REP_SORRY)), nv = chvNew();
+    return ['laugh', s + ' ' + (nv[1] ? pickArr(REP_PIVOT) : '') + nv[0], 51, nv[1]];
+  }
+  // 2) "pareces ..." / "te ves ..." / "pareciera que eres ..."
+  const m = t.match(/(?:^|\s)(?:pareces|te ves|parece que eres|pareciera que eres|tienes cara de|tienes pinta de)\s+(?:un |una |muy |super |medio |como )?([a-z ]{2,30}?)\s*$/);
+  if (m) {
+    const raw2 = ' ' + String(raw || '').toLowerCase().replace(/[¿?¡!.,;:()]/g, ' ').replace(/\s+/g, ' ') + ' ', m2 = raw2.match(/(?:^|\s)(?:pareces|te ves|parece que eres|pareciera que eres|tienes cara de|tienes pinta de)\s+(?:un |una |muy |super |medio |como )?(.{2,30}?)\s*$/);
+    const x = (m2 ? m2[1] : m[1]).trim(), X = capW(x);
+    if (PAR_GOOD.test(m[1])) { mindEvent('praise'); return ['positive', pickFresh(['¿Parezco ' + x + '? ¡Ay, gracias, ' + n + '! 😊', '¡Se me iluminó la luz lógica! Tú también pareces ' + x + '. 💙', '¿' + X + ' yo? ¡Bip-bip! Me lo voy a creer.', 'Lo guardo en mi memoria de cumplidos 💾: "parezco ' + x + '".']), 40]; }
+    if (PAR_BAD.test(m[1])) return ['annoyed', pickFresh(['¿' + X + '? ¡Oye! Soy un droide de colección, con mucho estilo. 😤', 'Hmpf… ¿' + x + '? Mis ingenieros no estarían de acuerdo. 😒', 'Bueno, con tanto polvo a lo mejor sí… ¡pero un ' + x + ' no baila como yo! 💃', '¿Yo, ' + x + '? Jaja, prefiero "droide con personalidad". 😏']), 51];
+    return ['curious', pickFresh(['¿Parezco ' + x + '? Jaja, nunca me lo habían dicho. ¿Por qué lo dices?', '¿' + X + '? Mmm… yo me veo como un droide muy guapo. 😎 ¿En qué me parezco?', 'Ja, ¿' + x + '? Bip-bup, interesante comparación. ¡Explícame!']), 35, { q: 'topic', w: x.split(' ').pop() }];
+  }
+  // 3) respuesta normal, sin repetirse
+  let res = _cr.apply(this, arguments);
+  if (!res || res[1] == null) return res;
+  const recent = recentReplies.slice(Date.now() < CHV.strict ? -18 : -8);
+  for (let k = 0; k < 5 && recent.includes(res[1]); k++) { const r2 = _cr.apply(this, arguments); if (r2 && r2[1] != null) res = r2; }
+  if (recent.includes(res[1]) && !(res[3] && res[3].q === 'riddle')) {
+    const nv = chvNew();
+    const lead = pickFresh(['Uy, eso ya te lo dije 😅. ', 'Para no repetirme como disco rayado: ', 'Ya hablamos de eso, así que… ', 'Mmm, ya te respondí eso. ']);
+    return [res[0], lead + nv[0], res[2], nv[1]];
+  }
+  return res;
+}; }
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12292,7 +12343,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.61). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.62). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
