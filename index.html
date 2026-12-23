@@ -1821,10 +1821,10 @@ window.addEventListener('error', function (e) {
       <div class="sw"><span>Poner 3 patas automáticamente al manejar</span><input type="checkbox" id="autoTri" checked></div>
       <button class="b" id="connectAll" style="width:100%;margin-top:8px">Conectar: buscar todos los dispositivos</button>
       <button class="b" id="demoBtn" style="width:100%;margin-top:8px">Probar en modo demo (sin robot)</button>
-      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.63</p>
+      <p class="hint" style="text-align:center;margin-top:10px">Versión 1.64</p>
     </div>
     <div class="card" id="diag" style="font-size:12.5px;line-height:1.55">
-      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.63</b><br>
+      <b style="color:var(--blue2)">DIAGNÓSTICO · versión 1.64</b><br>
       Bluetooth en este navegador: <b id="dBle">…</b><br>
       Navegador: <span id="dUa">…</span><br>
       Último evento: <b id="dLast">ninguno</b>
@@ -12182,6 +12182,37 @@ function memBlock() {
 })();
 $('#memClear').onclick = () => { if (!confirm('¿Borrar todo lo que R2 recuerda de sus conversaciones contigo?')) return; CMEM.log = []; cmemSave(); mind.facts.notes = {}; mind.facts.events = []; saveMind(); $$('#chatLog .memOld, #chatLog .memSep').forEach(d => d.remove()); toast('🧹 Memoria de conversaciones borrada'); };
 
+/* ---------- v1.64 Abreviaturas de chat: "bn", "q", "xq", "tqm"… ---------- */
+const ABBR = {
+  bn: 'bien', bien: 'bien', bnn: 'bien', mb: 'muy bien', mbn: 'muy bien', mal: 'mal', ml: 'mal',
+  q: 'que', k: 'que', ke: 'que', qe: 'que', qu: 'que', xq: 'porque', pq: 'porque', xk: 'porque', pk: 'porque', porq: 'porque', porke: 'porque', xke: 'porque', pqe: 'porque',
+  tb: 'también', tmb: 'también', tbn: 'también', tbm: 'también', tambn: 'también', tamb: 'también',
+  x: 'por', xa: 'para', pa: 'para', d: 'de', dl: 'del', l: 'el', n: 'en', y: 'y',
+  tq: 'te quiero', tqm: 'te quiero mucho', tkm: 'te quiero mucho', tqmm: 'te quiero muchísimo', tam: 'te amo', ta: 'está', tas: 'estás', toy: 'estoy', tamos: 'estamos',   ntp: 'no te preocupes', np: 'no hay problema', ns: 'no sé', nse: 'no sé', nose: 'no sé', nc: 'no sé', nidea: 'ni idea', ni_idea: 'ni idea',
+  nd: 'nada', nda: 'nada', dnd: 'donde', dnde: 'donde', cdo: 'cuando', qndo: 'cuando', cnd: 'cuando', cm: 'como', cmo: 'como', kmo: 'como', komo: 'como',
+  xfa: 'por favor', xfavor: 'por favor', porfa: 'por favor', porfis: 'por favor', pls: 'por favor', plis: 'por favor', plz: 'por favor',
+  grax: 'gracias', grs: 'gracias', grcs: 'gracias', grac: 'gracias', grasias: 'gracias', thx: 'gracias', ty: 'gracias',
+  msj: 'mensaje', msg: 'mensaje', mñn: 'mañana', mñna: 'mañana', mna: 'mañana', mnn: 'mañana', dsp: 'después', dps: 'después', despues: 'después', aora: 'ahora', ahr: 'ahora', aki: 'aquí', aca: 'acá',
+  hla: 'hola', ola: 'hola', holis: 'hola', holiwis: 'hola', salu2: 'saludos', slds: 'saludos', bss: 'besos', bs: 'besos',
+  bno: 'bueno', bueno: 'bueno', bna: 'buena', bnas: 'buenas', bns: 'buenas', bnos: 'buenos', bnas_noches: 'buenas noches', bn_dia: 'buen día',
+  sip: 'sí', sep: 'sí', zi: 'sí', si: 'si', nop: 'no', nel: 'no', nones: 'no', ño: 'no',
+  kiero: 'quiero', kieres: 'quieres', qiero: 'quiero', qieres: 'quieres', kien: 'quien', qien: 'quien', kual: 'cual', aser: 'hacer', asi: 'así', ase: 'hace',
+  vdd: 'verdad', vrdd: 'verdad', vd: 'verdad', enserio: 'en serio', sq: 'es que', esq: 'es que', ps: 'pues', pss: 'pues', pos: 'pues', weno: 'bueno', wena: 'buena',
+  finde: 'fin de semana', cole: 'colegio', peli: 'película', pelis: 'películas', compu: 'computadora', cel: 'celular', tele: 'televisión', depto: 'departamento', uni: 'universidad',
+  jsjs: 'jaja', jsjsjs: 'jajaja', jsjsjsjs: 'jajaja', ksjsk: 'jaja', kkk: 'jaja', jeje: 'jeje', lol: 'jaja',
+  ok: 'ok', oki: 'ok', okis: 'ok', okey: 'ok', okay: 'ok', vale: 'vale', va: 'va', dale: 'dale',
+  pdt: 'posdata', obvio: 'obvio', obvi: 'obvio', ovio: 'obvio', tmbn: 'también', mxo: 'mucho', muxo: 'mucho', mcho: 'mucho', mxs: 'muchas',
+  qtal: 'qué tal', ktal: 'qué tal', qtl: 'qué tal', qhubo: 'quiubo', qonda: 'qué onda', kionda: 'qué onda', qpx: 'qué pasa', qpasa: 'qué pasa', qhaces: 'qué haces', khaces: 'qué haces',
+  tdo: 'todo', td: 'todo', tds: 'todos', tmp: 'tampoco', tampk: 'tampoco', xo: 'pero', sta: 'está', stoy: 'estoy', stas: 'estás', stamos: 'estamos',
+  r2d2: 'R2', arturito: 'R2', erredos: 'R2'
+};
+function abbrExpand(s) {
+  if (!s) return s;
+  return String(s).replace(/[\p{L}\p{N}]+/gu, (w) => { const k = w.toLowerCase(); return Object.prototype.hasOwnProperty.call(ABBR, k) && ABBR[k] !== k ? ABBR[k] : w; });
+}
+{ const _cr = chatReply; chatReply = function (raw) { return _cr.call(this, abbrExpand(raw)); }; }
+if (typeof cvReply === 'function') { const _cv = cvReply; cvReply = function (t) { return _cv.call(this, abbrExpand(t)); }; }
+
 /* ---------- R2 baila tu música (archivo del usuario) ---------- */
 let song = null;   // { url, beats:[t], str:[0..1], bpm, name }
 function decodeAudio(ac, buf) {
@@ -12454,7 +12485,7 @@ $('#cmdText').addEventListener('input', () => { clearTimeout(dictT); dictT = set
 
 /* ---------- inicio ---------- */
 renderSeqs(); renderSched();
-log('App lista (v1.63). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
+log('App lista (v1.64). ' + (navigator.bluetooth ? 'Bluetooth disponible.' : 'Bluetooth NO disponible en este navegador.'));
 window.R2 = { cmd, send, voiceCommand, get seq() { return seq; }, set seq(v) { seq = v; } };
 } catch (err) {
   var d = document.getElementById('diagErr');
